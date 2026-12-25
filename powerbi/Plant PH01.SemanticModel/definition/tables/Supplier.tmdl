@@ -1,0 +1,38 @@
+table Supplier
+	lineageTag: 3c7b9845-ca11-5cde-92b2-5c1858a61a4a
+
+	column 'Supplier ID'
+		dataType: string
+		isHidden
+		lineageTag: ed6d04f0-c5c7-5d09-9940-f23293cf2ef6
+		summarizeBy: none
+		sourceColumn: Supplier ID
+
+	column Supplier
+		dataType: string
+		lineageTag: cd190d99-cb38-57b0-ad53-e5a24c54e8da
+		summarizeBy: none
+		sourceColumn: Supplier
+
+	column Category
+		dataType: string
+		lineageTag: 9f37ae91-17aa-508c-848e-308174dc4b11
+		summarizeBy: none
+		sourceColumn: Category
+
+	column 'Payment Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: d200c902-0924-5571-bb93-569fe70a8d13
+		summarizeBy: none
+		sourceColumn: Payment Days
+
+	partition Supplier = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Supplier.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Supplier ID", type text}, {"Supplier", type text}, {"Category", type text}, {"Payment Days", Int64.Type}}, "en-US")
+				in
+				    Typed

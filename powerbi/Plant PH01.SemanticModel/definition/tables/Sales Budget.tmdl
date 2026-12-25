@@ -1,0 +1,41 @@
+table 'Sales Budget'
+	lineageTag: 659d57e5-8e3b-52ef-b728-14ddb71572d4
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 6e8c3b35-1932-5999-8cfc-7424a4d466f7
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: df7301e3-1fdb-57c4-a4fd-0693df081ef2
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column 'Budget Tablets'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 6a115242-a322-5c52-9946-cd09532ef4e6
+		summarizeBy: none
+		sourceColumn: Budget Tablets
+
+	column 'Budget INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: e48613e8-0aab-5353-92a1-79fd0bdc59c5
+		summarizeBy: none
+		sourceColumn: Budget INR
+
+	partition 'Sales Budget' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Sales Budget.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Product ID", type text}, {"Budget Tablets", type number}, {"Budget INR", type number}}, "en-US")
+				in
+				    Typed

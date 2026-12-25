@@ -1,0 +1,40 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Date
+ref table Periods
+ref table Product
+ref table Machine
+ref table Customer
+ref table Supplier
+ref table Material
+ref table 'Production Plan'
+ref table Packing
+ref table 'Machine Hours'
+ref table 'Machine Stops'
+ref table Maintenance
+ref table 'Preventive Maintenance'
+ref table 'Batch Decisions'
+ref table Deviations
+ref table 'Lab Tests'
+ref table Sales
+ref table 'Sales Budget'
+ref table 'Purchase Orders'
+ref table 'Goods Receipts'
+ref table 'Unpaid Invoices'
+ref table 'Closing Balances'
+ref table 'Profit and Loss'
+ref table 'Statement Lines'
+ref table Targets
+ref table 'Machine Risk'
+ref table 'Material Outlook'
+ref table About
+ref table 'Key Measures'

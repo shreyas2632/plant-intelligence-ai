@@ -1,0 +1,16 @@
+{
+ "about": "Targets for the MIS workbook. They are ASSUMPTIONS made while building this synthetic project, not company targets. Change a number here and the next run uses it.",
+ "watch_band_pct": 5,
+ "stock_use_days": 90,
+ "targets": {
+  "Packed against plan": 95,
+  "OEE, packing lines": 65,
+  "OEE, tablet presses": 65,
+  "Yield": 96,
+  "Batches rejected": 1.0,
+  "Service done on time": 95,
+  "Staff absent": 3.0,
+  "Deliveries on time": 90,
+  "Price paid against standard": 5
+ }
+}

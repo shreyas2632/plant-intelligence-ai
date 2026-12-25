@@ -1,0 +1,137 @@
+relationship 82c8bccd-6c8f-5cda-bcfd-344d09d513a2
+	fromColumn: 'Production Plan'.Date
+	toColumn: Date.Date
+
+relationship 439e49b6-65bd-5c03-b828-7614a005bf90
+	fromColumn: Packing.Date
+	toColumn: Date.Date
+
+relationship 98a2b53a-b357-5210-a94d-5b8371c67a19
+	fromColumn: 'Machine Hours'.Date
+	toColumn: Date.Date
+
+relationship 943a86b4-ce34-5fa0-a415-5f33736f14c5
+	fromColumn: 'Machine Stops'.Date
+	toColumn: Date.Date
+
+relationship aa9aede1-f74c-5f68-a6e1-d4f1ea0046c2
+	fromColumn: Maintenance.Date
+	toColumn: Date.Date
+
+relationship bb52a962-31e9-5bf8-9963-b8f199f359fb
+	fromColumn: 'Preventive Maintenance'.Date
+	toColumn: Date.Date
+
+relationship 276edf5b-60eb-5c74-a764-a774556a5957
+	fromColumn: 'Batch Decisions'.Date
+	toColumn: Date.Date
+
+relationship dacb6704-a155-5703-bbd5-95bbe0dadefa
+	fromColumn: Deviations.Date
+	toColumn: Date.Date
+
+relationship 949d7396-3e31-5054-8bb5-c4548e14d76e
+	fromColumn: 'Lab Tests'.Date
+	toColumn: Date.Date
+
+relationship 966954de-2162-52ca-a05d-39ec4889ac57
+	fromColumn: Sales.Date
+	toColumn: Date.Date
+
+relationship 43656559-1320-5686-8d0c-1ef3a067096f
+	fromColumn: 'Sales Budget'.Date
+	toColumn: Date.Date
+
+relationship 7ad1f831-ed43-56e9-9610-1e807dc500d8
+	fromColumn: 'Purchase Orders'.Date
+	toColumn: Date.Date
+
+relationship 7bddd508-f56a-55ba-9940-e97c0a93f563
+	fromColumn: 'Goods Receipts'.Date
+	toColumn: Date.Date
+
+relationship 9be0e3b7-a500-53cc-9a32-b6c54a9b6c2f
+	fromColumn: 'Closing Balances'.Date
+	toColumn: Date.Date
+
+relationship 3e93daae-935e-5fca-a280-702398e155f2
+	fromColumn: 'Profit and Loss'.Date
+	toColumn: Date.Date
+
+relationship 930c0a2e-2608-53e7-b6b9-b9a58a008c53
+	fromColumn: 'Production Plan'.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship 2cbb12d1-4c3c-5348-9cec-12ffd53eca5a
+	fromColumn: Packing.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship ff383ed3-130f-5331-8f16-1dccde573e7b
+	fromColumn: 'Batch Decisions'.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship 6027d729-21bb-58ce-b36b-a283055e7f6c
+	fromColumn: Sales.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship e7589a5a-b6a8-554c-8b43-c2c7bb34889d
+	fromColumn: 'Sales Budget'.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship 54a989af-42b5-5427-b393-40fb91bed94e
+	fromColumn: Packing.'Machine ID'
+	toColumn: Machine.'Machine ID'
+
+relationship 7a8fe2ee-a813-5267-b54d-23ab952572b0
+	fromColumn: 'Machine Hours'.'Machine ID'
+	toColumn: Machine.'Machine ID'
+
+relationship 3f657df2-3838-55d3-9b59-38ee59f9397c
+	fromColumn: 'Machine Stops'.'Machine ID'
+	toColumn: Machine.'Machine ID'
+
+relationship b685caf6-177f-5bbd-bf01-b27e1e74683b
+	fromColumn: Maintenance.'Machine ID'
+	toColumn: Machine.'Machine ID'
+
+relationship 67be9f9b-f912-5b2e-809a-5d6eb19fac63
+	fromColumn: 'Preventive Maintenance'.'Machine ID'
+	toColumn: Machine.'Machine ID'
+
+relationship 62948963-4246-52c4-a5f0-3d39ef22fe60
+	fromColumn: 'Machine Risk'.'Machine ID'
+	toColumn: Machine.'Machine ID'
+
+relationship cc915963-21a3-5785-b16a-f7c383290844
+	fromColumn: Sales.'Customer ID'
+	toColumn: Customer.'Customer ID'
+
+relationship 322968d5-5710-5363-ad40-4b6b4be92dbf
+	fromColumn: 'Purchase Orders'.'Supplier ID'
+	toColumn: Supplier.'Supplier ID'
+
+relationship 507562dc-c84a-5e13-84b1-d460754aea1e
+	fromColumn: 'Goods Receipts'.'Supplier ID'
+	toColumn: Supplier.'Supplier ID'
+
+relationship 9e09fed6-9269-5492-bd79-89a37761d612
+	fromColumn: 'Unpaid Invoices'.'Supplier ID'
+	toColumn: Supplier.'Supplier ID'
+
+relationship 3282c11a-8dee-535d-8952-ce36bc6aaf2f
+	fromColumn: 'Purchase Orders'.'Material ID'
+	toColumn: Material.'Material ID'
+
+relationship 60cb3b30-71cd-5824-9247-11915c319c2f
+	fromColumn: 'Goods Receipts'.'Material ID'
+	toColumn: Material.'Material ID'
+
+relationship 49615165-6109-5be7-8c5b-72e7791780c9
+	fromColumn: 'Material Outlook'.'Material ID'
+	toColumn: Material.'Material ID'
+
+relationship 4eb2a1e5-b08f-5b9c-9ff3-4946b660f06a
+	crossFilteringBehavior: bothDirections
+	fromColumn: Periods.Date
+	toColumn: Date.Date
+

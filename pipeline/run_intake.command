@@ -1,0 +1,22 @@
+#!/bin/bash
+# Double-click to run the pipeline once: decisions, intake, checks and fixes, master database. The schedule also uses this file.
+cd "$(dirname "$0")" || exit 2
+mkdir -p logs
+{
+  python3 code/decide.py apply                                       # answers from the Excel form
+  [ -d feed ] && python3 code/feed.py run                            # the plant's files of yesterday; off in settings/feed.json
+  python3 code/intake.py run
+  python3 code/check.py run; B=$?
+  python3 code/load.py run; C=$?
+  python3 code/ai.py ask                                             # only new problems; AI suggests, a person decides
+  if [ "$C" -eq 0 ]; then python3 code/mis.py run; python3 code/finance.py run; fi     # the MIS and finance workbooks; a fault here changes nothing else
+  python3 code/decide.py form                                        # a fresh form with what is still open
+  if [ "$B" -ne 0 ] || [ "$C" -ne 0 ]; then python3 code/intake.py run; fi     # tell n8n that something failed
+  if [ "$C" -eq 0 ] && [ -f ml/run.py ]; then python3 ml/run.py daily; fi          # forecasts, analysis and report; a fault here never touches the master database
+  if [ "$C" -eq 0 ]; then python3 code/summary.py run; fi            # one page for the morning, once for each new data day
+  if [ "$C" -eq 0 ]; then python3 code/review.py run; fi             # weekly, monthly, quarterly and yearly review packs, once for each finished period
+  if [ "$C" -eq 0 ]; then python3 code/audit.py run; fi              # the files for the auditor, once for each closed month
+  if [ "$C" -eq 0 ]; then python3 code/powerbi.py run; fi           # the tables that the Power BI dashboards read
+  if [ "$C" -eq 0 ]; then python3 code/ask_data.py run; fi           # the safe copy for the assistant, after 60 questions with known answers
+  if [ "$C" -eq 0 ]; then python3 code/tables.py run; fi             # the clean data and the master data as tables that open in Excel
+} 2>&1 | tee -a logs/schedule_output.txt

@@ -1,0 +1,37 @@
+table Product
+	lineageTag: 87185246-24d4-522a-af72-5cd645e132b4
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 4be080b6-7cac-5c87-a9dc-524865e7470d
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column Product
+		dataType: string
+		lineageTag: 266bf49a-e5ac-5022-a947-75ab297406cc
+		summarizeBy: none
+		sourceColumn: Product
+
+	column 'Process Route'
+		dataType: string
+		lineageTag: 4051b23a-f262-5190-8e7f-b3e929152007
+		summarizeBy: none
+		sourceColumn: Process Route
+
+	column 'Film Coated'
+		dataType: string
+		lineageTag: 80338ce0-ae9c-5638-8af1-8d0d2d1def46
+		summarizeBy: none
+		sourceColumn: Film Coated
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Product.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Product ID", type text}, {"Product", type text}, {"Process Route", type text}, {"Film Coated", type text}}, "en-US")
+				in
+				    Typed

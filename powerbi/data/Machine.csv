@@ -1,0 +1,31 @@
+Machine ID,Machine,Machine Name,Stage,Stage No,Criticality
+AHU-01,AHU-01,Air handling unit granulation,Utility,8,A
+AHU-02,AHU-02,Air handling unit compression,Utility,8,A
+AHU-03,AHU-03,Air handling unit coating and packaging,Utility,8,A
+AHU-04,AHU-04,Air handling unit laboratory and warehouse,Utility,8,B
+BLD-01,BLD-01,Bin blender 1,Blending,4,B
+BLD-02,BLD-02,Bin blender 2,Blending,4,B
+BLI-01,BLI-01,Blister and carton line 1,Packaging,7,A
+BLI-02,BLI-02,Blister and carton line 2,Packaging,7,A
+BLI-03,BLI-03,Blister and carton line 3,Packaging,7,A
+BLR-01,BLR-01,Steam boiler,Utility,8,A
+CHL-01,CHL-01,Water chiller 1,Utility,8,A
+CHL-02,CHL-02,Water chiller 2,Utility,8,A
+CMP-01,CMP-01,Oil-free air compressor 1,Utility,8,A
+CMP-02,CMP-02,Oil-free air compressor 2,Utility,8,A
+COA-01,COA-01,Film coater 1,Coating,6,A
+COA-02,COA-02,Film coater 2,Coating,6,A
+DGS-01,DGS-01,Diesel generator set,Utility,8,A
+FBD-01,FBD-01,Fluid bed dryer 1,Drying,3,A
+FBD-02,FBD-02,Fluid bed dryer 2,Drying,3,A
+LAB-01,LAB-01,HPLC system 1,QC,9,A
+LAB-02,LAB-02,HPLC system 2,QC,9,A
+LAB-03,LAB-03,Dissolution tester,QC,9,A
+PWS-01,PWS-01,Purified water system,Utility,8,A
+RMG-01,RMG-01,Rapid mixer granulator 1,Granulation,2,A
+RMG-02,RMG-02,Rapid mixer granulator 2,Granulation,2,A
+TCP-01,TCP-01,Rotary tablet press 1,Compression,5,A
+TCP-02,TCP-02,Rotary tablet press 2,Compression,5,A
+TCP-03,TCP-03,Rotary tablet press 3,Compression,5,A
+WBT-01,WBT-01,Dispensing booth 1,Dispensing,1,B
+WBT-02,WBT-02,Dispensing booth 2,Dispensing,1,B

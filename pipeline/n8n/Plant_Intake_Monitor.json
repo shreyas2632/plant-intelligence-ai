@@ -1,0 +1,563 @@
+{
+ "name": "Plant Intake Monitor",
+ "nodes": [
+  {
+   "id": "8d84d2d5-c37e-40eb-9b75-7685941cd0ae",
+   "name": "Intake Report Arrives",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2.3,
+   "position": [
+    0,
+    96
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "plant-intake-report",
+    "authentication": "none",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "56e83d38-f89c-48b4-b4c8-8289d882b566"
+  },
+  {
+   "id": "8ab7e949-9057-44bd-a2e3-1f2952b6391d",
+   "name": "Check Report Shape",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    224,
+    96
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "const crypto = require('crypto');\n// Public key of plant computer PH01. It can only check signatures, not make them, so it is safe to show.\nconst publicKey = `-----BEGIN PUBLIC KEY-----PASTE-YOUR-PUBLIC-KEY-----END PUBLIC KEY-----`;\nconst body = $input.first().json.body ?? {};\nconst refuse = errors => [{ json: { valid: false, errors } }];\nif (typeof body.payload !== 'string' || typeof body.signature !== 'string' || body.payload.length > 100000) return refuse(['not a signed report']);\nlet signed = false;\ntry { signed = crypto.createVerify('RSA-SHA256').update(body.payload, 'utf8').verify(publicKey, body.signature, 'base64'); } catch (e) { signed = false; }\nif (!signed) return refuse(['signature is wrong']);\nlet r;\ntry { r = JSON.parse(body.payload); } catch (e) { return refuse(['report cannot be read']); }\nconst text = (v, n = 300) => String(v ?? '').slice(0, n);\nconst num = v => Number.isFinite(Number(v)) ? Number(v) : 0;\nconst errors = [];\nif (r.report_version !== 1) errors.push('unknown report version');\nif (!/^PH\\d{2}$/.test(r.plant_id ?? '')) errors.push('bad plant id');\nif (!/^\\d{8}T\\d{6}-[0-9a-f]{6}$/.test(r.run_id ?? '')) errors.push('bad run id');\nif (!/^\\d{4}-\\d{2}-\\d{2}$/.test(r.business_day ?? '')) errors.push('bad business day');\nif (!['OK', 'WAITING', 'ATTENTION', 'FAILED'].includes(r.result)) errors.push('bad result');\nif (!Array.isArray(r.problems)) errors.push('problems must be a list');\nif (errors.length) return refuse(errors);\nconst problems = r.problems.slice(0, 50).map(p => ({ alert_key: [r.plant_id, text(p.source, 60), text(p.day, 10)].join('|'), plant_id: r.plant_id, business_day: text(p.day, 10), level: p.critical ? 'CRITICAL' : 'NORMAL', source: text(p.source, 60), state: text(p.state, 40), note: text(p.note), action: text(p.action), status: 'OPEN', last_seen: r.run_id }));\nif (r.result === 'FAILED') problems.push({ alert_key: [r.plant_id, 'INTAKE RUN', r.business_day].join('|'), plant_id: r.plant_id, business_day: r.business_day, level: 'CRITICAL', source: 'INTAKE RUN', state: 'FAILED', note: text(r.message), action: 'Open the latest report on the plant computer', status: 'OPEN', last_seen: r.run_id });\nreturn [{ json: { valid: true, run: { run_id: r.run_id, plant_id: r.plant_id, business_day: r.business_day, run_at: text(r.run_at, 20), result: r.result, message: text(r.message), files_expected: num(r.files_expected), files_received: num(r.files_received), accepted: num(r.accepted), held: num(r.held), rejected: num(r.rejected), open_problems: r.problems.length, received_at: $now.toISO() }, problems } }];"
+   }
+  },
+  {
+   "id": "8c6a8216-d9f1-4815-81c2-dfdad26a1b28",
+   "name": "Is Report Valid",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.4,
+   "position": [
+    448,
+    96
+   ],
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict"
+     },
+     "conditions": [
+      {
+       "leftValue": "={{ $json.valid }}",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    }
+   }
+  },
+  {
+   "id": "a2406774-0d4c-4487-9095-6b8de5498dfe",
+   "name": "Save Run",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    720,
+    224
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "upsert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "f1ooOeh3EH1nsn9g"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "run_id",
+       "condition": "eq",
+       "keyValue": "={{ $json.run.run_id }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "run_id": "={{ $json.run.run_id }}",
+      "plant_id": "={{ $json.run.plant_id }}",
+      "business_day": "={{ $json.run.business_day }}",
+      "run_at": "={{ $json.run.run_at }}",
+      "result": "={{ $json.run.result }}",
+      "message": "={{ $json.run.message }}",
+      "files_expected": "={{ $json.run.files_expected }}",
+      "files_received": "={{ $json.run.files_received }}",
+      "accepted": "={{ $json.run.accepted }}",
+      "held": "={{ $json.run.held }}",
+      "rejected": "={{ $json.run.rejected }}",
+      "open_problems": "={{ $json.run.open_problems }}",
+      "received_at": "={{ $json.run.received_at }}"
+     },
+     "schema": [
+      {
+       "id": "run_id",
+       "displayName": "run_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "plant_id",
+       "displayName": "plant_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "business_day",
+       "displayName": "business_day",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "run_at",
+       "displayName": "run_at",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "result",
+       "displayName": "result",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "message",
+       "displayName": "message",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "files_expected",
+       "displayName": "files_expected",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "files_received",
+       "displayName": "files_received",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "accepted",
+       "displayName": "accepted",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "held",
+       "displayName": "held",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "rejected",
+       "displayName": "rejected",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "open_problems",
+       "displayName": "open_problems",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "number",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "received_at",
+       "displayName": "received_at",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "353309fa-eef1-4295-99f3-ea04c54abfee",
+   "name": "Close Solved Alerts",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    944,
+    224
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "update",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "2qI1dw7h3M4M8KBl"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "plant_id",
+       "condition": "eq",
+       "keyValue": "={{ $('Check Report Shape').first().json.run.plant_id }}"
+      },
+      {
+       "keyName": "status",
+       "condition": "eq",
+       "keyValue": "OPEN"
+      },
+      {
+       "keyName": "last_seen",
+       "condition": "neq",
+       "keyValue": "={{ $('Check Report Shape').first().json.run.run_id }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "status": "CLOSED"
+     },
+     "schema": [
+      {
+       "id": "status",
+       "displayName": "status",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    }
+   },
+   "alwaysOutputData": true
+  },
+  {
+   "id": "90918349-d754-493b-8841-77b51817f862",
+   "name": "Confirm Saved",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    1168,
+    128
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "{ \"saved\": true }",
+    "options": {
+     "responseCode": 200
+    }
+   },
+   "executeOnce": true
+  },
+  {
+   "id": "a5d460a4-5989-4d22-a11c-2e6f861c0a18",
+   "name": "List File Problems",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1168,
+    320
+   ],
+   "parameters": {
+    "mode": "runOnceForAllItems",
+    "language": "javaScript",
+    "jsCode": "return $('Check Report Shape').first().json.problems.map(p => ({ json: p }));"
+   },
+   "executeOnce": true
+  },
+  {
+   "id": "96622b52-3bdf-40ed-ad1e-a687461bfee4",
+   "name": "Save Open Alerts",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    1392,
+    320
+   ],
+   "parameters": {
+    "resource": "row",
+    "operation": "upsert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "2qI1dw7h3M4M8KBl"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "alert_key",
+       "condition": "eq",
+       "keyValue": "={{ $json.alert_key }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "alert_key": "={{ $json.alert_key }}",
+      "plant_id": "={{ $json.plant_id }}",
+      "business_day": "={{ $json.business_day }}",
+      "level": "={{ $json.level }}",
+      "source": "={{ $json.source }}",
+      "state": "={{ $json.state }}",
+      "note": "={{ $json.note }}",
+      "action": "={{ $json.action }}",
+      "status": "={{ $json.status }}",
+      "last_seen": "={{ $json.last_seen }}"
+     },
+     "schema": [
+      {
+       "id": "alert_key",
+       "displayName": "alert_key",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "plant_id",
+       "displayName": "plant_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "business_day",
+       "displayName": "business_day",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "level",
+       "displayName": "level",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "source",
+       "displayName": "source",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "state",
+       "displayName": "state",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "note",
+       "displayName": "note",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "action",
+       "displayName": "action",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "status",
+       "displayName": "status",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "last_seen",
+       "displayName": "last_seen",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "b80e25f4-56ed-4a0a-ba9a-3c770075bb88",
+   "name": "Refuse Bad Report",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.5,
+   "position": [
+    832,
+    192
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify({ saved: false, errors: $json.errors }) }}",
+    "options": {
+     "responseCode": 400
+    }
+   }
+  }
+ ],
+ "connections": {
+  "Intake Report Arrives": {
+   "main": [
+    [
+     {
+      "node": "Check Report Shape",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Check Report Shape": {
+   "main": [
+    [
+     {
+      "node": "Is Report Valid",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Is Report Valid": {
+   "main": [
+    [
+     {
+      "node": "Save Run",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Refuse Bad Report",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Save Run": {
+   "main": [
+    [
+     {
+      "node": "Close Solved Alerts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Close Solved Alerts": {
+   "main": [
+    [
+     {
+      "node": "Confirm Saved",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "List File Problems",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "List File Problems": {
+   "main": [
+    [
+     {
+      "node": "Save Open Alerts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "timezone": "Europe/Dublin",
+  "executionOrder": "v1",
+  "availableInMCP": true
+ }
+}

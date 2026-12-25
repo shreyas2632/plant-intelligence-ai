@@ -1,0 +1,47 @@
+table 'Machine Risk'
+	lineageTag: 4fc935d3-af0d-578f-945c-53f71fdc335f
+
+	column 'Machine ID'
+		dataType: string
+		isHidden
+		lineageTag: 0875b4f5-6b68-5932-afa4-d31028015716
+		summarizeBy: none
+		sourceColumn: Machine ID
+
+	column 'Risk 7 Days'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 76531160-1b76-5ed7-a958-9a4f651e6286
+		summarizeBy: none
+		sourceColumn: Risk 7 Days
+
+	column 'Usual Risk'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 6c6adc98-0eee-5f58-9906-14611942bcac
+		summarizeBy: none
+		sourceColumn: Usual Risk
+
+	column Vibration
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 37c4dc93-1c2e-5b98-bf47-8a46a1dbf83f
+		summarizeBy: none
+		sourceColumn: Vibration
+
+	column 'Days since Service'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d9d6c5bf-e076-529c-ad6d-39389d3829a1
+		summarizeBy: none
+		sourceColumn: Days since Service
+
+	partition 'Machine Risk' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Machine Risk.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Machine ID", type text}, {"Risk 7 Days", type number}, {"Usual Risk", type number}, {"Vibration", type number}, {"Days since Service", type number}}, "en-US")
+				in
+				    Typed

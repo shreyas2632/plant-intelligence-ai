@@ -1,0 +1,289 @@
+Date,Head,Head No,Group,Sign,Actual INR,Budget INR
+2024-04-01,Net Sales,1,Revenue,1,15122778,
+2024-04-01,Material Cost,2,Material Cost,-1,7387847,24311578.6
+2024-04-01,Employee Cost,3,Operating Expenses,-1,7583588.9,7519972.4
+2024-04-01,Electricity,4,Operating Expenses,-1,2281480.6,2640000
+2024-04-01,Fuel & Water,5,Operating Expenses,-1,637214.4,690000
+2024-04-01,Repairs & Maintenance,6,Operating Expenses,-1,1407230,1150000
+2024-04-01,Quality & Laboratory,7,Operating Expenses,-1,877136.7,1000000
+2024-04-01,Factory Overhead,8,Operating Expenses,-1,1796966.2,1750000
+2024-04-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2024-05-01,Net Sales,1,Revenue,1,52285228,
+2024-05-01,Material Cost,2,Material Cost,-1,26731819.4,24280055
+2024-05-01,Employee Cost,3,Operating Expenses,-1,7566667.5,7519972.4
+2024-05-01,Electricity,4,Operating Expenses,-1,2417338.7,2640000
+2024-05-01,Fuel & Water,5,Operating Expenses,-1,709744.8,690000
+2024-05-01,Repairs & Maintenance,6,Operating Expenses,-1,1591783.3,1150000
+2024-05-01,Quality & Laboratory,7,Operating Expenses,-1,1209820.1,1000000
+2024-05-01,Factory Overhead,8,Operating Expenses,-1,1694990.7,1750000
+2024-05-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2024-06-01,Net Sales,1,Revenue,1,35701284,
+2024-06-01,Material Cost,2,Material Cost,-1,17798054.9,24609276.5
+2024-06-01,Employee Cost,3,Operating Expenses,-1,7553951.4,7519972.4
+2024-06-01,Electricity,4,Operating Expenses,-1,2387570.7,2640000
+2024-06-01,Fuel & Water,5,Operating Expenses,-1,705691.1,690000
+2024-06-01,Repairs & Maintenance,6,Operating Expenses,-1,890493.6,1150000
+2024-06-01,Quality & Laboratory,7,Operating Expenses,-1,1012118,1000000
+2024-06-01,Factory Overhead,8,Operating Expenses,-1,1848627.6,1750000
+2024-06-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2024-07-01,Net Sales,1,Revenue,1,58075583,
+2024-07-01,Material Cost,2,Material Cost,-1,29684964.8,27102614.3
+2024-07-01,Employee Cost,3,Operating Expenses,-1,7587894.3,7519972.4
+2024-07-01,Electricity,4,Operating Expenses,-1,2515295.1,2640000
+2024-07-01,Fuel & Water,5,Operating Expenses,-1,695953.7,690000
+2024-07-01,Repairs & Maintenance,6,Operating Expenses,-1,977760.8,1150000
+2024-07-01,Quality & Laboratory,7,Operating Expenses,-1,1066781.6,1000000
+2024-07-01,Factory Overhead,8,Operating Expenses,-1,1686352.2,1750000
+2024-07-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2024-08-01,Net Sales,1,Revenue,1,50584980,
+2024-08-01,Material Cost,2,Material Cost,-1,25498017.3,25671602.9
+2024-08-01,Employee Cost,3,Operating Expenses,-1,7593201,7519972.4
+2024-08-01,Electricity,4,Operating Expenses,-1,2479998.5,2640000
+2024-08-01,Fuel & Water,5,Operating Expenses,-1,682855.8,690000
+2024-08-01,Repairs & Maintenance,6,Operating Expenses,-1,1747502.1,1150000
+2024-08-01,Quality & Laboratory,7,Operating Expenses,-1,1188600.3,1000000
+2024-08-01,Factory Overhead,8,Operating Expenses,-1,1683157.6,1750000
+2024-08-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2024-09-01,Net Sales,1,Revenue,1,49202747,
+2024-09-01,Material Cost,2,Material Cost,-1,24760416.5,25467209.1
+2024-09-01,Employee Cost,3,Operating Expenses,-1,7543738.5,7519972.4
+2024-09-01,Electricity,4,Operating Expenses,-1,2343991.6,2640000
+2024-09-01,Fuel & Water,5,Operating Expenses,-1,769054.9,690000
+2024-09-01,Repairs & Maintenance,6,Operating Expenses,-1,1471793.2,1150000
+2024-09-01,Quality & Laboratory,7,Operating Expenses,-1,962307.8,1000000
+2024-09-01,Factory Overhead,8,Operating Expenses,-1,1654782,1750000
+2024-09-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2024-10-01,Net Sales,1,Revenue,1,43714045,
+2024-10-01,Material Cost,2,Material Cost,-1,21841197.4,25026624
+2024-10-01,Employee Cost,3,Operating Expenses,-1,7566166.8,7519972.4
+2024-10-01,Electricity,4,Operating Expenses,-1,2336222.5,2640000
+2024-10-01,Fuel & Water,5,Operating Expenses,-1,633868.8,690000
+2024-10-01,Repairs & Maintenance,6,Operating Expenses,-1,1203335.3,1150000
+2024-10-01,Quality & Laboratory,7,Operating Expenses,-1,804280.8,1000000
+2024-10-01,Factory Overhead,8,Operating Expenses,-1,1633768.6,1750000
+2024-10-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2024-11-01,Net Sales,1,Revenue,1,53891183,
+2024-11-01,Material Cost,2,Material Cost,-1,27135730.1,24137787.8
+2024-11-01,Employee Cost,3,Operating Expenses,-1,7562862.7,7519972.4
+2024-11-01,Electricity,4,Operating Expenses,-1,2299868.4,2640000
+2024-11-01,Fuel & Water,5,Operating Expenses,-1,775695.6,690000
+2024-11-01,Repairs & Maintenance,6,Operating Expenses,-1,1097028.3,1150000
+2024-11-01,Quality & Laboratory,7,Operating Expenses,-1,1014756.4,1000000
+2024-11-01,Factory Overhead,8,Operating Expenses,-1,1811430.3,1750000
+2024-11-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2024-12-01,Net Sales,1,Revenue,1,49427147,
+2024-12-01,Material Cost,2,Material Cost,-1,25264247.2,25298563.4
+2024-12-01,Employee Cost,3,Operating Expenses,-1,7557455.8,7519972.4
+2024-12-01,Electricity,4,Operating Expenses,-1,2287542.4,2640000
+2024-12-01,Fuel & Water,5,Operating Expenses,-1,692804.3,690000
+2024-12-01,Repairs & Maintenance,6,Operating Expenses,-1,1251518.6,1150000
+2024-12-01,Quality & Laboratory,7,Operating Expenses,-1,1070080.2,1000000
+2024-12-01,Factory Overhead,8,Operating Expenses,-1,1764677.6,1750000
+2024-12-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-01-01,Net Sales,1,Revenue,1,52391716,
+2025-01-01,Material Cost,2,Material Cost,-1,26381000.6,28360885.5
+2025-01-01,Employee Cost,3,Operating Expenses,-1,7564564.8,7519972.4
+2025-01-01,Electricity,4,Operating Expenses,-1,2365792.5,2640000
+2025-01-01,Fuel & Water,5,Operating Expenses,-1,849981.4,690000
+2025-01-01,Repairs & Maintenance,6,Operating Expenses,-1,1345391.9,1150000
+2025-01-01,Quality & Laboratory,7,Operating Expenses,-1,1233049.6,1000000
+2025-01-01,Factory Overhead,8,Operating Expenses,-1,1732180.3,1750000
+2025-01-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-02-01,Net Sales,1,Revenue,1,47969454,
+2025-02-01,Material Cost,2,Material Cost,-1,24862163.9,24332812
+2025-02-01,Employee Cost,3,Operating Expenses,-1,7560559.8,7519972.4
+2025-02-01,Electricity,4,Operating Expenses,-1,2167137.1,2640000
+2025-02-01,Fuel & Water,5,Operating Expenses,-1,739899.5,690000
+2025-02-01,Repairs & Maintenance,6,Operating Expenses,-1,1390126.7,1150000
+2025-02-01,Quality & Laboratory,7,Operating Expenses,-1,1060875.5,1000000
+2025-02-01,Factory Overhead,8,Operating Expenses,-1,1697026.7,1750000
+2025-02-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-03-01,Net Sales,1,Revenue,1,43734442,
+2025-03-01,Material Cost,2,Material Cost,-1,21471159.9,16475397
+2025-03-01,Employee Cost,3,Operating Expenses,-1,7542236.6,7519972.4
+2025-03-01,Electricity,4,Operating Expenses,-1,2146814.9,2640000
+2025-03-01,Fuel & Water,5,Operating Expenses,-1,525836.3,690000
+2025-03-01,Repairs & Maintenance,6,Operating Expenses,-1,795438.4,1150000
+2025-03-01,Quality & Laboratory,7,Operating Expenses,-1,711707.8,1000000
+2025-03-01,Factory Overhead,8,Operating Expenses,-1,1593249.2,1750000
+2025-03-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-04-01,Net Sales,1,Revenue,1,42035954,
+2025-04-01,Material Cost,2,Material Cost,-1,21655683.4,26220769.7
+2025-04-01,Employee Cost,3,Operating Expenses,-1,8060526.9,7971170.8
+2025-04-01,Electricity,4,Operating Expenses,-1,2388515.4,2719200
+2025-04-01,Fuel & Water,5,Operating Expenses,-1,743385.4,710700
+2025-04-01,Repairs & Maintenance,6,Operating Expenses,-1,1306544.6,1207500
+2025-04-01,Quality & Laboratory,7,Operating Expenses,-1,1033626,1050000
+2025-04-01,Factory Overhead,8,Operating Expenses,-1,1901979.9,1837500
+2025-04-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-05-01,Net Sales,1,Revenue,1,54777255,
+2025-05-01,Material Cost,2,Material Cost,-1,27499778.1,26038390.8
+2025-05-01,Employee Cost,3,Operating Expenses,-1,8018726.1,7971170.8
+2025-05-01,Electricity,4,Operating Expenses,-1,2521812.1,2719200
+2025-05-01,Fuel & Water,5,Operating Expenses,-1,699881.9,710700
+2025-05-01,Repairs & Maintenance,6,Operating Expenses,-1,1166829.5,1207500
+2025-05-01,Quality & Laboratory,7,Operating Expenses,-1,915943,1050000
+2025-05-01,Factory Overhead,8,Operating Expenses,-1,1866245.7,1837500
+2025-05-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-06-01,Net Sales,1,Revenue,1,53199706,
+2025-06-01,Material Cost,2,Material Cost,-1,26507503.2,26885069.9
+2025-06-01,Employee Cost,3,Operating Expenses,-1,8071297,7971170.8
+2025-06-01,Electricity,4,Operating Expenses,-1,2450990.8,2719200
+2025-06-01,Fuel & Water,5,Operating Expenses,-1,730585.5,710700
+2025-06-01,Repairs & Maintenance,6,Operating Expenses,-1,1126113.3,1207500
+2025-06-01,Quality & Laboratory,7,Operating Expenses,-1,1064300.9,1050000
+2025-06-01,Factory Overhead,8,Operating Expenses,-1,1805835.2,1837500
+2025-06-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-07-01,Net Sales,1,Revenue,1,52989055,
+2025-07-01,Material Cost,2,Material Cost,-1,26978612,30881185.6
+2025-07-01,Employee Cost,3,Operating Expenses,-1,8053489,7971170.8
+2025-07-01,Electricity,4,Operating Expenses,-1,2602043.2,2719200
+2025-07-01,Fuel & Water,5,Operating Expenses,-1,890488.5,710700
+2025-07-01,Repairs & Maintenance,6,Operating Expenses,-1,1987323.8,1207500
+2025-07-01,Quality & Laboratory,7,Operating Expenses,-1,1085628.7,1050000
+2025-07-01,Factory Overhead,8,Operating Expenses,-1,1753212.7,1837500
+2025-07-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-08-01,Net Sales,1,Revenue,1,55782497,
+2025-08-01,Material Cost,2,Material Cost,-1,27716995.1,26298167.6
+2025-08-01,Employee Cost,3,Operating Expenses,-1,8023951.2,7971170.8
+2025-08-01,Electricity,4,Operating Expenses,-1,2549038.3,2719200
+2025-08-01,Fuel & Water,5,Operating Expenses,-1,781272.1,710700
+2025-08-01,Repairs & Maintenance,6,Operating Expenses,-1,1739872.1,1207500
+2025-08-01,Quality & Laboratory,7,Operating Expenses,-1,1183748.2,1050000
+2025-08-01,Factory Overhead,8,Operating Expenses,-1,1911174.4,1837500
+2025-08-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-09-01,Net Sales,1,Revenue,1,52769346,
+2025-09-01,Material Cost,2,Material Cost,-1,26748336.2,28620760.3
+2025-09-01,Employee Cost,3,Operating Expenses,-1,8098169,7971170.8
+2025-09-01,Electricity,4,Operating Expenses,-1,2409383.4,2719200
+2025-09-01,Fuel & Water,5,Operating Expenses,-1,758352.5,710700
+2025-09-01,Repairs & Maintenance,6,Operating Expenses,-1,2907992.7,1207500
+2025-09-01,Quality & Laboratory,7,Operating Expenses,-1,1175178.1,1050000
+2025-09-01,Factory Overhead,8,Operating Expenses,-1,1795102.8,1837500
+2025-09-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-10-01,Net Sales,1,Revenue,1,53512179,
+2025-10-01,Material Cost,2,Material Cost,-1,26764958.1,27601283.6
+2025-10-01,Employee Cost,3,Operating Expenses,-1,8043465.4,7971170.8
+2025-10-01,Electricity,4,Operating Expenses,-1,2485185.6,2719200
+2025-10-01,Fuel & Water,5,Operating Expenses,-1,788426.9,710700
+2025-10-01,Repairs & Maintenance,6,Operating Expenses,-1,1479557.4,1207500
+2025-10-01,Quality & Laboratory,7,Operating Expenses,-1,984914.1,1050000
+2025-10-01,Factory Overhead,8,Operating Expenses,-1,1938850.6,1837500
+2025-10-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-11-01,Net Sales,1,Revenue,1,58886275,
+2025-11-01,Material Cost,2,Material Cost,-1,30348595.6,26451028.6
+2025-11-01,Employee Cost,3,Operating Expenses,-1,8039413.2,7971170.8
+2025-11-01,Electricity,4,Operating Expenses,-1,2383895.3,2719200
+2025-11-01,Fuel & Water,5,Operating Expenses,-1,752319.6,710700
+2025-11-01,Repairs & Maintenance,6,Operating Expenses,-1,1548160.5,1207500
+2025-11-01,Quality & Laboratory,7,Operating Expenses,-1,1007558.3,1050000
+2025-11-01,Factory Overhead,8,Operating Expenses,-1,1768426.5,1837500
+2025-11-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2025-12-01,Net Sales,1,Revenue,1,55050384,
+2025-12-01,Material Cost,2,Material Cost,-1,27716403.5,29122455.1
+2025-12-01,Employee Cost,3,Operating Expenses,-1,8053169.1,7971170.8
+2025-12-01,Electricity,4,Operating Expenses,-1,2409371.7,2719200
+2025-12-01,Fuel & Water,5,Operating Expenses,-1,776059.2,710700
+2025-12-01,Repairs & Maintenance,6,Operating Expenses,-1,1189827,1207500
+2025-12-01,Quality & Laboratory,7,Operating Expenses,-1,1206761.5,1050000
+2025-12-01,Factory Overhead,8,Operating Expenses,-1,1887890.6,1837500
+2025-12-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2026-01-01,Net Sales,1,Revenue,1,58011383,
+2026-01-01,Material Cost,2,Material Cost,-1,30439722.6,29307591
+2026-01-01,Employee Cost,3,Operating Expenses,-1,8073323.1,7971170.8
+2026-01-01,Electricity,4,Operating Expenses,-1,2479553.7,2719200
+2026-01-01,Fuel & Water,5,Operating Expenses,-1,875400.4,710700
+2026-01-01,Repairs & Maintenance,6,Operating Expenses,-1,1705854.6,1207500
+2026-01-01,Quality & Laboratory,7,Operating Expenses,-1,1426404.5,1050000
+2026-01-01,Factory Overhead,8,Operating Expenses,-1,1908625.3,1837500
+2026-01-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2026-02-01,Net Sales,1,Revenue,1,51060599,
+2026-02-01,Material Cost,2,Material Cost,-1,26734481.8,26451028.6
+2026-02-01,Employee Cost,3,Operating Expenses,-1,8043252.1,7971170.8
+2026-02-01,Electricity,4,Operating Expenses,-1,2216732.5,2719200
+2026-02-01,Fuel & Water,5,Operating Expenses,-1,714801.6,710700
+2026-02-01,Repairs & Maintenance,6,Operating Expenses,-1,1427535.1,1207500
+2026-02-01,Quality & Laboratory,7,Operating Expenses,-1,1229727.8,1050000
+2026-02-01,Factory Overhead,8,Operating Expenses,-1,1814906.7,1837500
+2026-02-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2026-03-01,Net Sales,1,Revenue,1,43287585,
+2026-03-01,Material Cost,2,Material Cost,-1,22900639.4,17545414.2
+2026-03-01,Employee Cost,3,Operating Expenses,-1,8022458.3,7971170.8
+2026-03-01,Electricity,4,Operating Expenses,-1,2222701,2719200
+2026-03-01,Fuel & Water,5,Operating Expenses,-1,629027.5,710700
+2026-03-01,Repairs & Maintenance,6,Operating Expenses,-1,1230176.5,1207500
+2026-03-01,Quality & Laboratory,7,Operating Expenses,-1,805444.4,1050000
+2026-03-01,Factory Overhead,8,Operating Expenses,-1,1906574.6,1837500
+2026-03-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2026-04-01,Net Sales,1,Revenue,1,46266479,51100992.5
+2026-04-01,Material Cost,2,Material Cost,-1,25433829.2,29179704
+2026-04-01,Employee Cost,3,Operating Expenses,-1,8563905.7,8449441
+2026-04-01,Electricity,4,Operating Expenses,-1,2516623.3,2800776
+2026-04-01,Fuel & Water,5,Operating Expenses,-1,810872,732021
+2026-04-01,Repairs & Maintenance,6,Operating Expenses,-1,1094444.6,1267875
+2026-04-01,Quality & Laboratory,7,Operating Expenses,-1,1206488,1102500
+2026-04-01,Factory Overhead,8,Operating Expenses,-1,1935726.8,1929375
+2026-04-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2026-05-01,Net Sales,1,Revenue,1,45965732,54749628.1
+2026-05-01,Material Cost,2,Material Cost,-1,24370699.7,27773496.3
+2026-05-01,Employee Cost,3,Operating Expenses,-1,8600701.1,8449441
+2026-05-01,Electricity,4,Operating Expenses,-1,2593366.7,2800776
+2026-05-01,Fuel & Water,5,Operating Expenses,-1,808337.3,732021
+2026-05-01,Repairs & Maintenance,6,Operating Expenses,-1,1698896.2,1267875
+2026-05-01,Quality & Laboratory,7,Operating Expenses,-1,1193262.7,1102500
+2026-05-01,Factory Overhead,8,Operating Expenses,-1,1937036.5,1929375
+2026-05-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2026-06-01,Net Sales,1,Revenue,1,60698398,58410316.6
+2026-06-01,Material Cost,2,Material Cost,-1,30604057.7,29977524.6
+2026-06-01,Employee Cost,3,Operating Expenses,-1,8598770.5,8449441
+2026-06-01,Electricity,4,Operating Expenses,-1,2589416.5,2800776
+2026-06-01,Fuel & Water,5,Operating Expenses,-1,799117.4,732021
+2026-06-01,Repairs & Maintenance,6,Operating Expenses,-1,859219,1267875
+2026-06-01,Quality & Laboratory,7,Operating Expenses,-1,1174696.1,1102500
+2026-06-01,Factory Overhead,8,Operating Expenses,-1,1845857.3,1929375
+2026-06-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2026-07-01,Net Sales,1,Revenue,1,62639071,58330439.9
+2026-07-01,Material Cost,2,Material Cost,-1,32364316.4,32384758.3
+2026-07-01,Employee Cost,3,Operating Expenses,-1,8583893.3,8449441
+2026-07-01,Electricity,4,Operating Expenses,-1,2749916.2,2800776
+2026-07-01,Fuel & Water,5,Operating Expenses,-1,844564.9,732021
+2026-07-01,Repairs & Maintenance,6,Operating Expenses,-1,1462761.4,1267875
+2026-07-01,Quality & Laboratory,7,Operating Expenses,-1,1423201.1,1102500
+2026-07-01,Factory Overhead,8,Operating Expenses,-1,1953580.4,1929375
+2026-07-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2026-08-01,Net Sales,1,Revenue,1,55895279,58313554
+2026-08-01,Material Cost,2,Material Cost,-1,28436991.6,28727771
+2026-08-01,Employee Cost,3,Operating Expenses,-1,8556069.7,8449441
+2026-08-01,Electricity,4,Operating Expenses,-1,2635681.3,2800776
+2026-08-01,Fuel & Water,5,Operating Expenses,-1,788498.2,732021
+2026-08-01,Repairs & Maintenance,6,Operating Expenses,-1,2073967.6,1267875
+2026-08-01,Quality & Laboratory,7,Operating Expenses,-1,1244416,1102500
+2026-08-01,Factory Overhead,8,Operating Expenses,-1,1907020,1929375
+2026-08-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2026-09-01,Net Sales,1,Revenue,1,62609194,58021277.5
+2026-09-01,Material Cost,2,Material Cost,-1,30940945.4,31681259.1
+2026-09-01,Employee Cost,3,Operating Expenses,-1,8590934.4,8449441
+2026-09-01,Electricity,4,Operating Expenses,-1,2616119.5,2800776
+2026-09-01,Fuel & Water,5,Operating Expenses,-1,842327.4,732021
+2026-09-01,Repairs & Maintenance,6,Operating Expenses,-1,1395061.7,1267875
+2026-09-01,Quality & Laboratory,7,Operating Expenses,-1,1262157.4,1102500
+2026-09-01,Factory Overhead,8,Operating Expenses,-1,1998461.3,1929375
+2026-09-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2026-10-01,Net Sales,1,Revenue,1,56435405,59320939.9
+2026-10-01,Material Cost,2,Material Cost,-1,29748240.7,31864662
+2026-10-01,Employee Cost,3,Operating Expenses,-1,8585369.7,8449441
+2026-10-01,Electricity,4,Operating Expenses,-1,2613917.7,2800776
+2026-10-01,Fuel & Water,5,Operating Expenses,-1,854767.3,732021
+2026-10-01,Repairs & Maintenance,6,Operating Expenses,-1,1432452,1267875
+2026-10-01,Quality & Laboratory,7,Operating Expenses,-1,1248296.2,1102500
+2026-10-01,Factory Overhead,8,Operating Expenses,-1,1895227.1,1929375
+2026-10-01,Depreciation,9,Depreciation,-1,2350000,2350000
+2026-11-01,Net Sales,1,Revenue,1,51828586,59825211.1
+2026-11-01,Material Cost,2,Material Cost,-1,27152429.8,27749534.6
+2026-11-01,Employee Cost,3,Operating Expenses,-1,8589571.7,8449441
+2026-11-01,Electricity,4,Operating Expenses,-1,2408332.6,2800776
+2026-11-01,Fuel & Water,5,Operating Expenses,-1,855541.5,732021
+2026-11-01,Repairs & Maintenance,6,Operating Expenses,-1,957284,1267875
+2026-11-01,Quality & Laboratory,7,Operating Expenses,-1,1090180.4,1102500
+2026-11-01,Factory Overhead,8,Operating Expenses,-1,1974775.5,1929375
+2026-11-01,Depreciation,9,Depreciation,-1,2350000,2350000

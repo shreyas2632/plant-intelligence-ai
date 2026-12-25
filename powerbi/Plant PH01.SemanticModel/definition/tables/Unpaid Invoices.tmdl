@@ -1,0 +1,54 @@
+table 'Unpaid Invoices'
+	lineageTag: fc1965b2-e264-54f5-9b0b-347b0094eeb2
+
+	column 'Supplier ID'
+		dataType: string
+		isHidden
+		lineageTag: 6c68bb54-9e1b-5fbf-ba12-33393e9db3df
+		summarizeBy: none
+		sourceColumn: Supplier ID
+
+	column Order
+		dataType: string
+		lineageTag: f54da789-228d-5521-8cf8-9aac518a4659
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 93d7c0e3-0f73-5047-b040-dd31c0aff5f2
+		summarizeBy: none
+		sourceColumn: Due Date
+
+	column Age
+		dataType: string
+		lineageTag: b61fc081-c60a-550a-948d-f4d723904b32
+		summarizeBy: none
+		sourceColumn: Age
+		sortByColumn: 'Age No'
+
+	column 'Age No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 373c1fab-5375-5d86-af2d-e589139edb63
+		summarizeBy: none
+		sourceColumn: Age No
+
+	column 'Invoice INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d5039d18-ecdf-57fd-9f58-fd66ce75a92b
+		summarizeBy: none
+		sourceColumn: Invoice INR
+
+	partition 'Unpaid Invoices' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Unpaid Invoices.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Supplier ID", type text}, {"Order", type text}, {"Due Date", type date}, {"Age", type text}, {"Age No", Int64.Type}, {"Invoice INR", type number}}, "en-US")
+				in
+				    Typed

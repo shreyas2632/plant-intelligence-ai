@@ -1,0 +1,37 @@
+table Material
+	lineageTag: e5dd61bd-7927-5bf0-ba1d-1c8f33ae51d9
+
+	column 'Material ID'
+		dataType: string
+		isHidden
+		lineageTag: ad01cf4f-c718-5993-8309-253b4675637f
+		summarizeBy: none
+		sourceColumn: Material ID
+
+	column Material
+		dataType: string
+		lineageTag: aa8ce52d-3fd0-5a50-99c0-a8534daf77ab
+		summarizeBy: none
+		sourceColumn: Material
+
+	column 'Material Type'
+		dataType: string
+		lineageTag: d82b7641-dbca-5631-a938-ac4d783554cf
+		summarizeBy: none
+		sourceColumn: Material Type
+
+	column Unit
+		dataType: string
+		lineageTag: 3eaa5608-14f7-5619-b7b2-064fe989bc9f
+		summarizeBy: none
+		sourceColumn: Unit
+
+	partition Material = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Material.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Material ID", type text}, {"Material", type text}, {"Material Type", type text}, {"Unit", type text}}, "en-US")
+				in
+				    Typed

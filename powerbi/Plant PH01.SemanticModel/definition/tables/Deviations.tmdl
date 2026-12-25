@@ -1,0 +1,54 @@
+table Deviations
+	lineageTag: 2be11622-7fd7-5acb-8219-08fcf3905b48
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 88a13475-8669-5af2-8c47-061792233a04
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Severity
+		dataType: string
+		lineageTag: a4b1a8d7-d39c-532d-8264-8c20b2418a81
+		summarizeBy: none
+		sourceColumn: Severity
+		sortByColumn: 'Severity No'
+
+	column 'Severity No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8b622f6c-4b44-55df-958f-e5a7c913e74e
+		summarizeBy: none
+		sourceColumn: Severity No
+
+	column Type
+		dataType: string
+		lineageTag: ea2eadc1-e619-56b0-91ce-ef7b5f373ffa
+		summarizeBy: none
+		sourceColumn: Type
+
+	column 'Root Cause'
+		dataType: string
+		lineageTag: 1bed7289-f34e-58ed-8b29-373edeb73dd5
+		summarizeBy: none
+		sourceColumn: Root Cause
+
+	column Deviations
+		dataType: int64
+		formatString: 0
+		lineageTag: fe89350a-58b6-56ce-8dd4-507e3bfa5646
+		summarizeBy: none
+		sourceColumn: Deviations
+
+	partition Deviations = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Deviations.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Severity", type text}, {"Severity No", Int64.Type}, {"Type", type text}, {"Root Cause", type text}, {"Deviations", Int64.Type}}, "en-US")
+				in
+				    Typed

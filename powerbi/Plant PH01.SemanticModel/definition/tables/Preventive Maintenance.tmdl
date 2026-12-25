@@ -1,0 +1,41 @@
+table 'Preventive Maintenance'
+	lineageTag: f74bfdcb-7c80-5025-ab7e-5d1560d1848b
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: cea687f6-ed1e-59a6-aa49-a97cc66c1507
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Machine ID'
+		dataType: string
+		isHidden
+		lineageTag: 7f88a7a5-dcea-596c-ace0-8bdb0cac5334
+		summarizeBy: none
+		sourceColumn: Machine ID
+
+	column 'Jobs Due'
+		dataType: int64
+		formatString: 0
+		lineageTag: e1a897d9-63e7-512d-97f9-6ad03980e594
+		summarizeBy: none
+		sourceColumn: Jobs Due
+
+	column 'Jobs on Time'
+		dataType: int64
+		formatString: 0
+		lineageTag: 492a9ca0-65c6-5a06-b2ab-cc72dd3b7883
+		summarizeBy: none
+		sourceColumn: Jobs on Time
+
+	partition 'Preventive Maintenance' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Preventive Maintenance.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Machine ID", type text}, {"Jobs Due", Int64.Type}, {"Jobs on Time", Int64.Type}}, "en-US")
+				in
+				    Typed

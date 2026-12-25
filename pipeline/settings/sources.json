@@ -1,0 +1,810 @@
+{
+ "plant_id": "PH01",
+ "first_day": "2026-12-08",
+ "settle_seconds": 60,
+ "lock_minutes": 30,
+ "max_file_mb": 100,
+ "min_free_mb": 500,
+ "max_age_days": 35,
+ "folders": {
+  "landing": "0_landing",
+  "raw": "1_raw",
+  "quarantine": "2_quarantine",
+  "logs": "logs"
+ },
+ "ignore": [
+  "^~\\$",
+  "^\\.",
+  "\\.(tmp|part|partial|crdownload|download)$",
+  "^README"
+ ],
+ "closed_days": [
+  "2026-10-02",
+  "2026-11-08",
+  "2026-11-09",
+  "2026-12-25",
+  "2027-01-26",
+  "2027-03-22",
+  "2027-03-25",
+  "2027-03-26",
+  "2027-03-27",
+  "2027-03-28",
+  "2027-03-29",
+  "2027-03-30",
+  "2027-03-31",
+  "2027-05-01",
+  "2027-08-15",
+  "2027-08-17",
+  "2027-10-02",
+  "2027-10-28",
+  "2027-10-29",
+  "2027-12-25"
+ ],
+ "sources": [
+  {
+   "name": "scada_equipment",
+   "what": "Machine readings every 15 minutes, 24 machines",
+   "system": "SCADA",
+   "arrives": "Same file name, replaced each morning",
+   "pattern": "PH01_scada_equipment( \\(\\d+\\))?\\.csv",
+   "type": "csv",
+   "frequency": "daily",
+   "expected_by": "06:30",
+   "holds_days": 1,
+   "day_from": "data",
+   "covers_to": "23:00",
+   "min_share": 0.8,
+   "critical": true,
+   "sheets": {
+    "data": {
+     "columns": [
+      "reading_id",
+      "reading_at",
+      "equipment_id",
+      "running_minutes",
+      "vibration_mm_s",
+      "temperature_c",
+      "motor_current_a",
+      "power_kw",
+      "signal_quality"
+     ],
+     "date_column": "reading_at",
+     "min_rows": 1500,
+     "table": "sensor_readings_15min"
+    }
+   }
+  },
+  {
+   "name": "scada_rooms",
+   "what": "Room temperature, humidity and pressure",
+   "system": "SCADA",
+   "arrives": "Same file name, replaced each morning",
+   "pattern": "PH01_scada_rooms( \\(\\d+\\))?\\.csv",
+   "type": "csv",
+   "frequency": "daily",
+   "expected_by": "06:30",
+   "holds_days": 1,
+   "day_from": "data",
+   "covers_to": "20:00",
+   "min_share": 0.8,
+   "critical": true,
+   "sheets": {
+    "data": {
+     "columns": [
+      "reading_id",
+      "reading_at",
+      "room_id",
+      "temperature_c",
+      "relative_humidity_pct",
+      "differential_pressure_pa",
+      "is_excursion"
+     ],
+     "date_column": "reading_at",
+     "min_rows": 35,
+     "table": "environmental_monitoring"
+    }
+   }
+  },
+  {
+   "name": "utilities",
+   "what": "Electricity, gas, water and steam",
+   "system": "Meters",
+   "arrives": "Same file name, replaced each morning",
+   "pattern": "PH01_utilities( \\(\\d+\\))?\\.csv",
+   "type": "csv",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 1,
+   "day_from": "data",
+   "critical": false,
+   "sheets": {
+    "data": {
+     "columns": [
+      "utility_id",
+      "usage_date",
+      "utility_type",
+      "consumption",
+      "unit",
+      "is_purchased",
+      "rate_inr",
+      "cost_inr"
+     ],
+     "date_column": "usage_date",
+     "min_rows": 8,
+     "table": "utility_consumption"
+    }
+   }
+  },
+  {
+   "name": "sap_production",
+   "what": "Production orders, batches, process steps and in-process readings",
+   "system": "SAP",
+   "arrives": "New Excel file with the date in its name",
+   "pattern": "PH01_sap_production_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "06:30",
+   "holds_days": 7,
+   "day_from": "info",
+   "critical": true,
+   "sheets": {
+    "production_orders": {
+     "columns": [
+      "production_order_id",
+      "product_id",
+      "order_quantity_tablets",
+      "plan_month",
+      "planned_start",
+      "actual_start",
+      "actual_finish",
+      "start_delay_hours",
+      "delay_reason",
+      "order_status",
+      "priority"
+     ],
+     "date_column": "actual_start",
+     "min_rows": 1
+    },
+    "batches": {
+     "columns": [
+      "batch_id",
+      "production_order_id",
+      "product_id",
+      "batch_size_kg",
+      "theoretical_tablets",
+      "manufactured_date",
+      "expiry_date",
+      "packed_tablets",
+      "packed_cartons",
+      "yield_pct",
+      "rework_count",
+      "qa_decision_at",
+      "batch_status",
+      "rejection_reason",
+      "qa_reviewer_id"
+     ],
+     "date_column": "manufactured_date",
+     "min_rows": 1
+    },
+    "batch_steps": {
+     "columns": [
+      "batch_step_id",
+      "batch_id",
+      "step_no",
+      "process_stage",
+      "is_rework",
+      "equipment_id",
+      "started_at",
+      "finished_at",
+      "run_hours",
+      "breakdown_hours",
+      "input_qty",
+      "input_unit",
+      "output_qty",
+      "output_unit",
+      "rejected_tablets",
+      "step_status",
+      "operator_id",
+      "verified_by"
+     ],
+     "date_column": "started_at",
+     "min_rows": 1
+    },
+    "batch_step_operators": {
+     "columns": [
+      "assignment_id",
+      "batch_step_id",
+      "handover_no",
+      "work_date",
+      "shift",
+      "operator_id",
+      "from_at",
+      "to_at"
+     ],
+     "date_column": "from_at",
+     "min_rows": 1
+    },
+    "process_parameters": {
+     "columns": [
+      "parameter_id",
+      "batch_step_id",
+      "batch_id",
+      "parameter_name",
+      "measured_value",
+      "lower_limit",
+      "upper_limit",
+      "unit",
+      "within_limits"
+     ],
+     "min_rows": 1
+    },
+    "packaging_operations": {
+     "columns": [
+      "packaging_id",
+      "batch_step_id",
+      "batch_id",
+      "equipment_id",
+      "started_at",
+      "finished_at",
+      "input_tablets",
+      "packed_tablets",
+      "blisters",
+      "cartons",
+      "rejected_tablets",
+      "reject_pct",
+      "line_speed_k_tab_h",
+      "standard_speed_k_tab_h",
+      "label_reconciliation_pct",
+      "serialised_lot"
+     ],
+     "date_column": "started_at",
+     "min_rows": 1
+    }
+   }
+  },
+  {
+   "name": "sap_materials",
+   "what": "Stock movements, material lots and material used",
+   "system": "SAP",
+   "arrives": "Same Excel file name, replaced each morning",
+   "pattern": "PH01_sap_materials( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "06:30",
+   "holds_days": 7,
+   "day_from": "info",
+   "critical": true,
+   "sheets": {
+    "inventory_movements": {
+     "columns": [
+      "movement_id",
+      "posted_at",
+      "movement_type",
+      "material_id",
+      "product_id",
+      "material_lot_id",
+      "batch_id",
+      "dispatch_line_id",
+      "quantity",
+      "unit",
+      "value_inr"
+     ],
+     "date_column": "posted_at",
+     "min_rows": 1
+    },
+    "material_lots": {
+     "columns": [
+      "material_lot_id",
+      "material_id",
+      "supplier_id",
+      "purchase_order_id",
+      "received_date",
+      "manufactured_date",
+      "expiry_date",
+      "received_qty",
+      "unit",
+      "unit_price_inr",
+      "lot_status",
+      "released_date",
+      "is_opening_stock",
+      "api_d90_micron",
+      "api_potency_pct"
+     ],
+     "date_column": "received_date",
+     "min_rows": 1
+    },
+    "material_consumption": {
+     "columns": [
+      "consumption_id",
+      "batch_id",
+      "material_id",
+      "material_lot_id",
+      "issued_at",
+      "quantity",
+      "unit",
+      "unit_price_inr",
+      "cost_inr"
+     ],
+     "date_column": "issued_at",
+     "min_rows": 1
+    }
+   }
+  },
+  {
+   "name": "sap_purchasing_sales",
+   "what": "Purchase orders and dispatches",
+   "system": "SAP",
+   "arrives": "Same Excel file name, replaced each morning",
+   "pattern": "PH01_sap_purchasing_sales( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 7,
+   "day_from": "info",
+   "critical": false,
+   "sheets": {
+    "purchase_orders": {
+     "columns": [
+      "purchase_order_id",
+      "order_date",
+      "supplier_id",
+      "material_id",
+      "ordered_qty",
+      "unit",
+      "unit_price_inr",
+      "order_value_inr",
+      "promised_date",
+      "received_date",
+      "received_qty",
+      "days_late",
+      "order_status",
+      "invoice_amount_inr",
+      "invoice_date",
+      "payment_date"
+     ],
+     "date_column": "order_date",
+     "min_rows": 1
+    },
+    "dispatches": {
+     "columns": [
+      "dispatch_line_id",
+      "shipment_id",
+      "dispatch_date",
+      "customer_id",
+      "product_id",
+      "batch_id",
+      "cartons",
+      "tablets",
+      "price_inr_per_carton",
+      "revenue_inr"
+     ],
+     "date_column": "dispatch_date",
+     "min_rows": 1
+    }
+   }
+  },
+  {
+   "name": "sap_maintenance",
+   "what": "Maintenance orders, breakdowns, stops and spare parts",
+   "system": "SAP",
+   "arrives": "Same Excel file name, replaced each morning",
+   "pattern": "PH01_sap_maintenance( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 7,
+   "day_from": "info",
+   "critical": true,
+   "sheets": {
+    "maintenance_orders": {
+     "columns": [
+      "order_id",
+      "equipment_id",
+      "order_type",
+      "created_at",
+      "started_at",
+      "finished_at",
+      "duration_hours",
+      "status",
+      "technician_id",
+      "labour_hours",
+      "parts_cost_inr",
+      "external_service_cost_inr",
+      "total_cost_inr"
+     ],
+     "date_column": "created_at",
+     "min_rows": 1
+    },
+    "preventive_maintenance": {
+     "columns": [
+      "order_id",
+      "equipment_id",
+      "plan_type",
+      "planned_date",
+      "actual_date",
+      "days_late",
+      "compliance_status",
+      "vibration_before_mm_s",
+      "vibration_after_mm_s",
+      "checklist_result"
+     ],
+     "date_column": "planned_date",
+     "min_rows": 0
+    },
+    "breakdown_maintenance": {
+     "columns": [
+      "order_id",
+      "equipment_id",
+      "batch_id",
+      "reported_at",
+      "response_minutes",
+      "repair_hours",
+      "failure_mode",
+      "cause_category",
+      "severity",
+      "production_hours_lost",
+      "estimated_tablets_lost"
+     ],
+     "date_column": "reported_at",
+     "min_rows": 0
+    },
+    "equipment_downtime": {
+     "columns": [
+      "downtime_id",
+      "equipment_id",
+      "downtime_category",
+      "downtime_reason",
+      "is_unplanned",
+      "started_at",
+      "ended_at",
+      "duration_minutes",
+      "batch_id",
+      "maintenance_order_id"
+     ],
+     "date_column": "started_at",
+     "min_rows": 1
+    },
+    "spare_parts_usage": {
+     "columns": [
+      "usage_id",
+      "order_id",
+      "spare_part_id",
+      "quantity",
+      "unit_cost_inr",
+      "total_cost_inr"
+     ],
+     "min_rows": 0
+    }
+   }
+  },
+  {
+   "name": "quality_lab",
+   "what": "Inspections, test results, deviations and actions",
+   "system": "Quality lab",
+   "arrives": "New Excel file with the date in its name",
+   "pattern": "PH01_quality_lab_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 7,
+   "day_from": "info",
+   "critical": true,
+   "sheets": {
+    "qc_inspections": {
+     "columns": [
+      "inspection_id",
+      "inspection_type",
+      "material_lot_id",
+      "batch_id",
+      "sampled_at",
+      "decided_at",
+      "decision",
+      "analyst_id",
+      "is_oos"
+     ],
+     "date_column": "sampled_at",
+     "min_rows": 1
+    },
+    "qc_results": {
+     "columns": [
+      "result_id",
+      "inspection_id",
+      "test_name",
+      "test_run",
+      "result_value",
+      "lower_limit",
+      "upper_limit",
+      "unit",
+      "test_result",
+      "tested_at",
+      "analyst_id",
+      "instrument_id",
+      "remark"
+     ],
+     "date_column": "tested_at",
+     "min_rows": 1
+    },
+    "deviations": {
+     "columns": [
+      "deviation_id",
+      "raised_at",
+      "deviation_type",
+      "severity",
+      "batch_id",
+      "material_lot_id",
+      "equipment_id",
+      "room_id",
+      "maintenance_order_id",
+      "description",
+      "root_cause_category",
+      "closed_at",
+      "deviation_status",
+      "raised_by"
+     ],
+     "date_column": "raised_at",
+     "min_rows": 0
+    },
+    "capas": {
+     "columns": [
+      "capa_id",
+      "deviation_id",
+      "action_type",
+      "action_description",
+      "owner_department",
+      "opened_date",
+      "due_date",
+      "completed_date",
+      "capa_status",
+      "effectiveness_check",
+      "cost_inr"
+     ],
+     "date_column": "opened_date",
+     "min_rows": 0
+    },
+    "audit_trail": {
+     "columns": [
+      "audit_id",
+      "action_at",
+      "user_id",
+      "record_type",
+      "record_id",
+      "action",
+      "field_name",
+      "old_value",
+      "new_value",
+      "change_reason",
+      "signature_meaning"
+     ],
+     "date_column": "action_at",
+     "min_rows": 0
+    }
+   }
+  },
+  {
+   "name": "hr_attendance",
+   "what": "Attendance by employee and shift",
+   "system": "HR",
+   "arrives": "New CSV file with the date in its name, working days only",
+   "pattern": "PH01_hr_attendance_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.csv",
+   "type": "csv",
+   "frequency": "working_days",
+   "expected_by": "09:00",
+   "holds_days": 1,
+   "day_from": "name",
+   "critical": false,
+   "contains_personal_data": true,
+   "sheets": {
+    "data": {
+     "columns": [
+      "attendance_id",
+      "work_date",
+      "shift",
+      "employee_id",
+      "department",
+      "attendance_status",
+      "regular_hours",
+      "overtime_hours"
+     ],
+     "date_column": "work_date",
+     "min_rows": 100,
+     "table": "shift_attendance"
+    }
+   }
+  },
+  {
+   "name": "sap_master",
+   "what": "Products, materials, recipe, suppliers, customers, equipment, rooms, employees and spare parts",
+   "system": "SAP",
+   "arrives": "New Excel file every Monday morning",
+   "pattern": "PH01_sap_master_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "weekly:SUN",
+   "expected_by": "08:00",
+   "holds_days": 7,
+   "day_from": "info",
+   "critical": true,
+   "contains_personal_data": true,
+   "sheets": {
+    "products": {
+     "columns": [
+      "product_id",
+      "product_name",
+      "dosage_form",
+      "process_route",
+      "film_coated",
+      "core_weight_mg",
+      "coated_weight_mg",
+      "batch_size_tablets",
+      "pack_type",
+      "shelf_life_months",
+      "hardness_target_n",
+      "std_press_rate_k_tab_h",
+      "transfer_price_inr_per_1000"
+     ],
+     "min_rows": 1
+    },
+    "materials": {
+     "columns": [
+      "material_id",
+      "material_name",
+      "material_type",
+      "unit",
+      "base_price_inr",
+      "shelf_life_days",
+      "standard_lead_time_days",
+      "primary_supplier_id",
+      "secondary_supplier_id"
+     ],
+     "min_rows": 1
+    },
+    "bill_of_materials": {
+     "columns": [
+      "bom_line_id",
+      "product_id",
+      "material_id",
+      "qty_per_batch",
+      "qty_per_1000_tablets",
+      "unit",
+      "issue_stage"
+     ],
+     "min_rows": 1
+    },
+    "suppliers": {
+     "columns": [
+      "supplier_id",
+      "supplier_name",
+      "category",
+      "qualification_status",
+      "payment_terms_days"
+     ],
+     "min_rows": 1
+    },
+    "customers": {
+     "columns": [
+      "customer_id",
+      "customer_name",
+      "segment",
+      "region"
+     ],
+     "min_rows": 1
+    },
+    "equipment": {
+     "columns": [
+      "equipment_id",
+      "equipment_name",
+      "equipment_class",
+      "process_stage",
+      "room_id",
+      "criticality",
+      "rated_capacity",
+      "capacity_unit",
+      "rated_power_kw",
+      "installed_on",
+      "pm_interval_days",
+      "qualification_status",
+      "has_condition_sensors"
+     ],
+     "min_rows": 1
+    },
+    "rooms": {
+     "columns": [
+      "room_id",
+      "room_name",
+      "cleanroom_class",
+      "temp_max_c",
+      "rh_max_pct",
+      "dp_min_pa"
+     ],
+     "min_rows": 1
+    },
+    "employees": {
+     "columns": [
+      "employee_id",
+      "department",
+      "role",
+      "crew",
+      "hire_date"
+     ],
+     "min_rows": 1
+    },
+    "spare_parts": {
+     "columns": [
+      "spare_part_id",
+      "spare_part_name",
+      "base_cost_inr"
+     ],
+     "min_rows": 1
+    }
+   }
+  },
+  {
+   "name": "finance_budget",
+   "what": "Cost budget for the month and sales budget for the financial year",
+   "system": "Finance",
+   "arrives": "New Excel file before each month starts",
+   "pattern": "PH01_finance_budget_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "monthly:FIRST",
+   "expected_by": "12:00",
+   "early_days": 45,
+   "holds_days": 28,
+   "day_from": "info",
+   "critical": false,
+   "sheets": {
+    "cost_budget": {
+     "columns": [
+      "budget_id",
+      "month_start",
+      "cost_element",
+      "cost_group",
+      "budget_inr",
+      "financial_year"
+     ],
+     "min_rows": 9
+    },
+    "sales_budget": {
+     "columns": [
+      "budget_id",
+      "month_start",
+      "product_id",
+      "budget_tablets",
+      "budget_price_inr_per_1000",
+      "budget_revenue_inr",
+      "financial_year"
+     ],
+     "min_rows": 5
+    }
+   }
+  },
+  {
+   "name": "finance_close",
+   "what": "Actual cost of the closed month from the ledger",
+   "system": "Finance",
+   "arrives": "New Excel file within 5 days after the month ends",
+   "pattern": "PH01_finance_close_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "monthly:LAST",
+   "expected_by": "12:00",
+   "due_after_days": 5,
+   "holds_days": 28,
+   "day_from": "info",
+   "critical": false,
+   "sheets": {
+    "monthly_costs": {
+     "columns": [
+      "cost_line_id",
+      "month_start",
+      "cost_element",
+      "cost_group",
+      "budget_inr",
+      "actual_inr",
+      "variance_inr",
+      "financial_year"
+     ],
+     "date_column": "month_start",
+     "min_rows": 9
+    }
+   }
+  }
+ ]
+}

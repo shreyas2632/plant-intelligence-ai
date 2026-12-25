@@ -1,0 +1,62 @@
+table 'Machine Hours'
+	lineageTag: e9b5fa1d-c060-5c86-84ec-049a814fe9b9
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 38ca97c3-20db-5afc-975d-e9b4f981361e
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Machine ID'
+		dataType: string
+		isHidden
+		lineageTag: 7ec4f45c-541e-54d1-acc9-53478a25b215
+		summarizeBy: none
+		sourceColumn: Machine ID
+
+	column 'Worked Hours'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 99e0f8e8-ff99-50cc-a19d-43e94b54a816
+		summarizeBy: none
+		sourceColumn: Worked Hours
+
+	column 'Running Hours'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 045f1858-7d23-5580-a11c-aef526aa33ed
+		summarizeBy: none
+		sourceColumn: Running Hours
+
+	column 'Tablets Made'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 92ca1a57-f59a-574b-8263-f3efcfe74b02
+		summarizeBy: none
+		sourceColumn: Tablets Made
+
+	column 'Tablets Possible'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 64a7f337-bd81-59bb-afb0-4c4e5d308144
+		summarizeBy: none
+		sourceColumn: Tablets Possible
+
+	column 'Tablets Good'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c273cc80-711e-525c-953d-36a2a6fe0f49
+		summarizeBy: none
+		sourceColumn: Tablets Good
+
+	partition 'Machine Hours' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Machine Hours.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Machine ID", type text}, {"Worked Hours", type number}, {"Running Hours", type number}, {"Tablets Made", type number}, {"Tablets Possible", type number}, {"Tablets Good", type number}}, "en-US")
+				in
+				    Typed

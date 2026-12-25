@@ -1,0 +1,41 @@
+table 'Production Plan'
+	lineageTag: 36654908-0adc-5ded-9373-9b884479153f
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 97638aeb-58e0-564e-8df3-fd7ddba378ef
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: e5fc1241-f7f8-5bb2-b5c3-07c9aa7a4231
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column Batches
+		dataType: int64
+		formatString: 0
+		lineageTag: 24728f6b-ff0d-501f-90a6-717359451ca3
+		summarizeBy: none
+		sourceColumn: Batches
+
+	column Tablets
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 0f88de27-b433-5e8a-856c-fced688f0f80
+		summarizeBy: none
+		sourceColumn: Tablets
+
+	partition 'Production Plan' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Production Plan.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Product ID", type text}, {"Batches", Int64.Type}, {"Tablets", type number}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,8 @@
+{
+ "about": "The AI step. Switch it off with on: false. Every limit protects your credits.",
+ "on": true,
+ "most_questions_per_run": 8,
+ "most_questions_per_kind": 3,
+ "most_calls_per_day": 6,
+ "wait_seconds": 90
+}

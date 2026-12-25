@@ -1,0 +1,13 @@
+Supplier ID,Supplier,Category,Payment Days
+SUP-01,Kestrel Synthesis,API,45
+SUP-02,Palmyra Actives,API,60
+SUP-03,Monsoon Fine Chemicals,API,45
+SUP-04,Orchid Vale Molecules,API,60
+SUP-05,Cellutide Excipients,Excipients,45
+SUP-06,Lactora Ingredients,Excipients,45
+SUP-07,Granmax Minerals,Excipients,30
+SUP-08,Filmora Coatings,Coating Material,45
+SUP-09,Thermapack Films,Packing Material,30
+SUP-10,Foiltech Print,Packing Material,30
+SUP-11,Cartonworks,Packing Material,30
+SUP-12,Boxline Print,Packing Material,30

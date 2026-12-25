@@ -1,0 +1,9 @@
+# Python 3.10 or newer
+openpyxl
+pandas
+numpy
+
+# only for the forecasts (demo.py --ml)
+scipy
+scikit-learn
+statsmodels

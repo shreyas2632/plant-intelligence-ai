@@ -1,0 +1,40 @@
+table 'Lab Tests'
+	lineageTag: 3a2c8127-e60d-5fdf-8dd2-f171e2483c03
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 5f880ffc-0d06-57bb-89e0-6853b34d4542
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Test Type'
+		dataType: string
+		lineageTag: 159b7ac6-2bab-5b54-9776-c730f1a68305
+		summarizeBy: none
+		sourceColumn: Test Type
+
+	column 'Lots Tested'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bc8105b-6124-549f-b719-9bc8d820a4e5
+		summarizeBy: none
+		sourceColumn: Lots Tested
+
+	column OOS
+		dataType: int64
+		formatString: 0
+		lineageTag: 6925865c-803f-55f9-9da4-fd34119067bb
+		summarizeBy: none
+		sourceColumn: OOS
+
+	partition 'Lab Tests' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Lab Tests.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Test Type", type text}, {"Lots Tested", Int64.Type}, {"OOS", Int64.Type}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,48 @@
+table Packing
+	lineageTag: a3a64ad0-4361-576e-8369-36d499cd1ed9
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: b716da96-07b2-5d78-90a0-97611e536620
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 2043c1dc-de4b-577c-a087-14771f932565
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column 'Machine ID'
+		dataType: string
+		isHidden
+		lineageTag: 54ba6225-2cf2-55ff-b352-3790dedcbb57
+		summarizeBy: none
+		sourceColumn: Machine ID
+
+	column 'Tablets Packed'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 638a80d8-1e51-56cb-95ac-76b074c8e450
+		summarizeBy: none
+		sourceColumn: Tablets Packed
+
+	column 'Tablets Rejected'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 6a62a346-9662-5257-b796-d1aedcaa2e2f
+		summarizeBy: none
+		sourceColumn: Tablets Rejected
+
+	partition Packing = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Packing.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Product ID", type text}, {"Machine ID", type text}, {"Tablets Packed", type number}, {"Tablets Rejected", type number}}, "en-US")
+				in
+				    Typed

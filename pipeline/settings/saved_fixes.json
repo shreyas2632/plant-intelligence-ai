@@ -1,0 +1,5 @@
+{
+ "about": "Fixes used every time. Only status ACTIVE is used, and only with a name, a date and a reason. Quality evidence can never be fixed here. The easiest way to add one is the Excel form: decide once and write yes under Every time.",
+ "example": {"id": "F-000", "status": "EXAMPLE", "match": {"table": "dispatches", "check": "NOT ALLOWED", "column": "customer_id"}, "action": {"type": "map_value", "from": "C01", "to": "CUS-01"}, "most_rows_per_file": 200, "approved_by": "Name", "approved_on": "2026-12-22", "reason": "Old customer code"},
+ "fixes": []
+}

@@ -1,0 +1,48 @@
+table 'Closing Balances'
+	lineageTag: 5710ab6a-65bd-53f0-b69f-cab1dbaf65da
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 92afe70f-34ca-5d20-8a2b-12f7767ded60
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Balance
+		dataType: string
+		lineageTag: 55364418-dfbf-5f64-9f0e-a687b88bf60a
+		summarizeBy: none
+		sourceColumn: Balance
+		sortByColumn: 'Balance No'
+
+	column 'Balance No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 227a6078-f5dc-5875-8f17-d3cd77238fe0
+		summarizeBy: none
+		sourceColumn: Balance No
+
+	column 'Balance Group'
+		dataType: string
+		lineageTag: d9edfb4d-f03b-5c32-90a2-87e0459b1356
+		summarizeBy: none
+		sourceColumn: Balance Group
+
+	column Value
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 0a0c41a0-a6f3-501e-b155-3eaea69223e9
+		summarizeBy: none
+		sourceColumn: Value
+
+	partition 'Closing Balances' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Closing Balances.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Balance", type text}, {"Balance No", Int64.Type}, {"Balance Group", type text}, {"Value", type number}}, "en-US")
+				in
+				    Typed

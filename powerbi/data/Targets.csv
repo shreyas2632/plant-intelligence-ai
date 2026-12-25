@@ -1,0 +1,12 @@
+Figure,Figure No,Unit,Target,Better
+Plan Achieved,1,%,0.97,1
+Batch Yield,2,%,0.96,1
+Batch Rejection,3,%,0.01,-1
+Right First Time,4,%,0.98,1
+Days to Release,5,days,8,-1
+Compression OEE,6,%,0.6,1
+Packing OEE,7,%,0.65,1
+PM Compliance,8,%,0.95,1
+Supplier On-Time,9,%,0.85,1
+Price over Standard,10,%,0.03,-1
+Open Deviations,11,,10,-1

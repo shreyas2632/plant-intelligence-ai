@@ -1,0 +1,67 @@
+table 'Material Outlook'
+	lineageTag: 46fc9f09-bc75-5699-9bbe-3415089c430d
+
+	column 'Material ID'
+		dataType: string
+		isHidden
+		lineageTag: 97d23a4a-bd75-5d80-b9d1-f376a4eb4d07
+		summarizeBy: none
+		sourceColumn: Material ID
+
+	column Stock
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 51322075-a3aa-501a-bc59-f44d0272bc58
+		summarizeBy: none
+		sourceColumn: Stock
+
+	column 'Stock Value INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 2dd36505-6964-5307-82c0-57d7d24b7497
+		summarizeBy: none
+		sourceColumn: Stock Value INR
+
+	column 'On Order'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 63dccfc6-5a17-5fa8-94be-e89b98c3c037
+		summarizeBy: none
+		sourceColumn: On Order
+
+	column 'Use per Day'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 408ebe53-9d7f-58f6-be97-27a8e79c4963
+		summarizeBy: none
+		sourceColumn: Use per Day
+
+	column 'Days Left'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: d9cfe503-39dc-5310-9eba-1c56a475aeec
+		summarizeBy: none
+		sourceColumn: Days Left
+
+	column Risk
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 10988d3f-836e-545a-8dde-43e50efd4f94
+		summarizeBy: none
+		sourceColumn: Risk
+
+	column Action
+		dataType: string
+		lineageTag: 1c96bc00-e799-5987-af97-3c0644b38337
+		summarizeBy: none
+		sourceColumn: Action
+
+	partition 'Material Outlook' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Material Outlook.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Material ID", type text}, {"Stock", type number}, {"Stock Value INR", type number}, {"On Order", type number}, {"Use per Day", type number}, {"Days Left", type number}, {"Risk", type number}, {"Action", type text}}, "en-US")
+				in
+				    Typed

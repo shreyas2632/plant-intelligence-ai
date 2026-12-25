@@ -1,0 +1,59 @@
+table 'Machine Stops'
+	lineageTag: cfd62a57-a803-5081-8056-d28fe8b2f4d4
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 79b845d0-e0f4-5e10-afc1-8afa6dcd0966
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Machine ID'
+		dataType: string
+		isHidden
+		lineageTag: adec6339-b8a6-5bc3-a8d8-ab4dcaa65d3a
+		summarizeBy: none
+		sourceColumn: Machine ID
+
+	column 'Stop Type'
+		dataType: string
+		lineageTag: a4bfe4bb-1481-5005-b546-fe0e90b47b98
+		summarizeBy: none
+		sourceColumn: Stop Type
+
+	column Reason
+		dataType: string
+		lineageTag: b57443e6-6613-55cc-ab08-753418c2c606
+		summarizeBy: none
+		sourceColumn: Reason
+
+	column Planned
+		dataType: string
+		lineageTag: 885e1234-3ea8-5d47-8295-e9f97e4b284d
+		summarizeBy: none
+		sourceColumn: Planned
+
+	column Stops
+		dataType: int64
+		formatString: 0
+		lineageTag: fbb11386-fa0f-5b17-9422-2f1173bc3f4d
+		summarizeBy: none
+		sourceColumn: Stops
+
+	column Hours
+		dataType: double
+		formatString: #,##0.0
+		lineageTag: 57538ce2-d5fc-5cda-b648-ff0aac1ebbd4
+		summarizeBy: none
+		sourceColumn: Hours
+
+	partition 'Machine Stops' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Machine Stops.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Machine ID", type text}, {"Stop Type", type text}, {"Reason", type text}, {"Planned", type text}, {"Stops", Int64.Type}, {"Hours", type number}}, "en-US")
+				in
+				    Typed

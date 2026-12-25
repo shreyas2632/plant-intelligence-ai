@@ -1,0 +1,17 @@
+{
+ "limits": {
+  "price_above_standard_pct": 5,
+  "days_late_receipt": 14,
+  "repeat_order_days": 3,
+  "near_expiry_days": 90,
+  "old_stock_days": 180,
+  "use_above_standard_pct": 2,
+  "yield_low_pct": 94,
+  "yield_high_pct": 101,
+  "label_reconciliation_min_pct": 99.75,
+  "breakdown_hours": 8,
+  "open_deviation_days": 30,
+  "cost_over_budget_pct": 10,
+  "cutoff_days": 5
+ }
+}

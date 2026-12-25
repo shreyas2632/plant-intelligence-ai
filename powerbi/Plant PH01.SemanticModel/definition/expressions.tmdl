@@ -1,0 +1,5 @@
+/// The folder that holds the CSV files made by code/powerbi.py
+expression DataFolder = "C:\PlantPH01\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a62e8415-ae1b-5f27-b75f-3b86bcc3e09e
+
+	annotation PBI_ResultType = Text

@@ -1,0 +1,3368 @@
+{
+ "about": "Every check, in plain settings. effect hold = the row waits for a decision; flag = the row passes with a mark. Change a rule here, not in the code.",
+ "tables": {
+  "sensor_readings_15min": {
+   "source": "scada_equipment",
+   "key": "reading_id",
+   "columns": {
+    "reading_id": {
+     "type": "int",
+     "required": true
+    },
+    "reading_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment",
+     "required": true
+    },
+    "running_minutes": {
+     "type": "number",
+     "min": 0,
+     "required": true,
+     "max": 15
+    },
+    "vibration_mm_s": {
+     "type": "number",
+     "required": false,
+     "soft": true
+    },
+    "temperature_c": {
+     "type": "number",
+     "required": false,
+     "soft": true
+    },
+    "motor_current_a": {
+     "type": "number",
+     "required": false,
+     "soft": true
+    },
+    "power_kw": {
+     "type": "number",
+     "required": false,
+     "soft": true
+    },
+    "signal_quality": {
+     "type": "text",
+     "allowed": [
+      "BAD",
+      "GOOD",
+      "SUSPECT"
+     ],
+     "required": true
+    }
+   },
+   "band": {
+    "by": [
+     "equipment_id"
+    ],
+    "columns": [
+     "vibration_mm_s",
+     "temperature_c",
+     "motor_current_a",
+     "power_kw"
+    ]
+   },
+   "unique": [
+    [
+     "equipment_id",
+     "reading_at"
+    ]
+   ],
+   "series": {
+    "by": "equipment_id",
+    "time": "reading_at",
+    "every_minutes": 15,
+    "frozen": [
+     "vibration_mm_s",
+     "temperature_c",
+     "motor_current_a"
+    ],
+    "frozen_after": 8,
+    "zero_is_normal": [
+     "motor_current_a"
+    ],
+    "physical": {
+     "vibration_mm_s": [
+      0,
+      20
+     ],
+     "temperature_c": [
+      -5,
+      150
+     ],
+     "motor_current_a": [
+      0,
+      400
+     ],
+     "power_kw": [
+      0,
+      250
+     ]
+    },
+    "expect": {
+     "table": "equipment",
+     "column": "has_condition_sensors",
+     "value": 1
+    }
+   }
+  },
+  "environmental_monitoring": {
+   "source": "scada_rooms",
+   "key": "reading_id",
+   "columns": {
+    "reading_id": {
+     "type": "int",
+     "required": true
+    },
+    "reading_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "room_id": {
+     "type": "id",
+     "link": "rooms",
+     "required": true
+    },
+    "temperature_c": {
+     "type": "number",
+     "required": false,
+     "soft": true
+    },
+    "relative_humidity_pct": {
+     "type": "number",
+     "required": false,
+     "soft": true
+    },
+    "differential_pressure_pa": {
+     "type": "number",
+     "required": false,
+     "soft": true
+    },
+    "is_excursion": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "ALARM MARK IS WRONG",
+     "test": "not ((is_excursion == 0 and ((not blank(ref('rooms', room_id, 'temp_max_c')) and not blank(temperature_c) and temperature_c > ref('rooms', room_id, 'temp_max_c') + 0.05) or (not blank(ref('rooms', room_id, 'rh_max_pct')) and not blank(relative_humidity_pct) and relative_humidity_pct > ref('rooms', room_id, 'rh_max_pct') + 0.1))) or (is_excursion == 1 and not blank(temperature_c) and not blank(relative_humidity_pct) and temperature_c < ref('rooms', room_id, 'temp_max_c') - 0.05 and relative_humidity_pct < ref('rooms', room_id, 'rh_max_pct') - 0.1 and (blank(differential_pressure_pa) or blank(ref('rooms', room_id, 'dp_min_pa')) or differential_pressure_pa > ref('rooms', room_id, 'dp_min_pa') + 0.1)))",
+     "why": "the mark follows the room limits",
+     "column": "is_excursion",
+     "effect": "flag"
+    }
+   ],
+   "protected": "all",
+   "band": {
+    "by": [
+     "room_id"
+    ],
+    "columns": [
+     "temperature_c",
+     "relative_humidity_pct",
+     "differential_pressure_pa"
+    ]
+   },
+   "unique": [
+    [
+     "room_id",
+     "reading_at"
+    ]
+   ],
+   "series": {
+    "by": "room_id",
+    "time": "reading_at",
+    "every_minutes": 240,
+    "frozen": [
+     "temperature_c",
+     "relative_humidity_pct"
+    ],
+    "frozen_after": 4,
+    "physical": {
+     "temperature_c": [
+      5,
+      60
+     ],
+     "relative_humidity_pct": [
+      5,
+      100
+     ],
+     "differential_pressure_pa": [
+      -20,
+      80
+     ]
+    },
+    "may_be_blank": {
+     "R-WHSE": [
+      "differential_pressure_pa"
+     ]
+    },
+    "expect": {
+     "table": "rooms",
+     "column": "temp_max_c"
+    }
+   }
+  },
+  "utility_consumption": {
+   "source": "utilities",
+   "key": "utility_id",
+   "columns": {
+    "utility_id": {
+     "type": "id",
+     "pattern": "UTL\\-\\d{6}",
+     "example": "UTL-000001",
+     "required": true
+    },
+    "usage_date": {
+     "type": "date",
+     "required": true
+    },
+    "utility_type": {
+     "type": "text",
+     "allowed": [
+      "COMPRESSED AIR",
+      "DIESEL",
+      "GENERATOR ELECTRICITY",
+      "GRID ELECTRICITY",
+      "NATURAL GAS",
+      "PURIFIED WATER",
+      "RAW WATER",
+      "STEAM"
+     ],
+     "required": true
+    },
+    "consumption": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "KL",
+      "L",
+      "Nm3",
+      "SCM",
+      "kWh",
+      "kg"
+     ],
+     "required": true
+    },
+    "is_purchased": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    },
+    "rate_inr": {
+     "type": "number",
+     "min": 0
+    },
+    "cost_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "COST IS WRONG",
+     "test": "blank(rate_inr) or near(cost_inr, consumption * rate_inr, 0.5, 0.005)",
+     "why": "use x rate",
+     "column": "cost_inr"
+    }
+   ],
+   "formulas": {
+    "cost_inr": "round(consumption * rate_inr, 2)"
+   },
+   "band": {
+    "by": [
+     "utility_type"
+    ],
+    "columns": [
+     "consumption"
+    ]
+   },
+   "unique": [
+    [
+     "usage_date",
+     "utility_type"
+    ]
+   ],
+   "one_per_day": {
+    "column": "utility_type",
+    "values": [
+     "COMPRESSED AIR",
+     "DIESEL",
+     "GENERATOR ELECTRICITY",
+     "GRID ELECTRICITY",
+     "NATURAL GAS",
+     "PURIFIED WATER",
+     "RAW WATER",
+     "STEAM"
+    ]
+   }
+  },
+  "production_orders": {
+   "source": "sap_production",
+   "key": "production_order_id",
+   "columns": {
+    "production_order_id": {
+     "type": "id",
+     "pattern": "PRO\\-\\d{5}",
+     "example": "PRO-00001",
+     "required": true
+    },
+    "product_id": {
+     "type": "id",
+     "link": "products",
+     "pattern": "FG\\-\\d{3}",
+     "example": "FG-102",
+     "required": true
+    },
+    "order_quantity_tablets": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "plan_month": {
+     "type": "date",
+     "future": true,
+     "required": true
+    },
+    "planned_start": {
+     "type": "datetime",
+     "future": true,
+     "required": true
+    },
+    "actual_start": {
+     "type": "datetime",
+     "required": true
+    },
+    "actual_finish": {
+     "type": "datetime"
+    },
+    "start_delay_hours": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "delay_reason": {
+     "type": "text"
+    },
+    "order_status": {
+     "type": "text",
+     "allowed": [
+      "COMPLETED",
+      "IN PROCESS"
+     ],
+     "required": true
+    },
+    "priority": {
+     "type": "text",
+     "allowed": [
+      "HIGH",
+      "NORMAL"
+     ],
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "ENDS BEFORE IT STARTS",
+     "test": "actual_finish > actual_start",
+     "why": "finish after start",
+     "column": "actual_finish"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(order_status == 'COMPLETED') == (not blank(actual_finish))",
+     "why": "a finish time only when COMPLETED",
+     "column": "order_status"
+    }
+   ],
+   "final": {
+    "column": "order_status",
+    "values": [
+     "COMPLETED"
+    ]
+   }
+  },
+  "batches": {
+   "source": "sap_production",
+   "key": "batch_id",
+   "columns": {
+    "batch_id": {
+     "type": "id",
+     "pattern": "B\\d{7}",
+     "example": "B2400001",
+     "required": true
+    },
+    "production_order_id": {
+     "type": "id",
+     "link": "production_orders",
+     "pattern": "PRO\\-\\d{5}",
+     "example": "PRO-00001",
+     "required": true
+    },
+    "product_id": {
+     "type": "id",
+     "link": "products",
+     "pattern": "FG\\-\\d{3}",
+     "example": "FG-102",
+     "required": true
+    },
+    "batch_size_kg": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "theoretical_tablets": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "manufactured_date": {
+     "type": "date",
+     "required": true
+    },
+    "expiry_date": {
+     "type": "date",
+     "future": true,
+     "required": true
+    },
+    "packed_tablets": {
+     "type": "number",
+     "min": 0
+    },
+    "packed_cartons": {
+     "type": "number",
+     "min": 0
+    },
+    "yield_pct": {
+     "type": "number",
+     "min": 0,
+     "max": 100.5
+    },
+    "rework_count": {
+     "type": "number",
+     "min": 0
+    },
+    "qa_decision_at": {
+     "type": "datetime"
+    },
+    "batch_status": {
+     "type": "text",
+     "allowed": [
+      "IN PROCESS",
+      "REJECTED",
+      "RELEASED",
+      "UNDER TEST"
+     ],
+     "required": true
+    },
+    "rejection_reason": {
+     "type": "text"
+    },
+    "qa_reviewer_id": {
+     "type": "id",
+     "link": "employees",
+     "pattern": "EMP\\-\\d{3}",
+     "example": "EMP-117"
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "MORE PACKED THAN MADE",
+     "test": "packed_tablets <= theoretical_tablets",
+     "why": "not more than the batch size",
+     "column": "packed_tablets"
+    },
+    {
+     "name": "COUNT DOES NOT ADD UP",
+     "test": "packed_cartons * 100 == packed_tablets",
+     "why": "100 tablets in a carton",
+     "column": "packed_cartons"
+    },
+    {
+     "name": "YIELD IS WRONG",
+     "test": "near(yield_pct, packed_tablets / theoretical_tablets * 100, 0.02, 0)",
+     "why": "packed / batch size x 100",
+     "column": "yield_pct"
+    },
+    {
+     "name": "DECISION INCOMPLETE",
+     "test": "batch_status not in ('RELEASED', 'REJECTED') or not (blank(qa_decision_at) or blank(qa_reviewer_id))",
+     "why": "a QA date and name for every decision",
+     "column": "batch_status"
+    },
+    {
+     "name": "REASON DOES NOT FIT",
+     "test": "(batch_status == 'REJECTED') == (not blank(rejection_reason))",
+     "why": "a reason only for rejected batches",
+     "column": "rejection_reason"
+    },
+    {
+     "name": "PRODUCT DOES NOT MATCH",
+     "test": "blank(ref('production_orders', production_order_id, 'product_id')) or product_id == ref('production_orders', production_order_id, 'product_id')",
+     "why": "same product as its order",
+     "column": "product_id"
+    },
+    {
+     "name": "RELEASED WITHOUT LAB APPROVAL",
+     "test": "batch_status != 'RELEASED' or blank(lab_ok(batch_id)) or lab_ok(batch_id)",
+     "why": "an approved lab inspection",
+     "column": "batch_status"
+    },
+    {
+     "name": "MISSING WHEN FINISHED",
+     "test": "batch_status not in ('RELEASED', 'REJECTED', 'UNDER TEST') or not (blank(packed_tablets) or blank(packed_cartons) or (blank(yield_pct) and packed_tablets > 0))",
+     "why": "counts for a finished batch",
+     "column": "packed_tablets"
+    }
+   ],
+   "final": {
+    "column": "batch_status",
+    "values": [
+     "RELEASED",
+     "REJECTED"
+    ]
+   },
+   "protected": [
+    "batch_status",
+    "qa_decision_at",
+    "qa_reviewer_id",
+    "rejection_reason",
+    "packed_tablets",
+    "yield_pct",
+    "batch_id",
+    "expiry_date"
+   ],
+   "band": {
+    "by": [
+     "product_id"
+    ],
+    "columns": [
+     "yield_pct",
+     "batch_size_kg"
+    ]
+   }
+  },
+  "batch_steps": {
+   "source": "sap_production",
+   "key": "batch_step_id",
+   "columns": {
+    "batch_step_id": {
+     "type": "id",
+     "pattern": "B\\d{7}\\-S\\d{2}",
+     "example": "B2400001-S01",
+     "required": true
+    },
+    "batch_id": {
+     "type": "id",
+     "link": "batches",
+     "pattern": "B\\d{7}",
+     "example": "B2400001",
+     "required": true
+    },
+    "step_no": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "process_stage": {
+     "type": "text",
+     "allowed": [
+      "BLENDING",
+      "COATING",
+      "COMPRESSION",
+      "DISPENSING",
+      "DRYING",
+      "GRANULATION",
+      "PACKAGING"
+     ],
+     "required": true
+    },
+    "is_rework": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment",
+     "required": true
+    },
+    "started_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "finished_at": {
+     "type": "datetime"
+    },
+    "run_hours": {
+     "type": "number",
+     "min": 0
+    },
+    "breakdown_hours": {
+     "type": "number",
+     "min": 0
+    },
+    "input_qty": {
+     "type": "number",
+     "min": 0
+    },
+    "input_unit": {
+     "type": "text",
+     "allowed": [
+      "kg",
+      "tablets"
+     ]
+    },
+    "output_qty": {
+     "type": "number",
+     "min": 0
+    },
+    "output_unit": {
+     "type": "text",
+     "allowed": [
+      "kg",
+      "tablets"
+     ]
+    },
+    "rejected_tablets": {
+     "type": "number",
+     "min": 0
+    },
+    "step_status": {
+     "type": "text",
+     "allowed": [
+      "COMPLETED",
+      "IN PROGRESS"
+     ],
+     "required": true
+    },
+    "operator_id": {
+     "type": "id",
+     "link": "employees",
+     "pattern": "EMP\\-\\d{3}",
+     "example": "EMP-052",
+     "required": true
+    },
+    "verified_by": {
+     "type": "id",
+     "link": "employees",
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "ENDS BEFORE IT STARTS",
+     "test": "finished_at > started_at",
+     "why": "finish after start",
+     "column": "finished_at"
+    },
+    {
+     "name": "MORE OUT THAN IN",
+     "test": "input_unit != output_unit or output_qty <= input_qty * 1.001",
+     "why": "output not above input",
+     "column": "output_qty"
+    },
+    {
+     "name": "WORKED LONGER THAN IT LASTED",
+     "test": "run_hours + breakdown_hours <= hours(started_at, finished_at) + 0.6",
+     "why": "run + breakdown fits between start and finish",
+     "column": "run_hours"
+    },
+    {
+     "name": "CHECKED BY THE SAME PERSON",
+     "test": "verified_by != operator_id",
+     "why": "a second person",
+     "column": "verified_by",
+     "effect": "flag"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(step_status == 'COMPLETED') == (not blank(finished_at))",
+     "why": "a finish time only when COMPLETED",
+     "column": "step_status"
+    },
+    {
+     "name": "WRONG MACHINE FOR THE STEP",
+     "test": "blank(ref('equipment', equipment_id, 'process_stage')) or ref('equipment', equipment_id, 'process_stage') == process_stage",
+     "why": "a machine of that stage",
+     "column": "equipment_id"
+    },
+    {
+     "name": "MISSING WHEN FINISHED",
+     "test": "step_status != 'COMPLETED' or not (blank(input_qty) or blank(output_qty) or blank(run_hours) or blank(input_unit) or blank(output_unit))",
+     "why": "quantities and hours for a finished step",
+     "column": "output_qty"
+    }
+   ],
+   "final": {
+    "column": "step_status",
+    "values": [
+     "COMPLETED"
+    ]
+   },
+   "protected": [
+    "operator_id",
+    "verified_by",
+    "output_qty",
+    "rejected_tablets",
+    "batch_step_id"
+   ],
+   "band": {
+    "by": [
+     "process_stage"
+    ],
+    "columns": [
+     "run_hours",
+     "input_qty",
+     "output_qty"
+    ]
+   }
+  },
+  "batch_step_operators": {
+   "source": "sap_production",
+   "key": "assignment_id",
+   "columns": {
+    "assignment_id": {
+     "type": "id",
+     "pattern": "ASN\\-\\d{6}",
+     "example": "ASN-000001",
+     "required": true
+    },
+    "batch_step_id": {
+     "type": "id",
+     "link": "batch_steps",
+     "pattern": "B\\d{7}\\-S\\d{2}",
+     "example": "B2400001-S01",
+     "required": true
+    },
+    "handover_no": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "work_date": {
+     "type": "date",
+     "required": true
+    },
+    "shift": {
+     "type": "text",
+     "allowed": [
+      "A",
+      "B",
+      "C"
+     ],
+     "required": true
+    },
+    "operator_id": {
+     "type": "id",
+     "link": "employees",
+     "pattern": "EMP\\-\\d{3}",
+     "example": "EMP-052",
+     "required": true
+    },
+    "from_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "to_at": {
+     "type": "datetime"
+    }
+   },
+   "rules": [
+    {
+     "name": "ENDS BEFORE IT STARTS",
+     "test": "to_at > from_at",
+     "why": "end after start",
+     "column": "to_at"
+    },
+    {
+     "name": "SHIFT TOO LONG",
+     "test": "hours(from_at, to_at) <= 8.5",
+     "why": "at most one shift",
+     "column": "to_at",
+     "effect": "flag"
+    }
+   ],
+   "final": {
+    "column": "to_at",
+    "values": [],
+    "not_blank": true
+   },
+   "protected": "all"
+  },
+  "process_parameters": {
+   "source": "sap_production",
+   "key": "parameter_id",
+   "columns": {
+    "parameter_id": {
+     "type": "id",
+     "pattern": "PRM\\-\\d{6}",
+     "example": "PRM-000001",
+     "required": true
+    },
+    "batch_step_id": {
+     "type": "id",
+     "link": "batch_steps",
+     "pattern": "B\\d{7}\\-S\\d{2}",
+     "example": "B2400001-S01",
+     "required": true
+    },
+    "batch_id": {
+     "type": "id",
+     "link": "batches",
+     "pattern": "B\\d{7}",
+     "example": "B2400001",
+     "required": true
+    },
+    "parameter_name": {
+     "type": "text",
+     "required": true
+    },
+    "measured_value": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "lower_limit": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "upper_limit": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "%",
+      "C",
+      "N",
+      "g/min",
+      "kN",
+      "kW",
+      "kg",
+      "mg",
+      "min",
+      "rpm"
+     ],
+     "required": true
+    },
+    "within_limits": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "LIMITS ARE SWAPPED",
+     "test": "lower_limit <= upper_limit",
+     "why": "low limit below high limit",
+     "column": "lower_limit"
+    },
+    {
+     "name": "PASS MARK IS WRONG",
+     "test": "(within_limits == 1) == (lower_limit <= measured_value and measured_value <= upper_limit)",
+     "why": "the mark follows the limits",
+     "column": "within_limits"
+    },
+    {
+     "name": "BATCH DOES NOT MATCH",
+     "test": "blank(ref('batch_steps', batch_step_id, 'batch_id')) or batch_id == ref('batch_steps', batch_step_id, 'batch_id')",
+     "why": "same batch as its step",
+     "column": "batch_id"
+    }
+   ],
+   "final": "always",
+   "protected": "all",
+   "band": {
+    "by": [
+     "parameter_name"
+    ],
+    "columns": [
+     "measured_value"
+    ]
+   }
+  },
+  "packaging_operations": {
+   "source": "sap_production",
+   "key": "packaging_id",
+   "columns": {
+    "packaging_id": {
+     "type": "id",
+     "pattern": "PKG\\-B\\d{7}\\-S\\d{2}",
+     "example": "PKG-B2400001-S06",
+     "required": true
+    },
+    "batch_step_id": {
+     "type": "id",
+     "link": "batch_steps",
+     "pattern": "B\\d{7}\\-S\\d{2}",
+     "example": "B2400001-S06",
+     "required": true
+    },
+    "batch_id": {
+     "type": "id",
+     "link": "batches",
+     "pattern": "B\\d{7}",
+     "example": "B2400001",
+     "required": true
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment",
+     "pattern": "BLI\\-\\d{2}",
+     "example": "BLI-01",
+     "required": true
+    },
+    "started_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "finished_at": {
+     "type": "datetime"
+    },
+    "input_tablets": {
+     "type": "number",
+     "min": 0
+    },
+    "packed_tablets": {
+     "type": "number",
+     "min": 0
+    },
+    "blisters": {
+     "type": "number",
+     "min": 0
+    },
+    "cartons": {
+     "type": "number",
+     "min": 0
+    },
+    "rejected_tablets": {
+     "type": "number",
+     "min": 0
+    },
+    "reject_pct": {
+     "type": "number",
+     "min": 0,
+     "max": 100.5
+    },
+    "line_speed_k_tab_h": {
+     "type": "number",
+     "min": 0
+    },
+    "standard_speed_k_tab_h": {
+     "type": "number",
+     "min": 0
+    },
+    "label_reconciliation_pct": {
+     "type": "number",
+     "min": 0,
+     "max": 100.5
+    },
+    "serialised_lot": {
+     "type": "text"
+    }
+   },
+   "rules": [
+    {
+     "name": "ENDS BEFORE IT STARTS",
+     "test": "finished_at > started_at",
+     "why": "finish after start",
+     "column": "finished_at"
+    },
+    {
+     "name": "COUNT DOES NOT ADD UP",
+     "test": "0 <= input_tablets - packed_tablets - rejected_tablets and input_tablets - packed_tablets - rejected_tablets <= 400",
+     "why": "in = packed + rejected + up to 400 kept samples",
+     "column": "packed_tablets"
+    },
+    {
+     "name": "PACKS DO NOT ADD UP",
+     "test": "blisters * 10 == packed_tablets and cartons * 100 == packed_tablets",
+     "why": "10 per blister, 100 per carton",
+     "column": "cartons"
+    },
+    {
+     "name": "PERCENT IS WRONG",
+     "test": "near(reject_pct, rejected_tablets / input_tablets * 100, 0.01, 0)",
+     "why": "rejected / input x 100",
+     "column": "reject_pct"
+    },
+    {
+     "name": "MISSING WHEN FINISHED",
+     "test": "blank(finished_at) or not (blank(packed_tablets) or blank(input_tablets) or blank(rejected_tablets) or blank(cartons) or blank(blisters))",
+     "why": "counts for a finished run",
+     "column": "packed_tablets"
+    }
+   ],
+   "final": {
+    "column": "finished_at",
+    "values": [],
+    "not_blank": true
+   },
+   "formulas": {
+    "reject_pct": "round(rejected_tablets / input_tablets * 100, 3)"
+   },
+   "protected": [
+    "packed_tablets",
+    "rejected_tablets",
+    "label_reconciliation_pct",
+    "serialised_lot"
+   ],
+   "band": {
+    "by": [
+     "equipment_id"
+    ],
+    "columns": [
+     "line_speed_k_tab_h",
+     "input_tablets"
+    ]
+   }
+  },
+  "inventory_movements": {
+   "source": "sap_materials",
+   "key": "movement_id",
+   "columns": {
+    "movement_id": {
+     "type": "id",
+     "pattern": "MVT\\-\\d{6}",
+     "example": "MVT-000001",
+     "required": true
+    },
+    "posted_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "movement_type": {
+     "type": "text",
+     "allowed": [
+      "101 GOODS RECEIPT",
+      "101 RECEIPT FROM PRODUCTION",
+      "122 RETURN TO SUPPLIER",
+      "261 ISSUE TO BATCH",
+      "551 SCRAP",
+      "561 OPENING STOCK",
+      "601 DISPATCH"
+     ],
+     "required": true
+    },
+    "material_id": {
+     "type": "id",
+     "link": "materials",
+     "pattern": "PM\\-\\d{4}|RM\\-\\d{4}",
+     "example": "RM-1002"
+    },
+    "product_id": {
+     "type": "id",
+     "link": "products",
+     "pattern": "FG\\-\\d{3}",
+     "example": "FG-102"
+    },
+    "material_lot_id": {
+     "type": "id",
+     "link": "material_lots",
+     "pattern": "RM\\-\\d{4}\\-L\\d{3}|PM\\-\\d{4}\\-L\\d{3}",
+     "example": "RM-1002-L001"
+    },
+    "batch_id": {
+     "type": "id",
+     "link": "batches",
+     "pattern": "B\\d{7}",
+     "example": "B2400001"
+    },
+    "dispatch_line_id": {
+     "type": "id",
+     "link": "dispatches",
+     "pattern": "DSP\\-\\d{5}",
+     "example": "DSP-00003"
+    },
+    "quantity": {
+     "type": "number",
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "EA",
+      "carton",
+      "kg"
+     ],
+     "required": true
+    },
+    "value_inr": {
+     "type": "number",
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "WRONG SIGN",
+     "test": "(quantity >= 0) if movement_type in ('101 GOODS RECEIPT', '101 RECEIPT FROM PRODUCTION', '561 OPENING STOCK') else (quantity <= 0)",
+     "why": "receipts plus, issues minus",
+     "column": "quantity"
+    },
+    {
+     "name": "ITEM MISSING",
+     "test": "blank(material_id) != blank(product_id)",
+     "why": "one material or one product",
+     "column": "material_id"
+    },
+    {
+     "name": "MATERIAL DOES NOT MATCH",
+     "test": "blank(material_lot_id) or blank(ref('material_lots', material_lot_id, 'material_id')) or material_id == ref('material_lots', material_lot_id, 'material_id')",
+     "why": "the material of that lot",
+     "column": "material_id"
+    }
+   ],
+   "final": "always"
+  },
+  "material_lots": {
+   "source": "sap_materials",
+   "key": "material_lot_id",
+   "columns": {
+    "material_lot_id": {
+     "type": "id",
+     "pattern": "RM\\-\\d{4}\\-L\\d{3}|PM\\-\\d{4}\\-L\\d{3}",
+     "example": "PM-3001-L001",
+     "required": true
+    },
+    "material_id": {
+     "type": "id",
+     "link": "materials",
+     "pattern": "PM\\-\\d{4}|RM\\-\\d{4}",
+     "example": "PM-3001",
+     "required": true
+    },
+    "supplier_id": {
+     "type": "id",
+     "link": "suppliers",
+     "pattern": "SUP\\-\\d{2}",
+     "example": "SUP-09",
+     "required": true
+    },
+    "purchase_order_id": {
+     "type": "id",
+     "link": "purchase_orders",
+     "pattern": "PUR\\-\\d{5}",
+     "example": "PUR-00005"
+    },
+    "received_date": {
+     "type": "date",
+     "required": true
+    },
+    "manufactured_date": {
+     "type": "date",
+     "required": true
+    },
+    "expiry_date": {
+     "type": "date",
+     "future": true,
+     "required": true
+    },
+    "received_qty": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "EA",
+      "kg"
+     ],
+     "required": true
+    },
+    "unit_price_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "lot_status": {
+     "type": "text",
+     "allowed": [
+      "QUARANTINE",
+      "REJECTED",
+      "RELEASED"
+     ],
+     "required": true
+    },
+    "released_date": {
+     "type": "date"
+    },
+    "is_opening_stock": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    },
+    "api_d90_micron": {
+     "type": "number",
+     "min": 0
+    },
+    "api_potency_pct": {
+     "type": "number",
+     "min": 0,
+     "max": 110
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "DATES IN THE WRONG ORDER",
+     "test": "manufactured_date <= received_date and received_date < expiry_date",
+     "why": "made, received, then expires",
+     "column": "manufactured_date"
+    },
+    {
+     "name": "RELEASED WITHOUT DATE",
+     "test": "lot_status != 'RELEASED' or not blank(released_date)",
+     "why": "a release date",
+     "column": "released_date"
+    },
+    {
+     "name": "RELEASED BEFORE RECEIVED",
+     "test": "released_date >= received_date",
+     "why": "release after receipt",
+     "column": "released_date"
+    }
+   ],
+   "protected": [
+    "lot_status",
+    "released_date",
+    "expiry_date",
+    "api_d90_micron",
+    "api_potency_pct",
+    "material_lot_id"
+   ],
+   "band": {
+    "by": [
+     "material_id"
+    ],
+    "columns": [
+     "unit_price_inr",
+     "received_qty"
+    ]
+   }
+  },
+  "material_consumption": {
+   "source": "sap_materials",
+   "key": "consumption_id",
+   "columns": {
+    "consumption_id": {
+     "type": "id",
+     "pattern": "CON\\-\\d{6}",
+     "example": "CON-000001",
+     "required": true
+    },
+    "batch_id": {
+     "type": "id",
+     "link": "batches",
+     "pattern": "B\\d{7}",
+     "example": "B2400001",
+     "required": true
+    },
+    "material_id": {
+     "type": "id",
+     "link": "materials",
+     "pattern": "PM\\-\\d{4}|RM\\-\\d{4}",
+     "example": "RM-1002",
+     "required": true
+    },
+    "material_lot_id": {
+     "type": "id",
+     "link": "material_lots",
+     "pattern": "RM\\-\\d{4}\\-L\\d{3}|PM\\-\\d{4}\\-L\\d{3}",
+     "example": "RM-1002-L001",
+     "required": true
+    },
+    "issued_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "quantity": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "EA",
+      "kg"
+     ],
+     "required": true
+    },
+    "unit_price_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "cost_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "COST IS WRONG",
+     "test": "near(cost_inr, quantity * unit_price_inr, 0.02, 0.005)",
+     "why": "quantity x price",
+     "column": "cost_inr"
+    },
+    {
+     "name": "MATERIAL DOES NOT MATCH",
+     "test": "material_id == ref('material_lots', material_lot_id, 'material_id')",
+     "why": "the material of that lot",
+     "column": "material_id"
+    },
+    {
+     "name": "USED BEFORE RELEASE",
+     "test": "date(issued_at) >= date(ref('material_lots', material_lot_id, 'released_date'))",
+     "why": "use only after the lab releases the lot",
+     "column": "issued_at"
+    },
+    {
+     "name": "USED AFTER EXPIRY",
+     "test": "date(issued_at) <= date(ref('material_lots', material_lot_id, 'expiry_date'))",
+     "why": "use before expiry",
+     "column": "issued_at"
+    }
+   ],
+   "final": "always",
+   "formulas": {
+    "cost_inr": "round(quantity * unit_price_inr, 2)"
+   },
+   "protected": [
+    "material_lot_id",
+    "quantity"
+   ],
+   "band": {
+    "by": [
+     "material_id"
+    ],
+    "columns": [
+     "quantity",
+     "unit_price_inr"
+    ]
+   }
+  },
+  "purchase_orders": {
+   "source": "sap_purchasing_sales",
+   "key": "purchase_order_id",
+   "columns": {
+    "purchase_order_id": {
+     "type": "id",
+     "pattern": "PUR\\-\\d{5}",
+     "example": "PUR-00001",
+     "required": true
+    },
+    "order_date": {
+     "type": "date",
+     "required": true
+    },
+    "supplier_id": {
+     "type": "id",
+     "link": "suppliers",
+     "pattern": "SUP\\-\\d{2}",
+     "example": "SUP-09",
+     "required": true
+    },
+    "material_id": {
+     "type": "id",
+     "link": "materials",
+     "pattern": "PM\\-\\d{4}|RM\\-\\d{4}",
+     "example": "PM-3001",
+     "required": true
+    },
+    "ordered_qty": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "EA",
+      "kg"
+     ],
+     "required": true
+    },
+    "unit_price_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "order_value_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "promised_date": {
+     "type": "date",
+     "future": true,
+     "required": true
+    },
+    "received_date": {
+     "type": "date"
+    },
+    "received_qty": {
+     "type": "number",
+     "min": 0
+    },
+    "days_late": {
+     "type": "number",
+     "min": 0
+    },
+    "order_status": {
+     "type": "text",
+     "allowed": [
+      "OPEN",
+      "RECEIVED",
+      "RETURNED TO SUPPLIER"
+     ],
+     "required": true
+    },
+    "invoice_amount_inr": {
+     "type": "number",
+     "min": 0
+    },
+    "invoice_date": {
+     "type": "date"
+    },
+    "payment_date": {
+     "type": "date"
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "VALUE IS WRONG",
+     "test": "near(order_value_inr, ordered_qty * unit_price_inr, 0.5, 0.005)",
+     "why": "quantity x price",
+     "column": "order_value_inr"
+    },
+    {
+     "name": "RECEIVED BEFORE ORDERED",
+     "test": "received_date >= order_date",
+     "why": "receipt after order",
+     "column": "received_date"
+    },
+    {
+     "name": "TOO MUCH RECEIVED",
+     "test": "received_qty <= ordered_qty * 1.05",
+     "why": "at most 5% over the order",
+     "column": "received_qty"
+    },
+    {
+     "name": "INVOICE DOES NOT MATCH",
+     "test": "near(invoice_amount_inr, received_qty * unit_price_inr, 0.5, 0.005)",
+     "why": "received quantity x order price",
+     "column": "invoice_amount_inr"
+    },
+    {
+     "name": "PAID BEFORE INVOICED",
+     "test": "payment_date >= invoice_date",
+     "why": "payment after invoice",
+     "column": "payment_date"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(order_status == 'OPEN') == blank(received_date)",
+     "why": "OPEN only until received",
+     "column": "order_status"
+    },
+    {
+     "name": "DAYS LATE IS WRONG",
+     "test": "days_late == max(0, days(promised_date, received_date))",
+     "why": "received minus promised",
+     "column": "days_late"
+    },
+    {
+     "name": "MISSING WHEN FINISHED",
+     "test": "blank(received_date) or not (blank(received_qty) or blank(days_late))",
+     "why": "a quantity for every receipt",
+     "column": "received_qty"
+    }
+   ],
+   "final": {
+    "column": "payment_date",
+    "values": [],
+    "not_blank": true
+   },
+   "formulas": {
+    "order_value_inr": "round(ordered_qty * unit_price_inr, 2)"
+   },
+   "band": {
+    "by": [
+     "material_id"
+    ],
+    "columns": [
+     "unit_price_inr",
+     "ordered_qty"
+    ]
+   }
+  },
+  "dispatches": {
+   "source": "sap_purchasing_sales",
+   "key": "dispatch_line_id",
+   "columns": {
+    "dispatch_line_id": {
+     "type": "id",
+     "pattern": "DSP\\-\\d{5}",
+     "example": "DSP-00001",
+     "required": true
+    },
+    "shipment_id": {
+     "type": "id",
+     "pattern": "SHP\\-\\d{5}",
+     "example": "SHP-00121",
+     "required": true
+    },
+    "dispatch_date": {
+     "type": "date",
+     "required": true
+    },
+    "customer_id": {
+     "type": "id",
+     "link": "customers",
+     "pattern": "CUS\\-\\d{2}",
+     "example": "CUS-02",
+     "required": true
+    },
+    "product_id": {
+     "type": "id",
+     "link": "products",
+     "pattern": "FG\\-\\d{3}",
+     "example": "FG-101",
+     "required": true
+    },
+    "batch_id": {
+     "type": "id",
+     "link": "batches",
+     "pattern": "B\\d{7}",
+     "example": "B2400007",
+     "required": true
+    },
+    "cartons": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "tablets": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "price_inr_per_carton": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "revenue_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "COUNT DOES NOT ADD UP",
+     "test": "tablets == cartons * 100",
+     "why": "100 tablets in a carton",
+     "column": "tablets"
+    },
+    {
+     "name": "VALUE IS WRONG",
+     "test": "near(revenue_inr, cartons * price_inr_per_carton, 0.5, 0.005)",
+     "why": "cartons x price",
+     "column": "revenue_inr"
+    },
+    {
+     "name": "SENT BEFORE RELEASE",
+     "test": "ref('batches', batch_id, 'batch_status') == 'RELEASED' and date(dispatch_date) >= date(ref('batches', batch_id, 'qa_decision_at'))",
+     "why": "only released batches leave",
+     "column": "batch_id"
+    },
+    {
+     "name": "PRODUCT DOES NOT MATCH",
+     "test": "product_id == ref('batches', batch_id, 'product_id')",
+     "why": "the product of that batch",
+     "column": "product_id"
+    },
+    {
+     "name": "MORE SENT THAN PACKED",
+     "test": "dispatched(batch_id) <= ref('batches', batch_id, 'packed_cartons')",
+     "why": "all shipments together not above packed cartons",
+     "column": "cartons"
+    }
+   ],
+   "final": "always",
+   "formulas": {
+    "revenue_inr": "round(cartons * price_inr_per_carton, 2)",
+    "tablets": "cartons * 100"
+   },
+   "protected": [
+    "batch_id"
+   ],
+   "band": {
+    "by": [
+     "product_id"
+    ],
+    "columns": [
+     "price_inr_per_carton"
+    ]
+   }
+  },
+  "maintenance_orders": {
+   "source": "sap_maintenance",
+   "key": "order_id",
+   "columns": {
+    "order_id": {
+     "type": "id",
+     "pattern": "MO\\-\\d{5}",
+     "example": "MO-00001",
+     "required": true
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment",
+     "required": true
+    },
+    "order_type": {
+     "type": "text",
+     "allowed": [
+      "BREAKDOWN",
+      "CALIBRATION",
+      "OVERHAUL",
+      "PREVENTIVE"
+     ],
+     "required": true
+    },
+    "created_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "started_at": {
+     "type": "datetime"
+    },
+    "finished_at": {
+     "type": "datetime"
+    },
+    "duration_hours": {
+     "type": "number",
+     "min": 0
+    },
+    "status": {
+     "type": "text",
+     "allowed": [
+      "CLOSED",
+      "IN PROGRESS",
+      "MISSED"
+     ],
+     "required": true
+    },
+    "technician_id": {
+     "type": "id",
+     "link": "employees",
+     "pattern": "EMP\\-\\d{3}",
+     "example": "EMP-135"
+    },
+    "labour_hours": {
+     "type": "number",
+     "min": 0
+    },
+    "parts_cost_inr": {
+     "type": "number",
+     "min": 0
+    },
+    "external_service_cost_inr": {
+     "type": "number",
+     "min": 0
+    },
+    "total_cost_inr": {
+     "type": "number",
+     "min": 0
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "TOTAL IS WRONG",
+     "test": "near(total_cost_inr, parts_cost_inr + external_service_cost_inr, 0.05, 0)",
+     "why": "parts + service",
+     "column": "total_cost_inr"
+    },
+    {
+     "name": "HOURS ARE WRONG",
+     "test": "near(duration_hours, hours(started_at, finished_at), 0.03, 0)",
+     "why": "finish minus start",
+     "column": "duration_hours"
+    },
+    {
+     "name": "STARTED BEFORE IT WAS REPORTED",
+     "test": "started_at >= created_at",
+     "why": "start after report",
+     "column": "started_at"
+    },
+    {
+     "name": "CLOSED WITHOUT AN END",
+     "test": "status != 'CLOSED' or not blank(finished_at)",
+     "why": "an end time",
+     "column": "finished_at"
+    },
+    {
+     "name": "MISSING WHEN FINISHED",
+     "test": "status != 'CLOSED' or not (blank(total_cost_inr) or blank(technician_id) or blank(started_at))",
+     "why": "cost, technician and start for a closed order",
+     "column": "total_cost_inr"
+    }
+   ],
+   "final": {
+    "column": "status",
+    "values": [
+     "CLOSED",
+     "MISSED"
+    ]
+   },
+   "formulas": {
+    "total_cost_inr": "round(parts_cost_inr + external_service_cost_inr, 2)"
+   }
+  },
+  "preventive_maintenance": {
+   "source": "sap_maintenance",
+   "key": "order_id",
+   "columns": {
+    "order_id": {
+     "type": "id",
+     "link": "maintenance_orders",
+     "pattern": "MO\\-\\d{5}",
+     "example": "MO-00004",
+     "required": true
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment",
+     "required": true
+    },
+    "plan_type": {
+     "type": "text",
+     "allowed": [
+      "CALIBRATION",
+      "OVERHAUL",
+      "PREVENTIVE"
+     ],
+     "required": true
+    },
+    "planned_date": {
+     "type": "date",
+     "future": true,
+     "required": true
+    },
+    "actual_date": {
+     "type": "date"
+    },
+    "days_late": {
+     "type": "number",
+     "min": 0
+    },
+    "compliance_status": {
+     "type": "text",
+     "allowed": [
+      "LATE",
+      "MISSED",
+      "ON TIME",
+      "PLANNED"
+     ],
+     "required": true
+    },
+    "vibration_before_mm_s": {
+     "type": "number",
+     "min": 0
+    },
+    "vibration_after_mm_s": {
+     "type": "number",
+     "min": 0
+    },
+    "checklist_result": {
+     "type": "text",
+     "allowed": [
+      "PASS",
+      "PASS WITH OBSERVATION"
+     ]
+    }
+   },
+   "rules": [
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "blank(days_late) or (compliance_status == 'ON TIME') == (days_late <= 7)",
+     "why": "ON TIME up to 7 days late",
+     "column": "compliance_status"
+    },
+    {
+     "name": "MACHINE DOES NOT MATCH",
+     "test": "equipment_id == ref('maintenance_orders', order_id, 'equipment_id')",
+     "why": "the machine on its order",
+     "column": "equipment_id"
+    }
+   ]
+  },
+  "breakdown_maintenance": {
+   "source": "sap_maintenance",
+   "key": "order_id",
+   "columns": {
+    "order_id": {
+     "type": "id",
+     "link": "maintenance_orders",
+     "pattern": "MO\\-\\d{5}",
+     "example": "MO-00001",
+     "required": true
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment",
+     "required": true
+    },
+    "batch_id": {
+     "type": "id",
+     "link": "batches",
+     "pattern": "B\\d{7}",
+     "example": "B2400018"
+    },
+    "reported_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "response_minutes": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "repair_hours": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "failure_mode": {
+     "type": "text",
+     "required": true
+    },
+    "cause_category": {
+     "type": "text",
+     "allowed": [
+      "RANDOM FAULT",
+      "WEAR"
+     ],
+     "required": true
+    },
+    "severity": {
+     "type": "text",
+     "allowed": [
+      "MAJOR",
+      "MINOR",
+      "MODERATE"
+     ],
+     "required": true
+    },
+    "production_hours_lost": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "estimated_tablets_lost": {
+     "type": "number",
+     "min": 0
+    }
+   },
+   "rules": [
+    {
+     "name": "MACHINE DOES NOT MATCH",
+     "test": "equipment_id == ref('maintenance_orders', order_id, 'equipment_id')",
+     "why": "the machine on its order",
+     "column": "equipment_id"
+    }
+   ],
+   "final": "always"
+  },
+  "equipment_downtime": {
+   "source": "sap_maintenance",
+   "key": "downtime_id",
+   "columns": {
+    "downtime_id": {
+     "type": "id",
+     "pattern": "DWT\\-\\d{5}",
+     "example": "DWT-00001",
+     "required": true
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment",
+     "required": true
+    },
+    "downtime_category": {
+     "type": "text",
+     "allowed": [
+      "BREAKDOWN",
+      "CHANGEOVER AND CLEANING",
+      "PLANNED MAINTENANCE",
+      "SHORT STOP"
+     ],
+     "required": true
+    },
+    "downtime_reason": {
+     "type": "text",
+     "required": true
+    },
+    "is_unplanned": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    },
+    "started_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "ended_at": {
+     "type": "datetime"
+    },
+    "duration_minutes": {
+     "type": "number",
+     "min": 0
+    },
+    "batch_id": {
+     "type": "id",
+     "link": "batches",
+     "pattern": "B\\d{7}",
+     "example": "B2400001"
+    },
+    "maintenance_order_id": {
+     "type": "id",
+     "link": "maintenance_orders",
+     "pattern": "MO\\-\\d{5}",
+     "example": "MO-00001"
+    }
+   },
+   "rules": [
+    {
+     "name": "ENDS BEFORE IT STARTS",
+     "test": "ended_at > started_at",
+     "why": "end after start",
+     "column": "ended_at"
+    },
+    {
+     "name": "MINUTES ARE WRONG",
+     "test": "duration_minutes <= hours(started_at, ended_at) * 60 + 0.5 and (downtime_category == 'CHANGEOVER AND CLEANING' or near(duration_minutes, hours(started_at, ended_at) * 60, 0.5, 0))",
+     "why": "end minus start; only cleaning may pause overnight",
+     "column": "duration_minutes"
+    },
+    {
+     "name": "PLANNED OR NOT?",
+     "test": "(is_unplanned == 1) == (downtime_category in ('BREAKDOWN', 'SHORT STOP'))",
+     "why": "breakdowns and short stops are unplanned",
+     "column": "is_unplanned"
+    },
+    {
+     "name": "ORDER MISSING",
+     "test": "downtime_category != 'BREAKDOWN' or not blank(maintenance_order_id)",
+     "why": "an order for every breakdown",
+     "column": "maintenance_order_id"
+    },
+    {
+     "name": "MISSING WHEN FINISHED",
+     "test": "blank(ended_at) == blank(duration_minutes)",
+     "why": "minutes when the stop has ended",
+     "column": "duration_minutes"
+    }
+   ],
+   "final": {
+    "column": "ended_at",
+    "values": [],
+    "not_blank": true
+   }
+  },
+  "spare_parts_usage": {
+   "source": "sap_maintenance",
+   "key": "usage_id",
+   "columns": {
+    "usage_id": {
+     "type": "id",
+     "pattern": "SPU\\-\\d{5}",
+     "example": "SPU-00001",
+     "required": true
+    },
+    "order_id": {
+     "type": "id",
+     "link": "maintenance_orders",
+     "pattern": "MO\\-\\d{5}",
+     "example": "MO-00001",
+     "required": true
+    },
+    "spare_part_id": {
+     "type": "id",
+     "link": "spare_parts",
+     "pattern": "SP\\-\\d{2}",
+     "example": "SP-08",
+     "required": true
+    },
+    "quantity": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "unit_cost_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "total_cost_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "TOTAL IS WRONG",
+     "test": "near(total_cost_inr, quantity * unit_cost_inr, 0.05, 0)",
+     "why": "quantity x cost",
+     "column": "total_cost_inr"
+    }
+   ],
+   "final": "always",
+   "formulas": {
+    "total_cost_inr": "round(quantity * unit_cost_inr, 2)"
+   },
+   "band": {
+    "by": [
+     "spare_part_id"
+    ],
+    "columns": [
+     "unit_cost_inr"
+    ]
+   }
+  },
+  "qc_inspections": {
+   "source": "quality_lab",
+   "key": "inspection_id",
+   "columns": {
+    "inspection_id": {
+     "type": "id",
+     "pattern": "QCI\\-F\\d{7}|QCI\\-R\\d{5}",
+     "example": "QCI-F2400003",
+     "required": true
+    },
+    "inspection_type": {
+     "type": "text",
+     "allowed": [
+      "FINISHED PRODUCT",
+      "INCOMING MATERIAL"
+     ],
+     "required": true
+    },
+    "material_lot_id": {
+     "type": "id",
+     "link": "material_lots",
+     "pattern": "RM\\-\\d{4}\\-L\\d{3}|PM\\-\\d{4}\\-L\\d{3}",
+     "example": "PM-3005-L002"
+    },
+    "batch_id": {
+     "type": "id",
+     "link": "batches",
+     "pattern": "B\\d{7}",
+     "example": "B2400003"
+    },
+    "sampled_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "decided_at": {
+     "type": "datetime"
+    },
+    "decision": {
+     "type": "text",
+     "allowed": [
+      "APPROVED",
+      "PENDING",
+      "REJECTED"
+     ],
+     "required": true
+    },
+    "analyst_id": {
+     "type": "id",
+     "link": "employees",
+     "pattern": "EMP\\-\\d{3}",
+     "example": "EMP-106",
+     "required": true
+    },
+    "is_oos": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "DECIDED BEFORE SAMPLED",
+     "test": "decided_at >= sampled_at",
+     "why": "decision after sample",
+     "column": "decided_at"
+    },
+    {
+     "name": "LOT OR BATCH",
+     "test": "blank(material_lot_id) != blank(batch_id)",
+     "why": "one lot or one batch",
+     "column": "batch_id"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(decision == 'PENDING') == blank(decided_at)",
+     "why": "a date for every decision",
+     "column": "decision"
+    }
+   ],
+   "final": {
+    "column": "decided_at",
+    "values": [],
+    "not_blank": true
+   },
+   "protected": "all"
+  },
+  "qc_results": {
+   "source": "quality_lab",
+   "key": "result_id",
+   "columns": {
+    "result_id": {
+     "type": "id",
+     "pattern": "RES\\-\\d{6}",
+     "example": "RES-000001",
+     "required": true
+    },
+    "inspection_id": {
+     "type": "id",
+     "link": "qc_inspections",
+     "pattern": "QCI\\-F\\d{7}|QCI\\-R\\d{5}",
+     "example": "QCI-F2400004",
+     "required": true
+    },
+    "test_name": {
+     "type": "text",
+     "required": true
+    },
+    "test_run": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "result_value": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "lower_limit": {
+     "type": "number",
+     "min": 0
+    },
+    "upper_limit": {
+     "type": "number",
+     "min": 0
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "%",
+      "AV",
+      "cfu/g",
+      "micron",
+      "mm"
+     ],
+     "required": true
+    },
+    "test_result": {
+     "type": "text",
+     "allowed": [
+      "FAIL",
+      "PASS"
+     ],
+     "required": true
+    },
+    "tested_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "analyst_id": {
+     "type": "id",
+     "link": "employees",
+     "pattern": "EMP\\-\\d{3}",
+     "example": "EMP-094",
+     "required": true
+    },
+    "instrument_id": {
+     "type": "id",
+     "link": "equipment",
+     "pattern": "LAB\\-\\d{2}",
+     "example": "LAB-02"
+    },
+    "remark": {
+     "type": "text"
+    }
+   },
+   "rules": [
+    {
+     "name": "PASS MARK IS WRONG",
+     "test": "(test_result == 'PASS') == ((blank(lower_limit) or result_value >= lower_limit) and (blank(upper_limit) or result_value <= upper_limit))",
+     "why": "the mark follows the limits",
+     "column": "test_result"
+    },
+    {
+     "name": "TESTED BEFORE SAMPLED",
+     "test": "tested_at >= ref('qc_inspections', inspection_id, 'sampled_at')",
+     "why": "test after sample",
+     "column": "tested_at"
+    }
+   ],
+   "final": "always",
+   "protected": "all",
+   "band": {
+    "by": [
+     "test_name"
+    ],
+    "columns": [
+     "result_value"
+    ]
+   }
+  },
+  "deviations": {
+   "source": "quality_lab",
+   "key": "deviation_id",
+   "columns": {
+    "deviation_id": {
+     "type": "id",
+     "pattern": "DEV\\-\\d{5}",
+     "example": "DEV-00001",
+     "required": true
+    },
+    "raised_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "deviation_type": {
+     "type": "text",
+     "allowed": [
+      "DOCUMENTATION",
+      "ENVIRONMENT",
+      "EQUIPMENT",
+      "IPC_FAILURE",
+      "LINE CLEARANCE",
+      "MATERIAL HANDLING",
+      "OOS",
+      "SAMPLING",
+      "SUPPLIER QUALITY"
+     ],
+     "required": true
+    },
+    "severity": {
+     "type": "text",
+     "allowed": [
+      "CRITICAL",
+      "MAJOR",
+      "MINOR"
+     ],
+     "required": true
+    },
+    "batch_id": {
+     "type": "id",
+     "link": "batches",
+     "pattern": "B\\d{7}",
+     "example": "B2400013"
+    },
+    "material_lot_id": {
+     "type": "id",
+     "link": "material_lots",
+     "pattern": "RM\\-\\d{4}\\-L\\d{3}|PM\\-\\d{4}\\-L\\d{3}",
+     "example": "RM-2002-L006"
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment"
+    },
+    "room_id": {
+     "type": "id",
+     "link": "rooms"
+    },
+    "maintenance_order_id": {
+     "type": "id",
+     "link": "maintenance_orders",
+     "pattern": "MO\\-\\d{5}",
+     "example": "MO-00023"
+    },
+    "description": {
+     "type": "text",
+     "required": true
+    },
+    "root_cause_category": {
+     "type": "text",
+     "allowed": [
+      "EQUIPMENT",
+      "HUMAN ERROR",
+      "LABORATORY",
+      "MATERIAL",
+      "PLANNED WORK",
+      "PROCESS",
+      "SUPPLIER",
+      "UNDER INVESTIGATION",
+      "WEATHER OR ROOM LOAD"
+     ],
+     "required": true
+    },
+    "closed_at": {
+     "type": "datetime"
+    },
+    "deviation_status": {
+     "type": "text",
+     "allowed": [
+      "CLOSED",
+      "OPEN"
+     ],
+     "required": true
+    },
+    "raised_by": {
+     "type": "id",
+     "link": "employees",
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "CLOSED BEFORE RAISED",
+     "test": "closed_at >= raised_at",
+     "why": "close after raise",
+     "column": "closed_at"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(deviation_status == 'CLOSED') == (not blank(closed_at))",
+     "why": "a close date only when CLOSED",
+     "column": "deviation_status"
+    }
+   ],
+   "final": {
+    "column": "closed_at",
+    "values": [],
+    "not_blank": true
+   },
+   "protected": "all"
+  },
+  "capas": {
+   "source": "quality_lab",
+   "key": "capa_id",
+   "columns": {
+    "capa_id": {
+     "type": "id",
+     "pattern": "CAPA\\-\\d{4}",
+     "example": "CAPA-0001",
+     "required": true
+    },
+    "deviation_id": {
+     "type": "id",
+     "link": "deviations",
+     "pattern": "DEV\\-\\d{5}",
+     "example": "DEV-00012",
+     "required": true
+    },
+    "action_type": {
+     "type": "text",
+     "allowed": [
+      "CORRECTIVE",
+      "PREVENTIVE"
+     ],
+     "required": true
+    },
+    "action_description": {
+     "type": "text",
+     "required": true
+    },
+    "owner_department": {
+     "type": "text",
+     "allowed": [
+      "Maintenance",
+      "Production",
+      "Quality Assurance"
+     ],
+     "required": true
+    },
+    "opened_date": {
+     "type": "date",
+     "required": true
+    },
+    "due_date": {
+     "type": "date",
+     "future": true,
+     "required": true
+    },
+    "completed_date": {
+     "type": "date"
+    },
+    "capa_status": {
+     "type": "text",
+     "allowed": [
+      "CLOSED",
+      "OPEN"
+     ],
+     "required": true
+    },
+    "effectiveness_check": {
+     "type": "text",
+     "allowed": [
+      "EFFECTIVE",
+      "NOT EFFECTIVE"
+     ]
+    },
+    "cost_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "CLOSED BEFORE OPENED",
+     "test": "completed_date >= opened_date",
+     "why": "close after open",
+     "column": "completed_date"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(capa_status == 'CLOSED') == (not blank(completed_date))",
+     "why": "a completion date only when CLOSED",
+     "column": "capa_status"
+    }
+   ],
+   "protected": "all"
+  },
+  "audit_trail": {
+   "source": "quality_lab",
+   "key": "audit_id",
+   "columns": {
+    "audit_id": {
+     "type": "id",
+     "pattern": "AUD\\-\\d{6}",
+     "example": "AUD-000001",
+     "required": true
+    },
+    "action_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "user_id": {
+     "type": "id",
+     "link": "employees",
+     "pattern": "EMP\\-\\d{3}",
+     "example": "EMP-004",
+     "required": true
+    },
+    "record_type": {
+     "type": "text",
+     "allowed": [
+      "BATCH RECORD",
+      "BATCH STEP"
+     ],
+     "required": true
+    },
+    "record_id": {
+     "type": "id",
+     "pattern": "B\\d{7}|B\\d{7}\\-S\\d{2}",
+     "example": "B2400001",
+     "required": true
+    },
+    "action": {
+     "type": "text",
+     "allowed": [
+      "APPROVE",
+      "CREATE",
+      "MODIFY",
+      "REJECT"
+     ],
+     "required": true
+    },
+    "field_name": {
+     "type": "text"
+    },
+    "old_value": {
+     "type": "text"
+    },
+    "new_value": {
+     "type": "text"
+    },
+    "change_reason": {
+     "type": "text"
+    },
+    "signature_meaning": {
+     "type": "text",
+     "allowed": [
+      "Batch record issued",
+      "Change signed and dated",
+      "QA disposition signature"
+     ],
+     "required": true
+    }
+   },
+   "final": "always",
+   "protected": "all"
+  },
+  "shift_attendance": {
+   "source": "hr_attendance",
+   "key": "attendance_id",
+   "columns": {
+    "attendance_id": {
+     "type": "id",
+     "pattern": "ATT\\-\\d{6}",
+     "example": "ATT-000001",
+     "required": true
+    },
+    "work_date": {
+     "type": "date",
+     "required": true
+    },
+    "shift": {
+     "type": "text",
+     "allowed": [
+      "A",
+      "B",
+      "C"
+     ],
+     "required": true
+    },
+    "employee_id": {
+     "type": "id",
+     "link": "employees",
+     "pattern": "EMP\\-\\d{3}",
+     "example": "EMP-001",
+     "required": true
+    },
+    "department": {
+     "type": "text",
+     "allowed": [
+      "Maintenance",
+      "Packaging",
+      "Production",
+      "Quality Assurance",
+      "Quality Control",
+      "Warehouse"
+     ],
+     "required": true
+    },
+    "attendance_status": {
+     "type": "text",
+     "allowed": [
+      "ABSENT",
+      "CALL-OUT",
+      "LEAVE",
+      "PRESENT"
+     ],
+     "required": true
+    },
+    "regular_hours": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "overtime_hours": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "HOURS DO NOT FIT",
+     "test": "(attendance_status in ('PRESENT', 'CALL-OUT')) == (regular_hours + overtime_hours > 0)",
+     "why": "hours only when at work",
+     "column": "attendance_status"
+    },
+    {
+     "name": "TOO MANY HOURS",
+     "test": "regular_hours + overtime_hours <= 12",
+     "why": "at most 12 hours a day",
+     "column": "overtime_hours",
+     "effect": "flag"
+    }
+   ],
+   "protected": [
+    "attendance_status"
+   ],
+   "unique": [
+    [
+     "employee_id",
+     "work_date",
+     "shift"
+    ]
+   ],
+   "one_per_day": {
+    "column": "employee_id",
+    "table": "employees"
+   }
+  },
+  "products": {
+   "source": "sap_master",
+   "key": "product_id",
+   "columns": {
+    "product_id": {
+     "type": "id",
+     "pattern": "FG\\-\\d{3}",
+     "example": "FG-101",
+     "required": true
+    },
+    "product_name": {
+     "type": "text",
+     "required": true
+    },
+    "dosage_form": {
+     "type": "text",
+     "allowed": [
+      "Tablet"
+     ],
+     "required": true
+    },
+    "process_route": {
+     "type": "text",
+     "allowed": [
+      "DIRECT COMPRESSION",
+      "WET GRANULATION"
+     ],
+     "required": true
+    },
+    "film_coated": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    },
+    "core_weight_mg": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "coated_weight_mg": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "batch_size_tablets": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "pack_type": {
+     "type": "text",
+     "required": true
+    },
+    "shelf_life_months": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "hardness_target_n": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "std_press_rate_k_tab_h": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "transfer_price_inr_per_1000": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": []
+  },
+  "materials": {
+   "source": "sap_master",
+   "key": "material_id",
+   "columns": {
+    "material_id": {
+     "type": "id",
+     "pattern": "PM\\-\\d{4}|RM\\-\\d{4}",
+     "example": "RM-1001",
+     "required": true
+    },
+    "material_name": {
+     "type": "text",
+     "required": true
+    },
+    "material_type": {
+     "type": "text",
+     "allowed": [
+      "API",
+      "COATING",
+      "EXCIPIENT",
+      "PACKAGING"
+     ],
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "EA",
+      "kg"
+     ],
+     "required": true
+    },
+    "base_price_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "shelf_life_days": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "standard_lead_time_days": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "primary_supplier_id": {
+     "type": "id",
+     "link": "suppliers",
+     "pattern": "SUP\\-\\d{2}",
+     "example": "SUP-01",
+     "required": true
+    },
+    "secondary_supplier_id": {
+     "type": "id",
+     "link": "suppliers",
+     "pattern": "SUP\\-\\d{2}",
+     "example": "SUP-02",
+     "required": true
+    }
+   },
+   "remember": true
+  },
+  "bill_of_materials": {
+   "source": "sap_master",
+   "key": "bom_line_id",
+   "columns": {
+    "bom_line_id": {
+     "type": "id",
+     "pattern": "BOM\\-\\d{3}",
+     "example": "BOM-001",
+     "required": true
+    },
+    "product_id": {
+     "type": "id",
+     "link": "products",
+     "pattern": "FG\\-\\d{3}",
+     "example": "FG-101",
+     "required": true
+    },
+    "material_id": {
+     "type": "id",
+     "link": "materials",
+     "pattern": "PM\\-\\d{4}|RM\\-\\d{4}",
+     "example": "RM-1001",
+     "required": true
+    },
+    "qty_per_batch": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "qty_per_1000_tablets": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "EA",
+      "kg"
+     ],
+     "required": true
+    },
+    "issue_stage": {
+     "type": "text",
+     "allowed": [
+      "DISPENSING",
+      "PACKAGING"
+     ],
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "AMOUNT IS WRONG",
+     "test": "near(qty_per_batch, qty_per_1000_tablets * ref('products', product_id, 'batch_size_tablets') / 1000, 0.5, 0.02)",
+     "why": "per 1000 tablets x batch size",
+     "column": "qty_per_batch"
+    }
+   ]
+  },
+  "suppliers": {
+   "source": "sap_master",
+   "key": "supplier_id",
+   "columns": {
+    "supplier_id": {
+     "type": "id",
+     "pattern": "SUP\\-\\d{2}",
+     "example": "SUP-01",
+     "required": true
+    },
+    "supplier_name": {
+     "type": "text",
+     "required": true
+    },
+    "category": {
+     "type": "text",
+     "allowed": [
+      "API",
+      "COATING",
+      "EXCIPIENT",
+      "PACKAGING"
+     ],
+     "required": true
+    },
+    "qualification_status": {
+     "type": "text",
+     "allowed": [
+      "APPROVED",
+      "ON HOLD",
+      "QUALIFIED"
+     ],
+     "required": true
+    },
+    "payment_terms_days": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "remember": true
+  },
+  "customers": {
+   "source": "sap_master",
+   "key": "customer_id",
+   "columns": {
+    "customer_id": {
+     "type": "id",
+     "pattern": "CUS\\-\\d{2}",
+     "example": "CUS-01",
+     "required": true
+    },
+    "customer_name": {
+     "type": "text",
+     "required": true
+    },
+    "segment": {
+     "type": "text",
+     "required": true
+    },
+    "region": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "remember": true
+  },
+  "equipment": {
+   "source": "sap_master",
+   "key": "equipment_id",
+   "columns": {
+    "equipment_id": {
+     "type": "id",
+     "required": true
+    },
+    "equipment_name": {
+     "type": "text",
+     "required": true
+    },
+    "equipment_class": {
+     "type": "text",
+     "required": true
+    },
+    "process_stage": {
+     "type": "text",
+     "allowed": [
+      "BLENDING",
+      "COATING",
+      "COMPRESSION",
+      "DISPENSING",
+      "DRYING",
+      "GRANULATION",
+      "PACKAGING",
+      "QC",
+      "UTILITY"
+     ],
+     "required": true
+    },
+    "room_id": {
+     "type": "id",
+     "link": "rooms",
+     "required": true
+    },
+    "criticality": {
+     "type": "text",
+     "allowed": [
+      "A",
+      "B"
+     ],
+     "required": true
+    },
+    "rated_capacity": {
+     "type": "number",
+     "min": 0
+    },
+    "capacity_unit": {
+     "type": "text",
+     "allowed": [
+      "L",
+      "L/h",
+      "TR",
+      "k tab/h",
+      "kVA",
+      "kg",
+      "kg/h",
+      "m3/h"
+     ]
+    },
+    "rated_power_kw": {
+     "type": "number",
+     "min": 0
+    },
+    "installed_on": {
+     "type": "date",
+     "future": true,
+     "required": true
+    },
+    "pm_interval_days": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "qualification_status": {
+     "type": "text",
+     "allowed": [
+      "APPROVED",
+      "ON HOLD",
+      "QUALIFIED"
+     ],
+     "required": true
+    },
+    "has_condition_sensors": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    }
+   },
+   "remember": true
+  },
+  "rooms": {
+   "source": "sap_master",
+   "key": "room_id",
+   "columns": {
+    "room_id": {
+     "type": "id",
+     "required": true
+    },
+    "room_name": {
+     "type": "text",
+     "required": true
+    },
+    "cleanroom_class": {
+     "type": "text",
+     "allowed": [
+      "Grade D equivalent",
+      "UNCLASSIFIED"
+     ],
+     "required": true
+    },
+    "temp_max_c": {
+     "type": "number",
+     "min": 0
+    },
+    "rh_max_pct": {
+     "type": "number",
+     "min": 0,
+     "max": 100.5
+    },
+    "dp_min_pa": {
+     "type": "number",
+     "min": 0
+    }
+   },
+   "remember": true
+  },
+  "employees": {
+   "source": "sap_master",
+   "key": "employee_id",
+   "columns": {
+    "employee_id": {
+     "type": "id",
+     "pattern": "EMP\\-\\d{3}",
+     "example": "EMP-001",
+     "required": true
+    },
+    "department": {
+     "type": "text",
+     "allowed": [
+      "Maintenance",
+      "Packaging",
+      "Production",
+      "Quality Assurance",
+      "Quality Control",
+      "Warehouse"
+     ],
+     "required": true
+    },
+    "role": {
+     "type": "text",
+     "allowed": [
+      "Analyst",
+      "Machine operator",
+      "Packaging operator",
+      "QA manager",
+      "QA officer",
+      "Store assistant",
+      "Supervisor",
+      "Technician"
+     ],
+     "required": true
+    },
+    "crew": {
+     "type": "text",
+     "allowed": [
+      "A",
+      "B",
+      "C"
+     ],
+     "required": true
+    },
+    "hire_date": {
+     "type": "date",
+     "future": true,
+     "required": true
+    }
+   },
+   "remember": true
+  },
+  "spare_parts": {
+   "source": "sap_master",
+   "key": "spare_part_id",
+   "columns": {
+    "spare_part_id": {
+     "type": "id",
+     "pattern": "SP\\-\\d{2}",
+     "example": "SP-01",
+     "required": true
+    },
+    "spare_part_name": {
+     "type": "text",
+     "required": true
+    },
+    "base_cost_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "remember": true
+  },
+  "cost_budget": {
+   "source": "finance_budget",
+   "key": "budget_id",
+   "columns": {
+    "budget_id": {
+     "type": "id",
+     "pattern": "CBG\\-\\d{6}\\-\\d{2}",
+     "example": "CBG-202612-01",
+     "required": true
+    },
+    "month_start": {
+     "type": "date",
+     "month": "file",
+     "required": true
+    },
+    "cost_element": {
+     "type": "text",
+     "allowed": [
+      "RAW MATERIAL",
+      "PACKAGING MATERIAL",
+      "LABOUR",
+      "ELECTRICITY",
+      "FUEL AND WATER",
+      "MAINTENANCE",
+      "QUALITY AND LABORATORY",
+      "DEPRECIATION",
+      "PLANT OVERHEAD"
+     ],
+     "required": true
+    },
+    "cost_group": {
+     "type": "text",
+     "allowed": [
+      "MATERIAL",
+      "CONVERSION"
+     ],
+     "required": true
+    },
+    "budget_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "financial_year": {
+     "type": "text",
+     "pattern": "FY\\d{4}-\\d{2}",
+     "example": "FY2026-27",
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "COST GROUP DOES NOT FIT",
+     "test": "(cost_group == 'MATERIAL') == (cost_element in ('RAW MATERIAL', 'PACKAGING MATERIAL'))",
+     "why": "MATERIAL only for raw and packaging material",
+     "column": "cost_group"
+    }
+   ],
+   "unique": [
+    [
+     "month_start",
+     "cost_element"
+    ]
+   ],
+   "one_per_day": {
+    "column": "cost_element",
+    "values": [
+     "RAW MATERIAL",
+     "PACKAGING MATERIAL",
+     "LABOUR",
+     "ELECTRICITY",
+     "FUEL AND WATER",
+     "MAINTENANCE",
+     "QUALITY AND LABORATORY",
+     "DEPRECIATION",
+     "PLANT OVERHEAD"
+    ]
+   },
+   "final": "always",
+   "protected": "all"
+  },
+  "sales_budget": {
+   "source": "finance_budget",
+   "key": "budget_id",
+   "columns": {
+    "budget_id": {
+     "type": "id",
+     "pattern": "SBG\\-\\d{6}\\-\\d{3}",
+     "example": "SBG-202612-101",
+     "required": true
+    },
+    "month_start": {
+     "type": "date",
+     "month": "any",
+     "future": true,
+     "required": true
+    },
+    "product_id": {
+     "type": "id",
+     "link": "products",
+     "pattern": "FG\\-\\d{3}",
+     "example": "FG-102",
+     "required": true
+    },
+    "budget_tablets": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "budget_price_inr_per_1000": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "budget_revenue_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "financial_year": {
+     "type": "text",
+     "pattern": "FY\\d{4}-\\d{2}",
+     "example": "FY2026-27",
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "REVENUE IS WRONG",
+     "test": "near(budget_revenue_inr, budget_tablets / 1000 * budget_price_inr_per_1000, 0.5, 0.0005)",
+     "why": "tablets x price",
+     "column": "budget_revenue_inr"
+    }
+   ],
+   "unique": [
+    [
+     "month_start",
+     "product_id"
+    ]
+   ],
+   "final": "always",
+   "protected": "all"
+  },
+  "monthly_costs": {
+   "source": "finance_close",
+   "key": "cost_line_id",
+   "columns": {
+    "cost_line_id": {
+     "type": "id",
+     "pattern": "CST\\-\\d{4}",
+     "example": "CST-0289",
+     "required": true
+    },
+    "month_start": {
+     "type": "date",
+     "month": "file",
+     "required": true
+    },
+    "cost_element": {
+     "type": "text",
+     "allowed": [
+      "RAW MATERIAL",
+      "PACKAGING MATERIAL",
+      "LABOUR",
+      "ELECTRICITY",
+      "FUEL AND WATER",
+      "MAINTENANCE",
+      "QUALITY AND LABORATORY",
+      "DEPRECIATION",
+      "PLANT OVERHEAD"
+     ],
+     "required": true
+    },
+    "cost_group": {
+     "type": "text",
+     "allowed": [
+      "MATERIAL",
+      "CONVERSION"
+     ],
+     "required": true
+    },
+    "budget_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "actual_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "variance_inr": {
+     "type": "number",
+     "required": true
+    },
+    "financial_year": {
+     "type": "text",
+     "pattern": "FY\\d{4}-\\d{2}",
+     "example": "FY2026-27",
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "COST GROUP DOES NOT FIT",
+     "test": "(cost_group == 'MATERIAL') == (cost_element in ('RAW MATERIAL', 'PACKAGING MATERIAL'))",
+     "why": "MATERIAL only for raw and packaging material",
+     "column": "cost_group"
+    },
+    {
+     "name": "VARIANCE IS WRONG",
+     "test": "near(variance_inr, actual_inr - budget_inr, 0.5, 0)",
+     "why": "actual minus budget",
+     "column": "variance_inr"
+    }
+   ],
+   "unique": [
+    [
+     "month_start",
+     "cost_element"
+    ]
+   ],
+   "one_per_day": {
+    "column": "cost_element",
+    "values": [
+     "RAW MATERIAL",
+     "PACKAGING MATERIAL",
+     "LABOUR",
+     "ELECTRICITY",
+     "FUEL AND WATER",
+     "MAINTENANCE",
+     "QUALITY AND LABORATORY",
+     "DEPRECIATION",
+     "PLANT OVERHEAD"
+    ]
+   },
+   "final": "always",
+   "protected": "all"
+  }
+ }
+}

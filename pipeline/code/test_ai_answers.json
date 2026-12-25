@@ -1,0 +1,126 @@
+{
+ "about": "Real answers of claude-haiku-5-5 through n8n on 22 Dec 2026, on 13 faults that were planted in SYNTHETIC data. Tests replay them, so tests cost no tokens.",
+ "tokens": {
+  "run 1 (8 questions)": 6526,
+  "run 2 (10 questions)": 8366
+ },
+ "answers": [
+  {
+   "row": "DWT-54597",
+   "action": "SET_VALUE",
+   "value": "0",
+   "sure": "MEDIUM",
+   "cause": "The reason is 'Major product changeover' under CHANGEOVER AND CLEANING, which is planned work. The flag was set to 1, which marks it as unplanned, so it most likely came from a default or a manual entry.",
+   "look_first": "Check the production schedule or work order to confirm the changeover was planned, not a breakdown that ran on.",
+   "prevent": "Make the planned/unplanned flag follow from the downtime category in the source system instead of being typed in."
+  },
+  {
+   "row": "DSP-04809",
+   "action": "ASK_SOURCE",
+   "value": null,
+   "sure": "HIGH",
+   "cause": "The customer code is 'TEST', which is not on the agreed list. The row has full-size figures (6137 cartons, 405901.18 revenue), so it may be a real shipment with a wrong customer code rather than a dummy entry.",
+   "look_first": "Check shipment SHP-09821 in the shipping system to see which customer it was sent to.",
+   "prevent": "Block test or placeholder codes in the customer field of the dispatch system."
+  },
+  {
+   "row": "DSP-04810",
+   "action": "ASK_SOURCE",
+   "value": null,
+   "sure": "HIGH",
+   "cause": "The customer_id field holds a sentence of instructions instead of a customer code. This is a strange value and is not a real customer, and the text is cut off. It looks like text pasted into the wrong field or a manual entry error.",
+   "look_first": "Find out who created dispatch line DSP-04810 and check the original shipment record for the real customer.",
+   "prevent": "Restrict customer_id to the agreed list of codes so free text cannot be saved."
+  },
+  {
+   "row": "DWT-54608",
+   "action": "SET_VALUE",
+   "value": "MO-01560",
+   "sure": "MEDIUM",
+   "cause": "The breakdown has no maintenance order link. Only one order, MO-01560, is on the same equipment (FBD-02) and starts at the same time (2026-12-02 23:58:00), so the link was probably lost when the record was created.",
+   "look_first": "Open order MO-01560 and confirm it covers the inlet temperature sensor fault on FBD-02.",
+   "prevent": "Create the maintenance order automatically when a breakdown is logged, and block saving the breakdown without an order number."
+  },
+  {
+   "row": "MVT-048020",
+   "action": "SET_VALUE",
+   "value": "PM-3001",
+   "sure": "HIGH",
+   "cause": "The material is blank. The linked lot PM-3001-L031 belongs to material PM-3001, and this is a material issue to batch, so the material should match the lot.",
+   "look_first": "Check the lot PM-3001-L031 in the stock system to confirm it is material PM-3001.",
+   "prevent": "Fill the material from the lot number automatically when the movement is posted, and reject movements with a blank material."
+  },
+  {
+   "row": "DSP-04811",
+   "action": "ASK_SOURCE",
+   "value": null,
+   "sure": "MEDIUM",
+   "cause": "Revenue is one tenth of cartons times price (9006 x 667.4 gives 6010604.40). Cartons and tablets agree with each other. The price 667.4 is about ten times the usual price of 74.71, so the price field may be the wrong one.",
+   "look_first": "Check the price per carton for product FG-105 on this dispatch against the price list, and the revenue against the invoice.",
+   "prevent": "Calculate revenue from cartons and price in the system, and do not allow it to be typed by hand."
+  },
+  {
+   "row": "MO-01561",
+   "action": "SET_VALUE",
+   "value": "TCP-03",
+   "sure": "HIGH",
+   "cause": "The equipment name was typed in a different style, with a space and a dot, instead of the code. The only equipment on the agreed list that fits is TCP-03.",
+   "look_first": "Confirm that TCP No.3 on the work order is the same machine as TCP-03 in the equipment list.",
+   "prevent": "Make the equipment field a drop-down that takes codes from the equipment master, not free text."
+  },
+  {
+   "row": "MO-01570",
+   "action": "ASK_SOURCE",
+   "value": null,
+   "sure": "HIGH",
+   "cause": "The equipment field holds a placeholder '???' instead of a code. The order has costs and times, but nothing says which machine it was for.",
+   "look_first": "Ask the maintenance planner which machine this order was raised for, using the order number MO-01570.",
+   "prevent": "Make equipment a required field with valid codes only, so a placeholder cannot be saved."
+  },
+  {
+   "row": "CON-039497",
+   "action": "ASK_SOURCE",
+   "value": null,
+   "sure": "MEDIUM",
+   "cause": "Cost does not match unit price times quantity as far as it can be checked, but the quantity is kept private, so the formula cannot be fully checked. The unit price 158.09 is normal for this material.",
+   "look_first": "Get the quantity for consumption CON-039497 from the source system and recalculate the cost.",
+   "prevent": "Calculate cost from quantity and unit price in the source system."
+  },
+  {
+   "row": "PUR-00638",
+   "action": "SET_VALUE",
+   "value": "SUP-04",
+   "sure": "MEDIUM",
+   "cause": "The supplier was typed as a name with a number, 'SUPPLIER 4', instead of the agreed code. SUP-04 is the only code on the list with the number 4. The invoice amount matches the order value.",
+   "look_first": "Confirm with purchasing that SUPPLIER 4 on this order is supplier SUP-04.",
+   "prevent": "Use a drop-down of supplier codes from the supplier master instead of free text."
+  },
+  {
+   "row": "PUR-00645",
+   "action": "SET_VALUE",
+   "value": "2026-11-05",
+   "sure": "HIGH",
+   "cause": "The date is written as day/month or month/day. As 11 May 2026 it would be before the order date of 2026-10-26, which is impossible. As 5 November 2026 it fits the order and receipt dates and shows no delay (days late 0).",
+   "look_first": "Check the promised date on the supplier's order confirmation.",
+   "prevent": "Store dates in one fixed format such as YYYY-MM-DD and stop Excel from reformatting date columns on save."
+  },
+  {
+   "row": "PUR-00648",
+   "action": "SET_VALUE",
+   "value": "kg",
+   "sure": "HIGH",
+   "cause": "The unit was typed as 'KGS' instead of the agreed code. Material RM-1003 is recorded in kg everywhere else in the plant data.",
+   "look_first": "Confirm that the order quantity of 100 is in kilograms.",
+   "prevent": "Use a drop-down of units taken from the material master, so variants like KGS cannot be typed."
+  },
+  {
+   "row": "PUR-00665",
+   "action": "SET_VALUE",
+   "value": "21675",
+   "sure": "HIGH",
+   "cause": "The comma was used as a thousands separator, so '21,675' was read as a decimal or as two values. The order value 3194895 divided by price 147.4 equals exactly 21675, and received quantity is also 21675.",
+   "look_first": "Confirm the order value and price, which already agree with 21675.",
+   "prevent": "Export numbers with a point as decimal mark and no thousands separator, and reject values that contain commas."
+  }
+ ]
+}

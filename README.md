@@ -1,0 +1,126 @@
+# Plant Intelligence AI
+
+**Every morning a plant's raw files go in. By the time people sit down, the data is checked and the MIS, finance, review packs, audit files, forecasts and dashboards are ready. And you can ask it questions in plain words.**
+
+Python does the checking and every calculation. AI suggests the cause when a problem is new, and it explains the figures when you ask. A new fix is used only after a person approves it.
+
+> **All data is synthetic.** I made up the plant, its suppliers, customers and employees. Nothing here shows that any rule or certificate is met.
+
+![Executive dashboard preview](docs/images/dashboard_executive.png)
+*This is a preview drawn from the project's data and measures, not a screenshot of Power BI.*
+
+## The problem
+
+A plant runs on SAP exports, SCADA readings, lab sheets and HR files. Someone downloads them each morning, looks for the gaps, fixes them by hand and builds the same report as yesterday. Nobody writes down why an error happened, so it comes back. And when two reports disagree, the meeting is spent on the numbers instead of the plant.
+
+## What it does
+
+```mermaid
+flowchart LR
+  A[SCADA, SAP-style,<br/>lab, HR, finance files] --> B[Intake<br/>new, late, damaged, missing]
+  B --> C[Checks<br/>blanks, copies, bad values]
+  C -->|good or known| E[(Master database)]
+  C -->|new problem| D[AI suggests<br/>cause and fix]
+  D --> P[A person decides]
+  P -->|approved| E
+  P -.->|becomes a rule, no AI next time| C
+  E --> F[MIS and finance Excel]
+  E --> G[Forecasts and analysis]
+  E --> H[Daily slides, review packs]
+  E --> I[Audit files]
+  E --> J[Power BI model]
+  E --> K[(Safe copy<br/>without people)]
+  G --> K
+  K --> L[Plant Intelligence<br/>Claude answers in plain words]
+```
+
+| Stage | What it does |
+|---|---|
+| Intake | Takes in 12 sources. It can tell when a file was not replaced since yesterday, and it keeps a dated copy that is never edited |
+| Checks | Learns the normal range of each value from history. A doubtful row is held for someone to look at. It is never deleted |
+| Fixes | Saves an approved fix as a rule, so the same problem needs no AI the next time |
+| Master database | Holds 42 tables. Each changed value is logged with the old value, the new one and the file it came from |
+| Outputs | Works out each figure once, in one place. If the totals don't agree, the old file stays |
+| Plant Intelligence | Claude picks a read-only tool, Python works out the figure. The copy it reads is used only when 60 of 60 test questions are right |
+
+## What it found in the synthetic plant
+
+1. **One supplier sits behind many of the rejected batches.** SUP-02's raw material is too coarse. That explains 17 of the 38 rejected batches, and it lowers tablet dissolution by 8.3 points.
+2. **You can see a press wearing out before it stops.** TCP-02 has a 66% chance of a wear breakdown in the next 7 days. Its usual level is 51%.
+3. **Sales, not cost, sank the November profit.** EBITDA was INR 88.0 lakh, 69.9 below budget. Lower sales took away 80.0, and costs gave 10.1 back.
+
+A fair warning: the supplier and machine problems were planted in the data on purpose, and the same project then went looking for them. That proves the method works. It says nothing about a real plant.
+
+## The Plant Intelligence assistant
+
+You ask in the Claude app: *"Why was EBITDA below budget in November?"* Claude calls a tool, and the tool answers with tested figures:
+
+```
+Why EBITDA of November 2026 differs from budget
+  EBITDA INR 88.00 lakh. Budget INR 157.94 lakh (1.58 crore): INR 69.93 lakh (44.3%) below budget, worse.
+  1. Sales Volume: took away INR 77.36 lakh
+  2. Selling Price: took away INR 2.61 lakh
+  ...
+```
+
+- **The model never does the maths.** 127 figures come from one list that the MIS, the finance workbook and Power BI use too.
+- **It can only read.** Nine tools, no write access, no employee numbers in the copy. Text inside the records is never treated as an instruction.
+- **It says no.** Net profit after tax, money owed by customers or proof of GMP are not in the data, so it says so.
+- **Building it found a real mistake.** Its cross-check showed that batches packed a second time were counted twice: 15 batches, 0.7% to 2.2% too much output in 11 of 33 months. The 297 older tests had missed it, because they repeated the same assumption.
+
+## Results, including the weak ones
+
+| Question | Result |
+|---|---|
+| Do the reports agree? | 176 dashboard figures compared with the MIS and finance engine, 0 different |
+| Does the assistant answer right? | Its tools give 60 of 60. A small Claude model that had never seen the plant gave 58, 56, 59 and 60 of 60 in four rounds. I used the misses to improve the tools and I wrote the questions, so expect a little less on your own |
+| Does the code hold? | 345 tests of the pipeline and 50 checks of the forecasts pass |
+| Do the forecasts work? | 17 of 25 clearly beat a simple rule on data they had not seen. 4 are weak, and 4 are no better than the simple rule. I left all 25 in |
+| Best forecast | Tablet dissolution, before production even starts. It is off by 1.6 points on average; the simple rule is off by 4.4 |
+| Were the planted patterns found? | 6 of 7. It missed the extra wear on dryer FBD-01 |
+| Does the AI step help? | On 13 planted faults it gave 8 right values, said "ask the source" 5 times and gave no wrong value. It is a small test, and I improved the instructions after the first 8 answers |
+
+## Try it
+
+```
+pip install -r requirements.txt
+python3 demo.py
+```
+
+This takes about 2.5 minutes. It plays 15 mornings of plant files, some of them faulty, and builds the master database, both MIS files, the finance workbook, slides, review packs, audit files, Power BI tables and the assistant in a new folder called `demo_run/`. To ask questions, double-click `demo_run/11_ask/Plant_Intelligence.mcpb` with the Claude desktop app installed and choose the folder `demo_run`. Nothing is sent anywhere and no AI is used. Run `python3 test.py` afterwards for the tests, or `python3 demo.py --ml` if you also want to train the forecasts.
+
+If you don't want to run anything, open [`docs/sample_outputs`](docs/sample_outputs).
+
+## Look inside
+
+| Finance workbook | Monthly review slides |
+|---|---|
+| ![Profit statement](docs/images/finance_mis.png) | ![Review slides](docs/images/review_slides.png) |
+
+| Operations and quality | Supply chain |
+|---|---|
+| ![Operations dashboard preview](docs/images/dashboard_operations.png) | ![Supply chain dashboard preview](docs/images/dashboard_supply_chain.png) |
+
+![Forecast report](docs/images/forecast_report.png)
+
+| Folder | What is in it |
+|---|---|
+| `pipeline/` | The program: intake, checks, fixes, database, reports, forecasts, alarms (n8n or Google), tests |
+| `powerbi/` | Power BI project: one data model, six pages. Opens in Power BI Desktop on Windows |
+| `data/` | The synthetic plant: 45 linked tables, 1.36 million rows, April 2024 to December 2026 |
+| `generator/` | The Python model that made the plant |
+| `docs/` | [How it works](docs/HOW_IT_WORKS.md), [plant scenario](docs/PLANT_SCENARIO.md), data dictionary, data model |
+
+## Limits
+
+- It is one plant, and it runs on files. There is no live SAP or SCADA connection yet.
+- SQLite is fine for one plant and a few readers. For several plants I would move to PostgreSQL.
+- The targets and test limits are my assumptions. You can change them in `pipeline/settings/`.
+- The Power BI files pass Microsoft's format checks, but I have not opened them in Power BI Desktop yet.
+- When someone approves a fix, they type their name. No login proves it was them.
+
+## How it was built
+
+I'm **Shreyas Patil**, a mechanical engineer. I worked in plant operations and reporting, and I'm now studying for an MSc in Business Analytics at Dublin City University. I designed and directed this project, and I vibe coded it.
+
+*Tools: Python, SQLite, Excel, Power BI (TMDL, DAX), scikit-learn, n8n, Google Apps Script.*

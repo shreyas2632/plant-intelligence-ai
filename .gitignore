@@ -1,0 +1,6 @@
+demo_run/
+__pycache__/
+.DS_Store
+pipeline/settings/local.json
+*.pem
+learned.json

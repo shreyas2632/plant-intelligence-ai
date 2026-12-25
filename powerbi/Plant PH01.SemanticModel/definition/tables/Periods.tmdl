@@ -1,0 +1,35 @@
+table Periods
+	lineageTag: 19728cff-8eca-5893-ac1c-b55a319fe451
+
+	column Period
+		dataType: string
+		lineageTag: 6de27542-17ad-5662-98a0-9d5c7e666af4
+		summarizeBy: none
+		sourceColumn: Period
+		sortByColumn: 'Period No'
+
+	column 'Period No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 14de6d9d-f0c4-5997-9e57-0877cc746d0e
+		summarizeBy: none
+		sourceColumn: Period No
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: e0bc746f-0d80-58a7-9a8d-7c4d63b4dda7
+		summarizeBy: none
+		sourceColumn: Date
+
+	partition Periods = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Periods.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Period", type text}, {"Period No", Int64.Type}, {"Date", type date}}, "en-US")
+				in
+				    Typed

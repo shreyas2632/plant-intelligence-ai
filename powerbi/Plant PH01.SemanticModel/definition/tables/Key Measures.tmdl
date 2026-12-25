@@ -1,0 +1,626 @@
+table 'Key Measures'
+	lineageTag: c9d29d4a-0d51-55c7-8411-9daf062ec7e0
+
+	/// Value of goods dispatched, on the day of dispatch.
+	measure 'Net Sales' = DIVIDE(SUM(Sales[Revenue INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 09fb10dd-d8c6-55d3-bcbb-31f344599fb5
+
+	/// The budget for Net Sales, shown when every day of the period has one.
+	measure 'Net Sales Budget' =
+			VAR DaysShown = COUNTROWS('Date')
+			VAR DaysBudgeted = DISTINCTCOUNT('Sales Budget'[Date])
+			RETURN IF(DaysBudgeted >= DaysShown, DIVIDE(SUM('Sales Budget'[Budget INR]), 100000))
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 64a9feab-cf58-54bf-838d-2edb9a736375
+
+	/// Tablets dispatched.
+	measure 'Tablets Sold' = DIVIDE(SUM(Sales[Tablets]), 100000)
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 5afa6011-1f04-5e7f-8924-838f1a275f17
+
+	measure 'Statement Rows' = COUNTROWS('Profit and Loss')
+		formatString: #,##0
+		displayFolder: Finance
+		lineageTag: 55dbfd74-dade-5d7f-b8bb-c498a6a8c6c7
+
+	measure 'Budgeted Rows' = CALCULATE(COUNTROWS('Profit and Loss'), 'Profit and Loss'[Budget INR] > 0)
+		formatString: #,##0
+		displayFolder: Finance
+		lineageTag: 63802dee-e682-5e4b-b185-d256250f1711
+
+	measure 'Profit Actual' = DIVIDE(SUMX('Profit and Loss', 'Profit and Loss'[Sign] * 'Profit and Loss'[Actual INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 77b6aedf-3499-51ef-9ff6-b43def2dfa50
+
+	measure 'Profit Budget' = IF([Budgeted Rows] = [Statement Rows], DIVIDE(SUMX('Profit and Loss', 'Profit and Loss'[Sign] * 'Profit and Loss'[Budget INR]), 100000))
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 923491ba-22c1-59f2-9ca7-e3e6adc6e247
+
+	measure 'Effect on Profit' = IF(NOT ISBLANK([Profit Budget]), [Profit Actual] - [Profit Budget])
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: a9e28770-0302-56e7-b782-56ab56c75e0b
+
+	measure Revenue = CALCULATE([Profit Actual], 'Profit and Loss'[Group] = "Revenue")
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 0aa634b3-4730-5125-90f6-fa2fb0af084f
+
+	/// Raw and packing material used, corrected for the change in finished goods and work in progress.
+	measure 'Material Cost' = -CALCULATE([Profit Actual], 'Profit and Loss'[Group] = "Material Cost")
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: aafe904a-45c3-5f19-a791-4e121af6694d
+
+	/// Net sales less material cost.
+	measure 'Gross Margin' = CALCULATE([Profit Actual], 'Profit and Loss'[Group] IN {"Revenue", "Material Cost"})
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: f802ec39-0a5b-5479-9adc-8774f20ebc1d
+
+	/// Employees, power, fuel, repairs, quality and overhead. Known when the month-end costs are in.
+	measure 'Operating Expenses' = -CALCULATE([Profit Actual], 'Profit and Loss'[Group] = "Operating Expenses")
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 71ce4788-eb07-5a05-ab08-15b3a1a38e76
+
+	/// The budget for Operating Expenses, shown when every day of the period has one.
+	measure 'Operating Expenses Budget' = -CALCULATE([Profit Budget], 'Profit and Loss'[Group] = "Operating Expenses")
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 13b1b3af-9de5-5359-9ca0-223e16ec8f77
+
+	/// Gross margin less operating expenses. Known when the month-end costs are in.
+	measure EBITDA = CALCULATE([Profit Actual], 'Profit and Loss'[Group] <> "Depreciation")
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: d13d0002-d8fc-5b86-b8db-670b2b759ac4
+
+	/// The budget for EBITDA, shown when every day of the period has one.
+	measure 'EBITDA Budget' = CALCULATE([Profit Budget], 'Profit and Loss'[Group] <> "Depreciation")
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: c414686f-f0f1-5c9d-b310-75b2985e67c1
+
+	/// EBITDA as a share of net sales.
+	measure 'EBITDA %' = DIVIDE([EBITDA], [Revenue])
+		formatString: 0.0%
+		displayFolder: Finance
+		lineageTag: b0c3ee32-d6ba-5bdb-84a5-21670dbeecff
+
+	/// The budget for EBITDA %, shown when every day of the period has one.
+	measure 'EBITDA % Budget' = DIVIDE([EBITDA Budget], CALCULATE([Profit Budget], 'Profit and Loss'[Group] = "Revenue"))
+		formatString: 0.0%
+		displayFolder: Finance
+		lineageTag: 3b2e5341-f958-53ac-8bf2-e3a061fdc5a4
+
+	/// Gross margin as a share of net sales.
+	measure 'Gross Margin %' = DIVIDE([Gross Margin], [Revenue])
+		formatString: 0.0%
+		displayFolder: Finance
+		lineageTag: eee4e000-8adf-5c07-84f0-ff3b971e31b2
+
+	/// EBITDA less depreciation. The plant data ends here: interest and tax are not in it.
+	measure EBIT = [Profit Actual]
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 19448858-d74d-5f94-9de6-aee47ac6c269
+
+	measure 'Expenses per 1000 Tablets' = DIVIDE([Operating Expenses], CALCULATE([Tablets Packed], 'Date'[Month Closed] = "Yes")) * 1000
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 59d635bc-4373-5e50-983c-c4cef443cccc
+
+	measure 'Statement Actual' =
+			VAR Line = SELECTEDVALUE('Statement Lines'[Line])
+			RETURN SWITCH(Line, "Net Sales", [Revenue], "Material Cost", [Material Cost], "Gross Margin", [Gross Margin], "Total Operating Expenses", [Operating Expenses], "EBITDA", [EBITDA], "EBIT", [EBIT], -CALCULATE([Profit Actual], 'Profit and Loss'[Head] = Line))
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 383e8a47-95b5-5a9d-ad55-0fb30b8c1669
+
+	measure 'Statement Budget' =
+			VAR Line = SELECTEDVALUE('Statement Lines'[Line])
+			RETURN SWITCH(Line, "Net Sales", CALCULATE([Profit Budget], 'Profit and Loss'[Group] = "Revenue"), "Material Cost", -CALCULATE([Profit Budget], 'Profit and Loss'[Group] = "Material Cost"), "Gross Margin", CALCULATE([Profit Budget], 'Profit and Loss'[Group] IN {"Revenue", "Material Cost"}), "Total Operating Expenses", [Operating Expenses Budget], "EBITDA", [EBITDA Budget], "EBIT", [Profit Budget], -CALCULATE([Profit Budget], 'Profit and Loss'[Head] = Line))
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 161b00f2-ad5c-5556-898f-ade43ec2b202
+
+	measure 'Statement Difference' = IF(NOT ISBLANK([Statement Budget]), [Statement Actual] - [Statement Budget])
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: f3f59894-de09-587d-a75d-92389a4eda17
+
+	measure 'Statement % of Sales' = DIVIDE([Statement Actual], [Revenue])
+		formatString: 0.0%
+		displayFolder: Finance
+		lineageTag: f9b99229-bf28-529f-b41a-587969871c0a
+
+	measure 'Statement Colour' =
+			VAR Line = SELECTEDVALUE('Statement Lines'[Line])
+			VAR Better = IF(Line IN {"Net Sales", "Gross Margin", "EBITDA", "EBIT"}, 1, -1)
+			RETURN IF([Statement Difference] * Better >= 0, "#2E7D32", "#C0392B")
+		displayFolder: Finance
+		lineageTag: 64500105-4561-5d07-b693-7c7f097686b3
+
+	measure 'Expense Actual' = CALCULATE(-[Profit Actual], 'Profit and Loss'[Group] = "Operating Expenses")
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 4641dbfe-9e9c-5c0d-b694-194ec71c0c9e
+
+	measure 'Expense Budget' = CALCULATE(-[Profit Budget], 'Profit and Loss'[Group] = "Operating Expenses")
+		formatString: #,##0.0
+		displayFolder: Finance
+		lineageTag: 9f3a4e59-253b-58dc-9f57-1d9099c9bd99
+
+	/// Good tablets that left the packing lines, on the day the packing step finished. A batch that is packed a second time counts once.
+	measure 'Tablets Packed' = DIVIDE(SUM(Packing[Tablets Packed]), 100000)
+		formatString: #,##0.0
+		displayFolder: Operations
+		lineageTag: 7810ce56-23c4-569d-9651-5cb21b568f60
+
+	/// Tablets in the orders that were planned to start in the period.
+	measure 'Production Plan Tablets' = DIVIDE(SUM('Production Plan'[Tablets]), 100000)
+		formatString: #,##0.0
+		displayFolder: Operations
+		lineageTag: fa050c3e-0885-59c8-ae94-13caddde9b85
+
+	/// Tablets packed as a share of the tablets planned.
+	measure 'Plan Achieved' = DIVIDE([Tablets Packed], [Production Plan Tablets])
+		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 2140d4d4-bf12-5639-b949-d747228e3107
+
+	measure OEE =
+			VAR Made = SUM('Machine Hours'[Tablets Made])
+			VAR Availability = DIVIDE(SUM('Machine Hours'[Running Hours]), SUM('Machine Hours'[Worked Hours]))
+			VAR Speed = MIN(1, DIVIDE(Made, SUM('Machine Hours'[Tablets Possible])))
+			VAR Quality = DIVIDE(SUM('Machine Hours'[Tablets Good]), Made)
+			RETURN IF(Made > 0, Availability * Speed * Quality)
+		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 9f8bd50c-6c8f-5212-b16a-50eb34cfb9a3
+
+	measure Availability = DIVIDE(SUM('Machine Hours'[Running Hours]), SUM('Machine Hours'[Worked Hours]))
+		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 72ff7b5c-1202-59d2-9764-ae4bbacdd7ef
+
+	/// Running time x speed x good tablets of the three tablet presses, on the hours worked. Never an average of days.
+	measure 'Compression OEE' = CALCULATE([OEE], Machine[Stage] = "Compression")
+		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: 3931f0d0-79ab-52eb-9a6c-4445060a34d2
+
+	/// Running time x speed x good tablets of the three blister lines, on the hours worked. Never an average of days.
+	measure 'Packing OEE' = CALCULATE([OEE], Machine[Stage] = "Packaging")
+		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: a41228d2-d9f5-548d-a2a3-14dd0f1c4cc1
+
+	/// Hours of all stops: breakdowns, short stops, changeover and cleaning, planned maintenance. Utility machines are included.
+	measure 'Stop Hours' = SUM('Machine Stops'[Hours])
+		formatString: #,##0.0
+		displayFolder: Operations
+		lineageTag: 21ff7556-b780-5069-abe1-bd0478c80a8d
+
+	/// Hours of breakdowns on process machines. Utility machines are counted apart.
+	measure 'Breakdown Hours' = CALCULATE([Stop Hours], 'Machine Stops'[Stop Type] = "Breakdown", Machine[Stage] <> "Utility")
+		formatString: #,##0.0
+		displayFolder: Operations
+		lineageTag: 40acfa52-cd21-57d8-8503-459c49fa8e6d
+
+	/// Breakdowns on process machines.
+	measure Breakdowns = CALCULATE(SUM('Machine Stops'[Stops]), 'Machine Stops'[Stop Type] = "Breakdown", Machine[Stage] <> "Utility")
+		formatString: #,##0
+		displayFolder: Operations
+		lineageTag: 28fe7ee6-c25f-523d-b694-ffa478a0b980
+
+	/// Breakdown hours per breakdown on process machines.
+	measure 'Hours to Repair' = DIVIDE([Breakdown Hours], [Breakdowns])
+		formatString: #,##0.0
+		displayFolder: Operations
+		lineageTag: ce9a1c31-54c8-5f56-a9ef-16b96b72bb82
+
+	/// Parts and outside work on finished maintenance orders.
+	measure 'Maintenance Cost' = DIVIDE(SUM(Maintenance[Cost INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Operations
+		lineageTag: b8b9db01-b353-53b8-b6bf-e31e864b3014
+
+	/// Preventive maintenance jobs done on time as a share of the jobs due.
+	measure 'PM Compliance' = DIVIDE(SUM('Preventive Maintenance'[Jobs on Time]), SUM('Preventive Maintenance'[Jobs Due]))
+		formatString: 0.0%
+		displayFolder: Operations
+		lineageTag: dab8ed28-cd3d-5fc5-a94c-98ddf58e315f
+
+	measure 'Failure Risk 7 Days' = MAX('Machine Risk'[Risk 7 Days])
+		formatString: 0%
+		displayFolder: Operations
+		lineageTag: 0652070c-f434-5f9b-8169-5cdbdc49cda1
+
+	measure 'Usual Risk' = MAX('Machine Risk'[Usual Risk])
+		formatString: 0%
+		displayFolder: Operations
+		lineageTag: 0f5d096c-d3a0-5ac0-a567-db5ce7c88cab
+
+	measure 'Days since Service' = MAX('Machine Risk'[Days since Service])
+		formatString: #,##0
+		displayFolder: Operations
+		lineageTag: be57ab60-a259-502f-abad-62bf4e726a6b
+
+	/// Batches that QA released or rejected in the period.
+	measure 'Batches Decided' = COUNTROWS('Batch Decisions')
+		formatString: #,##0
+		displayFolder: Quality
+		lineageTag: 4d62ef93-448d-5cb2-bc01-706a84e5a260
+
+	/// Batches that QA rejected in the period.
+	measure 'Batches Rejected' = COUNTROWS(FILTER('Batch Decisions', 'Batch Decisions'[Decision] = "Rejected")) + 0
+		formatString: #,##0
+		displayFolder: Quality
+		lineageTag: 9509281f-85f4-5161-b287-4bb6329f3f3f
+
+	/// Rejected batches as a share of the batches QA decided.
+	measure 'Batch Rejection' = DIVIDE([Batches Rejected], [Batches Decided])
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: 56d7e0ac-3213-51c3-b285-e1257fcffc92
+
+	/// Batches released without any rework, as a share of the batches QA decided.
+	measure 'Right First Time' = DIVIDE(SUM('Batch Decisions'[Right First Time]), [Batches Decided])
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: 99851dcd-3f11-5113-beaa-910ebe22da0a
+
+	/// Packed tablets as a share of the tablets the batch could have given. A batch counts on the day of the QA decision.
+	measure 'Batch Yield' = DIVIDE(SUM('Batch Decisions'[Packed Tablets]), SUM('Batch Decisions'[Theoretical Tablets]))
+		formatString: 0.0%
+		displayFolder: Quality
+		lineageTag: f110c42a-b609-5deb-9ce6-b5f62cc0750b
+
+	/// Average days from the end of packing to the QA decision.
+	measure 'Days to Release' = AVERAGE('Batch Decisions'[Days to Release])
+		formatString: #,##0.0
+		displayFolder: Quality
+		lineageTag: 26168b0c-409a-5b25-ab77-13e44f54800f
+
+	measure 'Rejected Batch Cost' = DIVIDE(CALCULATE(SUM('Batch Decisions'[Material Cost INR]), 'Batch Decisions'[Decision] = "Rejected"), 100000)
+		formatString: #,##0.0
+		displayFolder: Quality
+		lineageTag: 4c348899-4009-5fcf-84b6-a95dd29bd4b0
+
+	/// Deviations written in the period.
+	measure 'Deviations Raised' = SUM(Deviations[Deviations])
+		formatString: #,##0
+		displayFolder: Quality
+		lineageTag: 3159e61a-7e92-5d54-a726-84d8a3706ecd
+
+	/// Lab inspections with a result out of specification.
+	measure 'OOS Results' = SUM('Lab Tests'[OOS])
+		formatString: #,##0
+		displayFolder: Quality
+		lineageTag: 3c51d52e-fd00-5806-8f80-22454e1b6e0d
+
+	/// Deviations not closed yet, at the end of the period.
+	measure 'Open Deviations' =
+			VAR LastDay = MAX('Date'[Date])
+			RETURN CALCULATE(SUM('Closing Balances'[Value]), 'Date'[Date] = LastDay, 'Closing Balances'[Balance Group] = "Open Deviations")
+		formatString: #,##0
+		displayFolder: Quality
+		lineageTag: 1427318a-e4c7-5610-be39-ec764a8f4c8e
+
+	/// Value of the purchase orders placed in the period.
+	measure 'Purchase Value' = DIVIDE(SUM('Purchase Orders'[Order Value INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Supply Chain
+		lineageTag: 824de9ca-f016-5520-94fc-2cd6a4ec02b0
+
+	/// Received quantity x order price, on the day of receipt.
+	measure 'Goods Received' = DIVIDE(SUM('Goods Receipts'[Received Value INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Supply Chain
+		lineageTag: 28e77d79-16dd-52ed-9717-3ecd1ac80573
+
+	/// Purchase orders received in the period.
+	measure Deliveries = COUNTROWS('Goods Receipts')
+		formatString: #,##0
+		displayFolder: Supply Chain
+		lineageTag: c8cae253-8508-5342-858f-b0f5c1690c36
+
+	/// Deliveries that came after the promised day.
+	measure 'Late Deliveries' = [Deliveries] - SUM('Goods Receipts'[On Time])
+		formatString: #,##0
+		displayFolder: Supply Chain
+		lineageTag: b7567658-5fe7-59d2-bf10-38970e5b7ca3
+
+	/// Deliveries that came by the promised day, as a share of all deliveries.
+	measure 'Supplier On-Time' = DIVIDE(SUM('Goods Receipts'[On Time]), [Deliveries])
+		formatString: 0.0%
+		displayFolder: Supply Chain
+		lineageTag: 19acb868-8b34-5074-b4a7-f90ed9b4edc6
+
+	measure 'Average Days Late' = AVERAGE('Goods Receipts'[Days Late])
+		formatString: #,##0.0
+		displayFolder: Supply Chain
+		lineageTag: 6e5e5031-7bae-5d67-b15d-8c305b99e307
+
+	/// How much more was paid than the standard price, in percent.
+	measure 'Price over Standard' = DIVIDE(SUM('Goods Receipts'[Received Value INR]), SUM('Goods Receipts'[Value at Standard INR])) - IF([Deliveries] > 0, 1)
+		formatString: 0.0%
+		displayFolder: Supply Chain
+		lineageTag: d448130b-792b-5d09-a56f-acd6df9b0d5a
+
+	/// Goods received at the price paid, less the same goods at standard price.
+	measure 'Paid over Standard' = DIVIDE(SUM('Goods Receipts'[Received Value INR]) - SUM('Goods Receipts'[Value at Standard INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Supply Chain
+		lineageTag: f2045dc7-3ec7-50d3-8f9a-bfc033ca48a3
+
+	/// Raw and packing material, work in progress and finished goods, at material cost, at the end of the period.
+	measure Inventory =
+			VAR LastDay = MAX('Date'[Date])
+			RETURN DIVIDE(CALCULATE(SUM('Closing Balances'[Value]), 'Date'[Date] = LastDay, 'Closing Balances'[Balance Group] = "Stock"), 100000)
+		formatString: #,##0.0
+		displayFolder: Supply Chain
+		lineageTag: a347ac57-7fad-5105-b5ef-9b5130d6d8ad
+
+	/// Supplier invoices not paid yet, at the end of the period.
+	measure Payables =
+			VAR LastDay = MAX('Date'[Date])
+			RETURN DIVIDE(CALCULATE(SUM('Closing Balances'[Value]), 'Date'[Date] = LastDay, 'Closing Balances'[Balance Group] = "Payables"), 100000)
+		formatString: #,##0.0
+		displayFolder: Supply Chain
+		lineageTag: 89376d91-273f-54af-970f-fe341b3331e8
+
+	/// Supplier invoices past their payment day and not paid, at the end of the period.
+	measure 'Payables Overdue' =
+			VAR LastDay = MAX('Date'[Date])
+			RETURN DIVIDE(CALCULATE(SUM('Closing Balances'[Value]), 'Date'[Date] = LastDay, 'Closing Balances'[Balance Group] = "Overdue"), 100000)
+		formatString: #,##0.0
+		displayFolder: Supply Chain
+		lineageTag: 7a75a3f3-f402-59d7-900b-c30654d253a8
+
+	measure 'Unpaid Today' = DIVIDE(SUM('Unpaid Invoices'[Invoice INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Supply Chain
+		lineageTag: bc62a1ea-4a12-5a7d-8a70-e1fb128f4bb0
+
+	measure 'Days of Stock Left' = MAX('Material Outlook'[Days Left])
+		formatString: #,##0
+		displayFolder: Supply Chain
+		lineageTag: d4877f80-fda5-5d1c-80b8-1fb2b32a8a2e
+
+	measure 'Stock-out Risk' = MAX('Material Outlook'[Risk])
+		formatString: 0%
+		displayFolder: Supply Chain
+		lineageTag: 82d1d6ee-3b63-5cb7-9bda-5c3dbd094fa9
+
+	measure 'Stock Value Today' = DIVIDE(SUM('Material Outlook'[Stock Value INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Supply Chain
+		lineageTag: 90a5a052-f4f1-5d97-a334-43c84da0b0ab
+
+	measure 'Materials under 14 Days' = COUNTROWS(FILTER('Material Outlook', 'Material Outlook'[Days Left] < 14)) + 0
+		formatString: #,##0
+		displayFolder: Supply Chain
+		lineageTag: 8d156ef1-7687-5455-a245-774f3b56d441
+
+	measure 'Scorecard Actual' =
+			VAR Figure = SELECTEDVALUE(Targets[Figure])
+			VAR Actual = [Scorecard Value]
+			RETURN IF(ISBLANK(Actual), "-", IF(SELECTEDVALUE(Targets[Unit]) = "%", FORMAT(Actual, "0.0%"), FORMAT(Actual, "0.0")))
+		displayFolder: Scorecard
+		lineageTag: bf9d5272-a01e-580b-95df-6b030d8426d7
+
+	measure 'Scorecard Value' = SWITCH(SELECTEDVALUE(Targets[Figure]), "Plan Achieved", [Plan Achieved], "Batch Yield", [Batch Yield], "Batch Rejection", [Batch Rejection], "Right First Time", [Right First Time], "Days to Release", [Days to Release], "Compression OEE", [Compression OEE], "Packing OEE", [Packing OEE], "PM Compliance", [PM Compliance], "Supplier On-Time", [Supplier On-Time], "Price over Standard", [Price over Standard], "Open Deviations", [Open Deviations])
+		displayFolder: Scorecard
+		lineageTag: 2175cc2c-0e6f-578c-a03e-ad3d9314581b
+
+	measure 'Scorecard Target' = IF(SELECTEDVALUE(Targets[Unit]) = "%", FORMAT(MAX(Targets[Target]), "0.0%"), FORMAT(MAX(Targets[Target]), "0.0"))
+		displayFolder: Scorecard
+		lineageTag: f29975b2-9949-57d8-b97f-d6c9c3ad5724
+
+	measure 'Scorecard Colour' =
+			VAR Gap = ([Scorecard Value] - MAX(Targets[Target])) * MAX(Targets[Better])
+			RETURN IF(ISBLANK([Scorecard Value]), "#6B7280", IF(Gap >= 0, "#2E7D32", "#C0392B"))
+		displayFolder: Scorecard
+		lineageTag: 919f9cfe-b947-566e-aeb7-39f71122cd3c
+
+	measure 'Net Sales Note' = IF(ISBLANK([Net Sales]) || ISBLANK([Net Sales Budget]), "No budget for this period", FORMAT(ABS(DIVIDE([Net Sales] - [Net Sales Budget], ABS([Net Sales Budget]))), "0.0%") & IF([Net Sales] >= [Net Sales Budget], " above", " below") & " budget")
+		displayFolder: Words and Colours
+		lineageTag: 06caa8a5-d3a3-557f-b5a6-c7bbac580ddf
+
+	measure 'Net Sales Colour' = IF(ISBLANK([Net Sales]) || ISBLANK([Net Sales Budget]), "#6B7280", IF([Net Sales] >= [Net Sales Budget], "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: 05d678c7-a1b4-57f3-aa43-f4cd3720c922
+
+	measure 'EBITDA Note' = IF(ISBLANK([EBITDA]), "Month not closed yet", IF(ISBLANK([EBITDA]) || ISBLANK([EBITDA Budget]), "No budget for this period", FORMAT(ABS(DIVIDE([EBITDA] - [EBITDA Budget], ABS([EBITDA Budget]))), "0.0%") & IF([EBITDA] >= [EBITDA Budget], " above", " below") & " budget"))
+		displayFolder: Words and Colours
+		lineageTag: bddd083f-5073-5ee2-9c9b-0ee82f86447a
+
+	measure 'EBITDA Colour' = IF(ISBLANK([EBITDA]) || ISBLANK([EBITDA Budget]), "#6B7280", IF([EBITDA] >= [EBITDA Budget], "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: a9ea7f0f-b7cf-53fd-9774-c883fd8966b3
+
+	measure 'EBITDA % Note' = IF(ISBLANK([EBITDA % Budget]), "No budget for this period", "Budget " & FORMAT([EBITDA % Budget], "0.0%"))
+		displayFolder: Words and Colours
+		lineageTag: 373c2547-eae8-54dc-9695-725de11676bd
+
+	measure 'EBITDA % Colour' = IF(ISBLANK([EBITDA %]) || ISBLANK([EBITDA % Budget]), "#6B7280", IF([EBITDA %] >= [EBITDA % Budget], "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: fdfdf2f8-4fa1-52e2-bba7-9bcd1a0e3196
+
+	measure 'Gross Margin % Note' = IF(ISBLANK([Gross Margin %]), "Month not closed yet", "Gross margin " & FORMAT([Gross Margin], "#,##0.0") & " lakh")
+		displayFolder: Words and Colours
+		lineageTag: 7ed87726-c7a8-5eb0-9922-b3d40ac250ad
+
+	measure 'Operating Expenses Note' = IF(ISBLANK([Operating Expenses]), "Month not closed yet", IF(ISBLANK([Operating Expenses]) || ISBLANK([Operating Expenses Budget]), "No budget for this period", FORMAT(ABS(DIVIDE([Operating Expenses] - [Operating Expenses Budget], ABS([Operating Expenses Budget]))), "0.0%") & IF([Operating Expenses] >= [Operating Expenses Budget], " above", " below") & " budget"))
+		displayFolder: Words and Colours
+		lineageTag: c8c76c82-5f5b-56f4-ae43-f2188afeea7d
+
+	measure 'Operating Expenses Colour' = IF(ISBLANK([Operating Expenses]) || ISBLANK([Operating Expenses Budget]), "#6B7280", IF([Operating Expenses] <= [Operating Expenses Budget], "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: 7d1e081b-4644-590b-9b01-7fd32f62dca7
+
+	measure 'Tablets Packed Note' = IF(ISBLANK([Plan Achieved]), "No plan", FORMAT([Plan Achieved], "0.0%") & " of plan")
+		displayFolder: Words and Colours
+		lineageTag: bb933bb8-84b0-5929-a9d1-4277bbf3c52b
+
+	measure 'Tablets Packed Colour' = IF(ISBLANK([Plan Achieved]) || ISBLANK(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Plan Achieved")), "#6B7280", IF([Plan Achieved] >= CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Plan Achieved"), "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: 1496ccf7-970b-56c2-9089-778042ab8d2e
+
+	measure 'Batch Yield Note' = "Target " & FORMAT(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Batch Yield"), "0%")
+		displayFolder: Words and Colours
+		lineageTag: df0019f5-be41-5c24-9fa3-d2b74f73e048
+
+	measure 'Batch Yield Colour' = IF(ISBLANK([Batch Yield]) || ISBLANK(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Batch Yield")), "#6B7280", IF([Batch Yield] >= CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Batch Yield"), "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: 423337b9-2a08-5e9b-8574-547b2f3b35f3
+
+	measure 'Batch Rejection Note' = "Target " & FORMAT(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Batch Rejection"), "0%")
+		displayFolder: Words and Colours
+		lineageTag: eecd3e95-94a8-5404-abc3-d012690e0c69
+
+	measure 'Batch Rejection Colour' = IF(ISBLANK([Batch Rejection]) || ISBLANK(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Batch Rejection")), "#6B7280", IF([Batch Rejection] <= CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Batch Rejection"), "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: 8cec9903-0770-5e3e-9ad1-a471574b9217
+
+	measure 'Right First Time Note' = "Target " & FORMAT(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Right First Time"), "0%")
+		displayFolder: Words and Colours
+		lineageTag: 37df77e8-94a2-56e1-8de2-bb8ae1577ca9
+
+	measure 'Right First Time Colour' = IF(ISBLANK([Right First Time]) || ISBLANK(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Right First Time")), "#6B7280", IF([Right First Time] >= CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Right First Time"), "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: cee4ee8b-dc35-5028-899e-0400f3d5b052
+
+	measure 'Compression OEE Note' = "Target " & FORMAT(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Compression OEE"), "0%")
+		displayFolder: Words and Colours
+		lineageTag: 07ba3182-eb68-537c-b824-87bdd3dbe9f4
+
+	measure 'Compression OEE Colour' = IF(ISBLANK([Compression OEE]) || ISBLANK(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Compression OEE")), "#6B7280", IF([Compression OEE] >= CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Compression OEE"), "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: c1823a7e-f924-581b-b98f-2ba7fae1ee8d
+
+	measure 'Packing OEE Note' = "Target " & FORMAT(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Packing OEE"), "0%")
+		displayFolder: Words and Colours
+		lineageTag: a4240beb-ae7c-5d7f-ab59-d8aaccd7a38b
+
+	measure 'Packing OEE Colour' = IF(ISBLANK([Packing OEE]) || ISBLANK(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Packing OEE")), "#6B7280", IF([Packing OEE] >= CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Packing OEE"), "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: e4cd4891-dc6c-5712-9c3f-0a3c1226b8f2
+
+	measure 'PM Compliance Note' = "Target " & FORMAT(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "PM Compliance"), "0%")
+		displayFolder: Words and Colours
+		lineageTag: d68126ca-fd0f-5ab1-9fc5-da8359cca902
+
+	measure 'PM Compliance Colour' = IF(ISBLANK([PM Compliance]) || ISBLANK(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "PM Compliance")), "#6B7280", IF([PM Compliance] >= CALCULATE(MAX(Targets[Target]), Targets[Figure] = "PM Compliance"), "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: 77c71656-2f3e-5e0c-ac37-5687e0fe8a51
+
+	measure 'Supplier On-Time Note' = "Target " & FORMAT(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Supplier On-Time"), "0%")
+		displayFolder: Words and Colours
+		lineageTag: 45fabf7f-8e8d-5dec-917d-4c0eef3bea43
+
+	measure 'Supplier On-Time Colour' = IF(ISBLANK([Supplier On-Time]) || ISBLANK(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Supplier On-Time")), "#6B7280", IF([Supplier On-Time] >= CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Supplier On-Time"), "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: 1622627d-01b1-5fee-bad7-3155ea36f1be
+
+	measure 'Price over Standard Note' = "Target " & FORMAT(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Price over Standard"), "0%")
+		displayFolder: Words and Colours
+		lineageTag: cc04606b-9e85-50a7-9df5-3d2ae493c0db
+
+	measure 'Price over Standard Colour' = IF(ISBLANK([Price over Standard]) || ISBLANK(CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Price over Standard")), "#6B7280", IF([Price over Standard] <= CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Price over Standard"), "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: fbdfc4e9-c910-5df3-9859-ea48c5e3bd00
+
+	measure 'Breakdown Note' = FORMAT([Breakdowns], "0") & " breakdowns"
+		displayFolder: Words and Colours
+		lineageTag: 608b2869-928e-561d-befe-94ee3a9dc47a
+
+	measure 'Purchase Note' = FORMAT([Goods Received], "#,##0.0") & " lakh received"
+		displayFolder: Words and Colours
+		lineageTag: 28f06ce0-c616-50a3-9c95-7d6e44fab424
+
+	measure 'Inventory Note' = "At the end of the period"
+		displayFolder: Words and Colours
+		lineageTag: 75802be0-db26-5f1e-a8f6-ce32c46b9493
+
+	measure 'Availability Note' = "Running time in time worked"
+		displayFolder: Words and Colours
+		lineageTag: 2d665ca6-013c-52d2-b71c-daa6c8fb6cd7
+
+	measure 'Maintenance Note' = FORMAT(SUM(Maintenance[Jobs]), "#,##0") & " jobs finished"
+		displayFolder: Words and Colours
+		lineageTag: 84ee8bc8-3a8f-5a3b-b64c-5d17fb44f0a4
+
+	measure 'Rejected Note' = FORMAT([Batches Rejected], "0") & " of " & FORMAT([Batches Decided], "#,##0") & " batches"
+		displayFolder: Words and Colours
+		lineageTag: 0b8d184c-dfee-5dfa-9772-4387d201b09a
+
+	measure 'Late Note' = FORMAT([Late Deliveries], "0") & " of " & FORMAT([Deliveries], "#,##0") & " late"
+		displayFolder: Words and Colours
+		lineageTag: 33a143a3-228b-5aad-9a8a-df17b477ec14
+
+	measure 'Paid Note' = FORMAT([Price over Standard], "0.0%") & " over standard"
+		displayFolder: Words and Colours
+		lineageTag: accc45f7-5128-509b-88b5-bb3b28a5ba0c
+
+	measure 'Payables Note' = FORMAT([Payables Overdue], "#,##0.0") & " lakh overdue"
+		displayFolder: Words and Colours
+		lineageTag: 35aab7d5-f320-5557-917c-6a88ce495793
+
+	measure 'Payables Colour' = IF([Payables Overdue] > 0, "#C0392B", "#2E7D32")
+		displayFolder: Words and Colours
+		lineageTag: 069de8b9-333a-5bf7-88af-34a24b7b0985
+
+	measure 'Plain Colour' = "#6B7280"
+		displayFolder: Words and Colours
+		lineageTag: bb3a7b48-10b6-53cf-b43a-3b7f3708e155
+
+	measure 'Executive Headline' =
+			VAR Gap = [EBITDA] - [EBITDA Budget]
+			VAR Worst = MAXX(TOPN(1, FILTER(VALUES('Profit and Loss'[Head]), 'Profit and Loss'[Head] <> "Depreciation"), [Effect on Profit], ASC), 'Profit and Loss'[Head])
+			RETURN SWITCH(TRUE(), ISBLANK([EBITDA]), "This month is not closed yet, so profit is not shown.", ISBLANK([EBITDA Budget]), "EBITDA was INR " & FORMAT([EBITDA], "#,##0.0") & " lakh, " & FORMAT([EBITDA %], "0.0%") & " of sales.", "EBITDA was INR " & FORMAT([EBITDA], "#,##0.0") & " lakh, " & FORMAT(ABS(Gap), "#,##0.0") & IF(Gap < 0, " below budget. Biggest gap: " & Worst & ".", " above budget."))
+		displayFolder: Words and Colours
+		lineageTag: 906e6f68-7052-5bfc-9034-fcb151ea3d19
+
+	measure 'Operations Headline' =
+			VAR Goal = CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Compression OEE")
+			VAR Worst = MAXX(TOPN(1, VALUES('Machine Stops'[Stop Type]), CALCULATE([Stop Hours], Machine[Stage] = "Compression"), DESC), 'Machine Stops'[Stop Type])
+			VAR Lost = CALCULATE([Stop Hours], Machine[Stage] = "Compression", 'Machine Stops'[Stop Type] = Worst)
+			RETURN "Compression OEE was " & FORMAT([Compression OEE], "0.0%") & " against a target of " & FORMAT(Goal, "0%") & ". " & Worst & " took " & FORMAT(Lost, "#,##0") & " press hours."
+		displayFolder: Words and Colours
+		lineageTag: 2b541562-4381-52f1-8a12-559330474fd4
+
+	measure 'Supply Headline' =
+			VAR Goal = CALCULATE(MAX(Targets[Target]), Targets[Figure] = "Supplier On-Time")
+			VAR Low = [Materials under 14 Days]
+			RETURN FORMAT([Supplier On-Time], "0%") & " of deliveries were on time against a target of " & FORMAT(Goal, "0%") & ". " & IF(Low = 0, "No material has less than 14 days of stock.", IF(Low = 1, "1 material has", FORMAT(Low, "0") & " materials have") & " less than 14 days of stock today.")
+		displayFolder: Words and Colours
+		lineageTag: 7fbf435a-d7cf-534a-85d4-94f73743137c
+
+	measure Footer = "Synthetic data, plant PH01.  Data until " & FORMAT(MAX(About[Data Until]), "dd mmm yyyy") & ".  Money in INR lakh, tablets in lakh."
+		displayFolder: Words and Colours
+		lineageTag: 1595c14e-6cb3-5ac3-a8d0-d2fbaa3514d2
+
+	measure 'Today Note' = "Today, " & FORMAT(MAX(About[Data Until]), "dd mmm yyyy")
+		displayFolder: Words and Colours
+		lineageTag: a8fd671f-ffb7-53ac-a30e-eeba8e68efe7
+
+	column Blank
+		dataType: string
+		isHidden
+		lineageTag: 69b87e89-ce8c-58d3-9b59-97edb402503d
+		summarizeBy: none
+		sourceColumn: Blank
+
+	partition 'Key Measures' = m
+		mode: import
+		source = #table(type table [Blank = text], {})

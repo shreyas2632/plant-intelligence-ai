@@ -1,0 +1,80 @@
+table 'Batch Decisions'
+	lineageTag: 32dc7b8d-0f0a-51da-a5fd-eefc8706c787
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: d6d08768-02e3-58f3-8888-a5b59b234cb1
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 8ddc9154-4f84-56dc-a5ec-c4b181e572f8
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column Batch
+		dataType: string
+		lineageTag: 7fa064bb-1be4-5707-911d-7edf39955abd
+		summarizeBy: none
+		sourceColumn: Batch
+
+	column Decision
+		dataType: string
+		lineageTag: 4a3ab418-ec5b-543b-8b20-5145255ea31e
+		summarizeBy: none
+		sourceColumn: Decision
+
+	column Reason
+		dataType: string
+		lineageTag: e43d0a7c-be45-5b09-9184-c17d979228c4
+		summarizeBy: none
+		sourceColumn: Reason
+
+	column 'Theoretical Tablets'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 10e01088-c59d-57c5-a541-f871bb30b17f
+		summarizeBy: none
+		sourceColumn: Theoretical Tablets
+
+	column 'Packed Tablets'
+		dataType: double
+		formatString: #,##0
+		lineageTag: e06f8497-5047-55b6-bba8-ab40241e381d
+		summarizeBy: none
+		sourceColumn: Packed Tablets
+
+	column 'Right First Time'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ed3a2f4-07b5-5ad6-b1de-e7b0aa62f7c9
+		summarizeBy: none
+		sourceColumn: Right First Time
+
+	column 'Days to Release'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 30dd0496-b877-53ee-836a-f8f0dee03f1a
+		summarizeBy: none
+		sourceColumn: Days to Release
+
+	column 'Material Cost INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: a8440530-8201-5385-876b-a1862c73eb57
+		summarizeBy: none
+		sourceColumn: Material Cost INR
+
+	partition 'Batch Decisions' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Batch Decisions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Product ID", type text}, {"Batch", type text}, {"Decision", type text}, {"Reason", type text}, {"Theoretical Tablets", type number}, {"Packed Tablets", type number}, {"Right First Time", Int64.Type}, {"Days to Release", type number}, {"Material Cost INR", type number}}, "en-US")
+				in
+				    Typed

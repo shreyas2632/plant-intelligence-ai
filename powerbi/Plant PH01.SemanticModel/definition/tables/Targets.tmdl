@@ -1,0 +1,47 @@
+table Targets
+	lineageTag: b88ae3d4-b747-5e33-9c2e-10dd5223ffd5
+
+	column Figure
+		dataType: string
+		lineageTag: 35c3b10e-cbe5-5fab-8444-7ed23b5871aa
+		summarizeBy: none
+		sourceColumn: Figure
+		sortByColumn: 'Figure No'
+
+	column 'Figure No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: aa35890b-1a93-5a8a-b3f5-6ceff18d2404
+		summarizeBy: none
+		sourceColumn: Figure No
+
+	column Unit
+		dataType: string
+		lineageTag: fcaf14cf-9308-5fde-91bd-2f51493e593e
+		summarizeBy: none
+		sourceColumn: Unit
+
+	column Target
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: f9d22dcc-d516-53e7-9d24-7506e8aaf16a
+		summarizeBy: none
+		sourceColumn: Target
+
+	column Better
+		dataType: int64
+		formatString: 0
+		lineageTag: a938a359-0c8b-5a58-8943-24367fcdec1b
+		summarizeBy: none
+		sourceColumn: Better
+
+	partition Targets = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Targets.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Figure", type text}, {"Figure No", Int64.Type}, {"Unit", type text}, {"Target", type number}, {"Better", Int64.Type}}, "en-US")
+				in
+				    Typed

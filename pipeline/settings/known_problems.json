@@ -1,0 +1,249 @@
+{
+ "about": "Known kinds of problem, why they happen and how to stop them. The first match wins. A problem that matches nothing here is NEW and goes to a person or, later, to the AI step. When a cause is confirmed, add it here and it costs nothing next time.",
+ "problems": [
+  {
+   "match": {
+    "check": "EXPECTED ROW MISSING",
+    "table": "monthly_costs|cost_budget|sales_budget"
+   },
+   "cause": "A cost head was not posted before the ledger was exported",
+   "prevent": "Export only after the ledger closing checklist is signed",
+   "owner": "Finance"
+  },
+  {
+   "match": {
+    "check": "WRONG MONTH",
+    "table": "monthly_costs|cost_budget|sales_budget"
+   },
+   "cause": "The export was run with the wrong period",
+   "prevent": "Fix the period in the saved export variant",
+   "owner": "Finance"
+  },
+  {
+   "match": {
+    "check": "CHANGED AFTER CLOSING",
+    "table": "monthly_costs|cost_budget|sales_budget"
+   },
+   "cause": "The month was opened again and restated after it was closed",
+   "prevent": "Post late entries in the next month, or approve the restatement",
+   "owner": "Finance"
+  },
+  {
+   "match": {
+    "check": ".*",
+    "table": "monthly_costs|cost_budget|sales_budget"
+   },
+   "cause": "The finance export was typed or edited by hand",
+   "prevent": "Export from the ledger and do not edit the file",
+   "owner": "Finance"
+  },
+  {
+   "match": {
+    "check": "NO READINGS, ALL MACHINES"
+   },
+   "cause": "Every machine stopped at the same moment, so the network or the SCADA history server was down, not the sensors",
+   "prevent": "Switch on store-and-forward at the SCADA gateway and put an alarm on the history server",
+   "owner": "Automation / IT"
+  },
+  {
+   "match": {
+    "check": "NO READINGS, ONE MACHINE"
+   },
+   "cause": "Only one machine went quiet, so its own gateway, cable or power is the likely fault",
+   "prevent": "Check that machine's gateway and cable at the next planned stop",
+   "owner": "Automation"
+  },
+  {
+   "match": {
+    "check": "NO VALUE"
+   },
+   "cause": "The row arrived but one reading is empty, so that single sensor or its wire dropped out",
+   "prevent": "Check the sensor's plug and wire; replace it if this happens twice in a month",
+   "owner": "Instrument technician"
+  },
+  {
+   "match": {
+    "check": "FROZEN SENSOR"
+   },
+   "cause": "The value did not move for hours while the machine did, so the sensor or its transmitter is stuck",
+   "prevent": "Restart the transmitter, then calibrate or replace the sensor",
+   "owner": "Instrument technician"
+  },
+  {
+   "match": {
+    "check": "SPIKE"
+   },
+   "cause": "One impossible reading between normal ones, usually electrical noise or a loose contact",
+   "prevent": "Check cable shielding and connectors; add a short filter in SCADA",
+   "owner": "Instrument technician"
+  },
+  {
+   "match": {
+    "check": "REAL CHANGE\\?"
+   },
+   "cause": "Several readings in a row moved together, so this can be a real machine problem",
+   "prevent": "Do not clean it. Ask maintenance to look at the machine",
+   "owner": "Maintenance"
+  },
+  {
+   "match": {
+    "check": "SENT TWICE|SAME ROW TWICE"
+   },
+   "cause": "The source sent the same record twice, usually a retry after a slow connection",
+   "prevent": "Ask the source to send with a unique number and skip repeats; the copy is dropped here",
+   "owner": "IT"
+  },
+  {
+   "match": {
+    "check": "TWO VALUES FOR ONE TIME|SAME ID, DIFFERENT DATA"
+   },
+   "cause": "Two different records claim to be the same one",
+   "prevent": "Ask the source which one is right and why the number was used twice",
+   "owner": "Data owner"
+  },
+  {
+   "match": {
+    "check": "UNIT CHANGED"
+   },
+   "cause": "The whole column moved by a fixed amount, so the unit or the scaling changed at the source",
+   "prevent": "Ask for the change record; units should only change with a notice to data users",
+   "owner": "Automation / SAP team"
+  },
+  {
+   "match": {
+    "check": "LINK NOT FOUND"
+   },
+   "cause": "The record points to something not received yet or typed wrongly. If it is new, the next master file or the next day usually brings it",
+   "prevent": "Create the master record before it is used",
+   "owner": "Master data"
+  },
+  {
+   "match": {
+    "check": "BLANK|MISSING WHEN FINISHED"
+   },
+   "cause": "Someone saved the record without a needed field, or the export lost it",
+   "prevent": "Make the field compulsory on the entry screen",
+   "owner": "SAP team"
+  },
+  {
+   "match": {
+    "check": "BAD NUMBER"
+   },
+   "cause": "A number was typed or exported in a form that can mean two things",
+   "prevent": "Export with a point for decimals and no thousands sign",
+   "owner": "SAP team"
+  },
+  {
+   "match": {
+    "check": "BAD DATE"
+   },
+   "cause": "The date format changed, often by opening and saving the file in Excel",
+   "prevent": "Export dates as YYYY-MM-DD and do not open the file before it is taken in",
+   "owner": "SAP team"
+  },
+  {
+   "match": {
+    "check": "NOT A VALUE"
+   },
+   "cause": "The export wrote a word such as NULL or a broken Excel formula instead of leaving the cell empty",
+   "prevent": "Fix the export so empty stays empty",
+   "owner": "SAP team"
+  },
+  {
+   "match": {
+    "check": "NOT ALLOWED|BAD CODE"
+   },
+   "cause": "A value that is not on the agreed list, by typing or a new code nobody announced",
+   "prevent": "Use a pick list at entry; add new codes to settings/checks.json when they are agreed",
+   "owner": "Data owner"
+  },
+  {
+   "match": {
+    "check": "FUTURE DATE|OLD DATE"
+   },
+   "cause": "Wrong clock on the source computer or a typing mistake in the date",
+   "prevent": "Set the source clock from a time server",
+   "owner": "IT"
+  },
+  {
+   "match": {
+    "check": "TIME OFF THE GRID"
+   },
+   "cause": "Readings are not on their fixed times, so the source clock drifted or the logging interval changed",
+   "prevent": "Set the SCADA clock from a time server and check the logging interval",
+   "owner": "Automation"
+  },
+  {
+   "match": {
+    "check": "CHANGED AFTER CLOSING"
+   },
+   "cause": "Someone changed a record that was already closed",
+   "prevent": "Lock closed records; changes need a reason and a name",
+   "owner": "Quality Assurance"
+  },
+  {
+   "match": {
+    "check": "STOCK AND BATCH DISAGREE"
+   },
+   "cause": "Material was used without a stock posting, or posted with another quantity",
+   "prevent": "Post material from the scale, not by hand",
+   "owner": "Warehouse"
+  },
+  {
+   "match": {
+    "check": "SAP AND SCADA DISAGREE"
+   },
+   "cause": "SAP says the machine worked, but the machine did not run that long. The hours, the machine number or the time was entered wrongly",
+   "prevent": "Take run hours from the machine instead of typing them",
+   "owner": "Production"
+  },
+  {
+   "match": {
+    "check": "PERSON WAS NOT AT WORK"
+   },
+   "cause": "The step was signed for a person HR shows as absent: a shared login or a late entry",
+   "prevent": "One login for each person; no shared sign-in",
+   "owner": "Quality Assurance"
+  },
+  {
+   "match": {
+    "check": "RELATED RECORD MISSING|EXPECTED ROW MISSING"
+   },
+   "cause": "One part of a set of records did not arrive",
+   "prevent": "Ask the source to check the export filter",
+   "owner": "SAP team"
+  },
+  {
+   "match": {
+    "check": "USED BEFORE RELEASE|USED AFTER EXPIRY|SENT BEFORE RELEASE|RELEASED WITHOUT LAB APPROVAL|CHECKED BY THE SAME PERSON"
+   },
+   "cause": "Either a wrong entry or a real break of a quality rule",
+   "prevent": "Tell Quality Assurance today; do not correct the data first",
+   "owner": "Quality Assurance"
+  },
+  {
+   "match": {
+    "check": "OUTSIDE LIMIT|WRONG SIGN"
+   },
+   "cause": "The value is not possible, usually an extra digit, a missing point or a wrong sign",
+   "prevent": "Add limits on the entry screen",
+   "owner": "Data owner"
+  },
+  {
+   "match": {
+    "check": ".*(IS WRONG|ARE WRONG|ADD UP|DO NOT FIT|DOES NOT FIT|DOES NOT MATCH)"
+   },
+   "cause": "Two fields in the same record disagree, so one was typed or changed by hand",
+   "prevent": "Let the system calculate it instead of typing it",
+   "owner": "Data owner"
+  },
+  {
+   "match": {
+    "check": ".*(BEFORE|WRONG ORDER|LONGER THAN|TOO LONG|WITHOUT)"
+   },
+   "cause": "The times in the record are not possible in that order, usually late entry from memory",
+   "prevent": "Record times when the event happens, from the machine if possible",
+   "owner": "Production"
+  }
+ ]
+}

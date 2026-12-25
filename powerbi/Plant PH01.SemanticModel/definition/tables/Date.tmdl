@@ -1,0 +1,88 @@
+table Date
+	dataCategory: Time
+	lineageTag: d5bd9c98-3ca7-571e-8950-7f088b2613fa
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd mmm yyyy
+		lineageTag: 753063e8-0fe2-5d47-b849-d788b4a627d9
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Month Start'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: ee488e38-ac26-5991-93cf-95dc6051510b
+		summarizeBy: none
+		sourceColumn: Month Start
+
+	column Month
+		dataType: string
+		lineageTag: 9de49c03-2d0c-59f4-ae17-5e9c91dd134b
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month No'
+
+	column 'Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c973813-5dac-58a4-9cb1-f813617e997c
+		summarizeBy: none
+		sourceColumn: Month No
+
+	column 'Financial Year'
+		dataType: string
+		lineageTag: bc1cfc51-f69e-5bea-a1fa-816a1ad59a61
+		summarizeBy: none
+		sourceColumn: Financial Year
+
+	column Quarter
+		dataType: string
+		lineageTag: a49ac627-4ee1-57cc-bd99-f2df5c8c683a
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column Weekday
+		dataType: string
+		lineageTag: 0e28120c-dd0a-5500-a708-da8a28f2fb20
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: 'Weekday No'
+
+	column 'Weekday No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 906541cb-9489-5203-b950-9d0a280174f9
+		summarizeBy: none
+		sourceColumn: Weekday No
+
+	column 'Working Day'
+		dataType: string
+		lineageTag: 03d71267-e09b-5c20-90b9-ecb2743651f3
+		summarizeBy: none
+		sourceColumn: Working Day
+
+	column 'Month Closed'
+		dataType: string
+		lineageTag: 487ed645-f711-5289-87f9-9257449de3e9
+		summarizeBy: none
+		sourceColumn: Month Closed
+
+	column 'Trend Month'
+		dataType: string
+		lineageTag: 322071ab-871a-56c6-961f-38645ec0bab7
+		summarizeBy: none
+		sourceColumn: Trend Month
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Month Start", type date}, {"Month", type text}, {"Month No", Int64.Type}, {"Financial Year", type text}, {"Quarter", type text}, {"Weekday", type text}, {"Weekday No", Int64.Type}, {"Working Day", type text}, {"Month Closed", type text}, {"Trend Month", type text}}, "en-US")
+				in
+				    Typed

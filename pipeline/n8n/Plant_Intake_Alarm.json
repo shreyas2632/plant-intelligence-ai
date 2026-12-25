@@ -1,0 +1,423 @@
+{
+ "name": "Plant Intake Alarm",
+ "nodes": [
+  {
+   "parameters": {
+    "rule": {
+     "interval": [
+      {
+       "triggerAtHour": 9,
+       "triggerAtMinute": 30
+      }
+     ]
+    },
+    "misfirePolicy": "coalesce"
+   },
+   "id": "420ab672-d9dd-422a-ba90-ec2c41358cdc",
+   "name": "Every Morning 09:30",
+   "type": "n8n-nodes-base.scheduleTrigger",
+   "typeVersion": 1.4,
+   "position": [
+    0,
+    96
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "f1ooOeh3EH1nsn9g"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "plant_id",
+       "keyValue": "PH01"
+      },
+      {
+       "keyName": "business_day",
+       "keyValue": "={{ $today.minus(1, 'days').toFormat('yyyy-MM-dd') }}"
+      }
+     ]
+    },
+    "limit": 1,
+    "orderBy": true,
+    "orderByColumn": "run_id"
+   },
+   "id": "f6c97a16-07ab-4237-8a6f-95437aa22b6f",
+   "name": "Get Newest Run",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    272,
+    224
+   ],
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "operation": "get",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "2qI1dw7h3M4M8KBl"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "plant_id",
+       "keyValue": "PH01"
+      },
+      {
+       "keyName": "status",
+       "keyValue": "OPEN"
+      }
+     ]
+    },
+    "returnAll": true
+   },
+   "id": "c1764523-3771-4368-96b5-fe8a2e721fcb",
+   "name": "Get Open Alerts",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    496,
+    224
+   ],
+   "executeOnce": true,
+   "alwaysOutputData": true
+  },
+  {
+   "parameters": {
+    "jsCode": "const day = $today.minus(1, 'days').toFormat('yyyy-MM-dd');\nconst run = $('Get Newest Run').first().json;\nconst open = $('Get Open Alerts').all().map(i => i.json).filter(a => a.alert_key && a.source !== 'INTAKE RUN');\nconst stop = t => { const s = String(t ?? '').trim(); return !s || /[.!?]$/.test(s) ? s : s + '.'; };\nlet state = '', note = '';\nif (!run.run_id) { state = 'SILENT'; note = 'No report arrived for ' + day + '. The computer may be off, asleep or offline, or the program stopped.'; }\nelse if (run.result === 'FAILED') { state = 'FAILED'; note = String(run.message ?? ''); }\nelse if (run.result === 'WAITING') { state = 'STUCK'; note = 'The last report was sent before the files were due (' + run.run_at + '). No later run was seen.'; }\nconst lines = open.sort((a, b) => a.level.localeCompare(b.level)).map(a => '- ' + a.level + ': ' + a.source + ' ' + a.business_day + ', ' + a.state + '. ' + stop(a.note) + '\\n  What to do: ' + stop(a.action));\nif (state) lines.unshift('- CRITICAL: the intake itself is ' + state + '. ' + stop(note) + '\\n  What to do: Check the plant computer, then run the intake again.');\nconst n = open.length;\nreturn [{ json: { run_problem: state !== '', send_email: lines.length > 0, state, note, day, alert_key: 'PH01|INTAKE RUN|' + day, subject: 'Plant PH01 intake: ' + (state ? state + ' for ' + day : n + (n === 1 ? ' open problem' : ' open problems')), body: 'Plant PH01, data for ' + day + '\\n\\n' + lines.join('\\n\\n') + '\\n\\nThis is a synthetic plant used for a learning project.' } }];"
+   },
+   "id": "5aab014b-0348-41fc-9ab8-0045f010cf64",
+   "name": "Decide What Is Wrong",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    720,
+    224
+   ],
+   "executeOnce": true
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 1
+     },
+     "conditions": [
+      {
+       "leftValue": "={{ $json.run_problem }}",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "ad208c92-04a6-4c68-be26-c4197a419014",
+   "name": "Only If Run Problem",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2.4,
+   "position": [
+    752,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "operation": "upsert",
+    "dataTableId": {
+     "__rl": true,
+     "mode": "id",
+     "value": "2qI1dw7h3M4M8KBl"
+    },
+    "matchType": "allConditions",
+    "filters": {
+     "conditions": [
+      {
+       "keyName": "alert_key",
+       "keyValue": "={{ $json.alert_key }}"
+      }
+     ]
+    },
+    "columns": {
+     "mappingMode": "defineBelow",
+     "value": {
+      "alert_key": "={{ $json.alert_key }}",
+      "plant_id": "PH01",
+      "business_day": "={{ $json.day }}",
+      "level": "CRITICAL",
+      "source": "INTAKE RUN",
+      "state": "={{ $json.state }}",
+      "note": "={{ $json.note }}",
+      "action": "Check the plant computer, then run the intake again",
+      "status": "OPEN",
+      "last_seen": "ALARM"
+     },
+     "schema": [
+      {
+       "id": "alert_key",
+       "displayName": "alert_key",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "plant_id",
+       "displayName": "plant_id",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "business_day",
+       "displayName": "business_day",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "level",
+       "displayName": "level",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "source",
+       "displayName": "source",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "state",
+       "displayName": "state",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "note",
+       "displayName": "note",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "action",
+       "displayName": "action",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "status",
+       "displayName": "status",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      },
+      {
+       "id": "last_seen",
+       "displayName": "last_seen",
+       "required": false,
+       "defaultMatch": false,
+       "display": true,
+       "type": "string",
+       "canBeUsedToMatch": true
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "80bf6a1a-06f2-4136-b6ac-7fc37b579160",
+   "name": "Save Run Alert",
+   "type": "n8n-nodes-base.dataTable",
+   "typeVersion": 1.1,
+   "position": [
+    976,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "leftValue": "",
+      "typeValidation": "strict",
+      "version": 1
+     },
+     "conditions": [
+      {
+       "leftValue": "={{ $json.send_email }}",
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      }
+     ],
+     "combinator": "and"
+    },
+    "options": {}
+   },
+   "id": "23779034-2b89-4e07-b9dd-bc48a32451d2",
+   "name": "Only If Something Is Open",
+   "type": "n8n-nodes-base.filter",
+   "typeVersion": 2.4,
+   "position": [
+    752,
+    192
+   ]
+  },
+  {
+   "parameters": {
+    "sendTo": "your-address@example.com",
+    "subject": "={{ $json.subject }}",
+    "emailType": "text",
+    "message": "={{ $json.body }}",
+    "options": {
+     "appendAttribution": false
+    }
+   },
+   "id": "b7656e95-1067-46d1-91cd-d02e4e2aaf26",
+   "name": "Email Summary",
+   "type": "n8n-nodes-base.gmail",
+   "typeVersion": 2.3,
+   "position": [
+    976,
+    192
+   ],
+   "webhookId": "e1674bcb-71e8-4b60-8cb0-36964a7ca2fd",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000
+  }
+ ],
+ "connections": {
+  "Every Morning 09:30": {
+   "main": [
+    [
+     {
+      "node": "Get Newest Run",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Newest Run": {
+   "main": [
+    [
+     {
+      "node": "Get Open Alerts",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Get Open Alerts": {
+   "main": [
+    [
+     {
+      "node": "Decide What Is Wrong",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Decide What Is Wrong": {
+   "main": [
+    [
+     {
+      "node": "Only If Run Problem",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "Only If Something Is Open",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    []
+   ]
+  },
+  "Only If Run Problem": {
+   "main": [
+    [
+     {
+      "node": "Save Run Alert",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Only If Something Is Open": {
+   "main": [
+    [
+     {
+      "node": "Email Summary",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "timezone": "Europe/Dublin",
+  "executionOrder": "v1",
+  "availableInMCP": true,
+  "binaryMode": "separate"
+ },
+ "nodeGroups": [
+  {
+   "id": "6fbe6946-fe16-43fd-81ba-7fdff2dd6fbc",
+   "name": "Read and decide",
+   "nodeNames": [
+    "Get Newest Run",
+    "Get Open Alerts",
+    "Decide What Is Wrong"
+   ],
+   "description": "Reads the newest run and open alerts, then decides if the intake was silent, stuck or failed"
+  }
+ ]
+}

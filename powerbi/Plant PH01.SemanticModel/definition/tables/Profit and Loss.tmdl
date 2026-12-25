@@ -1,0 +1,62 @@
+table 'Profit and Loss'
+	lineageTag: 8e77c85a-9e52-5499-a2c7-11d4cf926874
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 61a9a625-e756-59e9-a94c-d37fae7e0792
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Head
+		dataType: string
+		lineageTag: d45185ad-7219-5511-ac7b-278949f68da5
+		summarizeBy: none
+		sourceColumn: Head
+		sortByColumn: 'Head No'
+
+	column 'Head No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c733f4b0-115e-5427-b2ab-6f37aaa560fc
+		summarizeBy: none
+		sourceColumn: Head No
+
+	column Group
+		dataType: string
+		lineageTag: a2be8db9-dbf0-5433-b558-a8a07e26f343
+		summarizeBy: none
+		sourceColumn: Group
+
+	column Sign
+		dataType: int64
+		formatString: 0
+		lineageTag: 57acbc4e-5fcd-57ab-8f38-aca1d29fe713
+		summarizeBy: none
+		sourceColumn: Sign
+
+	column 'Actual INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 2c68eea6-08e9-55f4-99b1-4ee01f943830
+		summarizeBy: none
+		sourceColumn: Actual INR
+
+	column 'Budget INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 110ed345-6700-557e-8bcb-7c4f795f2ed7
+		summarizeBy: none
+		sourceColumn: Budget INR
+
+	partition 'Profit and Loss' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Profit and Loss.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Head", type text}, {"Head No", Int64.Type}, {"Group", type text}, {"Sign", Int64.Type}, {"Actual INR", type number}, {"Budget INR", type number}}, "en-US")
+				in
+				    Typed

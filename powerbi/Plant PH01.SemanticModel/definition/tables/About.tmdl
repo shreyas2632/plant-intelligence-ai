@@ -1,0 +1,44 @@
+table About
+	lineageTag: e7c35b54-9a7a-5b85-a9b6-a6be65686fb1
+
+	column 'Data Until'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a2055eb7-48c2-5c60-9a09-06bc41ad0c31
+		summarizeBy: none
+		sourceColumn: Data Until
+
+	column 'Refreshed At'
+		dataType: string
+		lineageTag: 6f239757-f541-513a-aa18-f625d67773ea
+		summarizeBy: none
+		sourceColumn: Refreshed At
+
+	column 'Forecast Made'
+		dataType: string
+		lineageTag: 5b6f1eb9-3fc3-520c-adfa-c573e3a9a5cf
+		summarizeBy: none
+		sourceColumn: Forecast Made
+
+	column 'Good Rows'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 40498ca1-019e-521c-9ef5-d39fbf44d2e2
+		summarizeBy: none
+		sourceColumn: Good Rows
+
+	column Label
+		dataType: string
+		lineageTag: 36498b7f-1817-5eb5-91c5-7a36b525eb6b
+		summarizeBy: none
+		sourceColumn: Label
+
+	partition About = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\About.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Data Until", type date}, {"Refreshed At", type text}, {"Forecast Made", type text}, {"Good Rows", type number}, {"Label", type text}}, "en-US")
+				in
+				    Typed

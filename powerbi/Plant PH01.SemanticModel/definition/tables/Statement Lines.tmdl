@@ -1,0 +1,27 @@
+table 'Statement Lines'
+	lineageTag: 2381d78c-0837-59da-9fce-b42b8a048854
+
+	column Line
+		dataType: string
+		lineageTag: 53deb078-340a-557d-a5c2-a967502f9267
+		summarizeBy: none
+		sourceColumn: Line
+		sortByColumn: 'Line No'
+
+	column 'Line No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 83173eb3-fe51-57b6-86e7-263916d1f0bb
+		summarizeBy: none
+		sourceColumn: Line No
+
+	partition 'Statement Lines' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Statement Lines.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Line", type text}, {"Line No", Int64.Type}}, "en-US")
+				in
+				    Typed

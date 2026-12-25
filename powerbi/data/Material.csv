@@ -1,0 +1,21 @@
+Material ID,Material,Material Type,Unit
+PM-3001,PVC Film 250 micron,Packing Material,kg
+PM-3002,Printed Aluminium Foil,Packing Material,kg
+PM-3003,Printed Carton 10x10,Packing Material,EA
+PM-3004,Patient Leaflet,Packing Material,EA
+PM-3005,Corrugated Shipper,Packing Material,EA
+RM-1001,Metformin Hydrochloride,API,kg
+RM-1002,Paracetamol,API,kg
+RM-1003,Amlodipine Besylate,API,kg
+RM-1004,Atorvastatin Calcium,API,kg
+RM-1005,Losartan Potassium,API,kg
+RM-2001,Microcrystalline Cellulose,Excipients,kg
+RM-2002,Lactose Monohydrate,Excipients,kg
+RM-2003,Maize Starch,Excipients,kg
+RM-2004,Povidone K30,Excipients,kg
+RM-2005,Croscarmellose Sodium,Excipients,kg
+RM-2006,Magnesium Stearate,Excipients,kg
+RM-2007,Colloidal Silicon Dioxide,Excipients,kg
+RM-2008,Dibasic Calcium Phosphate,Excipients,kg
+RM-2009,Calcium Carbonate,Excipients,kg
+RM-2010,Film Coat Premix White,Coating Material,kg

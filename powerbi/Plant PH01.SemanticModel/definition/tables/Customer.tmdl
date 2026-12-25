@@ -1,0 +1,43 @@
+table Customer
+	lineageTag: e472ef6b-bf21-5c87-bd99-ec1c7c329d8d
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: 1ec74f10-f4ee-5a07-b529-50f303590c16
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column Customer
+		dataType: string
+		lineageTag: daf0ff82-98d6-554e-a04d-742a51d1820f
+		summarizeBy: none
+		sourceColumn: Customer
+
+	column Segment
+		dataType: string
+		lineageTag: 4bed33fb-6ce7-538f-bade-222f99b522f5
+		summarizeBy: none
+		sourceColumn: Segment
+
+	column Region
+		dataType: string
+		lineageTag: add4cc38-96d9-5d68-88c4-909b4788f255
+		summarizeBy: none
+		sourceColumn: Region
+
+	column Market
+		dataType: string
+		lineageTag: e2dbf156-e0a4-59a1-b89c-e6f9765cbcb7
+		summarizeBy: none
+		sourceColumn: Market
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Customer.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Customer ID", type text}, {"Customer", type text}, {"Segment", type text}, {"Region", type text}, {"Market", type text}}, "en-US")
+				in
+				    Typed

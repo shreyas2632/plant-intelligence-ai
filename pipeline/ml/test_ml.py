@@ -1,0 +1,36 @@
+"""Checks of the analysis. python3 ml/test_ml.py [--home <pipeline folder with a loaded master database>]"""
+import argparse, hashlib, json, os, shutil, sqlite3, subprocess, sys, tempfile
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import numpy as np, pandas as pd
+import data, predict as M, explore as X, causal as C, run as R
+a = argparse.ArgumentParser(); a.add_argument('--home', default=str(data.HOME)); HOME = Path(a.parse_args().home); N = [0, 0]; DAY = pd.Timedelta(days=1)
+def ok(what, cond, info=''): N[0] += 1; N[1] += bool(cond); print(('  ok    ' if cond else '  WRONG ') + what + (f'  {info}' if info != '' and not cond else ''))
+g = np.random.default_rng(1)
+print('Statistics give the known answer on made-up numbers')
+ok('false-alarm control keeps order and size', np.allclose(X.bh([.01, .02, .03, .5]), [.04, .04, .04, .5]))
+n = 4000; lot = g.integers(0, 80, n); z = g.normal(size=80)[lot]; t = (z + g.normal(size=80)[lot] > 0).astype(float); d = pd.DataFrame(dict(y=2 * t + 3 * z + g.normal(size=n) + .5 * g.normal(size=80)[lot], t=t, z=z, lot=lot)); r = C.ols(d, 'y', 't', num=['z'], cluster='lot'); r0 = C.ols(d, 'y', 't', cluster='lot')
+ok('effect is found when the hidden cause is held fixed', abs(r['effect'] - 2) < .45 and r['low'] < 2 < r['high'], r); ok('and is wrong when it is left out', r0['effect'] > 3.5); H = C.ols(d, 'y', 't', num=['z']); ok('grouping by lot makes the range wider', r['high'] - r['low'] > 1.5 * (H['high'] - H['low'])); d['copy'] = d.z; ok('a repeated column changes nothing', abs(C.ols(d, 'y', 't', num=['z', 'copy'], cluster='lot')['effect'] - r['effect']) < 1e-6)
+print('No forecast is praised by luck, none may see the future')
+def task(y, x, kind='number'): e = pd.DataFrame(dict(_t=pd.date_range('2024-04-01', periods=len(y), freq='8h'), x=x, w=g.normal(size=len(y)), p=g.choice(list('ab'), len(y)))); e['_y'] = y; e['_known'] = e._t + 2 * DAY; return dict(name='made up', plain='', d=e, num=['x', 'w'], cat=['p'], simple=[['p'], []], kind=kind, unit='', when='', use='', by=['p'])
+x = g.normal(size=2900); T1 = task(x * 2 + g.normal(size=2900), x); q, _ = M.backtest(T1); s = M.score(T1, q); ok('a real link is used', s['verdict'] == 'USE' and s['gain'] > 40, s['gain']); T2 = task(g.normal(size=2900), x); s2 = M.score(T2, M.backtest(T2)[0]); ok('pure noise is not used', s2['verdict'] != 'USE', s2); T3 = task((g.random(2900) < .15).astype(float), x, 'yes/no'); s3 = M.score(T3, M.backtest(T3)[0]); ok('random yes/no is not used', s3['verdict'] != 'USE', s3); ok('90% ranges hold about 90% of the time', .85 < s['cover90'] < .95, s['cover90'])
+T4 = task(x * 0 + g.normal(size=2900), x); T4['d'].loc[T4['d']._t >= '2026-01-01', '_y'] += 50; f, _ = M.backtest(T4, folds=('2026-01-01',)); ok('a jump after the test start is not known before it', f.model.max() < 10)
+P = data.Plant(HOME); tasks = M.tasks(P)
+for t in tasks: e = t['d']; bad = e[e._y.notna() & (e._known <= e._t)]; ok(f"{t['name']}: the result is known only after the forecast", len(bad) <= .002 * max(1, len(e)), len(bad))
+e = next(t for t in tasks if t['name'] == 'dissolution_early'); e = dict(e, d=e['d'].copy()); m = e['d']._y.notna(); e['d'].loc[m, '_y'] = e['d'].loc[m].groupby('product_id')._y.transform(lambda v: g.permutation(v.values)); s = M.score(e, M.backtest(e)[0]); ok('real batches with shuffled results give no forecast', s['verdict'] != 'USE', s['gain'])
+full = P.machine_days(); cut = P.now - 40 * DAY; Q = data.Plant(HOME, until=cut); 
+class Past(data.Plant):
+    """The database as it was: later rows are gone and later facts are blank."""
+    def sensors(s): h = super().sensors(); return h[h.hour < s.now]
+    def __call__(s, t):
+        d = super().__call__(t)
+        if t == 'maintenance_orders': d = d[d.created_at < s.now].copy(); late = d.finished_at >= s.now; d.loc[late, 'finished_at'] = pd.NaT; d.loc[late, 'status'] = 'OPEN'
+        return d
+old = Past(HOME, until=cut).machine_days(); old = old[old.t == cut].set_index('equipment_id').sort_index(); new = full[full.t == cut].set_index('equipment_id').sort_index(); cols = [c for c in M.FW if c in old]; ok('machine inputs are the same with and without the later data', len(old) > 10 and np.allclose(old[cols].astype(float), new.loc[old.index, cols].astype(float), equal_nan=True), [c for c in cols if not np.allclose(old[c].astype(float), new.loc[old.index, c].astype(float), equal_nan=True)])
+A = HOME / '6_analysis'
+if (A / 'results.json').exists():
+    print('Results agree with the master database'); r = json.loads((A / 'results.json').read_text(encoding='utf-8')); t = json.loads((A / 'today.json').read_text(encoding='utf-8')); one = lambda q: P.db.execute(q).fetchone()[0]
+    ok('rejected batches', len(r['failed']) == one("SELECT COUNT(*) FROM batches WHERE batch_status='REJECTED'") or r['data_until'] != t['data_until']); ok('breakdowns by month', sum(x['breakdowns'] for x in r['monthly']) == one("SELECT COUNT(*) FROM maintenance_orders WHERE order_type='BREAKDOWN'") or r['data_until'] != t['data_until']); ok('every table was read', len(r['tables']) >= 37); ok('every chance lies between 0 and 100%', all(0 <= x['prediction'] <= 1 for x in t['live'] if x['kind'] == 'yes/no')); ok('every range holds its own middle value', all(x['low'] <= x['prediction'] <= x['high'] for x in t['live'] if x['low'] is not None)); ok('stock equals the stock view', all(abs(x['usable'] + x['in_test'] - one(f"SELECT quantity FROM v_stock_now WHERE item_id='{x['material']}'")) < 1 for x in t['stock'])); ok('the synthetic label is on every output', all(x['label'] == R.LABEL for x in (r, t)) and 'synthetic' in (A / 'report.html').read_text(encoding='utf-8')); ok('models used are only those that earned it', all((s['verdict'] == 'USE') == (s['lo'] > 0 and s['gain'] >= 3 and int(s['quarters_won'][0]) >= int(s['quarters_won'][-1]) - 1) for s in r['scores']))
+print('It fails safely'); w = Path(tempfile.mkdtemp()); (w / '5_master').mkdir(); shutil.copy(HOME / '5_master' / 'master.db', w / '5_master' / 'master.db'); h = lambda: hashlib.md5((w / '5_master' / 'master.db').read_bytes()).hexdigest(); b = h(); p = subprocess.run([sys.executable, str(Path(__file__).parent / 'run.py'), 'daily', '--home', str(w)], capture_output=True, text=True); ok('missing sensor history: clear message, no crash', p.returncode == 1 and 'setup' in p.stderr, p.stderr[-300:]); ok('the master database is untouched', h() == b); S = R.Store(w); ok('the failed run is written down', S.db.execute("SELECT result FROM runs").fetchone()[0] == 'FAILED')
+live = [dict(task='x', item='1', for_time='2026-01-01', prediction=.5, simple=.4, low=None, high=None)]; R.log(S, live, [], None, pd.Timestamp('2026-01-01')); live[0]['prediction'] = .9; R.log(S, live, [], None, pd.Timestamp('2026-01-02')); ok('a forecast is never rewritten later', S.db.execute('SELECT prediction FROM predictions').fetchall() == [(.5,)]); ok('missing numbers become empty, not NaN', json.dumps(R.clean({'a': float('nan'), 'b': np.float64('inf'), 'c': pd.NaT}), allow_nan=False) == '{"a": null, "b": null, "c": null}'); S.db.close(); shutil.rmtree(w, ignore_errors=True)
+print(f'{N[1]} of {N[0]} checks passed'); sys.exit(N[0] != N[1])
