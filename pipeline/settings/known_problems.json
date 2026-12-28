@@ -3,6 +3,60 @@
  "problems": [
   {
    "match": {
+    "check": "DOCUMENT DOES NOT BALANCE",
+    "table": "journal_entries"
+   },
+   "cause": "A line of the document was cut from the export, or posted with a wrong amount",
+   "prevent": "Export whole documents only, and compare debit and credit totals before sending",
+   "owner": "Finance"
+  },
+  {
+   "match": {
+    "check": "DOES NOT MATCH THE DISPATCH|CARTONS DO NOT MATCH",
+    "table": "invoice_lines"
+   },
+   "cause": "The invoice was made before the last change to the delivery",
+   "prevent": "Bill only after the goods issue is posted",
+   "owner": "Billing"
+  },
+  {
+   "match": {
+    "check": "DOES NOT MATCH THE INVOICE",
+    "table": "customer_receipts|supplier_payments"
+   },
+   "cause": "A part payment, bank charge or credit note was not entered",
+   "prevent": "Clear the difference in the open item list",
+   "owner": "Accounts"
+  },
+  {
+   "match": {
+    "check": "DOES NOT MATCH THE STEP|CONFIRMED TOO EARLY",
+    "table": "production_confirmations"
+   },
+   "cause": "The operator typed the quantity again instead of taking it from the step",
+   "prevent": "Fill the confirmation from the step record",
+   "owner": "Production"
+  },
+  {
+   "match": {
+    "check": "PRICE IS NOT THE ORDER PRICE|SUPPLIER DOES NOT MATCH",
+    "table": "supplier_quotations"
+   },
+   "cause": "The order was changed after the quote was chosen",
+   "prevent": "Update the chosen quote when the order changes",
+   "owner": "Procurement"
+  },
+  {
+   "match": {
+    "check": "OUTSIDE THE CAMPAIGN",
+    "table": "marketing_spend"
+   },
+   "cause": "A late bill was booked on a closed campaign",
+   "prevent": "Extend the campaign or book it to the next one",
+   "owner": "Marketing"
+  },
+  {
+   "match": {
     "check": "EXPECTED ROW MISSING",
     "table": "monthly_costs|cost_budget|sales_budget"
    },

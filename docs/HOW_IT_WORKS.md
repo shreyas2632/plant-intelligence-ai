@@ -22,7 +22,7 @@ All data is synthetic. Stage 3, further down, checks the values inside.
 
 A file that changed in the last 60 seconds waits for the next run, because it may still be downloading. A file for a day that has not ended waits until after midnight.
 
-## The twelve sources
+## The nineteen sources
 
 | Source | What it holds | How it arrives | Due by | Each file holds | Critical |
 |---|---|---|---|---|---|
@@ -42,6 +42,20 @@ Times use this computer's clock. Change sources, times and limits in `settings/s
 
 | finance_budget | Cost budget of the month, sales budget of the financial year | New Excel file before each month | 1st | 1 month | no |
 | finance_close | Ledger cost of the closed month | New Excel file after the month ends | 5 days after | 1 month | no |
+
+Seven business files joined on 27 December 2026. In `settings/sources.json` the line `starts_on` says from which day a file is expected, so the days before are not reported as missing.
+
+| Source | What it holds | How it arrives |
+|---|---|---|
+| sap_operations | Confirmed output and scrap, machine capacity | New Excel file every day |
+| sap_procurement | Purchase requisitions, supplier quotations | New Excel file every day |
+| sap_sales_orders | Customer orders | New Excel file every day |
+| sap_billing | Invoices, invoice lines, returns | New Excel file every day |
+| sap_payments | Money received and paid | New Excel file every day |
+| sap_ledger | Accounts, cost centres, journal lines | New Excel file every day |
+| sap_marketing | Campaigns, spend, enquiries | New Excel file every day |
+
+`generator/business_tables.py` makes their history from the plant data, and `python3 code/load.py extend --dataset dataset` takes it in through the same checks.
 
 Daily and batch totals such as `inventory_daily`, `batch_costs` and `equipment_performance_daily` are calculated in later stages. Employee pay is left out on purpose.
 
@@ -170,11 +184,17 @@ python3 code/load.py status     last loads and health
 Proof: history plus 15 daily deliveries gave all 675,603 records the plant has for these 34 tables, apart from 151 duplicate sensor rows dropped on purpose. The only other differences are sensor values blanked because they could not be trusted.
 Two faults in the daily files were found this way and fixed: HR sent nothing for Sunday call-outs, and SAP did not send old lots again when they were rejected later. Ask for the same in a real plant: exports must follow the date of change, not the date of creation.
 
-Tests: `test_intake.py` (46), `test_check.py` (65), `test_fix_load.py` (32), `test_ai.py` (31), `test_mis.py` (20), `test_finance.py` (13), `test_month_end.py` (13), `test_summary.py` (24), `test_review.py` (15), `test_feed.py` (12), `test_audit.py` (16), `test_powerbi.py` (10), `test_ask.py` (42), `ml/test_ml.py` (50).
+Tests: `test_intake.py` (46), `test_check.py` (65), `test_fix_load.py` (32), `test_ai.py` (31), `test_mis.py` (24), `test_finance.py` (13), `test_month_end.py` (13), `test_summary.py` (31), `test_review.py` (15), `test_feed.py` (12), `test_audit.py` (16), `test_powerbi.py` (10), `test_ask.py` (42), `test_quality.py` (24), `test_business.py` (21), `ml/test_ml.py` (50).
+
+## Data monitor
+
+`python3 code/monitor.py run` writes `12_quality/Monitor.html` and `Data_Quality_Report.xlsx`: files received and missing, rows held, failed jobs, reports still waiting to be sent, runs that were cut off. `python3 code/register.py run` lists every dataset and link in `Dataset_Register.xlsx`. `run_intake.command` keeps the Mac awake while it works.
+
+`settings/connectors.json` lists links to real systems such as SAP. All are switched off, and `code/connect.py` does nothing for a link that is off.
 
 ## MIS workbooks
 
-`7_mis/Daily_MIS.xlsx` has the dates across and `7_mis/Monthly_MIS.xlsx` has the months across. Both have a Summary and nine department sheets: Operations, Quality, Engineering, Utilities, Manpower, Procurement, Stock, Sales and Finance. Every scheduled run makes both again after a good load.
+`7_mis/Daily_MIS.xlsx` has the dates across and `7_mis/Monthly_MIS.xlsx` has the months across. Both have a Summary and ten department sheets: Operations, Quality, Engineering, Utilities, Manpower, Procurement, Stock, Sales, Sales & Cash and Finance. Every scheduled run makes both again after a good load.
 
 ```
 python3 code/mis.py run        make both now
@@ -188,7 +208,8 @@ python3 code/test_mis.py       the tests
 - Do not keep notes in them, because every run replaces them. If one is open in Excel, both wait for the next run.
 - Money is in INR lakh, tablets in lakh. OEE and yield are never averages of days.
 - Fixed cost comes with the month-end file. Budget is compared with complete months only.
-- 20 totals are worked out a second way in every run; see `7_mis/status.json`. `7_mis/archive` keeps the last version of each month.
+- Sales & Cash shows the order book, enquiries, billing, money in and out, what customers owe, how late it is, and marketing. An invoice due today is not late yet.
+- 26 totals are worked out a second way in every run; see `7_mis/status.json`. `7_mis/archive` keeps the last version of each month.
 - A batch that is packed, coated or dried a second time counts once. Until 25 December 2026 it counted twice, so tablets packed was 0.7% to 2.2% too high in 11 of 33 months (15 batches; October 2026 showed 853.71, correct is 841.47 lakh). The test of the assistant found it.
 - `code/vendor` holds a copy of xlsxwriter (BSD licence), used only if it is not installed.
 
@@ -197,7 +218,7 @@ python3 code/test_mis.py       the tests
 `7_mis/Finance_MIS.xlsx` is made by `code/finance.py` after the MIS files in every run. Choose a month in the yellow box on Dashboard and every sheet follows: P&L, Budget vs Actual, Cost Sheet, Product Margin, Working Capital. All figures are formulas over the sheet Master, which is written from `5_master/master.db`.
 
 - It opens on the last month that has a month-end cost file. An open month shows sales, material, power, fuel and maintenance; it is judged against its budget for the days gone, and Required Rate is what the days left must bring. Profit stays blank until the month-end file arrives. Year to date covers closed months only.
-- Finished goods and work in progress are valued at material cost. The P&L ends at EBIT: interest, tax, selling cost and customer receipts are not in the plant data. The sales budget exists for FY2026-27 only.
+- Finished goods and work in progress are valued at material cost. The P&L ends at EBIT: interest and tax are not in the plant data. Marketing spend and customer receipts are on the Sales & Cash page of the MIS. The sales budget exists for FY2026-27 only.
 - Budget vs Actual splits the revenue variance: volume at the budget price, and the rest is price. Reconciliation puts the ledger next to the plant's own records.
 - Tests: `python3 code/test_finance.py` and `python3 code/test_month_end.py`. Result of the last run: `7_mis/finance_status.json`.
 

@@ -97,7 +97,9 @@ class Checker:
         for f in s.i.cfg['sources']:
             if f['frequency'].startswith('monthly'): continue                                           # finance files have nothing to learn from
             for sh, spec in f['sheets'].items():
-                t = first.get(f['name'], sh); d = s.t[t]; x = src.cut(t, spec, day, 5000); rows = x.to_dict('records')
+                t = first.get(f['name'], sh)
+                if f.get('starts_on') and t not in src.files: continue                                   # joined later; load.py extend brings its history
+                d = s.t[t]; x = src.cut(t, spec, day, 5000); rows = x.to_dict('records')
                 if d.get('remember'):
                     ty = {c: k['type'] for c, k in d['columns'].items()}
                     s.db.executemany('INSERT OR REPLACE INTO _history VALUES(?,?,?)', [(t, r[d['key']], json.dumps({c: None if v == '' else (float(v) if ty[c] in ('number', 'int', 'flag') else v) for c, v in r.items()})) for r in rows])
@@ -265,6 +267,13 @@ class Checker:
                 m2 = len(s.found); judge(new)
                 if new['_held']: s.found[m2:] = []; [(p.update(status='OPEN'), p.pop('fixed_by', None)) for p in s.found[m:]]; s.fixes = [q for q in s.fixes if not (q[0] == x['file_id'] and q[1] == t and q[2] == new['_k'])]
                 else: rows[n] = new; s.today[t][new['_k']] = new
+        z = d.get('balance')
+        if z:                                                                                           # a ledger document counts only as a whole: debit and credit must be equal
+            doc = defaultdict(list); [doc[r[z['by']]].append(r) for r in rows if r[z['by']] is not None]
+            for k, q in doc.items():
+                good = [r for r in q if not r['_held']]; a, b = (round(sum(r[z[c]] or 0 for r in good), 2) for c in ('plus', 'minus'))
+                if good and (abs(a - b) > .01 or len(good) < len(q)):
+                    for r in good: s.add(x, t, r['_k'], 'DOCUMENT DOES NOT BALANCE', z['plus'], HOLD, f'{k}: {a:,.2f} and {b:,.2f}', 'debit and credit are equal, and every line is good', r['_raw']); r['_held'] = True
         b = d.get('band'); L = s.learned.get('bands', {}).get(t)
         if b and L and not d.get('series'):
             for r in rows:

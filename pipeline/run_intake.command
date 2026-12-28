@@ -2,8 +2,11 @@
 # Double-click to run the pipeline once: decisions, intake, checks and fixes, master database. The schedule also uses this file.
 cd "$(dirname "$0")" || exit 2
 mkdir -p logs
+command -v caffeinate >/dev/null && caffeinate -is -w $$ >/dev/null 2>&1 &      # keeps the Mac awake until this run is over, and not a minute longer
+export PLANT_RUN="$$-$(date +%s)"; echo "START $PLANT_RUN $(date '+%Y-%m-%d %H:%M:%S')" >> logs/run_times.txt
 {
   python3 code/decide.py apply                                       # answers from the Excel form
+  python3 code/connect.py run                                        # links to source systems; all off until a person approves one
   [ -d feed ] && python3 code/feed.py run                            # the plant's files of yesterday; off in settings/feed.json
   python3 code/intake.py run
   python3 code/check.py run; B=$?
@@ -19,4 +22,7 @@ mkdir -p logs
   if [ "$C" -eq 0 ]; then python3 code/powerbi.py run; fi           # the tables that the Power BI dashboards read
   if [ "$C" -eq 0 ]; then python3 code/ask_data.py run; fi           # the safe copy for the assistant, after 60 questions with known answers
   if [ "$C" -eq 0 ]; then python3 code/tables.py run; fi             # the clean data and the master data as tables that open in Excel
+  python3 code/register.py run                                       # the list of all datasets
+  python3 code/monitor.py run                                        # the monitoring page; always, so that a failed step is seen
 } 2>&1 | tee -a logs/schedule_output.txt
+echo "END $PLANT_RUN $(date '+%Y-%m-%d %H:%M:%S')" >> logs/run_times.txt

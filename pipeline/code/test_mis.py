@@ -3,12 +3,13 @@
 import datetime as dt, json, os, re, shutil, sqlite3, subprocess, sys, tempfile, time, unittest, warnings
 from pathlib import Path
 warnings.filterwarnings('ignore'); HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import mis, openpyxl
-DB = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / '5_master' / 'master.db'; D = dt.date; SHEETS = ['Summary', 'Operations', 'Quality', 'Engineering', 'Utilities', 'Manpower', 'Procurement', 'Stock', 'Sales', 'Finance']
+DB = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / '5_master' / 'master.db'; D = dt.date; SHEETS = ['Summary', 'Operations', 'Quality', 'Engineering', 'Utilities', 'Manpower', 'Procurement', 'Stock', 'Sales', 'Sales & Cash', 'Finance']
 def again(src, day=None):
     """The workbook with every stored value removed, another date typed in, and worked out again by LibreOffice."""
     d = Path(tempfile.mkdtemp()); w = openpyxl.load_workbook(src)
     if day: w['Summary']['G1'].value = dt.datetime(day.year, day.month, day.day)
     w.save(d / 'x.xlsx'); subprocess.run(['soffice', '--headless', '--convert-to', 'xlsx', '--outdir', str(d / 'o'), str(d / 'x.xlsx')], capture_output=True, timeout=300); return openpyxl.load_workbook(d / 'o' / 'x.xlsx', data_only=True)
+BUSINESS = sqlite3.connect(DB).execute("SELECT COUNT(*) FROM sqlite_master WHERE name='customer_invoices'").fetchone()[0] and sqlite3.connect(DB).execute('SELECT COUNT(*) FROM customer_invoices').fetchone()[0]      # an older plant has no sales and cash files
 class Base(unittest.TestCase):
     @classmethod
     def setUpClass(k):
@@ -26,7 +27,7 @@ class Base(unittest.TestCase):
             elif on and w.cell(r, 2).value == name: return w.cell(r, c).value
         raise KeyError((sheet, section, name))
 class Numbers(Base):
-    def test_all_checks_pass(s): s.assertEqual([c[0] for c in s.m.check if not c[4]], []); s.assertEqual(len(s.m.check), 20)
+    def test_all_checks_pass(s): s.assertEqual([c[0] for c in s.m.check if not c[4]], []); s.assertEqual(len(s.m.check), 26 if BUSINESS else 20)
     def test_batch_packed_twice_counts_once(s):
         q = sqlite3.connect(DB).execute("SELECT substr(f,1,7), SUM(b.packed_tablets)/1e5, COUNT(*) FROM (SELECT batch_id, MAX(finished_at) f, SUM(finished_at IS NULL) n FROM packaging_operations GROUP BY 1) JOIN batches b USING(batch_id) WHERE n=0 GROUP BY 1").fetchall(); s.assertGreater(s.one('SELECT COUNT(*)-COUNT(DISTINCT batch_id) FROM packaging_operations'), 5); s.assertGreater(len(q), 30)
         for m, tablets, batches in q: a = dt.date.fromisoformat(m + '-01'); e = min(mis.month_end(a), s.m.asof); s.assertAlmostEqual(s.m.value('packed', a, e), tablets, 4, m); s.assertEqual(s.m.value('bpk', a, e), batches, m)
@@ -38,6 +39,19 @@ class Numbers(Base):
         g = lambda *k: s.at('M', *k, D(2026, 10, 1)); s.assertAlmostEqual(g('Finance', 'Total Cost against Budget', 'Total Cost'), s.one("SELECT SUM(CAST(actual_inr AS REAL)) FROM monthly_costs WHERE month_start LIKE '2026-10%'") / 1e5, 3); s.assertAlmostEqual(g('Finance', 'Total Cost against Budget', 'Budget'), s.one("SELECT SUM(CAST(budget_inr AS REAL)) FROM monthly_costs WHERE month_start LIKE '2026-10%'") / 1e5, 3)
         s.assertAlmostEqual(g('Quality', 'Batch Disposition', 'Right First Time'), 100 * s.one("SELECT AVG(batch_status='RELEASED' AND rework_count=0) FROM batches WHERE qa_decision_at LIKE '2026-10%'"), 6); s.assertAlmostEqual(g('Procurement', 'Vendor Performance', 'On-Time Delivery'), 100 * s.one("SELECT AVG(received_date<=promised_date) FROM purchase_orders WHERE received_date LIKE '2026-10%'"), 6); s.assertAlmostEqual(g('Sales', 'Market', 'Export'), s.one("SELECT SUM(revenue_inr) FROM dispatches JOIN customers USING(customer_id) WHERE region<>'DOMESTIC' AND dispatch_date LIKE '2026-10%'") / 1e5, 5)
     def test_closing_figures_against_lists(s): a = s.m.asof; s.assertEqual(s.m.value('und', a, a), s.one("SELECT COUNT(*) FROM batches WHERE batch_status='UNDER TEST' AND batch_id IN (SELECT batch_id FROM packaging_operations GROUP BY 1 HAVING SUM(finished_at IS NULL)=0)")); s.assertEqual(s.m.value('opn', a, a), s.one("SELECT COUNT(*) FROM purchase_orders WHERE order_status='OPEN'")); s.assertEqual(s.m.value('wip', a, a), s.one("SELECT COUNT(*) FROM production_orders WHERE order_status='IN PROCESS'")); s.assertEqual(s.m.value('cop', a, a), s.one("SELECT COUNT(*) FROM capas WHERE capa_status='OPEN'"))
+    def test_sales_and_cash_against_plain_sql(s):
+        if not BUSINESS: s.skipTest('no sales and cash files')
+        a = s.m.asof; m = a.replace(day=1).isoformat(); g = lambda sec, n, c='MTD': s.at('D', 'Sales & Cash', sec, n, c); s.assertEqual(g('Order Book', 'Orders Received'), s.one('SELECT COUNT(*) FROM sales_orders WHERE order_date>=?', m)); s.assertAlmostEqual(g('Order Book', 'Open Order Value (Closing)'), s.one("SELECT SUM(order_value_inr) FROM sales_orders WHERE sales_order_status='OPEN'") / 1e5, 4); s.assertAlmostEqual(g('Enquiries', 'Win Rate'), 100 * s.one("SELECT AVG(outcome='WON') FROM sales_enquiries WHERE closed_on>=?", m), 5)
+        s.assertAlmostEqual(g('Owed by Customers (Closing)', 'Total Owed'), s.one('SELECT SUM(open_inr) FROM v_receivables') / 1e5, 4); s.assertAlmostEqual(g('Overdue (Closing)', 'Total Overdue'), s.one('SELECT SUM(open_inr) FROM v_receivables WHERE date(due_date)<?', a.isoformat()) / 1e5, 4); s.assertAlmostEqual(g('Cash', 'Average Days to Pay'), s.one('SELECT AVG(julianday(date(paid_on))-julianday(date(invoice_date))) FROM customer_invoices WHERE paid_on>=?', m), 5); s.assertAlmostEqual(g('Marketing', 'Marketing Spend'), s.one('SELECT SUM(amount_inr) FROM marketing_spend WHERE spent_on>=?', m) / 1e5, 4)
+    def test_overdue_by_age_on_old_days(s):
+        if not BUSINESS: s.skipTest('no sales and cash files')
+        for d in (D(2025, 3, 31), D(2025, 11, 14), D(2026, 8, 31)):
+            for k, lo, hi in (('jl1', 1, 30), ('jl2', 31, 60), ('jl3', 61, 9999)): s.assertAlmostEqual(s.m.value(k, d, d), s.one('SELECT SUM(i.gross_inr-COALESCE((SELECT SUM(credit_gross_inr) FROM customer_returns JOIN invoice_lines l USING(invoice_line_id) WHERE l.invoice_id=i.invoice_id),0)) FROM customer_invoices i WHERE (paid_on IS NULL OR date(paid_on)>?1) AND julianday(?1)-julianday(date(due_date)) BETWEEN ?2 AND ?3', d.isoformat(), lo, hi) / 1e5, 4, (d, k))
+    def test_a_plant_without_these_files_still_works(s):
+        h = s.make(copy=True); c = sqlite3.connect(h / '5_master/master.db'); c.execute('PRAGMA foreign_keys=OFF'); [c.execute(f'DROP {k} IF EXISTS {n}') for k, n in [('VIEW', v) for v in ('v_order_book', 'v_receivables', 'v_ledger_balance', 'v_campaign_results')] + [('TABLE', t) for t in ('customer_returns', 'customer_receipts', 'supplier_payments', 'journal_entries', 'invoice_lines', 'customer_invoices', 'sales_enquiries', 'sales_orders', 'marketing_spend')]]; c.commit(); c.close(); s.assertIn('20 of 20 checks passed', mis.Mis(h).run())
+    def test_a_file_that_is_late_is_not_a_wrong_total(s):
+        if not BUSINESS: s.skipTest('no sales and cash files')
+        h = s.make(copy=True); c = sqlite3.connect(h / '5_master/master.db'); c.execute('PRAGMA foreign_keys=OFF'); a = s.m.asof; q = (a - dt.timedelta(days=1)).isoformat(); c.execute("DELETE FROM data_quality_daily WHERE source='sap_ledger'"); c.execute("INSERT INTO data_quality_daily(source,data_day) VALUES('sap_ledger',?)", (q,)); c.execute('DELETE FROM journal_entries WHERE date(posted_on)>?', (q,)); c.commit(); c.close(); s.assertIn('26 of 26 checks passed', mis.Mis(h).run())
     def test_daily_and_monthly_agree(s):
         for sh, sec in mis.S:
             for t, lines in sec:
@@ -57,8 +71,8 @@ class File(Base):
         w = s.v['D']['Operations']; a = s.m.asof; s.assertEqual([w.cell(3, c).value for c in range(1, 8)], ['S.No', 'Particulars', 'UOM', 'FTD', 'MTD', 'LMTD', 'YTD']); s.assertEqual([w.cell(3, 7 + i).value.date() for i in range(1, 29)], [a.replace(day=i) for i in range(1, 29)]); m = s.v['M']['Finance']; s.assertEqual([m.cell(3, 8 + i).value.month for i in range(12)], [4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3])
     def test_title_only(s):
         for k in 'DM':
-            for w in s.f[k].worksheets[:10]: s.assertEqual([c.value for c in w[1] if isinstance(c.value, str) and c.value[0] != '='], ['PLANT MIS', 'Date' if k == 'D' else 'Month']); t = ' '.join(str(c.value) for r in w.iter_rows() for c in r if isinstance(c.value, str) and c.value[0] != '=').lower(); [s.assertNotIn(x, t) for x in ('status', 'attention', 'target')]
-    def test_summary_is_linked_to_the_sheets(s): w = s.f['D']['Summary']; s.assertEqual(sum(bool(re.match(r'=[A-Z][a-z]+!', str(c.value))) for r in w.iter_rows(min_row=8) for c in r), 35 * sum(1 for _, i in mis.SUMMARY for k in i if len(mis.ITEM[k]) < 8))
+            for w in s.f[k].worksheets[:11]: s.assertEqual([c.value for c in w[1] if isinstance(c.value, str) and c.value[0] != '='], ['PLANT MIS', 'Date' if k == 'D' else 'Month']); t = ' '.join(str(c.value) for r in w.iter_rows() for c in r if isinstance(c.value, str) and c.value[0] != '=').lower(); [s.assertNotIn(x, t) for x in ('status', 'attention', 'target')]
+    def test_summary_is_linked_to_the_sheets(s): w = s.f['D']['Summary']; s.assertEqual(sum(bool(re.match(r"=([A-Z][a-z]+|'Sales & Cash')!", str(c.value))) for r in w.iter_rows(min_row=8) for c in r), 35 * sum(1 for _, i in mis.SUMMARY for k in i if len(mis.ITEM[k]) < 8))
     def test_no_errors_no_person(s):
         for k in 'DM':
             for w in s.v[k]:

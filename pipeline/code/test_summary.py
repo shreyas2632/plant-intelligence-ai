@@ -35,6 +35,38 @@ class Words(Base):
     def test_n8n_away(s):
         def send(r): raise OSError('no network')
         s.s.send = send; s.assertIn('words by Python (OSError', s.s.run()); s.assertTrue(s.s.out.exists())
+    def lost(s, answer):
+        """The other side takes the message, but this computer never hears back. Then the next run."""
+        ids = []
+        def send(r): ids.append(r['request_id']); raise TimeoutError('timed out')
+        s.s.send = send; t = s.s.run(); s.assertIn('the next run asks again', t); s.assertIn('words by Python', t); old = s.s.out.read_bytes(); s.answer(mailed=True); good = s.s.send
+        def again(r): ids.append(r['request_id']); return answer(good, r)
+        s.s.send = again; t = s.s.run(); s.assertEqual(ids[0], ids[1]); return t, old
+    def test_lost_answer_is_not_sent_twice(s):
+        def taken(good, r): raise S.Taken()
+        t, old = s.lost(taken); s.assertIn('not sent twice', t); s.assertEqual(s.s.out.read_bytes(), old); s.assertEqual(s.note()['emailed'], 'earlier'); s.s.send = lambda r: s.fail('must not be called'); s.assertIn('nothing new', s.s.run())
+    def test_message_that_never_arrived_is_sent_later(s): t, _ = s.lost(lambda good, r: good(r)); s.assertIn('words by AI', t); s.assertTrue(s.note()['emailed']); s.s.send = lambda r: s.fail('must not be called'); s.assertIn('nothing new', s.s.run())
+    def test_it_stops_asking(s):
+        n = []
+        def send(r): n.append(r['request_id']); raise TimeoutError('timed out')
+        s.s.send = send; [s.s.run() for _ in range(7)]; s.assertEqual((len(n), len(set(n))), (S.TRIES, 1))
+    def test_switched_off_in_the_middle(s):
+        def send(r): s.first = r['request_id']; raise KeyboardInterrupt
+        s.s.send = send; s.assertRaises(KeyboardInterrupt, s.s.run); s.answer(); s.s.run(); s.assertEqual(s.sent['request_id'], s.first)
+    def test_a_clear_no_is_not_asked_again(s):
+        def send(r): raise ValueError('refused: bad facts')
+        s.s.send = send; s.s.run(); s.s.send = lambda r: s.fail('must not be called'); s.assertIn('nothing new', s.s.run())
+    def test_a_new_day_gets_a_new_number(s): s.s.facts(); s.s.wait.parent.mkdir(exist_ok=True); s.s.wait.write_text(json.dumps(dict(data_day='2026-01-01', request_id='20260101T000000-aaaaaaaa', tries=1, open=True))); s.answer(); s.s.run(); s.assertNotEqual(s.sent['request_id'], '20260101T000000-aaaaaaaa')
+    def test_real_answers_over_http(s):
+        import http.server, threading, subprocess as sp
+        class H(http.server.BaseHTTPRequestHandler):
+            say = (400, {'ok': False, 'errors': ['this message was already sent']})
+            def log_message(x, *a): pass
+            def do_POST(x): x.rfile.read(int(x.headers['Content-Length'])); b = json.dumps(H.say[1]).encode(); x.send_response(H.say[0]); x.send_header('Content-Length', str(len(b))); x.end_headers(); x.wfile.write(b)
+        h = http.server.HTTPServer(('127.0.0.1', 0), H); threading.Thread(target=h.serve_forever, daemon=True).start(); sp.run(['openssl', 'genrsa', '-out', str(s.h / 'settings/signing_key.pem'), '2048'], check=True, capture_output=True); s.s.address = lambda: f'http://127.0.0.1:{h.server_port}/'
+        try:
+            s.assertRaises(S.Taken, s.s.send, {}); H.say = (400, {'ok': False, 'errors': ['bad facts']}); s.assertRaises(ValueError, s.s.send, {}); H.say = (500, {}); s.assertRaises(OSError, s.s.send, {}); H.say = (200, {'ok': True, 'answer': None}); s.assertTrue(s.s.send({})['ok'])
+        finally: h.shutdown(); h.server_close()
     def test_ai_off(s): (s.h / 'settings' / 'ai.json').write_text('{"on": false}'); s.s.send = lambda r: s.fail('must not be called'); s.assertIn('AI is switched off', s.s.run())
     def test_one_call_a_day(s): s.answer(); s.s.run(); s.s.send = lambda r: s.fail('must not be called'); s.assertIn('nothing new', s.s.run()); s.answer(); s.assertIn('words by AI', s.s.run(again=True))
     def test_fault_keeps_the_old_deck(s): s.answer(); s.s.run(); old = s.s.out.read_bytes(); p = s.h / '5_master' / 'master.db'; p.unlink(); p.write_text('x' * 5000); s.assertEqual(S.main(['--home', str(s.h), 'run', '--again']), 1); s.assertEqual(s.s.out.read_bytes(), old); s.assertEqual(s.note()['result'], 'FAILED'); import intake as I; i = I.Intake.__new__(I.Intake); i.home = s.h; s.assertEqual([x['state'] for x in i.questions(dt.date(2026, 12, 22))], ['SUMMARY FAILED'])

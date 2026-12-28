@@ -42,7 +42,8 @@ class Rules(unittest.TestCase):
     def setUp(s): s.h = home()
     def tearDown(s): shutil.rmtree(s.h, ignore_errors=True)
     def test_open_period_is_refused(s):
-        for k, d in (('weekly', D(2026, 12, 22)), ('monthly', D(2026, 12, 5)), ('yearly', D(2026, 12, 5))):
+        d = D.fromisoformat(sqlite3.connect(DB).execute('SELECT MAX(usage_date) FROM utility_consumption').fetchone()[0][:10]) + dt.timedelta(1)      # the first day without data
+        for k in ('weekly', 'monthly', 'yearly'):
             with s.assertRaises(RuntimeError): R.Review(s.h, NOW).run(k, d)
     def test_remarks_go_to_the_next_pack(s):
         R.Review(s.h, NOW).run('weekly', D(2026, 12, 10)); e = R.Review(s.h, NOW); f = e.file('weekly', e.span('weekly', D(2026, 12, 10)), 'xlsx'); w = openpyxl.load_workbook(f); q = w['Action Plan']; hd = next(r for r in q.iter_rows() if any(c.value == 'Remarks' for c in r)); c = next(c for c in hd if c.value == 'Remarks'); q.cell(c.row + 1, c.column).value = 'Vendor visit done on Friday'; w.save(f)

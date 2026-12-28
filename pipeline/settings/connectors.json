@@ -1,0 +1,21 @@
+{
+ "about": "Links to source systems. All are OFF. A link works only when enabled is true AND approved_by, approved_on and the access details are filled in. Links only read. Names of passwords are written here, never the passwords. SAP service names come from public lists and must be checked against the real SAP release first.",
+ "plants": ["PH01"],
+ "connectors": [
+  {"name": "export_folder", "system": "SAP, SCADA, lab, HR or finance", "kind": "folder", "enabled": false, "approved_by": "", "approved_on": "", "folder": "", "note": "Takes finished export files from one approved folder. Same file names as settings/sources.json"},
+  {"name": "sap_production_orders", "system": "SAP S/4HANA", "kind": "odata", "enabled": false, "approved_by": "", "approved_on": "", "base_url": "", "service": "API_PRODUCTION_ORDER_2_SRV", "entity": "", "changed_field": "", "plant_field": "", "user_name_in": "PLANT_SAP_USER", "password_in": "PLANT_SAP_PASSWORD"},
+  {"name": "sap_process_orders", "system": "SAP S/4HANA", "kind": "odata", "enabled": false, "approved_by": "", "approved_on": "", "base_url": "", "service": "API_PROCESS_ORDER_2_SRV", "entity": "", "changed_field": "", "plant_field": "", "user_name_in": "PLANT_SAP_USER", "password_in": "PLANT_SAP_PASSWORD"},
+  {"name": "sap_material_documents", "system": "SAP S/4HANA", "kind": "odata", "enabled": false, "approved_by": "", "approved_on": "", "base_url": "", "service": "API_MATERIAL_DOCUMENT_SRV", "entity": "", "changed_field": "", "plant_field": "", "user_name_in": "PLANT_SAP_USER", "password_in": "PLANT_SAP_PASSWORD"},
+  {"name": "sap_batches", "system": "SAP S/4HANA", "kind": "odata", "enabled": false, "approved_by": "", "approved_on": "", "base_url": "", "service": "API_BATCH_SRV", "entity": "", "changed_field": "", "plant_field": "", "user_name_in": "PLANT_SAP_USER", "password_in": "PLANT_SAP_PASSWORD"},
+  {"name": "sap_purchase_orders", "system": "SAP S/4HANA", "kind": "odata", "enabled": false, "approved_by": "", "approved_on": "", "base_url": "", "service": "API_PURCHASEORDER_PROCESS_SRV", "entity": "", "changed_field": "", "plant_field": "", "user_name_in": "PLANT_SAP_USER", "password_in": "PLANT_SAP_PASSWORD", "note": "SAP marked this version as deprecated with release 2308; API_PURCHASEORDER is the newer one"},
+  {"name": "sap_inspection_lots", "system": "SAP S/4HANA", "kind": "odata", "enabled": false, "approved_by": "", "approved_on": "", "base_url": "", "service": "API_INSPECTIONLOT_SRV", "entity": "", "changed_field": "", "plant_field": "", "user_name_in": "PLANT_SAP_USER", "password_in": "PLANT_SAP_PASSWORD"},
+  {"name": "sap_maintenance_notifications", "system": "SAP S/4HANA", "kind": "odata", "enabled": false, "approved_by": "", "approved_on": "", "base_url": "", "service": "API_MAINTNOTIFICATION", "entity": "", "changed_field": "", "plant_field": "", "user_name_in": "PLANT_SAP_USER", "password_in": "PLANT_SAP_PASSWORD"},
+  {"name": "sap_products", "system": "SAP S/4HANA", "kind": "odata", "enabled": false, "approved_by": "", "approved_on": "", "base_url": "", "service": "API_PRODUCT_SRV", "entity": "", "changed_field": "", "plant_field": "", "user_name_in": "PLANT_SAP_USER", "password_in": "PLANT_SAP_PASSWORD"},
+  {"name": "scada_historian", "system": "SCADA", "kind": "pending", "enabled": false, "needs": "Vendor name, read-only account and network route from the plant"},
+  {"name": "mes", "system": "MES", "kind": "pending", "enabled": false, "needs": "Vendor name, export or API document, read-only account"},
+  {"name": "lims", "system": "LIMS", "kind": "pending", "enabled": false, "needs": "Vendor name, export or API document, read-only account, quality approval"},
+  {"name": "qms", "system": "QMS", "kind": "pending", "enabled": false, "needs": "Vendor name, export or API document, read-only account, quality approval"},
+  {"name": "ehs", "system": "EHS", "kind": "pending", "enabled": false, "needs": "Vendor name and an export"},
+  {"name": "logistics", "system": "Logistics", "kind": "pending", "enabled": false, "needs": "Carrier or warehouse system name and an export"}
+ ]
+}

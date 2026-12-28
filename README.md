@@ -29,6 +29,7 @@ flowchart LR
   E --> H[Daily slides, review packs]
   E --> I[Audit files]
   E --> J[Power BI model]
+  E --> M[Data monitor<br/>late files, failed jobs]
   E --> K[(Safe copy<br/>without people)]
   G --> K
   K --> L[Plant Intelligence<br/>Claude answers in plain words]
@@ -36,12 +37,21 @@ flowchart LR
 
 | Stage | What it does |
 |---|---|
-| Intake | Takes in 12 sources. It can tell when a file was not replaced since yesterday, and it keeps a dated copy that is never edited |
+| Intake | Takes in 19 raw files, 16 of them on most mornings. It can tell when a file was not replaced since yesterday, and it keeps a dated copy that is never edited |
 | Checks | Learns the normal range of each value from history. A doubtful row is held for someone to look at. It is never deleted |
 | Fixes | Saves an approved fix as a rule, so the same problem needs no AI the next time |
-| Master database | Holds 42 tables. Each changed value is logged with the old value, the new one and the file it came from |
+| Master database | Holds 57 tables. Each changed value is logged with the old value, the new one and the file it came from |
+| Data monitor | One page that shows which files came, what failed and what is still open |
 | Outputs | Works out each figure once, in one place. If the totals don't agree, the old file stays |
 | Plant Intelligence | Claude picks a read-only tool, Python works out the figure. The copy it reads is used only when 60 of 60 test questions are right |
+
+![Raw file flow](docs/images/raw_file_flow.png)
+
+The seven newest files are SAP-style exports for operations, procurement, sales orders, billing, payments, the ledger and marketing. They are not loose tables: an invoice must equal its dispatch, a receipt must point to an invoice, and debit must equal credit, or the row is held.
+
+They feed a new Sales & Cash page in the MIS: open orders, billing, money in and out, who owes money and how late they are.
+
+![Sales and cash page of the daily MIS](docs/images/mis_sales_cash.png)
 
 ## What it found in the synthetic plant
 
@@ -63,9 +73,9 @@ Why EBITDA of November 2026 differs from budget
   ...
 ```
 
-- **The model never does the maths.** 127 figures come from one list that the MIS, the finance workbook and Power BI use too.
+- **The model never does the maths.** 145 figures come from one list that the MIS, the finance workbook and Power BI use too.
 - **It can only read.** Nine tools, no write access, no employee numbers in the copy. Text inside the records is never treated as an instruction.
-- **It says no.** Net profit after tax, money owed by customers or proof of GMP are not in the data, so it says so.
+- **It says no.** Net profit after tax, bank balance or proof of GMP are not in the data, so it says so.
 - **Building it found a real mistake.** Its cross-check showed that batches packed a second time were counted twice: 15 batches, 0.7% to 2.2% too much output in 11 of 33 months. The 297 older tests had missed it, because they repeated the same assumption.
 
 ## Results, including the weak ones
@@ -74,8 +84,9 @@ Why EBITDA of November 2026 differs from budget
 |---|---|
 | Do the reports agree? | 176 dashboard figures compared with the MIS and finance engine, 0 different |
 | Does the assistant answer right? | Its tools give 60 of 60. A small Claude model that had never seen the plant gave 58, 56, 59 and 60 of 60 in four rounds. I used the misses to improve the tools and I wrote the questions, so expect a little less on your own |
-| Does the code hold? | 345 tests of the pipeline and 50 checks of the forecasts pass |
+| Does the code hold? | 401 tests of the pipeline and 50 checks of the forecasts pass |
 | Do the forecasts work? | 17 of 25 clearly beat a simple rule on data they had not seen. 4 are weak, and 4 are no better than the simple rule. I left all 25 in |
+| Does the money add up? | What customers owe is the same in the MIS, the ledger and a plain list of invoices. Money received matches the ledger too |
 | Best forecast | Tablet dissolution, before production even starts. It is off by 1.6 points on average; the simple rule is off by 4.4 |
 | Were the planted patterns found? | 6 of 7. It missed the extra wear on dryer FBD-01 |
 | Does the AI step help? | On 13 planted faults it gave 8 right values, said "ask the source" 5 times and gave no wrong value. It is a small test, and I improved the instructions after the first 8 answers |
@@ -87,11 +98,13 @@ pip install -r requirements.txt
 python3 demo.py
 ```
 
-This takes about 2.5 minutes. It plays 15 mornings of plant files, some of them faulty, and builds the master database, both MIS files, the finance workbook, slides, review packs, audit files, Power BI tables and the assistant in a new folder called `demo_run/`. To ask questions, double-click `demo_run/11_ask/Plant_Intelligence.mcpb` with the Claude desktop app installed and choose the folder `demo_run`. Nothing is sent anywhere and no AI is used. Run `python3 test.py` afterwards for the tests, or `python3 demo.py --ml` if you also want to train the forecasts.
+This takes about 3 minutes. It plays 15 mornings of plant files, some of them faulty, adds the seven business files on the last day, and builds the master database, both MIS files, the finance workbook, slides, review packs, audit files, Power BI tables, data monitor and the assistant in a new folder called `demo_run/`. To ask questions, double-click `demo_run/11_ask/Plant_Intelligence.mcpb` with the Claude desktop app installed and choose the folder `demo_run`. Nothing is sent anywhere and no AI is used. Run `python3 test.py` afterwards for the tests, or `python3 demo.py --ml` if you also want to train the forecasts.
 
 If you don't want to run anything, open [`docs/sample_outputs`](docs/sample_outputs).
 
 ## Look inside
+
+![Data monitor](docs/images/data_monitor.png)
 
 | Finance workbook | Monthly review slides |
 |---|---|
@@ -110,12 +123,15 @@ I opened the Power BI project in Power BI Desktop and all six pages work.
 | `pipeline/` | The program: intake, checks, fixes, database, reports, forecasts, alarms (n8n or Google), tests |
 | `powerbi/` | Power BI project: one data model, six pages. Opens in Power BI Desktop on Windows |
 | `data/` | The synthetic plant: 45 linked tables, 1.36 million rows, April 2024 to December 2026 |
-| `generator/` | The Python model that made the plant |
+| `generator/` | The Python model that made the plant, and the script that makes the 16 business tables |
 | `docs/` | [How it works](docs/HOW_IT_WORKS.md), [plant scenario](docs/PLANT_SCENARIO.md), data dictionary, data model |
 
 ## Limits
 
 - It is one plant, and it runs on files. There is no live SAP or SCADA connection yet.
+- The new files are SAP-style. I made them up, they are not a real S/4HANA export. `pipeline/settings/connectors.json` lists 15 links to real systems and all of them are switched off.
+- The ledger covers sales, stock, buying and payments. Wages and overhead are not posted yet, so it cannot give a full balance sheet.
+- The forecasts and the Power BI pages do not use the seven new files yet.
 - SQLite is fine for one plant and a few readers. For several plants I would move to PostgreSQL.
 - The targets and test limits are my assumptions. You can change them in `pipeline/settings/`.
 - When someone approves a fix, they type their name. No login proves it was them.

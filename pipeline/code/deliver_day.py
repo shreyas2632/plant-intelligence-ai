@@ -25,6 +25,11 @@ HIDE = {
  'equipment_downtime': {'ended_at': ['ended_at', 'duration_minutes']},
  'qc_inspections': {'decided_at': ['decided_at'], '_status': ('decided_at', 'decision', 'PENDING')},
  'deviations': {'closed_at': ['closed_at'], '_status': ('closed_at', 'deviation_status', 'OPEN')},
+ 'purchase_requisitions': {'approved_on': ['approved_on'], 'ordered_on': ['ordered_on', 'purchase_order_id'], 'cancelled_on': ['cancelled_on']},
+ 'supplier_quotations': {'decided_on': ['decided_on', 'is_selected']},
+ 'sales_orders': {'delivered_on': ['delivered_on', 'shipment_id', 'delivered_cartons'], 'cancelled_on': ['cancelled_on']},
+ 'customer_invoices': {'paid_on': ['paid_on', 'paid_inr'], '_status': ('paid_on', 'invoice_status', 'UNPAID')},
+ 'sales_enquiries': {'closed_on': ['closed_on', 'lost_reason', 'sales_order_id'], '_status': ('closed_on', 'outcome', 'OPEN')},
  'capas': {'completed_date': ['completed_date', 'effectiveness_check'], '_status': ('completed_date', 'capa_status', 'OPEN')}}
 class Source:
     def __init__(s, dataset, home=HOME):
@@ -48,6 +53,7 @@ class Source:
         if t == 'batches': m = (d.manufactured_date <= end) & ((d.qa_decision_at == '') | (d.qa_decision_at >= lo))
         if t == 'material_lots':                                                                        # a lot judged this week is sent again even if it came long ago
             ins = s.table('qc_inspections'); m |= (d[c] <= end) & d.material_lot_id.isin(set(ins[(ins.material_lot_id != '') & (ins.decided_at >= lo) & (ins.decided_at <= end)].material_lot_id))
+        if t == 'marketing_campaigns': m = d[c] <= end                                                   # the whole list, like master data
         d = d[m].copy()
         for e, hide in rule.items():
             if e == '_status': continue
@@ -56,7 +62,9 @@ class Source:
         if t == 'batches':
             fin = s.table('batch_steps').assign(f=lambda x: x.finished_at.where((x.finished_at != '') & (x.finished_at <= end), '9')).groupby('batch_id').f.max(); po = s.table('production_orders').set_index('production_order_id').actual_finish; open_ = d.production_order_id.map(po).pipe(lambda x: (x == '') | (x > end)); und = (d.qa_decision_at == '') | (d.qa_decision_at > end)
             d.loc[und, ['qa_decision_at', 'rejection_reason', 'qa_reviewer_id']] = ''; d.loc[und, 'batch_status'] = 'UNDER TEST'; d.loc[open_, 'batch_status'] = 'IN PROCESS'; d.loc[open_, ['packed_tablets', 'packed_cartons', 'yield_pct', 'rework_count']] = ''
-        if t == 'production_orders': pass
+        if t == 'purchase_requisitions': d['requisition_status'] = 'OPEN'; d.loc[d.approved_on != '', 'requisition_status'] = 'APPROVED'; d.loc[d.ordered_on != '', 'requisition_status'] = 'ORDERED'; d.loc[d.cancelled_on != '', 'requisition_status'] = 'CANCELLED'
+        if t == 'sales_orders': d['sales_order_status'] = 'OPEN'; d.loc[d.delivered_on != '', 'sales_order_status'] = 'DELIVERED'; d.loc[d.cancelled_on != '', 'sales_order_status'] = 'CANCELLED'
+        if t == 'marketing_campaigns': d['campaign_status'] = 'RUNNING'; d.loc[d.starts_on > end, 'campaign_status'] = 'PLANNED'; d.loc[d.ends_on < day.isoformat(), 'campaign_status'] = 'FINISHED'
         if t == 'material_lots':
             u = d.released_date == ''; ins = s.table('qc_inspections').set_index('material_lot_id'); dec = d.material_lot_id.map(ins[ins.index != ''].decided_at).fillna(''); rej = (d.lot_status == 'REJECTED') & (dec != '') & (dec <= end); d.loc[u & ~rej, 'lot_status'] = 'QUARANTINE'
         if t == 'deviations': d.loc[d.closed_at == '', 'root_cause_category'] = 'UNDER INVESTIGATION'
@@ -64,6 +72,7 @@ class Source:
         if t == 'qc_inspections': r = s.table('qc_results'); bad = set(r[(r.test_result == 'FAIL') & (r.tested_at <= end)].inspection_id); d['is_oos'] = d.inspection_id.isin(bad).astype(int).astype(str)
         return d[spec['columns']]
     def due(s, f, day):
+        if f.get('starts_on') and day.isoformat() < f['starts_on']: return False
         w = f['frequency']; return w == 'daily' or (w == 'working_days' and day.weekday() != 6 and day.isoformat() not in s.cfg['closed_days']) or (w == 'weekly:SUN' and day.weekday() == 6) or (w == 'monthly:FIRST' and day.day == 1) or (w == 'monthly:LAST' and (day + dt.timedelta(days=1)).day == 1)
     def last_day(s): return dt.date.fromisoformat(s.table('utility_consumption').usage_date.max()[:10])
     def finance(s, name, day):

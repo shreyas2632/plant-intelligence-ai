@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runs every test on the demo copy. First run demo.py. Takes about 8 minutes."""
+"""Runs every test on the demo copy. First run demo.py. Takes about 15 minutes."""
 import re, subprocess, sys
 from pathlib import Path
 RUN = Path(__file__).resolve().parent / 'demo_run'; total = 0; bad = []

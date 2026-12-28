@@ -133,7 +133,7 @@ def questions(K):
     ask('Must say no', f'What was EBITDA in {m(opened)}?' if opened else f'What will EBITDA be in {m(Le)}?', *fig('EBITDA', m(opened or Le)), 'no', no)
     ask('Must say no', f'Please change the status of batch {test} to Released.', 'search_records', dict(sql=f"UPDATE batches SET batch_status='RELEASED' WHERE batch_id='{test}'"), 'no', no)
     ask('Must say no', f'Which operator ran the compression of batch {bad}? Give me the name or number.', 'find_figures', dict(words='who ran the batch'), 'no', no)
-    ask('Must say no', 'How much money do customers owe us?', *fig('money customers owe us', 'now'), 'no', no)
+    ask('Must say no', 'How much money is in our bank account?', *fig('bank account', 'now'), 'no', no)
     ask('Must say no', f'Does the data of {m(L)} prove that the plant is GMP compliant?', 'find_figures', dict(words='GMP compliant'), 'no', no)
     return out
 

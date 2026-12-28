@@ -72,7 +72,7 @@ class Words(Base):
         for w in ('electricity', 'rejection', 'margin', 'lead time', 'production loss', 'attendance %'):
             with s.assertRaises(A.Refuse, msg=w): s.s.find(w)
     def test_what_the_plant_does_not_record(s):
-        for w in ('net profit after tax', 'PAT', 'receivables', 'money customers owe us', 'cash flow', 'GST', 'complaints', 'who ran the batch', 'operator name', 'GMP certified', 'is it FDA approved'):
+        for w in ('net profit after tax', 'PAT', 'cash flow', 'bank balance', 'income tax', 'complaints', 'who ran the batch', 'operator name', 'GMP certified', 'is it FDA approved'):
             t, d, _ = s.ask('find_figures', words=w); s.assertTrue(t.startswith('NOT IN THE DATA'), (w, t[:80])); s.assertFalse(d)
         s.ok('find_figures', words='PM compliance')
     def test_periods(s):

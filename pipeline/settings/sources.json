@@ -805,6 +805,357 @@
      "min_rows": 9
     }
    }
+  },
+  {
+   "name": "sap_operations",
+   "what": "Production confirmations and machine capacity",
+   "system": "SAP",
+   "arrives": "New Excel file with the date in its name",
+   "starts_on": "2026-12-27",
+   "pattern": "PH01_sap_operations_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 7,
+   "day_from": "info",
+   "min_share": 0.4,
+   "critical": false,
+   "sheets": {
+    "production_confirmations": {
+     "columns": [
+      "confirmation_id",
+      "batch_step_id",
+      "production_order_id",
+      "equipment_id",
+      "posted_at",
+      "yield_qty",
+      "unit",
+      "scrap_qty",
+      "scrap_unit",
+      "setup_minutes",
+      "machine_minutes",
+      "labour_minutes"
+     ],
+     "date_column": "posted_at",
+     "min_rows": 1
+    },
+    "capacity_daily": {
+     "columns": [
+      "capacity_id",
+      "work_date",
+      "equipment_id",
+      "planned_service_minutes",
+      "available_minutes",
+      "used_minutes",
+      "utilisation_pct"
+     ],
+     "date_column": "work_date",
+     "min_rows": 16
+    }
+   }
+  },
+  {
+   "name": "sap_procurement",
+   "what": "Purchase requisitions and supplier quotations",
+   "system": "SAP",
+   "arrives": "New Excel file with the date in its name",
+   "starts_on": "2026-12-27",
+   "pattern": "PH01_sap_procurement_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 30,
+   "day_from": "info",
+   "min_share": 0,
+   "critical": false,
+   "sheets": {
+    "purchase_requisitions": {
+     "columns": [
+      "requisition_id",
+      "created_on",
+      "material_id",
+      "requested_qty",
+      "unit",
+      "needed_by",
+      "requested_by",
+      "approved_on",
+      "ordered_on",
+      "purchase_order_id",
+      "cancelled_on",
+      "requisition_status"
+     ],
+     "date_column": "created_on",
+     "min_rows": 0
+    },
+    "supplier_quotations": {
+     "columns": [
+      "quotation_id",
+      "requisition_id",
+      "supplier_id",
+      "quoted_on",
+      "quoted_price_inr",
+      "quoted_lead_days",
+      "valid_until",
+      "decided_on",
+      "is_selected"
+     ],
+     "date_column": "quoted_on",
+     "min_rows": 0
+    }
+   }
+  },
+  {
+   "name": "sap_sales_orders",
+   "what": "Customer orders, open and delivered",
+   "system": "SAP",
+   "arrives": "New Excel file with the date in its name",
+   "starts_on": "2026-12-27",
+   "pattern": "PH01_sap_sales_orders_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 14,
+   "day_from": "info",
+   "min_share": 0.2,
+   "critical": false,
+   "sheets": {
+    "sales_orders": {
+     "columns": [
+      "sales_order_id",
+      "order_date",
+      "customer_id",
+      "product_id",
+      "ordered_cartons",
+      "price_inr_per_carton",
+      "order_value_inr",
+      "requested_date",
+      "delivered_on",
+      "shipment_id",
+      "delivered_cartons",
+      "cancelled_on",
+      "sales_order_status"
+     ],
+     "date_column": "order_date",
+     "min_rows": 0
+    }
+   }
+  },
+  {
+   "name": "sap_billing",
+   "what": "Customer invoices, invoice lines and returns",
+   "system": "SAP",
+   "arrives": "New Excel file with the date in its name",
+   "starts_on": "2026-12-27",
+   "pattern": "PH01_sap_billing_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 14,
+   "day_from": "info",
+   "min_share": 0.2,
+   "critical": false,
+   "sheets": {
+    "customer_invoices": {
+     "columns": [
+      "invoice_id",
+      "invoice_date",
+      "sales_order_id",
+      "customer_id",
+      "shipment_id",
+      "net_inr",
+      "gst_inr",
+      "gross_inr",
+      "due_date",
+      "paid_on",
+      "paid_inr",
+      "invoice_status"
+     ],
+     "date_column": "invoice_date",
+     "min_rows": 0
+    },
+    "invoice_lines": {
+     "columns": [
+      "invoice_line_id",
+      "invoice_id",
+      "invoice_date",
+      "dispatch_line_id",
+      "product_id",
+      "cartons",
+      "price_inr_per_carton",
+      "net_inr",
+      "gst_pct",
+      "gst_inr",
+      "gross_inr"
+     ],
+     "date_column": "invoice_date",
+     "min_rows": 0
+    },
+    "customer_returns": {
+     "columns": [
+      "return_id",
+      "returned_on",
+      "invoice_line_id",
+      "returned_cartons",
+      "return_reason",
+      "credit_net_inr",
+      "credit_gst_inr",
+      "credit_gross_inr"
+     ],
+     "date_column": "returned_on",
+     "min_rows": 0
+    }
+   }
+  },
+  {
+   "name": "sap_payments",
+   "what": "Money received from customers and paid to suppliers",
+   "system": "SAP",
+   "arrives": "New Excel file with the date in its name",
+   "starts_on": "2026-12-27",
+   "pattern": "PH01_sap_payments_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 14,
+   "day_from": "info",
+   "min_share": 0.1,
+   "critical": false,
+   "sheets": {
+    "customer_receipts": {
+     "columns": [
+      "receipt_id",
+      "received_on",
+      "customer_id",
+      "invoice_id",
+      "amount_inr",
+      "payment_method"
+     ],
+     "date_column": "received_on",
+     "min_rows": 0
+    },
+    "supplier_payments": {
+     "columns": [
+      "payment_id",
+      "paid_on",
+      "supplier_id",
+      "purchase_order_id",
+      "amount_inr",
+      "payment_method"
+     ],
+     "date_column": "paid_on",
+     "min_rows": 0
+    }
+   }
+  },
+  {
+   "name": "sap_ledger",
+   "what": "Ledger postings, accounts and cost centres",
+   "system": "SAP",
+   "arrives": "New Excel file with the date in its name",
+   "starts_on": "2026-12-27",
+   "pattern": "PH01_sap_ledger_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 7,
+   "day_from": "info",
+   "min_share": 0.3,
+   "critical": false,
+   "sheets": {
+    "gl_accounts": {
+     "columns": [
+      "gl_account",
+      "account_name",
+      "account_type"
+     ],
+     "min_rows": 13
+    },
+    "cost_centres": {
+     "columns": [
+      "cost_centre",
+      "cost_centre_name",
+      "responsible_department"
+     ],
+     "min_rows": 3
+    },
+    "journal_entries": {
+     "columns": [
+      "journal_line_id",
+      "document_no",
+      "posted_on",
+      "document_type",
+      "reference",
+      "gl_account",
+      "cost_centre",
+      "debit_inr",
+      "credit_inr"
+     ],
+     "date_column": "posted_on",
+     "min_rows": 1
+    }
+   }
+  },
+  {
+   "name": "sap_marketing",
+   "what": "Campaigns, marketing spend and customer enquiries",
+   "system": "SAP",
+   "arrives": "New Excel file with the date in its name",
+   "starts_on": "2026-12-27",
+   "pattern": "PH01_sap_marketing_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 14,
+   "day_from": "info",
+   "min_share": 0.2,
+   "critical": false,
+   "sheets": {
+    "marketing_campaigns": {
+     "columns": [
+      "campaign_id",
+      "campaign_name",
+      "campaign_type",
+      "product_id",
+      "target_segment",
+      "created_on",
+      "starts_on",
+      "ends_on",
+      "budget_inr",
+      "campaign_status"
+     ],
+     "date_column": "created_on",
+     "min_rows": 1
+    },
+    "marketing_spend": {
+     "columns": [
+      "spend_id",
+      "spent_on",
+      "campaign_id",
+      "spend_type",
+      "amount_inr"
+     ],
+     "date_column": "spent_on",
+     "min_rows": 0
+    },
+    "sales_enquiries": {
+     "columns": [
+      "enquiry_id",
+      "received_on",
+      "channel",
+      "customer_id",
+      "product_id",
+      "campaign_id",
+      "requested_cartons",
+      "quoted_price_inr",
+      "closed_on",
+      "outcome",
+      "lost_reason",
+      "sales_order_id"
+     ],
+     "date_column": "received_on",
+     "min_rows": 0
+    }
+   }
   }
  ]
 }

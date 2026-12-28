@@ -18,3 +18,6 @@ feed/
 10_powerbi/data/
 10_powerbi/powerbi_status.json
 11_ask/
+0_staging/
+12_quality/
+settings/catalogue_path.txt

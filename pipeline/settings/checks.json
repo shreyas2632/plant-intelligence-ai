@@ -3363,6 +3363,1151 @@
    },
    "final": "always",
    "protected": "all"
+  },
+  "production_confirmations": {
+   "source": "sap_operations",
+   "key": "confirmation_id",
+   "columns": {
+    "confirmation_id": {
+     "type": "id",
+     "pattern": "CNF\\-\\d{6}",
+     "example": "CNF-000001",
+     "required": true
+    },
+    "batch_step_id": {
+     "type": "id",
+     "link": "batch_steps",
+     "required": true
+    },
+    "production_order_id": {
+     "type": "id",
+     "link": "production_orders",
+     "required": true
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment",
+     "required": true
+    },
+    "posted_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "yield_qty": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "kg",
+      "tablets"
+     ],
+     "required": true
+    },
+    "scrap_qty": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "scrap_unit": {
+     "type": "text",
+     "allowed": [
+      "kg",
+      "tablets"
+     ],
+     "required": true
+    },
+    "setup_minutes": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "machine_minutes": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "labour_minutes": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "DOES NOT MATCH THE STEP",
+     "test": "near(yield_qty, ref('batch_steps', batch_step_id, 'output_qty'), 0.01, 0.0001)",
+     "why": "the output of that production step",
+     "column": "yield_qty"
+    },
+    {
+     "name": "CONFIRMED TOO EARLY",
+     "test": "posted_at >= ref('batch_steps', batch_step_id, 'finished_at')",
+     "why": "after the step is finished",
+     "column": "posted_at"
+    },
+    {
+     "name": "WRONG MACHINE",
+     "test": "equipment_id == ref('batch_steps', batch_step_id, 'equipment_id')",
+     "why": "the machine of that step",
+     "column": "equipment_id"
+    }
+   ],
+   "final": "always"
+  },
+  "capacity_daily": {
+   "source": "sap_operations",
+   "key": "capacity_id",
+   "columns": {
+    "capacity_id": {
+     "type": "id",
+     "pattern": "CAP\\-\\d{8}\\-[A-Z]{3}\\-\\d{2}",
+     "example": "CAP-20261227-TCP-01",
+     "required": true
+    },
+    "work_date": {
+     "type": "date",
+     "required": true
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment",
+     "required": true
+    },
+    "planned_service_minutes": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "available_minutes": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "used_minutes": {
+     "max": 1440,
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "utilisation_pct": {
+     "max": 100,
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "MINUTES DO NOT ADD UP",
+     "test": "available_minutes + planned_service_minutes == 1440",
+     "why": "a day has 1440 minutes",
+     "column": "available_minutes"
+    },
+    {
+     "name": "SHARE IS WRONG",
+     "test": "near(utilisation_pct, 100 * used_minutes / available_minutes, 0.11, 0.002)",
+     "why": "used minutes as a share of available minutes",
+     "column": "utilisation_pct"
+    }
+   ],
+   "final": "always"
+  },
+  "purchase_requisitions": {
+   "source": "sap_procurement",
+   "key": "requisition_id",
+   "columns": {
+    "requisition_id": {
+     "type": "id",
+     "pattern": "REQ\\-\\d{5}",
+     "example": "REQ-00001",
+     "required": true
+    },
+    "created_on": {
+     "type": "date",
+     "required": true
+    },
+    "material_id": {
+     "type": "id",
+     "link": "materials",
+     "required": true
+    },
+    "requested_qty": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "EA",
+      "kg"
+     ],
+     "required": true
+    },
+    "needed_by": {
+     "future": true,
+     "type": "date",
+     "required": true
+    },
+    "requested_by": {
+     "type": "text",
+     "allowed": [
+      "MRP RUN",
+      "STORES"
+     ],
+     "required": true
+    },
+    "approved_on": {
+     "type": "date"
+    },
+    "ordered_on": {
+     "type": "date"
+    },
+    "purchase_order_id": {
+     "type": "id",
+     "link": "purchase_orders"
+    },
+    "cancelled_on": {
+     "type": "date"
+    },
+    "requisition_status": {
+     "type": "text",
+     "allowed": [
+      "OPEN",
+      "APPROVED",
+      "ORDERED",
+      "CANCELLED"
+     ],
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "NEEDED BEFORE ASKED",
+     "test": "needed_by >= created_on",
+     "why": "needed after it was asked for",
+     "column": "needed_by"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(requisition_status == 'ORDERED') == (not blank(purchase_order_id))",
+     "why": "ORDERED only with a purchase order",
+     "column": "requisition_status"
+    },
+    {
+     "name": "MATERIAL DOES NOT MATCH",
+     "test": "blank(purchase_order_id) or material_id == ref('purchase_orders', purchase_order_id, 'material_id')",
+     "why": "the material of the purchase order",
+     "column": "material_id"
+    },
+    {
+     "name": "ORDERED BEFORE APPROVAL",
+     "test": "blank(ordered_on) or (not blank(approved_on) and approved_on <= ordered_on)",
+     "why": "approval comes first",
+     "column": "approved_on"
+    }
+   ],
+   "final": {
+    "column": "requisition_status",
+    "values": [
+     "ORDERED",
+     "CANCELLED"
+    ]
+   }
+  },
+  "supplier_quotations": {
+   "source": "sap_procurement",
+   "key": "quotation_id",
+   "columns": {
+    "quotation_id": {
+     "type": "id",
+     "pattern": "QTN\\-\\d{5}",
+     "example": "QTN-00001",
+     "required": true
+    },
+    "requisition_id": {
+     "type": "id",
+     "link": "purchase_requisitions",
+     "required": true
+    },
+    "supplier_id": {
+     "type": "id",
+     "link": "suppliers",
+     "required": true
+    },
+    "quoted_on": {
+     "type": "date",
+     "required": true
+    },
+    "quoted_price_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "quoted_lead_days": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "valid_until": {
+     "future": true,
+     "type": "date",
+     "required": true
+    },
+    "decided_on": {
+     "type": "date"
+    },
+    "is_selected": {
+     "type": "flag"
+    }
+   },
+   "rules": [
+    {
+     "name": "PRICE IS NOT THE ORDER PRICE",
+     "test": "is_selected == 0 or near(quoted_price_inr, ref('purchase_orders', ref('purchase_requisitions', requisition_id, 'purchase_order_id'), 'unit_price_inr'), 0.01, 0.0001)",
+     "why": "the chosen quote is the price on the purchase order",
+     "column": "quoted_price_inr"
+    },
+    {
+     "name": "SUPPLIER DOES NOT MATCH",
+     "test": "is_selected == 0 or supplier_id == ref('purchase_orders', ref('purchase_requisitions', requisition_id, 'purchase_order_id'), 'supplier_id')",
+     "why": "the chosen supplier is on the purchase order",
+     "column": "supplier_id"
+    }
+   ],
+   "final": {
+    "column": "decided_on",
+    "values": [],
+    "not_blank": true
+   }
+  },
+  "sales_orders": {
+   "source": "sap_sales_orders",
+   "key": "sales_order_id",
+   "columns": {
+    "sales_order_id": {
+     "type": "id",
+     "pattern": "SO\\-\\d{5}",
+     "example": "SO-00001",
+     "required": true
+    },
+    "order_date": {
+     "type": "date",
+     "required": true
+    },
+    "customer_id": {
+     "type": "id",
+     "link": "customers",
+     "required": true
+    },
+    "product_id": {
+     "type": "id",
+     "link": "products",
+     "required": true
+    },
+    "ordered_cartons": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "price_inr_per_carton": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "order_value_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "requested_date": {
+     "future": true,
+     "type": "date",
+     "required": true
+    },
+    "delivered_on": {
+     "type": "date"
+    },
+    "shipment_id": {
+     "type": "id",
+     "pattern": "SHP\\-\\d{5}",
+     "example": "SHP-00121"
+    },
+    "delivered_cartons": {
+     "type": "number",
+     "min": 0
+    },
+    "cancelled_on": {
+     "type": "date"
+    },
+    "sales_order_status": {
+     "type": "text",
+     "allowed": [
+      "OPEN",
+      "DELIVERED",
+      "CANCELLED"
+     ],
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "VALUE IS WRONG",
+     "test": "near(order_value_inr, ordered_cartons * price_inr_per_carton, 0.5, 0.005)",
+     "why": "cartons x price",
+     "column": "order_value_inr"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(sales_order_status == 'DELIVERED') == (not blank(delivered_on))",
+     "why": "DELIVERED only with a delivery day",
+     "column": "sales_order_status"
+    },
+    {
+     "name": "MORE SENT THAN ORDERED",
+     "test": "blank(delivered_cartons) or delivered_cartons <= ordered_cartons",
+     "why": "not more than the order",
+     "column": "delivered_cartons"
+    },
+    {
+     "name": "DELIVERED BEFORE ORDERED",
+     "test": "blank(delivered_on) or delivered_on >= order_date",
+     "why": "delivery after the order",
+     "column": "delivered_on"
+    }
+   ],
+   "final": {
+    "column": "sales_order_status",
+    "values": [
+     "DELIVERED",
+     "CANCELLED"
+    ]
+   }
+  },
+  "customer_invoices": {
+   "source": "sap_billing",
+   "key": "invoice_id",
+   "columns": {
+    "invoice_id": {
+     "type": "id",
+     "pattern": "INV\\-\\d{6}",
+     "example": "INV-000001",
+     "required": true
+    },
+    "invoice_date": {
+     "type": "date",
+     "required": true
+    },
+    "sales_order_id": {
+     "type": "id",
+     "link": "sales_orders",
+     "required": true
+    },
+    "customer_id": {
+     "type": "id",
+     "link": "customers",
+     "required": true
+    },
+    "shipment_id": {
+     "type": "id",
+     "pattern": "SHP\\-\\d{5}",
+     "example": "SHP-00121",
+     "required": true
+    },
+    "net_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "gst_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "gross_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "due_date": {
+     "future": true,
+     "type": "date",
+     "required": true
+    },
+    "paid_on": {
+     "type": "date"
+    },
+    "paid_inr": {
+     "type": "number",
+     "min": 0
+    },
+    "invoice_status": {
+     "type": "text",
+     "allowed": [
+      "PAID",
+      "UNPAID"
+     ],
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "TOTAL IS WRONG",
+     "test": "near(gross_inr, net_inr + gst_inr, 0.02, 0)",
+     "why": "net plus GST",
+     "column": "gross_inr"
+    },
+    {
+     "name": "CUSTOMER DOES NOT MATCH",
+     "test": "customer_id == ref('sales_orders', sales_order_id, 'customer_id')",
+     "why": "the customer of the order",
+     "column": "customer_id"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(invoice_status == 'PAID') == (not blank(paid_on))",
+     "why": "PAID only with a payment day",
+     "column": "invoice_status"
+    },
+    {
+     "name": "PAID TOO MUCH",
+     "test": "blank(paid_inr) or paid_inr <= gross_inr + 0.02",
+     "why": "not more than the invoice",
+     "column": "paid_inr"
+    }
+   ],
+   "final": {
+    "column": "invoice_status",
+    "values": [
+     "PAID"
+    ]
+   }
+  },
+  "invoice_lines": {
+   "source": "sap_billing",
+   "key": "invoice_line_id",
+   "columns": {
+    "invoice_line_id": {
+     "type": "id",
+     "pattern": "INV\\-\\d{6}\\-\\d{2}",
+     "example": "INV-000001-01",
+     "required": true
+    },
+    "invoice_id": {
+     "type": "id",
+     "link": "customer_invoices",
+     "required": true
+    },
+    "invoice_date": {
+     "type": "date",
+     "required": true
+    },
+    "dispatch_line_id": {
+     "type": "id",
+     "link": "dispatches",
+     "required": true
+    },
+    "product_id": {
+     "type": "id",
+     "link": "products",
+     "required": true
+    },
+    "cartons": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "price_inr_per_carton": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "net_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "gst_pct": {
+     "type": "number",
+     "allowed": [
+      0,
+      5,
+      12
+     ],
+     "min": 0,
+     "required": true
+    },
+    "gst_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "gross_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "DOES NOT MATCH THE DISPATCH",
+     "test": "near(net_inr, ref('dispatches', dispatch_line_id, 'revenue_inr'), 0.02, 0)",
+     "why": "the value of the goods that were sent",
+     "column": "net_inr"
+    },
+    {
+     "name": "CARTONS DO NOT MATCH",
+     "test": "cartons == ref('dispatches', dispatch_line_id, 'cartons')",
+     "why": "the cartons that were sent",
+     "column": "cartons"
+    },
+    {
+     "name": "TAX IS WRONG",
+     "test": "near(gst_inr, net_inr * gst_pct / 100, 0.02, 0)",
+     "why": "net x GST rate",
+     "column": "gst_inr"
+    },
+    {
+     "name": "TOTAL IS WRONG",
+     "test": "near(gross_inr, net_inr + gst_inr, 0.02, 0)",
+     "why": "net plus GST",
+     "column": "gross_inr"
+    }
+   ],
+   "final": "always"
+  },
+  "customer_returns": {
+   "source": "sap_billing",
+   "key": "return_id",
+   "columns": {
+    "return_id": {
+     "type": "id",
+     "pattern": "RET\\-\\d{4}",
+     "example": "RET-0001",
+     "required": true
+    },
+    "returned_on": {
+     "type": "date",
+     "required": true
+    },
+    "invoice_line_id": {
+     "type": "id",
+     "link": "invoice_lines",
+     "required": true
+    },
+    "returned_cartons": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "return_reason": {
+     "type": "text",
+     "allowed": [
+      "DAMAGED IN TRANSIT",
+      "PACK DEFECT",
+      "SHORT EXPIRY",
+      "WRONG QUANTITY"
+     ],
+     "required": true
+    },
+    "credit_net_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "credit_gst_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "credit_gross_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "MORE BACK THAN SENT",
+     "test": "returned_cartons <= ref('invoice_lines', invoice_line_id, 'cartons')",
+     "why": "not more than was invoiced",
+     "column": "returned_cartons"
+    },
+    {
+     "name": "CREDIT IS WRONG",
+     "test": "near(credit_net_inr, returned_cartons * ref('invoice_lines', invoice_line_id, 'price_inr_per_carton'), 0.02, 0)",
+     "why": "cartons x invoice price",
+     "column": "credit_net_inr"
+    },
+    {
+     "name": "TOTAL IS WRONG",
+     "test": "near(credit_gross_inr, credit_net_inr + credit_gst_inr, 0.02, 0)",
+     "why": "net plus GST",
+     "column": "credit_gross_inr"
+    }
+   ],
+   "final": "always"
+  },
+  "customer_receipts": {
+   "source": "sap_payments",
+   "key": "receipt_id",
+   "columns": {
+    "receipt_id": {
+     "type": "id",
+     "pattern": "RCP\\-\\d{6}",
+     "example": "RCP-000001",
+     "required": true
+    },
+    "received_on": {
+     "type": "date",
+     "required": true
+    },
+    "customer_id": {
+     "type": "id",
+     "link": "customers",
+     "required": true
+    },
+    "invoice_id": {
+     "type": "id",
+     "link": "customer_invoices",
+     "required": true
+    },
+    "amount_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "payment_method": {
+     "type": "text",
+     "allowed": [
+      "NEFT",
+      "RTGS",
+      "WIRE TRANSFER"
+     ],
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "DOES NOT MATCH THE INVOICE",
+     "test": "near(amount_inr, ref('customer_invoices', invoice_id, 'paid_inr'), 0.02, 0)",
+     "why": "the amount marked as paid on the invoice",
+     "column": "amount_inr"
+    },
+    {
+     "name": "CUSTOMER DOES NOT MATCH",
+     "test": "customer_id == ref('customer_invoices', invoice_id, 'customer_id')",
+     "why": "the customer of the invoice",
+     "column": "customer_id"
+    }
+   ],
+   "final": "always"
+  },
+  "supplier_payments": {
+   "source": "sap_payments",
+   "key": "payment_id",
+   "columns": {
+    "payment_id": {
+     "type": "id",
+     "pattern": "PAY\\-\\d{5}",
+     "example": "PAY-00001",
+     "required": true
+    },
+    "paid_on": {
+     "type": "date",
+     "required": true
+    },
+    "supplier_id": {
+     "type": "id",
+     "link": "suppliers",
+     "required": true
+    },
+    "purchase_order_id": {
+     "type": "id",
+     "link": "purchase_orders",
+     "required": true
+    },
+    "amount_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "payment_method": {
+     "type": "text",
+     "allowed": [
+      "NEFT",
+      "RTGS"
+     ],
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "DOES NOT MATCH THE INVOICE",
+     "test": "near(amount_inr, ref('purchase_orders', purchase_order_id, 'invoice_amount_inr'), 0.02, 0)",
+     "why": "the invoice on the purchase order",
+     "column": "amount_inr"
+    },
+    {
+     "name": "SUPPLIER DOES NOT MATCH",
+     "test": "supplier_id == ref('purchase_orders', purchase_order_id, 'supplier_id')",
+     "why": "the supplier of the purchase order",
+     "column": "supplier_id"
+    }
+   ],
+   "final": "always"
+  },
+  "gl_accounts": {
+   "source": "sap_ledger",
+   "key": "gl_account",
+   "columns": {
+    "gl_account": {
+     "type": "id",
+     "pattern": "\\d{6}",
+     "example": "110000",
+     "required": true
+    },
+    "account_name": {
+     "type": "text",
+     "required": true
+    },
+    "account_type": {
+     "type": "text",
+     "allowed": [
+      "ASSET",
+      "LIABILITY",
+      "EQUITY",
+      "INCOME",
+      "EXPENSE"
+     ],
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": []
+  },
+  "cost_centres": {
+   "source": "sap_ledger",
+   "key": "cost_centre",
+   "columns": {
+    "cost_centre": {
+     "type": "id",
+     "pattern": "CC\\-\\d{3}",
+     "example": "CC-100",
+     "required": true
+    },
+    "cost_centre_name": {
+     "type": "text",
+     "required": true
+    },
+    "responsible_department": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": []
+  },
+  "journal_entries": {
+   "source": "sap_ledger",
+   "key": "journal_line_id",
+   "columns": {
+    "journal_line_id": {
+     "type": "id",
+     "pattern": "DOC\\-\\d{6}\\-\\d",
+     "example": "DOC-000001-1",
+     "required": true
+    },
+    "document_no": {
+     "type": "id",
+     "pattern": "DOC\\-\\d{6}",
+     "example": "DOC-000001",
+     "required": true
+    },
+    "posted_on": {
+     "type": "date",
+     "required": true
+    },
+    "document_type": {
+     "type": "text",
+     "allowed": [
+      "CREDIT NOTE",
+      "CUSTOMER INVOICE",
+      "CUSTOMER RECEIPT",
+      "ENERGY AND WATER",
+      "MARKETING",
+      "MATERIAL USED",
+      "OPENING BALANCE",
+      "SUPPLIER INVOICE",
+      "SUPPLIER PAYMENT"
+     ],
+     "required": true
+    },
+    "reference": {
+     "type": "text",
+     "required": true
+    },
+    "gl_account": {
+     "type": "id",
+     "link": "gl_accounts",
+     "required": true
+    },
+    "cost_centre": {
+     "type": "id",
+     "link": "cost_centres"
+    },
+    "debit_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "credit_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "TWO SIDES IN ONE LINE",
+     "test": "(debit_inr == 0) != (credit_inr == 0)",
+     "why": "a line is either debit or credit",
+     "column": "debit_inr"
+    }
+   ],
+   "final": "always",
+   "balance": {
+    "by": "document_no",
+    "plus": "debit_inr",
+    "minus": "credit_inr"
+   }
+  },
+  "marketing_campaigns": {
+   "source": "sap_marketing",
+   "key": "campaign_id",
+   "columns": {
+    "campaign_id": {
+     "type": "id",
+     "pattern": "CMP\\-\\d{3}",
+     "example": "CMP-001",
+     "required": true
+    },
+    "campaign_name": {
+     "type": "text",
+     "required": true
+    },
+    "campaign_type": {
+     "type": "text",
+     "allowed": [
+      "DISTRIBUTOR OFFER",
+      "EXPORT OUTREACH",
+      "HOSPITAL OUTREACH",
+      "RETAIL DISPLAY",
+      "TENDER SUPPORT",
+      "TRADE FAIR"
+     ],
+     "required": true
+    },
+    "product_id": {
+     "type": "id",
+     "link": "products",
+     "required": true
+    },
+    "target_segment": {
+     "type": "text",
+     "allowed": [
+      "EXPORT",
+      "GOVERNMENT",
+      "HOSPITAL",
+      "RETAIL CHAIN",
+      "WHOLESALER"
+     ],
+     "required": true
+    },
+    "created_on": {
+     "type": "date",
+     "required": true
+    },
+    "starts_on": {
+     "future": true,
+     "type": "date",
+     "required": true
+    },
+    "ends_on": {
+     "future": true,
+     "type": "date",
+     "required": true
+    },
+    "budget_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "campaign_status": {
+     "type": "text",
+     "allowed": [
+      "PLANNED",
+      "RUNNING",
+      "FINISHED"
+     ],
+     "required": true
+    }
+   },
+   "remember": true,
+   "rules": [
+    {
+     "name": "ENDS BEFORE IT STARTS",
+     "test": "ends_on >= starts_on",
+     "why": "end after start",
+     "column": "ends_on"
+    }
+   ]
+  },
+  "marketing_spend": {
+   "source": "sap_marketing",
+   "key": "spend_id",
+   "columns": {
+    "spend_id": {
+     "type": "id",
+     "pattern": "MSP\\-\\d{5}",
+     "example": "MSP-00001",
+     "required": true
+    },
+    "spent_on": {
+     "type": "date",
+     "required": true
+    },
+    "campaign_id": {
+     "type": "id",
+     "link": "marketing_campaigns",
+     "required": true
+    },
+    "spend_type": {
+     "type": "text",
+     "allowed": [
+      "DIGITAL",
+      "DISPLAY UNITS",
+      "EVENT",
+      "MEETINGS",
+      "PRINT",
+      "TENDER FEES",
+      "TRADE DISCOUNT",
+      "TRAVEL"
+     ],
+     "required": true
+    },
+    "amount_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "OUTSIDE THE CAMPAIGN",
+     "test": "spent_on >= ref('marketing_campaigns', campaign_id, 'starts_on') and spent_on <= ref('marketing_campaigns', campaign_id, 'ends_on')",
+     "why": "between start and end of the campaign",
+     "column": "spent_on"
+    }
+   ],
+   "final": "always"
+  },
+  "sales_enquiries": {
+   "source": "sap_marketing",
+   "key": "enquiry_id",
+   "columns": {
+    "enquiry_id": {
+     "type": "id",
+     "pattern": "ENQ\\-\\d{5}",
+     "example": "ENQ-00001",
+     "required": true
+    },
+    "received_on": {
+     "type": "date",
+     "required": true
+    },
+    "channel": {
+     "type": "text",
+     "allowed": [
+      "EMAIL",
+      "PHONE",
+      "PORTAL",
+      "VISIT"
+     ],
+     "required": true
+    },
+    "customer_id": {
+     "type": "id",
+     "link": "customers",
+     "required": true
+    },
+    "product_id": {
+     "type": "id",
+     "link": "products",
+     "required": true
+    },
+    "campaign_id": {
+     "type": "id",
+     "link": "marketing_campaigns"
+    },
+    "requested_cartons": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "quoted_price_inr": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "closed_on": {
+     "type": "date"
+    },
+    "outcome": {
+     "type": "text",
+     "allowed": [
+      "OPEN",
+      "WON",
+      "LOST"
+     ],
+     "required": true
+    },
+    "lost_reason": {
+     "type": "text",
+     "allowed": [
+      "DELIVERY TIME",
+      "NO REPLY",
+      "PRICE",
+      "STOCK ELSEWHERE"
+     ]
+    },
+    "sales_order_id": {
+     "type": "id",
+     "link": "sales_orders"
+    }
+   },
+   "rules": [
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(outcome == 'WON') == (not blank(sales_order_id)) and (outcome == 'LOST') == (not blank(lost_reason)) and (outcome == 'OPEN') == blank(closed_on)",
+     "why": "WON has an order, LOST has a reason, OPEN has no end",
+     "column": "outcome"
+    }
+   ],
+   "final": {
+    "column": "outcome",
+    "values": [
+     "WON",
+     "LOST"
+    ]
+   }
   }
  }
 }

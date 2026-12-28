@@ -9,7 +9,7 @@
 Python works out every figure and every action. AI only writes the headline and a short story from those facts.
 A sentence with a number that is not in the facts is thrown away. Without AI, Python's own sentences are used, so the deck always comes. Every day's deck is also kept in 7_mis/archive.
 """
-import argparse, base64, datetime as dt, json, os, re, shutil, subprocess, sys, time, urllib.request, uuid, zipfile
+import argparse, base64, datetime as dt, json, os, re, shutil, subprocess, sys, time, urllib.error, urllib.request, uuid, zipfile
 from pathlib import Path
 import intake as I, mis as M, finance as F, deck
 from mis import PRODUCT, day, fy_start, month_end
@@ -28,8 +28,10 @@ def check_text(text, facts, limit):
     have = {float(x.replace(',', '')) for x in NUM.findall(facts)}; bad = [x for x in NUM.findall(text) if float(x.replace(',', '')) not in have]
     return f'the number {bad[0]} is not in the facts' if bad else None
 
+class Taken(Exception): pass                                                                              # the other side has this message already
+TRIES = 4
 class Summary:
-    def __init__(s, home=M.HOME, now=None): s.home = Path(home); s.fixed = now; s.out = s.home / '7_mis' / 'Daily_Summary.pptx'; s.today = {}; s.note = s.home / '7_mis' / 'summary_status.json'
+    def __init__(s, home=M.HOME, now=None): s.home = Path(home); s.fixed = now; s.out = s.home / '7_mis' / 'Daily_Summary.pptx'; s.today = {}; s.note = s.home / '7_mis' / 'summary_status.json'; s.wait = s.home / '7_mis' / 'summary_sending.json'
     def now(s): return s.fixed or dt.datetime.now()
 
     # ------------------------------------------------------------ facts: Python only
@@ -99,9 +101,22 @@ class Summary:
         if not key.exists(): raise ValueError('settings/signing_key.pem is missing')
         p = json.dumps(r, ensure_ascii=True, separators=(',', ':')); sig = subprocess.run(['openssl', 'dgst', '-sha256', '-sign', str(key)], input=p.encode(), capture_output=True, check=True, timeout=20).stdout
         q = urllib.request.Request(u, data=json.dumps({'payload': p, 'signature': base64.b64encode(sig).decode()}).encode(), headers={'Content-Type': 'application/json', 'User-Agent': 'plant-intake/' + I.VERSION}, method='POST')
-        with urllib.request.urlopen(q, timeout=90) as a: b = json.loads(a.read(100000))
-        if b.get('ok') is False: raise OSError('refused: ' + '; '.join(map(str, b.get('errors', [])))[:160])
+        try:
+            with urllib.request.urlopen(q, timeout=90) as a: b = json.loads(a.read(100000))
+        except urllib.error.HTTPError as e:
+            if e.code >= 500: raise                                                                       # a fault over there; asked again later
+            try: b = json.loads(e.read(100000))
+            except ValueError: raise ValueError(f'refused with code {e.code}')
+            if not isinstance(b, dict) or b.get('ok') is not False: raise ValueError(f'refused with code {e.code}')
+        if 'already sent' in ' '.join(map(str, b.get('errors') or [])): raise Taken()
+        if b.get('ok') is False: raise ValueError('refused: ' + '; '.join(map(str, b.get('errors', [])))[:160])
         return b
+
+    def sending(s):
+        """The message that got no answer yet. It goes out again with the same number, so the other side can refuse it if it came through, and nobody gets the email twice."""
+        try: d = json.loads(s.wait.read_text(encoding='utf-8')); return d if d['data_day'] == s.day.isoformat() and re.fullmatch(r'\d{8}T\d{6}-[0-9a-f]{8}', d['request_id']) else None
+        except (OSError, ValueError, KeyError, TypeError): return None
+    def hold(s, request_id, tries, open_): s.wait.parent.mkdir(exist_ok=True); s.wait.write_text(json.dumps(dict(data_day=s.day.isoformat(), request_id=request_id, tries=tries, open=open_)), encoding='utf-8')
 
     # ------------------------------------------------------------ the deck
     def run(s, again=False):
@@ -110,14 +125,23 @@ class Summary:
             try: old = json.loads(s.note.read_text(encoding='utf-8'))
             except ValueError: pass
         facts = s.facts()
-        if old.get('data_day') == s.day.isoformat() and old.get('result') == 'OK' and s.out.exists() and not again: return f'nothing new since {s.day:%d %b}, no AI used'
+        before = None if again else s.sending(); same = old.get('data_day') == s.day.isoformat() and old.get('result') == 'OK' and s.out.exists() and not again
+        if same and not (before and before.get('open') and before.get('tries', 0) < TRIES): return f'nothing new since {s.day:%d %b}, no AI used'
         for x in ('~$' + s.out.name, '~$' + s.out.name[2:]):
             if (s.out.parent / x).exists() and time.time() - (s.out.parent / x).stat().st_mtime < 86400: s.save('WAITING', 'the deck is open in PowerPoint'); return 'Daily_Summary.pptx is open in PowerPoint, so it was left alone. Close it and the next run makes it again'
         words, why, used, mailed = s.plain(facts), 'AI is switched off in settings/ai.json', 0, False; p = s.home / 'settings' / 'ai.json'; on = json.loads(p.read_text(encoding='utf-8')).get('on', True) if p.exists() else True
         if on:
             try:
-                r = s.send(s.request(facts)); n = lambda k: int(r[k]) if isinstance(r.get(k), (int, float)) and 0 <= r[k] < 1e7 else 0; used = n('tokens_in') + n('tokens_out'); mailed = r.get('mailed') is True; good, why = s.judge(r.get('answer'), facts); words = good or words; why = why or str(r.get('note', ''))[:200] if not good else ''
-            except Exception as e: why = f'{type(e).__name__}: {e}'[:200]
+                q = s.request(facts); k = 1
+                if before and before.get('open'): q['request_id'], k = before['request_id'], before.get('tries', 0) + 1
+                s.hold(q['request_id'], k, True); r = s.send(q); s.hold(q['request_id'], k, False); n = lambda k: int(r[k]) if isinstance(r.get(k), (int, float)) and 0 <= r[k] < 1e7 else 0; used = n('tokens_in') + n('tokens_out'); mailed = r.get('mailed') is True; good, why = s.judge(r.get('answer'), facts); words = good or words; why = why or str(r.get('note', ''))[:200] if not good else ''
+            except Taken:
+                s.hold(q['request_id'], k, False); mailed = 'earlier'; why = 'the message came through earlier, but its answer was lost; it was not sent twice'
+                if same: old.update(message=why, emailed='earlier'); s.note.write_text(json.dumps(old, indent=1), encoding='utf-8'); return f'{why}. The slides keep the plain words'
+            except ValueError as e: why = f'{type(e).__name__}: {e}'[:200]; s.wait.exists() and s.hold(q['request_id'], k, False)      # a clear no; asking again would not help
+            except Exception as e:
+                why = f'{type(e).__name__}: {e}'[:200] + ('' if k >= TRIES else '; the next run asks again')
+                if same: old.update(message=why); s.note.write_text(json.dumps(old, indent=1), encoding='utf-8'); return f'still no answer ({why})'
         s.out.parent.mkdir(exist_ok=True); t = s.out.with_name('building_summary.pptx'); n = deck.build(s, facts, words, t)
         with zipfile.ZipFile(t) as z:
             if z.testzip() or n < 5: raise RuntimeError('the new deck is not whole')

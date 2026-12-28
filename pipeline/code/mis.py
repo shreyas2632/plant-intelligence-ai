@@ -37,6 +37,13 @@ def got(what, where='1=1'): return per('received_date', what, 'purchase_orders J
 def sold(what, where): return per('dispatch_date', what, 'dispatches', where)
 def balance(*parts): return 'close:SELECT d, SUM(v) FROM (' + ' UNION ALL '.join(parts) + ') GROUP BY 1'
 def stock(where, what='value_inr'): return f'close:SELECT date(posted_at), SUM({what}) FROM inventory_movements LEFT JOIN materials USING(material_id) WHERE {where} GROUP BY 1'
+# Money owed by customers. An invoice counts from its day until the day it is paid; a credit note lowers it. Late starts the day after the due day.
+OWED = "(SELECT i.*, c.segment, date(i.due_date) due, date(i.paid_on) pd, i.gross_inr-COALESCE((SELECT SUM(q.credit_gross_inr) FROM customer_returns q JOIN invoice_lines l USING(invoice_line_id) WHERE l.invoice_id=i.invoice_id),0) open FROM customer_invoices i JOIN customers c USING(customer_id))"
+def owed(where='1=1'): return balance(f'SELECT date(invoice_date) d, gross_inr v FROM {OWED} WHERE {where}', f'SELECT date(q.returned_on), -q.credit_gross_inr FROM customer_returns q JOIN invoice_lines l USING(invoice_line_id) JOIN {OWED} z ON z.invoice_id=l.invoice_id WHERE {where}', f'SELECT pd, -paid_inr FROM {OWED} WHERE pd IS NOT NULL AND {where}')
+def late(a, b=None):
+    """Unpaid money that is a to b days past its due day."""
+    out = f"date(due,'+{b + 1} day')" if b else 'NULL'; return balance(f"SELECT date(due,'+{a} day') d, open v FROM {OWED} WHERE pd IS NULL OR pd>=date(due,'+{a} day')", f"SELECT CASE WHEN pd IS NULL THEN {out} WHEN {out} IS NULL OR pd<{out} THEN pd ELSE {out} END d, -open FROM {OWED} WHERE (pd IS NULL OR pd>=date(due,'+{a} day')) AND COALESCE(pd,{out}) IS NOT NULL")
+SEGMENT = [('WHOLESALER', 'Wholesalers'), ('RETAIL CHAIN', 'Retail Chains'), ('HOSPITAL', 'Hospitals'), ('GOVERNMENT', 'Government'), ('EXPORT', 'Export')]; CASH = 'Sales & Cash'
 PACKED = '(SELECT batch_id, MAX(finished_at) f FROM packaging_operations GROUP BY 1 HAVING SUM(finished_at IS NULL)=0)'
 COSTS = [('rm', 'Raw Material', 'RAW MATERIAL'), ('pm', 'Packing Material', 'PACKAGING MATERIAL'), ('pow', 'Electricity', 'ELECTRICITY'), ('ful', 'Fuel & Water', 'FUEL AND WATER'), ('mnt', 'Maintenance', 'MAINTENANCE'), ('lab', 'Labour', 'LABOUR'), ('qlb', 'Quality & Laboratory', 'QUALITY AND LABORATORY'), ('dep', 'Depreciation', 'DEPRECIATION'), ('ovh', 'Plant Overhead', 'PLANT OVERHEAD')]
 DAILYCOST = ['rm', 'pm', 'pow', 'ful', 'mnt']; FIXED = ['lab', 'qlb', 'dep', 'ovh']; DONE = '/({me}>0)'                          # DONE: empty until the month-end file is in
@@ -91,6 +98,16 @@ S = [
   ('Product-wise Revenue', [(f'r{p}', n, 'INR Lakh', sold('SUM(revenue_inr)', f"product_id='{p}'"), LAKH, 2, '') for p, n in PRODUCT] + [('rev', 'Total Revenue', 'INR Lakh', plus(*[f'r{p}' for p, _ in PRODUCT]), 1, 2, 'b'), ('prc', 'Revenue per 1000 Tablets', 'INR', '={rev}/{tab}*1000', 1, 0, '')]),
   ('Customer-wise Revenue', [(f'c{k}', n, 'INR Lakh', sold('SUM(revenue_inr)', f"customer_id='{k}'"), LAKH, 2, '') for k, n in CUSTOMER]),
   ('Market', [('dom', 'Domestic', 'INR Lakh', plus(*[f'c{k}' for k, _ in CUSTOMER[:5]]), 1, 2, ''), ('exp', 'Export', 'INR Lakh', plus(*[f'c{k}' for k, _ in CUSTOMER[5:]]), 1, 2, ''), ('exs', 'Export Share', '%', '={exp}/({dom}+{exp})*100', 1, 1, '')])]),
+ (CASH, [
+  ('Order Book', [('jon', 'Orders Received', 'Nos', per('order_date', 'COUNT(*)', 'sales_orders'), 1, 0, ''), ('jov', 'Order Value', 'INR Lakh', per('order_date', 'SUM(order_value_inr)', 'sales_orders'), LAKH, 2, 'b'), ('jcn', 'Orders Cancelled', 'Nos', per('cancelled_on', 'COUNT(*)', 'sales_orders'), 1, 0, 'f'),
+   ('jop', 'Open Orders (Closing)', 'Nos', balance('SELECT date(order_date) d, 1 v FROM sales_orders', 'SELECT date(COALESCE(delivered_on,cancelled_on)), -1 FROM sales_orders WHERE COALESCE(delivered_on,cancelled_on) IS NOT NULL'), 1, 0, ''), ('job', 'Open Order Value (Closing)', 'INR Lakh', balance('SELECT date(order_date) d, order_value_inr v FROM sales_orders', 'SELECT date(COALESCE(delivered_on,cancelled_on)), -order_value_inr FROM sales_orders WHERE COALESCE(delivered_on,cancelled_on) IS NOT NULL'), LAKH, 2, ''),
+   ('jot', 'Delivered by the Asked Day', '%', '={jdt}/{jdn}*100', 1, 1, 's')]),
+  ('Enquiries', [('jen', 'Enquiries Received', 'Nos', per('received_on', 'COUNT(*)', 'sales_enquiries'), 1, 0, ''), ('jew', 'Won', 'Nos', per('closed_on', "SUM(outcome='WON')", 'sales_enquiries'), 1, 0, ''), ('jel', 'Lost', 'Nos', per('closed_on', "SUM(outcome='LOST')", 'sales_enquiries'), 1, 0, ''), ('jep', 'Of which Lost on Price', 'Nos', per('closed_on', "SUM(lost_reason='PRICE')", 'sales_enquiries'), 1, 0, 'h'), ('jer', 'Win Rate', '%', '={jew}/({jew}+{jel})*100', 1, 1, 's')]),
+  ('Billing', [('jin', 'Invoices Raised', 'Nos', per('invoice_date', 'COUNT(*)', 'customer_invoices'), 1, 0, ''), ('jnt', 'Billed before GST', 'INR Lakh', per('invoice_date', 'SUM(net_inr)', 'customer_invoices'), LAKH, 2, ''), ('jgs', 'GST', 'INR Lakh', per('invoice_date', 'SUM(gst_inr)', 'customer_invoices'), LAKH, 2, ''), ('jgr', 'Total Billed', 'INR Lakh', plus('jnt', 'jgs'), 1, 2, 'b'), ('jcr', 'Credit Notes for Returns', 'INR Lakh', per('returned_on', 'SUM(credit_gross_inr)', 'customer_returns'), LAKH, 2, 'h')]),
+  ('Cash', [('jrc', 'Received from Customers', 'INR Lakh', per('received_on', 'SUM(amount_inr)', 'customer_receipts'), LAKH, 2, ''), ('jps', 'Paid to Suppliers', 'INR Lakh', per('paid_on', 'SUM(amount_inr)', 'supplier_payments'), LAKH, 2, ''), ('jnc', 'Received less Paid', 'INR Lakh', '={jrc}-{jps}', 1, 2, 'bn'), ('jdp', 'Average Days to Pay', 'Days', '={jpd}/{jpn}', 1, 1, 'h')]),
+  ('Owed by Customers (Closing)', [(f'jo{i}', n, 'INR Lakh', owed(f"segment='{k}'"), LAKH, 2, '') for i, (k, n) in enumerate(SEGMENT)] + [('jar', 'Total Owed', 'INR Lakh', plus(*[f'jo{i}' for i in range(len(SEGMENT))]), 1, 2, 'b')]),
+  ('Overdue (Closing)', [('jl1', '1 to 30 Days Late', 'INR Lakh', late(1, 30), LAKH, 2, ''), ('jl2', '31 to 60 Days Late', 'INR Lakh', late(31, 60), LAKH, 2, 'h'), ('jl3', 'Over 60 Days Late', 'INR Lakh', late(61), LAKH, 2, 'f'), ('jod', 'Total Overdue', 'INR Lakh', plus('jl1', 'jl2', 'jl3'), 1, 2, 'bh'), ('jos', 'Overdue Share', '%', '={jod}/{jar}*100', 1, 1, 'h')]),
+  ('Marketing', [('jms', 'Marketing Spend', 'INR Lakh', per('spent_on', 'SUM(amount_inr)', 'marketing_spend'), LAKH, 2, ''), ('jmr', 'Spend to Revenue', '%', '={jms}/{rev}*100', 1, 2, ''), ('jme', 'Enquiries from Campaigns', 'Nos', per('received_on', 'SUM(campaign_id IS NOT NULL)', 'sales_enquiries'), 1, 0, ''), ('jmw', 'Orders Won from Campaigns', 'INR Lakh', per('e.closed_on', 'SUM(o.order_value_inr)', 'sales_enquiries e JOIN sales_orders o USING(sales_order_id)', "e.outcome='WON' AND e.campaign_id IS NOT NULL"), LAKH, 2, 'b')])]),
  ('Finance', [
   ('Revenue', [('frv', 'Revenue', 'INR Lakh', '={rev}', 1, 2, 'b')]),
   ('Variable Cost', [
@@ -100,7 +117,7 @@ S = [
   ('Total Cost against Budget', [
    ('tot', 'Total Cost', 'INR Lakh', '=(' + '+'.join('{k%s}' % k for k, *_ in COSTS) + ')' + DONE, 1, 2, 'b', 'M'), ('bud', 'Budget', 'INR Lakh', '=(' + '+'.join('{z%s}' % k for k, *_ in COSTS) + ')' + DONE, 1, 2, '', 'M'), ('bvr', 'Over / (Under) Budget', 'INR Lakh', '={tot}-{bud}', 1, 2, 'v', 'M'), ('bvp', 'Over / (Under) Budget', '%', '={bvr}/{bud}*100', 1, 1, 'v', 'M'), ('cpt', 'Total Cost per 1000 Tablets', 'INR', '={tot}/{kpk}*1000', 1, 0, '', 'M'), ('net', 'Revenue less Total Cost', 'INR Lakh', '={krv}-{tot}', 1, 2, 'bn', 'M')]),
   ('Over / (Under) Budget by Cost Head', [(f'w{k}', n, 'INR Lakh', '=({k%s}-{z%s})%s' % (k, k, DONE), 1, 2, 'v', 'M') for k, n, _ in COSTS])])]
-SUMMARY = [('Operations', ['plan', 'packed', 'ach', 'bpk', 'wip', 'yld']), ('Quality', ['rel', 'rej', 'rejp', 'rft', 'und', 'oos', 'dev', 'dop']), ('Engineering', ['oep', 'oek', 'brh', 'pmc']), ('Utilities', ['kwh', 'kpt']), ('Manpower', ['pre', 'abp', 'ot']), ('Procurement', ['pov', 'grv', 'otp', 'due']), ('Stock', ['srm', 'sfq', 'sfg']), ('Sales', ['tab', 'rev']), ('Finance', ['var', 'mrg', 'tot', 'bud', 'bvp', 'net'])]
+SUMMARY = [('Operations', ['plan', 'packed', 'ach', 'bpk', 'wip', 'yld']), ('Quality', ['rel', 'rej', 'rejp', 'rft', 'und', 'oos', 'dev', 'dop']), ('Engineering', ['oep', 'oek', 'brh', 'pmc']), ('Utilities', ['kwh', 'kpt']), ('Manpower', ['pre', 'abp', 'ot']), ('Procurement', ['pov', 'grv', 'otp', 'due']), ('Stock', ['srm', 'sfq', 'sfg']), ('Sales', ['tab', 'rev']), (CASH, ['jov', 'job', 'jer', 'jrc', 'jar', 'jod', 'jos']), ('Finance', ['var', 'mrg', 'tot', 'bud', 'bvp', 'net'])]
 ITEM = {x[0]: x for _, sec in S for _, lines in sec for x in lines}; HOME_OF = {x[0]: sh for sh, sec in S for _, lines in sec for x in lines}
 def month_end(d): return d.replace(day=calendar.monthrange(d.year, d.month)[1])
 def back(d, n):
@@ -109,6 +126,7 @@ def back(d, n):
 def fy_start(d): return dt.date(d.year - (d.month < 4), 4, 1)
 def day(v): return dt.date.fromisoformat(str(v)[:10]) if v else None
 def excel(d): return dt.datetime(d.year, d.month, d.day)
+def quoted(sheet): return sheet if sheet.isalnum() else f"'{sheet}'"
 def serial(d): return (d - dt.date(1899, 12, 30)).days
 def number(dec): x = '#,##0' + ('.' + '0' * dec if dec else ''); return f'{x};-{x};"-"'
 NAVY, BLUE, PALE, SOFT, EDGE = '#1F3864', '#2F5597', '#D9E2F3', '#F2F6FC', '#BFC9D9'
@@ -129,12 +147,17 @@ class Mis:
         for k, x in ITEM.items():
             if x[3][0] != '=': s.v[k] = s.series(x[3], x[4], k)
         for k, sql, by in (('x5', step('COMPRESSION', 'rejected_tablets'), LAKH), ('x6', step('COATING', 'rejected_tablets'), LAKH), ('x7', step('PACKAGING', 'rejected_tablets'), LAKH), ('decided', per('qa_decision_at', 'SUM(packed_tablets)', 'batches'), LAKH), ('could', per('qa_decision_at', 'SUM(theoretical_tablets)', 'batches', 'packed_tablets IS NOT NULL'), LAKH),
-                           ('rftn', per('qa_decision_at', "SUM(batch_status='RELEASED' AND rework_count=0)", 'batches'), 1), ('qad', per('qa_decision_at', 'SUM(julianday(qa_decision_at)-julianday(f))', f'batches JOIN {PACKED} USING(batch_id)'), 1), ('qab', per('qa_decision_at', 'COUNT(*)', f'batches JOIN {PACKED} USING(batch_id)'), 1), ('std', got('SUM(received_qty*base_price_inr)'), LAKH)): s.v[k] = s.series(sql, by, k)
+                           ('rftn', per('qa_decision_at', "SUM(batch_status='RELEASED' AND rework_count=0)", 'batches'), 1), ('qad', per('qa_decision_at', 'SUM(julianday(qa_decision_at)-julianday(f))', f'batches JOIN {PACKED} USING(batch_id)'), 1), ('qab', per('qa_decision_at', 'COUNT(*)', f'batches JOIN {PACKED} USING(batch_id)'), 1), ('std', got('SUM(received_qty*base_price_inr)'), LAKH),
+                           ('jdt', per('delivered_on', 'SUM(date(delivered_on)<=date(requested_date))', 'sales_orders'), 1), ('jdn', per('delivered_on', 'COUNT(*)', 'sales_orders'), 1), ('jpd', per('paid_on', 'SUM(julianday(date(paid_on))-julianday(date(invoice_date)))', 'customer_invoices'), 1), ('jpn', per('paid_on', 'COUNT(*)', 'customer_invoices'), 1)): s.v[k] = s.series(sql, by, k)
         s.machine_parts(); s.month_end_file(); off = {day(d) for d, in s.q("SELECT calendar_date FROM calendar WHERE day_type<>'WORKING'")}; s.off = [int(d in off or d.weekday() == 6) for d in s.days]
         s.load = s.q("SELECT load_id FROM _load_log WHERE result<>'FAILED' ORDER BY load_id DESC LIMIT 1")[0][0]
     def series(s, sql, by, k):
         close = sql.startswith('close:'); x = [0.0] * s.n
-        for d, v in s.q(sql[6:] if close else sql):
+        try: rows = s.q(sql[6:] if close else sql)
+        except sqlite3.OperationalError as e:
+            if k[0] != 'j' or 'no such table' not in str(e): raise                                       # a plant without the sales and cash files still gets its MIS
+            rows = []
+        for d, v in rows:
             i = (day(d) - FIRST).days if d else s.n
             if i < s.n and (i >= 0 or close): x[max(i, 0)] += float(v or 0)
         if close:
@@ -256,9 +279,9 @@ class Mis:
     def summary(s, w):
         s.head(w, 'Summary'); r = TOP
         for j, (sh, ids) in enumerate(SUMMARY):
-            s.band(w, r, 'ABCDEFGHI'[j], sh); w.write_url(r, 1, f"internal:'{sh}'!A1", s.F(bold=True, bg_color=PALE, font_color=NAVY), sh); r += 1
+            s.band(w, r, 'ABCDEFGHIJ'[j], sh); w.write_url(r, 1, f"internal:'{sh}'!A1", s.F(bold=True, bg_color=PALE, font_color=NAVY), sh); r += 1
             for n, k in enumerate(k for k in ids if k in s.row):
-                src = s.row[k]; s.line(w, r, n + 1, ITEM[k], lambda c, i, src=src: f"={src[0]}!{L(c)}{src[1] + 1}"); r += 1
+                src = s.row[k]; s.line(w, r, n + 1, ITEM[k], lambda c, i, src=src: f"={quoted(src[0])}!{L(c)}{src[1] + 1}"); r += 1
         r += 2
         for c, t in ((1, 'Prepared by'), (4, 'Checked by'), (9, 'Approved by')): w.write(r, c, t, s.F(border=0, bold=True, font_color=NAVY))
         w.set_selection(0, 6, 0, 6)
@@ -292,6 +315,16 @@ class Mis:
             e = month_end(max(full)); act = lambda what, el='%': one(f'SELECT SUM(CAST({what} AS REAL)) FROM monthly_costs WHERE date(month_start)<=? AND cost_element LIKE ?', max(full).isoformat(), el) / LAKH
             for k, n, el in COSTS[:5]: add(f'{n} against month-end file', s.value(k, FIRST, e), act('actual_inr', el))
             add('Total cost against month-end file', s.value('tot', FIRST, e), act('actual_inr')); add('Budget against month-end file', s.value('bud', FIRST, e), act('budget_inr'))
+
+        if type(s) is Mis: s.cash_checks(add)                                                        # once, not again in the finance workbook
+    def cash_checks(s, add):
+        """Sales and cash against other files, up to the last day that all of them hold, so a file that is one day late is not called a wrong total."""
+        try:
+            if not s.q('SELECT 1 FROM customer_invoices LIMIT 1'): return
+        except sqlite3.OperationalError: return
+        last = [day(d) for d, in s.q("SELECT MAX(data_day) FROM data_quality_daily WHERE source IN ('sap_billing','sap_payments','sap_ledger','sap_purchasing_sales') GROUP BY source")]; e = min([s.asof] + last); d1 = (e + dt.timedelta(1)).isoformat(); one = lambda sql: float(s.q(sql, d1)[0][0] or 0) / LAKH; T = lambda k: s.value(k, FIRST, e); acc = lambda a, what='debit_inr-credit_inr': one(f"SELECT SUM({what}) FROM journal_entries WHERE gl_account='{a}' AND posted_on<?1")
+        add('Billed before GST against revenue', T('jnt'), T('rev')); add('Owed by customers against the ledger', T('jar'), acc('120000')); add('Owed by customers against the invoice list', T('jar'), one('SELECT SUM(gross_inr) FROM customer_invoices WHERE invoice_date<?1 AND (paid_on IS NULL OR paid_on>=?1)') - one('SELECT SUM(q.credit_gross_inr) FROM customer_returns q JOIN invoice_lines l USING(invoice_line_id) JOIN customer_invoices i USING(invoice_id) WHERE q.returned_on<?1 AND (i.paid_on IS NULL OR i.paid_on>=?1)'))
+        add('Overdue against the invoice list', T('jod'), one(f'SELECT SUM(open) FROM {OWED} WHERE due<date(?1,\'-1 day\') AND (pd IS NULL OR pd>=?1)')); add('Received against the ledger', T('jrc'), acc('110000', 'debit_inr')); add('Paid to suppliers against purchase orders', T('jps'), T('paid'))
 
     # ------------------------------------------------------------ run
     def in_use(s):

@@ -3,6 +3,7 @@
 
   python3 code/load.py build --dataset dataset    once: fill it with history, through the same checks
   python3 code/load.py run                        add what the checks passed since the last load
+  python3 code/load.py extend --dataset feed      once, when new files join: bring in their history, through the same checks
   python3 code/load.py status                     what was loaded, and is the database healthy
 
 A load is all or nothing. Before it counts, links, row counts and totals must agree with the checked data; if not, nothing changes.
@@ -21,6 +22,12 @@ VIEWS = {
    FROM inventory_movements m LEFT JOIN materials a ON a.material_id = m.material_id LEFT JOIN products p ON p.product_id = m.product_id GROUP BY 1, 2""",
  'v_downtime_daily': """SELECT date(started_at) AS day, equipment_id, downtime_category, is_unplanned, COUNT(*) AS stops, SUM(duration_minutes) AS minutes FROM equipment_downtime WHERE ended_at IS NOT NULL GROUP BY 1, 2, 3, 4""",
  'v_sensor_hourly': """SELECT strftime('%Y-%m-%d %H:00:00', reading_at) AS hour, equipment_id, SUM(running_minutes) AS running_minutes, ROUND(AVG(vibration_mm_s), 3) AS vibration_mm_s, ROUND(AVG(temperature_c), 2) AS temperature_c, ROUND(AVG(motor_current_a), 2) AS motor_current_a, ROUND(AVG(power_kw), 2) AS power_kw, COUNT(*) AS readings FROM sensor_readings_15min GROUP BY 1, 2""",
+ 'v_order_book': """SELECT o.sales_order_id, o.order_date, c.customer_name, p.product_name, o.ordered_cartons, o.order_value_inr, o.requested_date FROM sales_orders o JOIN customers c USING(customer_id) JOIN products p USING(product_id) WHERE o.sales_order_status = 'OPEN'""",
+ 'v_receivables': """SELECT i.invoice_id, i.invoice_date, c.customer_name, c.segment, i.due_date, i.gross_inr, ROUND(i.gross_inr - COALESCE(r.credit, 0), 2) AS open_inr FROM customer_invoices i JOIN customers c USING(customer_id)
+   LEFT JOIN (SELECT l.invoice_id, SUM(q.credit_gross_inr) AS credit FROM customer_returns q JOIN invoice_lines l USING(invoice_line_id) GROUP BY 1) r USING(invoice_id) WHERE i.invoice_status = 'UNPAID'""",
+ 'v_ledger_balance': """SELECT a.gl_account, a.account_name, a.account_type, ROUND(SUM(j.debit_inr), 2) AS debit_inr, ROUND(SUM(j.credit_inr), 2) AS credit_inr, ROUND(SUM(j.debit_inr) - SUM(j.credit_inr), 2) AS balance_inr FROM journal_entries j JOIN gl_accounts a USING(gl_account) GROUP BY 1, 2, 3""",
+ 'v_campaign_results': """SELECT m.campaign_id, m.campaign_name, m.budget_inr, (SELECT ROUND(SUM(s.amount_inr), 2) FROM marketing_spend s WHERE s.campaign_id = m.campaign_id) AS spent_inr, (SELECT COUNT(*) FROM sales_enquiries e WHERE e.campaign_id = m.campaign_id) AS enquiries,
+   (SELECT COUNT(*) FROM sales_enquiries e WHERE e.campaign_id = m.campaign_id AND e.outcome = 'WON') AS won, (SELECT ROUND(SUM(o.order_value_inr), 2) FROM sales_enquiries e JOIN sales_orders o USING(sales_order_id) WHERE e.campaign_id = m.campaign_id) AS order_value_inr FROM marketing_campaigns m""",
  'v_data_quality': """SELECT data_day, source, rows, good, flagged, held, values_blanked, copies_dropped, formats_fixed, score, verdict FROM data_quality_daily"""}
 
 class Loader:
@@ -73,7 +80,9 @@ class Loader:
         for f in s.c.i.cfg['sources']:
             if f['frequency'].startswith('monthly'): continue
             for sh, spec in f['sheets'].items():
-                t = first.get(f['name'], sh); d = s.t[t]; x = src.cut(t, spec, day, 5000)[list(d['columns'])]
+                t = first.get(f['name'], sh); d = s.t[t]
+                if f.get('starts_on') and t not in src.files: continue
+                x = src.cut(t, spec, day, 5000)[list(d['columns'])]
                 if d.get('series'):
                     for q, part in x.groupby(x[d['series']['time']].str[:10]): series.append(({'file_id': 0, 'data_day': q, 'source': f['name']}, t, part.values.tolist()))
                     tabs[t] = []
@@ -102,6 +111,46 @@ class Loader:
         s.db.execute('COMMIT'); s.db.execute('ANALYZE'); s.db.close(); s.path.replace(final); s.path = final
         with open(s.c.i.logs / 'history_check.csv', 'w', newline='', encoding='utf-8') as f: w = csv.writer(f); w.writerow(['table', 'record', 'check', 'column', 'effect', 'value', 'expected']); w.writerows([[p[k] for k in ('t', 'key', 'check', 'col', 'effect', 'value', 'expected')] for p in c.found])
         return n, held, Counter(p['check'] for p in c.found)
+
+    # ------------------------------------------------------------ new files that join later
+    def extend(s, dataset):
+        """History of files that joined later: every row up to the day before their first file, through the same checks. All or nothing, with a backup; a second run changes nothing."""
+        import deliver_day as D
+        if not s.path.exists(): raise I.Problem('Run "build" first')
+        t0 = time.time(); c = s.c; c.i.lock()
+        try:
+            src = D.Source(dataset, s.home); s.open(); have = {r[0] for r in s.db.execute("SELECT name FROM sqlite_master WHERE type='table'")}; todo = {}
+            for f in c.i.cfg['sources']:
+                if f.get('starts_on'):
+                    for t in f['sheets']:
+                        if t not in src.files: raise I.Problem(f'{t} is not in {dataset}')
+                        if t not in have or not s.db.execute(f'SELECT 1 FROM {t} LIMIT 1').fetchone(): todo[t] = f
+            if not todo: return 0, 0, Counter()
+            c.fix.reload(); c.building = True; c.found, c.fixes, c.count = [], [], Counter(); c.today = defaultdict(dict); c.today_all = defaultdict(set); c.ship_today = defaultdict(dict); c.memory(); tabs = {}; parents = {k['link'] for t in todo for k in s.t[t]['columns'].values() if k.get('link')} - set(todo)
+            for t in parents:
+                for r in s.db.execute(f'SELECT * FROM {t}'): c.today_all[t].add(str(r[s.t[t]['key']])); c.mem[t][str(r[s.t[t]['key']])] = {k: r[k] for k in s.t[t]['columns']}
+            for t, f in todo.items():
+                day = dt.date.fromisoformat(f['starts_on']) - dt.timedelta(days=1); x = src.cut(t, f['sheets'][t], day, 5000)[list(s.t[t]['columns'])]; w = {'file_id': 0, 'data_day': day.isoformat(), 'source': f['name']}; tabs[t] = (w, c.parse(w, t, list(x.columns), x.values.tolist()))
+            for t, (w, rows) in tabs.items():
+                for r in rows:
+                    c.today_all[t].add(r['_k'])
+                    if not r['_held']: c.today[t][r['_k']] = r
+            for t in [t for t in s.order if t in tabs]: c.rules(*(tabs[t][0], t, tabs[t][1]))
+            c.wait_for_parents([(w, {t: rows}) for t, (w, rows) in tabs.items()]); s.backup(); s.db.execute('BEGIN IMMEDIATE'); n = held = 0
+            try:
+                s.upgrade([t for t in s.old_tables() if t in todo]); since = s.db.execute("SELECT MAX(up_to_rev) FROM _load_log WHERE result='OK'").fetchone()[0] or 0; lid = s.db.execute("INSERT INTO _load_log(loaded_at,kind,up_to_rev,result) VALUES(?,'NEW FILES',?,'RUNNING')", (s.now(), since)).lastrowid
+                for t in [t for t in s.order if t in tabs]:
+                    cols = list(s.t[t]['columns']); good = [r for r in tabs[t][1] if not r['_held']]; held += len(tabs[t][1]) - len(good); n += len(good); s.db.executemany(f'INSERT INTO {t} VALUES({",".join("?" * (len(cols) + 3))})', [[C.out(r[k]) for k in cols] + [json.dumps(sorted(set(r['_flags']))) if r['_flags'] else None, 0, s.now()] for r in good])
+                    if s.t[t].get('remember'): c.db.executemany('INSERT OR REPLACE INTO _history VALUES(?,?,?)', [(t, r['_k'], json.dumps({k: C.out(r[k]) for k in cols})) for r in good])
+                old = {r[0] for r in s.db.execute("SELECT name FROM sqlite_master WHERE type='view'")}; [s.db.execute(f'CREATE VIEW {v} AS {q}') for v, q in VIEWS.items() if v not in old]
+                bad = s.db.execute('PRAGMA foreign_key_check').fetchall()
+                if bad: raise I.Problem(f'{len(bad)} broken links')
+                c.db.commit(); s.db.execute("UPDATE _load_log SET result='OK', rows_new=?, rows_changed=0, rows_removed=0, message=?, seconds=? WHERE load_id=?", (n, f'History of {len(tabs)} new tables, {held} rows held', round(time.time() - t0, 1), lid)); s.db.execute('COMMIT')
+            except BaseException:
+                if s.db.in_transaction: s.db.execute('ROLLBACK')
+                c.db.rollback(); raise
+            return n, held, Counter((p['t'], p['check']) for p in c.found)
+        finally: c.i.unlock()
 
     # ------------------------------------------------------------ every day
     def run(s):
@@ -158,9 +207,10 @@ class Loader:
         s.open(); L = ['Last loads:'] + [f"  {r['loaded_at']}  {r['kind']:<8}{r['result']:<8}{r['rows_new'] or 0:>8} new {r['rows_changed'] or 0:>6} changed  {r['message']}" for r in s.db.execute('SELECT * FROM _load_log ORDER BY load_id DESC LIMIT 5')]; L += [f"Health: {s.db.execute('PRAGMA integrity_check').fetchone()[0]}, {len(s.db.execute('PRAGMA foreign_key_check').fetchall())} broken links", f"Rows: {sum(s.db.execute(f'SELECT COUNT(*) FROM {t}').fetchone()[0] for t in s.order):,} in {len(s.order)} tables"]; return '\n'.join(L)
 
 def main(a=None):
-    p = argparse.ArgumentParser(); p.add_argument('--home', default=str(I.HOME)); p.add_argument('--now'); q = p.add_subparsers(dest='cmd', required=True); b = q.add_parser('build'); b.add_argument('--dataset', required=True); q.add_parser('run'); q.add_parser('status'); a = p.parse_args(a); s = Loader(a.home, dt.datetime.fromisoformat(a.now) if a.now else None)
+    p = argparse.ArgumentParser(); p.add_argument('--home', default=str(I.HOME)); p.add_argument('--now'); q = p.add_subparsers(dest='cmd', required=True); b = q.add_parser('build'); b.add_argument('--dataset', required=True); b = q.add_parser('extend'); b.add_argument('--dataset', required=True); q.add_parser('run'); q.add_parser('status'); a = p.parse_args(a); s = Loader(a.home, dt.datetime.fromisoformat(a.now) if a.now else None)
     try:
         if a.cmd == 'build': n, h, k = s.build(a.dataset, dt.date.fromisoformat(s.c.i.cfg['first_day'])); print(f'Master built: {n:,} rows of history, {h} held.', dict(k)); return 0
+        if a.cmd == 'extend': n, h, k = s.extend(a.dataset); print(f'New files: {n:,} rows of history, {h} held.' if n else 'New files: their history is already there.', dict(k)); return 0
         if a.cmd == 'status': print(s.status()); return 0
         n, sec = s.run(); print(f"Master OK: {n['new']:,} new, {n['changed']:,} changed, {n['removed']} removed, {sec} s"); return 0
     except I.Problem as e: print('Master FAILED:', e); return 2

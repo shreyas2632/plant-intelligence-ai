@@ -31,7 +31,7 @@ class Data(unittest.TestCase):
     @classmethod
     def setUpClass(c): c.s = D.Source(FEED, HERE.parent)
     def test_nothing_from_the_future(s):
-        late = {'expiry_date', 'promised_date', 'due_date', 'planned_start', 'plan_month', 'month_start', 'installed_on', 'hire_date'}
+        late = {'expiry_date', 'promised_date', 'due_date', 'planned_start', 'plan_month', 'month_start', 'installed_on', 'hire_date', 'needed_by', 'valid_until', 'requested_date', 'starts_on', 'ends_on'}
         for day in (dt.date(2026, 12, 23), dt.date(2027, 2, 10), dt.date(2027, 6, 30)):
             for f in s.s.cfg['sources']:
                 if f['frequency'].startswith('monthly') or not s.s.due(f, day): continue

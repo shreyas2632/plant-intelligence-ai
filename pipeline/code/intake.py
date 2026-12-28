@@ -82,6 +82,7 @@ class Intake:
     # ------------------------------------------------------------ calendar
     def due(s, f, d):
         w = f['frequency']
+        if f.get('starts_on') and d.isoformat() < f['starts_on']: return False                       # a file that joined later is not missing before its first day
         if w == 'daily': return True
         if w == 'working_days': return d.weekday() != 6 and d.isoformat() not in s.closed
         if w.startswith('weekly:'): return d.weekday() == ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'].index(w[7:])
