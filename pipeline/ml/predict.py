@@ -14,6 +14,12 @@ warnings.filterwarnings('ignore'); H = pd.Timedelta(hours=1); DAY = pd.Timedelta
 def steps_frame(P):
     s = P('batch_steps'); s = s[s.step_status == 'COMPLETED'].copy(); s['y'] = (s.finished_at - s.started_at).dt.total_seconds() / 3600; b = P('batches').set_index('batch_id'); s['product_id'] = s.batch_id.map(b.product_id); s['kg'] = s.batch_id.map(b.batch_size_kg); md = P.machine_days()[['equipment_id', 't', 'vib_7d', 'vib_rise', 'fails_30d', 'days_since_service', 'days_since_fail']].sort_values('t'); s = s.sort_values('started_at'); s = pd.merge_asof(s, md, left_on='started_at', right_on='t', by='equipment_id', tolerance=2 * DAY); s['hour'] = s.started_at.dt.hour; s['weekday'] = s.started_at.dt.weekday
     s['last5'] = s.groupby(['equipment_id', 'product_id']).y.transform(lambda v: v.shift().rolling(5, min_periods=1).median()); s['t'] = s.started_at; s['known'] = s.finished_at; return s
+def open_orders(P, d):
+    """Cartons that customers had ordered and not yet received on each Monday. Without the sales order file the forecast works as before."""
+    try: o = P('sales_orders')
+    except Exception: return None
+    if not len(o): return None
+    o = o.assign(**{c: pd.to_datetime(o[c]) for c in ('order_date', 'delivered_on', 'cancelled_on')}); return np.array([float(o.ordered_cartons[(o.product_id == p) & (o.order_date < t) & ~(o.delivered_on < t) & ~(o.cancelled_on < t)].sum()) for p, t in zip(d.product_id, d.t)])
 def weekly(P, table, date, group, value, weeks=4):
     """Total of the next 4 weeks, seen from every Monday."""
     d = P(table); d['w'] = d[date].dt.to_period('W-SUN').dt.start_time; full = pd.date_range(d.w.min(), P.now - 7 * DAY, freq='W-MON'); tail = full[-1:] + 7 * DAY; z = d.groupby([group, 'w'])[value].sum().abs().unstack(0).reindex(full).fillna(0).reindex(full.append(tail)); out = []
@@ -59,7 +65,7 @@ def tasks(P):
     add('supplier_delay', 'Days a delivery will be late', o, 'days_late', ['lead', 'ordered_qty', 'order_value_inr', 'month', 'sup_late'], ['supplier_id', 'material_id'], [[], ['supplier_id']], unit='days', when='when the order is placed', use='Safety stock and chasing')
     l = P('material_lots'); l = l[(l.is_opening_stock == 0) & (l.lot_status != 'QUARANTINE')].copy(); l['y'] = (l.released_date - l.received_date).dt.days; l['t'] = l.received_date; l['known'] = l.released_date; l['type'] = l.material_id.map(P('materials').set_index('material_id').material_type); l['wd'] = l.t.dt.weekday; l['month'] = l.t.dt.month; l['queue'] = [((l.received_date < x) & (l.released_date > x)).sum() for x in l.received_date]
     add('lot_release', 'Days to release an incoming lot', l, 'y', ['wd', 'month', 'queue', 'received_qty'], ['type', 'material_id'], [[], ['type']], unit='days', when='on arrival', use='When stock becomes usable')
-    d = weekly(P, 'dispatches', 'dispatch_date', 'product_id', 'cartons'); add('demand', 'Cartons sent in the next 4 weeks, by product', d, 'y', ['lag1', 'lag2', 'mean4', 'mean8', 'mean13', 'mean26', 'year_ago', 'trend', 'workdays', 'month'], ['product_id'], ['mean4', 'mean13', 'year_ago'], unit='cartons', when='every Monday', use='Production plan')
+    d = weekly(P, 'dispatches', 'dispatch_date', 'product_id', 'cartons'); known = open_orders(P, d); d['lag_open_orders'] = 0.0 if known is None else known; add('demand', 'Cartons sent in the next 4 weeks, by product', d, 'y', [*([] if known is None else ['lag_open_orders']), 'lag1', 'lag2', 'mean4', 'mean8', 'mean13', 'mean26', 'year_ago', 'trend', 'workdays', 'month'], ['product_id'], ['mean4', 'mean13', 'year_ago'], unit='cartons', when='every Monday', use='Production plan')
     c = weekly(P, 'material_consumption', 'issued_at', 'material_id', 'quantity'); add('material_use', 'Raw material used in the next 4 weeks', c, 'y', ['lag1', 'lag2', 'mean4', 'mean8', 'mean13', 'mean26', 'year_ago', 'trend', 'workdays', 'month'], ['material_id'], ['mean4', 'mean13', 'year_ago'], unit='% of usual use', when='every Monday', use='Purchasing'); T[-1]['relative'] = 'scale'
     T[-2]['relative'] = 'scale'
     sp = P('spare_parts_usage').merge(P('maintenance_orders')[['order_id', 'created_at']], on='order_id'); P.mem['spares_dated'] = sp; e = weekly(P, 'spares_dated', 'created_at', 'spare_part_id', 'quantity'); add('spare_parts', 'Spare parts used in the next 4 weeks', e, 'y', ['lag1', 'mean4', 'mean8', 'mean13', 'mean26', 'workdays', 'month'], ['spare_part_id'], ['mean4', 'mean13', 'mean26'], unit='parts', when='every Monday', use='Spare stock')
@@ -109,7 +115,8 @@ def prepare(T):
     for c in T['cat']: d[c] = d[c].astype(object).where(d[c].notna(), 'none').astype(str)
     return d.replace([np.inf, -np.inf], np.nan)
 def backtest(T, folds=('2026-01-01', '2026-04-01', '2026-07-01', '2026-10-01'), end=None, hows=('linear', 'spline', 'boosting', 'forest'), seed=0):
-    hows = T.get('hows', hows); d = prepare(T); kind, num, cat = T['kind'], T['num'], T['cat']; cols = num + cat; end = pd.Timestamp(end or '2100-01-01'); F = [pd.Timestamp(f) for f in folds]; res = []; picks = []
+    import trust as X
+    first = None; hows = T.get('hows', hows); d = prepare(T); kind, num, cat = T['kind'], T['num'], T['cat']; cols = num + cat; end = pd.Timestamp(end or '2100-01-01'); F = [pd.Timestamp(f) for f in folds]; res = []; picks = []
     for i, f in enumerate(F):
         stop = F[i + 1] if i + 1 < len(F) else end; tr = d[(d._known <= f) & (d._t < f) & d._y.notna()]; te = d[(d._t >= f) & (d._t < stop) & d._y.notna()].copy()
         if len(tr) < 60 or not len(te): continue
@@ -122,14 +129,15 @@ def backtest(T, folds=('2026-01-01', '2026-04-01', '2026-07-01', '2026-10-01'), 
             fit[h] = model(kind, h, num, cat, seed).fit(a[cols], a._y)
         L = {h: loss(kind, v._y.values, guess(m, kind, v, cols)).mean() for h, m in fit.items()}; order = sorted(L, key=L.get); pick = order[0]; pv = guess(fit[pick], kind, v, cols)
         w = min(1.0, max(0.0, float(_blend(kind, v._y.values, pv, simple_rule(best_s, a, v))))); q = np.quantile(np.abs(v._y.values - (w * pv + (1 - w) * simple_rule(best_s, a, v))), .9) if kind == 'number' else np.nan
-        m = model(kind, pick, num, cat, seed).fit(tr[cols], tr._y); te['model'] = w * guess(m, kind, te, cols) + (1 - w) * simple_rule(best_s, tr, te); te['simple'] = simple_rule(best_s, tr, te); te['band'] = q; te['fold'] = str(f.date()); res.append(te); picks.append((pick, round(w, 2), str(best_s)))
-    return pd.concat(res), picks
+        m = model(kind, pick, num, cat, seed).fit(tr[cols], tr._y); te['model'] = w * guess(m, kind, te, cols) + (1 - w) * simple_rule(best_s, tr, te); te['simple'] = simple_rule(best_s, tr, te); te['band'] = q; te['fold'] = str(f.date()); te['odd'] = [x is not None for x in X.Known(tr, X.matters(fit[pick], kind, v, cols, num), cat).why(te)]; res.append(te); picks.append((pick, round(w, 2), str(best_s)))
+        if first is None: first = v.assign(model=w * pv + (1 - w) * simple_rule(best_s, a, v))
+    r = pd.concat(res); return (X.add_ranges(r, first, T['by']) if kind == 'number' else r), picks, first
 def norm_cdf(z): return pd.Series(stats.norm.cdf(z), index=z.index)
 def through_tests(d, dis, av):
     """Chance of a laboratory failure from the two predicted test results and their usual error. Works with few past failures, because it learns from every batch and not only from the failed ones."""
     a = norm_cdf((80 - d.batch_id.map(dis.model)) / d.batch_id.map(dis.band / 1.645)); b = 1 - norm_cdf((15 - d.batch_id.map(av.model)) / d.batch_id.map(av.band / 1.645)); return 1 - (1 - a.fillna(0)) * (1 - b.fillna(0))
 def backtest_reject(T, R):
-    r, picks = backtest(T, hows=('linear', 'forest')); dis, av = (R[k].drop_duplicates('batch_id').set_index('batch_id') for k in ('dissolution_late', 'content_uniformity')); r['direct'] = r.model; r['model'] = through_tests(r, dis, av); return r, [('through the two predicted tests', 1.0, picks[0][2])] * len(picks)
+    r, picks, first = backtest(T, hows=('linear', 'forest')); dis, av = (R[k].drop_duplicates('batch_id').set_index('batch_id') for k in ('dissolution_late', 'content_uniformity')); r['direct'] = r.model; r['model'] = through_tests(r, dis, av); r['odd'] = (r.batch_id.map(dis.odd).eq(True) | r.batch_id.map(av.odd).eq(True)).values; return r, [('through the two predicted tests', 1.0, picks[0][2])] * len(picks), first
 def _blend(kind, y, p, s):
     """How much to trust the model against the simple rule, measured on the validation months only."""
     d = p - s; return (d * (y - s)).sum() / max((d * d).sum(), 1e-9)
@@ -139,7 +147,7 @@ def score(T, r, reps=600, seed=1):
     if kind == 'yes/no':
         out.update(events=int(y.sum()), rate=y.mean(), auc=roc_auc_score(y, p) if 0 < y.sum() < len(y) else np.nan, auc_simple=roc_auc_score(y, s) if 0 < y.sum() < len(y) else np.nan, ap=average_precision_score(y, p) if y.sum() else np.nan, brier=lm.mean(), brier_simple=ls.mean()); k = max(1, int(round(len(y) * .1))); top = np.argsort(-p)[:k]; out['top10_catch'] = y[top].sum() / max(1, y.sum()); out['top10_hit'] = y[top].mean()
         q = pd.qcut(pd.Series(p).rank(method='first'), 5, labels=False); out['calibration'] = [[round(float(p[q == i].mean()), 4), round(float(y[q == i].mean()), 4)] for i in range(5)]; out['cal_error'] = float(np.mean([abs(a - b) for a, b in out['calibration']]))
-    else: out.update(mae=lm.mean(), mae_simple=ls.mean(), r2=1 - ((y - p) ** 2).sum() / ((y - y.mean()) ** 2).sum(), r2_simple=1 - ((y - s) ** 2).sum() / ((y - y.mean()) ** 2).sum(), cover90=(np.abs(y - p) <= r.band.values).mean(), band=float(np.median(r.band)), typical=float(np.median(y)))
-    out['quarters_won'] = f'{won} of {nf}'
+    else: out.update(mae=lm.mean(), mae_simple=ls.mean(), r2=1 - ((y - p) ** 2).sum() / ((y - y.mean()) ** 2).sum(), r2_simple=1 - ((y - s) ** 2).sum() / ((y - y.mean()) ** 2).sum(), cover90=((y >= r.lo.values) & (y <= r.hi.values)).mean(), cover_worst=float(pd.Series((y >= r.lo.values) & (y <= r.hi.values)).groupby(r.fold.values).mean().min()), band=float(np.median(r.band)), typical=float(np.median(y)))
+    odd = r.odd.values.astype(bool); out['quarters_won'] = f'{won} of {nf}'; out['odd_pct'] = float(100 * odd.mean()); out['odd_error'] = float(lm[odd].mean() / lm[~odd].mean()) if odd.sum() >= 5 and lm[~odd].mean() > 0 else np.nan
     out['verdict'] = 'USE' if lo > 0 and out['gain'] >= 3 and won >= nf - 1 else 'WEAK' if out['gain'] >= 1 and hi > 3 else 'NO BETTER THAN A SIMPLE RULE'
     return out

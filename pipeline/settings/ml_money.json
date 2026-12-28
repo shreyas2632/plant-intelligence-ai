@@ -1,0 +1,9 @@
+{
+ "note": "What a check and a miss cost, in INR. null means: worked out from the plant's own books every morning. Write a number to use yours.",
+ "check_a_batch_inr": null,
+ "loss_if_a_bad_batch_is_packed_inr": null,
+ "packing_hour_inr": null,
+ "service_avoids_share": null,
+ "risk_above_usual": 1.2,
+ "smallest_risk": 0.05
+}

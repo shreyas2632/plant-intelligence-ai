@@ -184,7 +184,7 @@ python3 code/load.py status     last loads and health
 Proof: history plus 15 daily deliveries gave all 675,603 records the plant has for these 34 tables, apart from 151 duplicate sensor rows dropped on purpose. The only other differences are sensor values blanked because they could not be trusted.
 Two faults in the daily files were found this way and fixed: HR sent nothing for Sunday call-outs, and SAP did not send old lots again when they were rejected later. Ask for the same in a real plant: exports must follow the date of change, not the date of creation.
 
-Tests: `test_intake.py` (46), `test_check.py` (65), `test_fix_load.py` (32), `test_ai.py` (31), `test_mis.py` (24), `test_finance.py` (13), `test_month_end.py` (13), `test_summary.py` (31), `test_review.py` (15), `test_feed.py` (12), `test_audit.py` (16), `test_powerbi.py` (10), `test_ask.py` (42), `test_quality.py` (24), `test_business.py` (21), `ml/test_ml.py` (50).
+Tests: `test_intake.py` (46), `test_check.py` (65), `test_fix_load.py` (32), `test_ai.py` (31), `test_mis.py` (24), `test_finance.py` (13), `test_month_end.py` (13), `test_summary.py` (31), `test_review.py` (15), `test_feed.py` (12), `test_audit.py` (16), `test_powerbi.py` (10), `test_ask.py` (42), `test_quality.py` (24), `test_business.py` (21), `ml/test_ml.py` (65), `ml/lab/test_lab.py` (6).
 
 ## Data monitor
 
@@ -228,7 +228,7 @@ python3 code/test_mis.py       the tests
 
 ```
 python3 ml/run.py setup --dataset "<dataset folder>"    once: keeps the hourly sensor history
-python3 ml/run.py daily                                 done by every scheduled run, about 15 seconds
+python3 ml/run.py daily                                 done by every scheduled run, about 25 seconds
 python3 ml/run.py full                                  learns again, about 6 minutes; happens by itself every 7 days
 python3 ml/test_ml.py                                   checks
 ```
@@ -240,6 +240,30 @@ python3 ml/test_ml.py                                   checks
 | Predictive | `ml/predict.py` | 25 forecasts, each tested on four 2026 quarters it never saw and compared with the best simple rule |
 | Causal | `ml/causal.py` | Six questions, each with checks that could prove the answer wrong |
 | Prescriptive | `ml/prescribe.py` | Material limit, power limit, service days, orders, product changes, with money and range |
+
+### New since 28 December 2026
+
+| What | File | What it does |
+|---|---|---|
+| Honest ranges | `ml/trust.py` | The 90% range comes from the errors a forecast really made in the last year. In the back-test the ranges of cost, late deliveries and demand held 81%, 82% and 84% of the time before, and 90%, 92% and 90% now. Raw material use stays at 86% |
+| Alarms by money | `ml/trust.py`, `settings/ml_money.json` | A risk becomes an alarm only when acting should save more than it costs. Costs come from the plant's own books; write a number in the settings to use yours |
+| Fewer warnings | `ml/run.py` | A model gets a warning only when its error has grown. Changed inputs alone are noted, not shouted. The number of warnings went from 18 to 0 |
+| Known orders | `ml/predict.py` | Open customer orders make the error of the demand forecast 14% smaller. Capacity and quotation data did not help for certain, so they are left out |
+| "I don't know" | `ml/trust.py` | An item unlike anything learned gets no number. In the back-test this happened mostly in January to March 2026, when the first coarse lots of SUP-02 came |
+| Batch advisor | `ml/advise.py` | Which released lots to use and where to stop the granulator. A person approves it |
+| What changed | `ml/watch.py` | Compares every machine and supplier with its own past, without being told where to look |
+| Blind challenge | `ml/lab/challenge.py` | 54 random faults hidden in 40 plants, key sealed first. 39 found at the right place. 82 of its 151 reports were false alarms |
+| Digital twin | `ml/lab/twin.py` | The year 2027 in 20 futures, with and without the advice |
+
+```
+python3 ml/lab/challenge.py new --folder try1 --plants 10     hides new random faults (about 2 minutes)
+python3 ml/lab/challenge.py find --folder try1                looks for them
+python3 ml/lab/challenge.py open --folder try1                opens the key and counts
+python3 ml/lab/twin.py --futures 8 --out try1.json            the digital twin (about 10 minutes)
+python3 ml/lab/test_lab.py                                    checks of both
+```
+
+The open orders in this data were made from the dispatches, so real orders would help the demand forecast less. The kinds of hidden fault were chosen by the author; `challenge.py add --file mine.json` takes faults written by someone else. The twin runs on the same equations that made the data, so a real plant would gain less.
 
 - Only forecasts marked USE beat a simple rule clearly. The others are shown as weak or not to be used.
 - `6_analysis/analysis.db` holds every result as a table for Power BI. `predictions` keeps the first forecast of each item and adds the real result later. It is never rewritten.

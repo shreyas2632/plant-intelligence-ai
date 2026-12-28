@@ -1,0 +1,152 @@
+{
+ "label": "SYNTHETIC plants. A blind test of the method, not of a real plant.",
+ "opened_at": "2026-12-28 21:01",
+ "fingerprint": "27cb19d383e6fd729ddcba15796f84a45893f6b99eca71d95a31d60240bbfdaf",
+ "plants": 40,
+ "without_fault": 9,
+ "faults": 54,
+ "found": 39,
+ "noticed_only": 2,
+ "days_middle": 107.0,
+ "days_slowest_tenth": 210.0,
+ "small_found_pct": 60.0,
+ "large_found_pct": 90.9090909090909,
+ "reports": 151,
+ "false_alarms": 82,
+ "false_per_plant_year": 1.0450418994413406,
+ "echoes": 5,
+ "by_kind": [
+  {
+   "kind": "blend",
+   "name": "blends unevenly",
+   "faults": 2,
+   "found": 2,
+   "days": 50.5
+  },
+  {
+   "kind": "d90",
+   "name": "raw material gets coarser",
+   "faults": 5,
+   "found": 4,
+   "days": 120.0
+  },
+  {
+   "kind": "energy",
+   "name": "uses more power",
+   "faults": 4,
+   "found": 4,
+   "days": 74.0
+  },
+  {
+   "kind": "hardness",
+   "name": "softer tablets",
+   "faults": 4,
+   "found": 4,
+   "days": 138.0
+  },
+  {
+   "kind": "lab",
+   "name": "dissolution tester reads low",
+   "faults": 2,
+   "found": 2,
+   "days": 49.5
+  },
+  {
+   "kind": "lead",
+   "name": "deliveries come later",
+   "faults": 3,
+   "found": 3,
+   "days": 150.0
+  },
+  {
+   "kind": "moisture",
+   "name": "dries less well",
+   "faults": 2,
+   "found": 2,
+   "days": 181.5
+  },
+  {
+   "kind": "night",
+   "name": "softer tablets, only in the night shift",
+   "faults": 5,
+   "found": 0,
+   "days": null
+  },
+  {
+   "kind": "packing",
+   "name": "rejects more in packing",
+   "faults": 4,
+   "found": 4,
+   "days": 39.0
+  },
+  {
+   "kind": "pair",
+   "name": "softer tablets, only with one supplier on one press",
+   "faults": 2,
+   "found": 0,
+   "days": null
+  },
+  {
+   "kind": "potency",
+   "name": "raw material gets weaker",
+   "faults": 5,
+   "found": 2,
+   "days": 196.5
+  },
+  {
+   "kind": "power",
+   "name": "granulates too far",
+   "faults": 3,
+   "found": 3,
+   "days": 91.0
+  },
+  {
+   "kind": "repair",
+   "name": "repairs take longer",
+   "faults": 3,
+   "found": 1,
+   "days": 27.0
+  },
+  {
+   "kind": "sensor",
+   "name": "vibration sensor drifts",
+   "faults": 5,
+   "found": 5,
+   "days": 163.0
+  },
+  {
+   "kind": "wear",
+   "name": "wears faster",
+   "faults": 3,
+   "found": 1,
+   "days": 108.0
+  },
+  {
+   "kind": "weight",
+   "name": "uneven tablet weight",
+   "faults": 2,
+   "found": 2,
+   "days": 82.0
+  }
+ ],
+ "false_by": {
+  "vibration": 17,
+  "repair": 11,
+  "weight": 8,
+  "pack_reject": 7,
+  "power": 7,
+  "uniformity": 5,
+  "level": 4,
+  "blend": 4,
+  "end_power": 3,
+  "breakdowns": 3,
+  "coat": 2,
+  "lab": 2,
+  "late": 2,
+  "assay": 2,
+  "dissolution": 2,
+  "moisture": 1,
+  "d90": 1,
+  "hardness": 1
+ }
+}

@@ -61,6 +61,35 @@ They feed a new Sales & Cash page in the MIS: open orders, billing, money in and
 
 A fair warning: the supplier and machine problems were planted in the data on purpose, and the same project then went looking for them. That proves the method works. It says nothing about a real plant.
 
+## Putting my own project on trial
+
+I planted the problems and I wrote the program that found them, so I built two tests that could prove me wrong.
+
+**Blind challenge.** A script hides random faults in made-up plants and seals the key before anyone looks. The place, size and day are random. I still chose the kinds of fault, so `challenge.py add` takes faults written by someone else.
+
+**Digital twin.** The same plant lives through 2027 in 20 different futures, with and without the advice of the models. The advice may learn only from the time before.
+
+| Change against working as today | Failed batches a year | INR lakh a year, with 95% range |
+|---|---|---|
+| Buy from the other supplier | 35 fewer | +137 (+110 to +165) |
+| Stop the granulator at 33.5 kW | 11 fewer | +54 (+47 to +61) |
+| Mix coarse lots with fine ones | 10 fewer | +45 (+26 to +67) |
+| Service on the days the forecast points to | no change | +10 (-18 to +41), not proven |
+| Refuse coarse lots at the gate | 34 fewer | **-39** (-76 to -2) |
+
+The last line surprised me. My report used to recommend a tighter limit at the gate. The twin showed that batches then wait for material and money is lost, so I changed the advice.
+
+The twin runs on the same equations that made the data. A real plant would gain less.
+
+Other things that changed in the forecasts:
+
+- A risk becomes an alarm only when acting should save more than it costs. For batches this turned 125 alarms and a loss of INR 4.0 lakh into 13 alarms and a saving of 2.2 lakh. It also catches fewer bad batches, 5 of 25 instead of 14.
+- The program says "I don't know" when a batch looks unlike anything it learned from.
+- It suggests which lots to use for the next batch and where to stop the granulator. A person approves it.
+- I also tried capacity and quotation data. They gave no sure gain, so I left them out.
+
+![How the forecasts work](docs/images/ml_flow.png)
+
 ## The Plant Intelligence assistant
 
 You ask in the Claude app: *"Why was EBITDA below budget in November?"* Claude calls a tool, and the tool answers with tested figures:
@@ -84,11 +113,13 @@ Why EBITDA of November 2026 differs from budget
 |---|---|
 | Do the reports agree? | 176 dashboard figures compared with the MIS and finance engine, 0 different |
 | Does the assistant answer right? | Its tools give 60 of 60. A small Claude model that had never seen the plant gave 58, 56, 59 and 60 of 60 in four rounds. I used the misses to improve the tools and I wrote the questions, so expect a little less on your own |
-| Does the code hold? | 401 tests of the pipeline and 50 checks of the forecasts pass |
-| Do the forecasts work? | 17 of 25 clearly beat a simple rule on data they had not seen. 4 are weak, and 4 are no better than the simple rule. I left all 25 in |
+| Does the code hold? | 401 tests of the pipeline and 71 checks of the forecasts and trials pass |
+| Do the forecasts work? | 18 of 25 clearly beat a simple rule on data they had not seen. 3 are weak, and 4 are no better than the simple rule. I left all 25 in |
+| Can the ranges be trusted? | A 90% range should be right 90% of the time. Cost, late deliveries and demand managed 81% to 84%. Now they hold 90% to 92%. Raw material use is still at 86% |
 | Does the money add up? | What customers owe is the same in the MIS, the ledger and a plain list of invoices. Money received matches the ledger too |
 | Best forecast | Tablet dissolution, before production even starts. It is off by 1.6 points on average; the simple rule is off by 4.4 |
 | Were the planted patterns found? | 6 of 7. It missed the extra wear on dryer FBD-01 |
+| Can it find faults nobody told it about? | 39 of 54 random hidden faults, in a blind test with a sealed key. But 82 of its 151 reports were false alarms, and it missed every fault that sits in only one shift or one pair of supplier and press |
 | Does the AI step help? | On 13 planted faults it gave 8 right values, said "ask the source" 5 times and gave no wrong value. It is a small test, and I improved the instructions after the first 8 answers |
 
 ## Try it
@@ -99,6 +130,15 @@ python3 demo.py
 ```
 
 This takes about 3 minutes. It plays 15 mornings of plant files, some of them faulty, adds the seven business files on the last day, and builds the master database, both MIS files, the finance workbook, slides, review packs, audit files, Power BI tables, data monitor and the assistant in a new folder called `demo_run/`. To ask questions, double-click `demo_run/11_ask/Plant_Intelligence.mcpb` with the Claude desktop app installed and choose the folder `demo_run`. Nothing is sent anywhere and no AI is used. Run `python3 test.py` afterwards for the tests, or `python3 demo.py --ml` if you also want to train the forecasts.
+
+To hide your own faults and see if it finds them (about 2 minutes, after the demo):
+
+```
+cd demo_run
+python3 ml/lab/challenge.py new --folder try1 --plants 10
+python3 ml/lab/challenge.py find --folder try1
+python3 ml/lab/challenge.py open --folder try1
+```
 
 If you don't want to run anything, open [`docs/sample_outputs`](docs/sample_outputs).
 
@@ -131,7 +171,7 @@ I opened the Power BI project in Power BI Desktop and all six pages work.
 - It is one plant, and it runs on files. There is no live SAP or SCADA connection yet.
 - The new files are SAP-style. I made them up, they are not a real S/4HANA export. `pipeline/settings/connectors.json` lists 15 links to real systems and all of them are switched off.
 - The ledger covers sales, stock, buying and payments. Wages and overhead are not posted yet, so it cannot give a full balance sheet.
-- The forecasts and the Power BI pages do not use the seven new files yet.
+- Of the seven new files the forecasts use only the open sales orders, and I made those orders from the dispatches. Real orders would help the demand forecast less. The Power BI pages do not use the new files yet.
 - SQLite is fine for one plant and a few readers. For several plants I would move to PostgreSQL.
 - The targets and test limits are my assumptions. You can change them in `pipeline/settings/`.
 - When someone approves a fix, they type their name. No login proves it was them.
