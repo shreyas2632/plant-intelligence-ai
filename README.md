@@ -101,6 +101,8 @@ If you don't want to run anything, open [`docs/sample_outputs`](docs/sample_outp
 |---|---|
 | ![Operations dashboard preview](docs/images/dashboard_operations.png) | ![Supply chain dashboard preview](docs/images/dashboard_supply_chain.png) |
 
+I opened the Power BI project in Power BI Desktop and all six pages work.
+
 ![Forecast report](docs/images/forecast_report.png)
 
 | Folder | What is in it |
@@ -116,7 +118,6 @@ If you don't want to run anything, open [`docs/sample_outputs`](docs/sample_outp
 - It is one plant, and it runs on files. There is no live SAP or SCADA connection yet.
 - SQLite is fine for one plant and a few readers. For several plants I would move to PostgreSQL.
 - The targets and test limits are my assumptions. You can change them in `pipeline/settings/`.
-- The Power BI files pass Microsoft's format checks, but I have not opened them in Power BI Desktop yet.
 - When someone approves a fix, they type their name. No login proves it was them.
 
 ## How it was built
