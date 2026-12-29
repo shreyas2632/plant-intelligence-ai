@@ -182,6 +182,22 @@ Why EBITDA of November 2026 differs from budget
 | Can it find faults nobody told it about? | 39 of 54 random hidden faults, in a blind test with a sealed key. But 82 of its 151 reports were false alarms, and it missed every fault that sits in only one shift or one pair of supplier and press |
 | Does the AI step help? | On 13 planted faults it gave 8 right values, said "ask the source" 5 times and gave no wrong value. It is a small test, and I improved the instructions after the first 8 answers |
 
+## What it would take in a real plant
+
+I also worked out how to put this into a business: four phases over 22 weeks, each with a gate where management can stop. I rehearsed them on the synthetic plant. No real plant has used it yet.
+
+| Question | Answer |
+|---|---|
+| What does the pilot cost? | INR 27.3 lakh before GST, with a 20% reserve |
+| What does it cost to run? | INR 14.0 lakh a year, or 4.3 for a lean version without the assistant and outside support |
+| Does it pay back? | In 29 months if half of the value found comes true. If only a quarter does, the pilot is not worth it |
+| Do the figures agree with a second calculation? | 886 of 896 on the first morning, 895 after a week |
+| What went wrong? | I cut the file link for a day. 16 of 19 files came back by themselves, but the three that keep the same name every day were lost. A real plant should put the date in those names |
+
+Day rates, hosting and connection software are my estimates and need quotes. The [rollout report](docs/rollout/Business_rollout_report.pdf) has five pages, and the [workbook](docs/rollout/Business_Rollout.xlsx) holds the plan, costs, checklists and all 896 comparisons.
+
+![The whole project, from raw files to a rollout](docs/images/full_flowchart.png)
+
 ## Try it
 
 ```
@@ -218,7 +234,7 @@ If you don't want to run anything, open [`docs/sample_outputs`](docs/sample_outp
 | `powerbi/` | Power BI project: one data model with 50 tables and 245 measures, home page and 15 dashboards. Opens in Power BI Desktop on Windows |
 | `data/` | The synthetic plant: 45 linked tables, 1.36 million rows, April 2024 to December 2026 |
 | `generator/` | The Python model that made the plant, and the scripts that make the business, safety and ESG tables |
-| `docs/` | [How it works](docs/HOW_IT_WORKS.md), [plant scenario](docs/PLANT_SCENARIO.md), data dictionary, data model |
+| `docs/` | [How it works](docs/HOW_IT_WORKS.md), [plant scenario](docs/PLANT_SCENARIO.md), data dictionary, data model, sample reports, [rollout report and workbook](docs/rollout) |
 
 ## Limits
 
