@@ -1,0 +1,61 @@
+table Attendance
+	lineageTag: 790ee37f-0dcc-5c77-8d8a-6fc843683572
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 27a2f340-7218-50c3-8fa2-0adb2865a8c3
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Department
+		dataType: string
+		lineageTag: 838a4192-73b0-5522-af89-13423772e256
+		summarizeBy: none
+		sourceColumn: Department
+
+	column Present
+		dataType: int64
+		formatString: 0
+		lineageTag: c78d6ad4-f24b-5c7c-8e88-cb254cb167f0
+		summarizeBy: none
+		sourceColumn: Present
+
+	column Absent
+		dataType: int64
+		formatString: 0
+		lineageTag: 94ab3b3c-c6d8-5266-9398-881751ec9dd1
+		summarizeBy: none
+		sourceColumn: Absent
+
+	column Leave
+		dataType: int64
+		formatString: 0
+		lineageTag: c6f5c553-d08b-576f-b0a8-50b360f7e171
+		summarizeBy: none
+		sourceColumn: Leave
+
+	column 'Overtime Hours'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 10726d52-aa0c-5259-ab5b-44088f0a7ab8
+		summarizeBy: none
+		sourceColumn: Overtime Hours
+
+	column 'Hours Worked'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: f4e690dd-eb61-5f27-a829-222a4eaf5cd7
+		summarizeBy: none
+		sourceColumn: Hours Worked
+
+	partition Attendance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Attendance.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Department", type text}, {"Present", Int64.Type}, {"Absent", Int64.Type}, {"Leave", Int64.Type}, {"Overtime Hours", type number}, {"Hours Worked", type number}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,33 @@
+table 'Waste Taken Away'
+	lineageTag: a5c58067-2d7e-51ef-a5fc-b9c95665b48d
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 0bb245b6-c271-57b9-b74c-f8dddec629c6
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Way Out'
+		dataType: string
+		lineageTag: 0eb2770f-08f4-5185-98f0-71fd26321ebf
+		summarizeBy: none
+		sourceColumn: Way Out
+
+	column Kg
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 763af46e-5bc9-56f0-a1de-1e3f3aef2a04
+		summarizeBy: none
+		sourceColumn: Kg
+
+	partition 'Waste Taken Away' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Waste Taken Away.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Way Out", type text}, {"Kg", type number}}, "en-US")
+				in
+				    Typed

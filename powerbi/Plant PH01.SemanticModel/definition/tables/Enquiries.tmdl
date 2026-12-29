@@ -1,0 +1,66 @@
+table Enquiries
+	lineageTag: 46ff8da2-7357-59cf-90ca-ed848189e4c3
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 79c7a4d1-c6de-53ce-b6ba-0d829c206aaf
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: 6661ab69-7850-5a65-91b4-c3e55850bddf
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 5b12aa2e-509f-58ec-90ac-7e58e8ede5f4
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column Channel
+		dataType: string
+		lineageTag: 5f2a8e72-88d6-58c9-9b5e-9104a3ba8ef6
+		summarizeBy: none
+		sourceColumn: Channel
+
+	column Outcome
+		dataType: string
+		lineageTag: c6d0c0d1-28c2-5851-b171-fb869f24deb5
+		summarizeBy: none
+		sourceColumn: Outcome
+
+	column 'Lost Reason'
+		dataType: string
+		lineageTag: f5cd32b2-64ce-5a93-9c16-4f8061498a6c
+		summarizeBy: none
+		sourceColumn: Lost Reason
+
+	column Enquiries
+		dataType: int64
+		formatString: 0
+		lineageTag: e223b9b2-5ca5-5127-bce1-fd585a0e2fed
+		summarizeBy: none
+		sourceColumn: Enquiries
+
+	column 'Value INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: cbba7b26-3d79-586b-a686-2624251edc3e
+		summarizeBy: none
+		sourceColumn: Value INR
+
+	partition Enquiries = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Enquiries.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Customer ID", type text}, {"Product ID", type text}, {"Channel", type text}, {"Outcome", type text}, {"Lost Reason", type text}, {"Enquiries", Int64.Type}, {"Value INR", type number}}, "en-US")
+				in
+				    Typed

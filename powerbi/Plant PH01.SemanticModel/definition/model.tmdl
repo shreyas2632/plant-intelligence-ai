@@ -36,5 +36,27 @@ ref table 'Statement Lines'
 ref table Targets
 ref table 'Machine Risk'
 ref table 'Material Outlook'
+ref table 'Sales Year Ago'
+ref table 'Customer Orders'
+ref table 'Customer Deliveries'
+ref table 'Open Orders'
+ref table Enquiries
+ref table Campaigns
+ref table 'Cash Movements'
+ref table 'Unpaid by Customers'
+ref table 'Dissolution Tests'
+ref table 'Waiting for QA'
+ref table 'Safety Events'
+ref table 'Open Safety Actions'
+ref table 'Open Tasks'
+ref table 'Energy Use'
+ref table 'Carbon Records'
+ref table 'Water Records'
+ref table 'Waste Made'
+ref table 'Waste Taken Away'
+ref table Attendance
+ref table 'Data Quality'
+ref table Forecasts
+ref table 'Year Score'
 ref table About
 ref table 'Key Measures'

@@ -411,6 +411,398 @@ table 'Key Measures'
 		displayFolder: Supply Chain
 		lineageTag: 8d156ef1-7687-5455-a245-774f3b56d441
 
+	measure 'Sales Last Year' = DIVIDE(SUM('Sales Year Ago'[Revenue INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Sales
+		lineageTag: eadbd10f-937b-5319-ab76-8bdc61fe7bab
+
+	measure 'Sales Growth' = DIVIDE([Net Sales] - [Sales Last Year], [Sales Last Year])
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 4777df68-fcb5-5e4a-b468-4e4061bbc5c5
+
+	measure 'Export Share' = DIVIDE(CALCULATE([Net Sales], Customer[Market] = "Export"), [Net Sales])
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 92a45d67-db12-5843-8a07-e7ec68478e42
+
+	measure 'Price per 1000 Tablets' = DIVIDE([Net Sales], [Tablets Sold]) * 1000
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 9b6a7ade-f226-5ff4-a867-d84ef9169623
+
+	measure 'Orders Received' = COUNTROWS('Customer Orders')
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 0a87a9e0-f364-5780-a115-00d04ce34703
+
+	measure 'Order Value' = DIVIDE(SUM('Customer Orders'[Order Value INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Sales
+		lineageTag: e0f6c2c0-23df-5965-9b8d-1e31278854dd
+
+	measure 'Orders Delivered' = SUM('Customer Deliveries'[Orders])
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 6883828b-279d-52f9-a46f-10fa8927dcec
+
+	measure 'Delivered on Time' = DIVIDE(SUM('Customer Deliveries'[On Time]), [Orders Delivered])
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 1a56fe8c-a332-5ddc-97f2-54e79f833705
+
+	measure 'Enquiries Closed' = SUM(Enquiries[Enquiries])
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 8ad5911a-3b82-5422-8e70-d5cb0ee964b3
+
+	measure 'Enquiries Won' = CALCULATE([Enquiries Closed], Enquiries[Outcome] = "Won")
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 79341a9b-c391-5efd-b3c1-e31392339d71
+
+	measure 'Enquiries Lost' = CALCULATE([Enquiries Closed], Enquiries[Outcome] = "Lost")
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 71155f0e-cb42-5703-a737-bd66dd6afea8
+
+	measure 'Win Rate' = DIVIDE([Enquiries Won], [Enquiries Closed])
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: 9ce4e8a2-0e1c-5324-908e-306379231a63
+
+	measure 'Value Lost' = DIVIDE(CALCULATE(SUM(Enquiries[Value INR]), Enquiries[Outcome] = "Lost"), 100000)
+		formatString: #,##0.0
+		displayFolder: Sales
+		lineageTag: d181ae64-54d7-5717-a73f-103f268ab66f
+
+	measure 'Open Orders Today' = COUNTROWS('Open Orders')
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 75b81e56-45a0-5705-8540-e94b589984e5
+
+	measure 'Open Order Value' = DIVIDE(SUM('Open Orders'[Order Value INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Sales
+		lineageTag: ae08f67e-62e7-5e97-86e7-974e137ac896
+
+	measure 'Ready to Ship' = DIVIDE(CALCULATE([Open Order Value], 'Open Orders'[Can It Go] = "Ready to ship"), [Open Order Value])
+		formatString: 0.0%
+		displayFolder: Sales
+		lineageTag: ce7af784-7e58-5971-b873-fdfa050f70ce
+
+	measure 'Days to Promise' = MIN('Open Orders'[Days Left])
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 44879280-ac4d-5805-8000-bcaef3378864
+
+	measure 'Campaign Spend' = DIVIDE(SUM(Campaigns[Spent INR]), 100000)
+		formatString: #,##0.00
+		displayFolder: Sales
+		lineageTag: fcadd9f5-9dbc-5683-8f22-3db2350e0610
+
+	measure 'Campaign Enquiries' = SUM(Campaigns[Enquiries])
+		formatString: #,##0
+		displayFolder: Sales
+		lineageTag: 3f189dca-d6fb-5a7d-8070-6f52faa07238
+
+	measure 'Campaign Orders' = DIVIDE(SUM(Campaigns[Orders Won INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Sales
+		lineageTag: 61999c73-6ef1-538b-8b09-75332d28004b
+
+	measure 'Orders per Rupee Spent' = DIVIDE([Campaign Orders], [Campaign Spend])
+		formatString: #,##0.0
+		displayFolder: Sales
+		lineageTag: cc7142e8-3fb7-5775-8d28-cfeb214c5728
+
+	measure 'Received from Customers' = DIVIDE(CALCULATE(SUM('Cash Movements'[Amount INR]), 'Cash Movements'[Flow] = "Received"), 100000)
+		formatString: #,##0.0
+		displayFolder: Cash
+		lineageTag: f03192e3-ae15-5e9c-a44b-3eb5d4006676
+
+	measure 'Paid to Suppliers' = DIVIDE(CALCULATE(SUM('Cash Movements'[Amount INR]), 'Cash Movements'[Flow] = "Paid"), 100000)
+		formatString: #,##0.0
+		displayFolder: Cash
+		lineageTag: adb548cf-b68a-5dce-afd9-65090c112d7f
+
+	measure 'Received less Paid' = [Received from Customers] - [Paid to Suppliers]
+		formatString: #,##0.0
+		displayFolder: Cash
+		lineageTag: 279745e7-2ecc-5784-883f-b8a93c76595f
+
+	measure Receivables =
+			VAR LastDay = MAX('Date'[Date])
+			RETURN DIVIDE(CALCULATE(SUM('Closing Balances'[Value]), 'Date'[Date] = LastDay, 'Closing Balances'[Balance Group] = "Receivables"), 100000)
+		formatString: #,##0.0
+		displayFolder: Cash
+		lineageTag: 346e5e15-8f88-5cf3-83fd-d11c9f48268e
+
+	measure 'Receivables Overdue' =
+			VAR LastDay = MAX('Date'[Date])
+			RETURN DIVIDE(CALCULATE(SUM('Closing Balances'[Value]), 'Date'[Date] = LastDay, 'Closing Balances'[Balance Group] = "Receivables Overdue"), 100000)
+		formatString: #,##0.0
+		displayFolder: Cash
+		lineageTag: f615b436-3929-5bde-8679-2ee4b64aed1d
+
+	measure 'Cash Tied Up' = [Inventory] + [Receivables] - [Payables]
+		formatString: #,##0.0
+		displayFolder: Cash
+		lineageTag: 9d3ca648-22af-57d3-b23a-26a5231e9275
+
+	measure 'Owed Today' = DIVIDE(SUM('Unpaid by Customers'[Open INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Cash
+		lineageTag: 04ee4b65-af8e-524d-ac18-163177e12757
+
+	measure 'Customer Days Late' = MAX('Unpaid by Customers'[Days Late])
+		formatString: #,##0
+		displayFolder: Cash
+		lineageTag: 73fba654-ab78-5d79-a940-41509e252e12
+
+	measure 'Average Dissolution' = AVERAGE('Dissolution Tests'[Dissolution])
+		formatString: 0.0%
+		displayFolder: Quality Detail
+		lineageTag: a4add1b3-6cb5-5931-9311-5b1e288e5666
+
+	measure 'Lowest Dissolution' = MIN('Dissolution Tests'[Dissolution])
+		formatString: 0.0%
+		displayFolder: Quality Detail
+		lineageTag: dfc731ff-f6f0-5b21-8e82-769d52f50f86
+
+	measure 'Open CAPA' =
+			VAR LastDay = MAX('Date'[Date])
+			RETURN CALCULATE(SUM('Closing Balances'[Value]), 'Date'[Date] = LastDay, 'Closing Balances'[Balance Group] = "Open CAPA")
+		formatString: #,##0
+		displayFolder: Quality Detail
+		lineageTag: 0d175e42-a680-5281-9a9c-45803ae5bcfd
+
+	measure 'Batches Waiting' = COUNTROWS('Waiting for QA') + 0
+		formatString: #,##0
+		displayFolder: Quality Detail
+		lineageTag: deca6296-850e-5943-b3a0-b6bb28c61177
+
+	measure 'Days Waiting' = MAX('Waiting for QA'[Days Waiting])
+		formatString: #,##0
+		displayFolder: Quality Detail
+		lineageTag: 395fbadd-e301-53a8-919e-a06f0e40e226
+
+	measure 'Safety Reports' = SUM('Safety Events'[Events])
+		formatString: #,##0
+		displayFolder: Safety
+		lineageTag: b6ef11bc-94bc-5229-b9be-fa739c6cb5d2
+
+	measure Injuries = CALCULATE([Safety Reports], 'Safety Events'[Event] = "Injury") + 0
+		formatString: #,##0
+		displayFolder: Safety
+		lineageTag: 8c8049cf-e5d9-5ad3-b3c1-2220202b2b46
+
+	measure 'Lost Time Injuries' = CALCULATE([Safety Reports], 'Safety Events'[Severity] = "Lost Time") + 0
+		formatString: #,##0
+		displayFolder: Safety
+		lineageTag: 6d2ce760-f5ab-5cd2-b5af-1689880a5ae1
+
+	measure 'Near Misses' = CALCULATE([Safety Reports], 'Safety Events'[Event] = "Near Miss") + 0
+		formatString: #,##0
+		displayFolder: Safety
+		lineageTag: ee5259ca-a90a-59b0-b855-57e31b7c7679
+
+	measure 'Unsafe Conditions' = CALCULATE([Safety Reports], 'Safety Events'[Event] = "Unsafe Condition") + 0
+		formatString: #,##0
+		displayFolder: Safety
+		lineageTag: 7dc39e3a-272c-5c95-bbdb-e8091b2e1fc9
+
+	measure 'Days Lost' = SUM('Safety Events'[Days Lost]) + 0
+		formatString: #,##0
+		displayFolder: Safety
+		lineageTag: 68dd5280-00d7-5c59-bf97-f01c75f31930
+
+	measure 'Safety Actions Open' = COUNTROWS('Open Safety Actions') + 0
+		formatString: #,##0
+		displayFolder: Safety
+		lineageTag: 72874f0f-0a1c-5bb6-a1ca-2007a80b29f8
+
+	measure 'Safety Actions Late' = COUNTROWS(FILTER('Open Safety Actions', 'Open Safety Actions'[Days Late] > 0)) + 0
+		formatString: #,##0
+		displayFolder: Safety
+		lineageTag: 63d90ce7-ed6e-5403-941e-97b7f215122b
+
+	measure 'Action Days Late' = MAX('Open Safety Actions'[Days Late])
+		formatString: #,##0
+		displayFolder: Safety
+		lineageTag: 489a521a-67da-5ba5-9a61-bda59c33428f
+
+	measure 'Task Days Left' = MIN('Open Tasks'[Days Left])
+		formatString: #,##0
+		displayFolder: Safety
+		lineageTag: 239a71eb-cc74-5b1a-8913-92793961878e
+
+	measure 'Energy Cost' = DIVIDE(SUM('Energy Use'[Cost INR]), 100000)
+		formatString: #,##0.0
+		displayFolder: Energy and Environment
+		lineageTag: a7a7744d-cc82-5472-a350-66088f513587
+
+	measure 'Power Used' = CALCULATE(SUM('Energy Use'[Quantity]), 'Energy Use'[Unit] = "kWh")
+		formatString: #,##0
+		displayFolder: Energy and Environment
+		lineageTag: 9246b500-983c-50cb-af80-87c0361a89ab
+
+	measure 'Power per 1000 Tablets' = DIVIDE([Power Used], SUM(Packing[Tablets Packed])) * 1000
+		formatString: 0.00
+		displayFolder: Energy and Environment
+		lineageTag: 3718d56f-a26d-5fdb-bc93-5a1721ee258e
+
+	measure 'Total Carbon' = SUM('Carbon Records'[Tonnes])
+		formatString: #,##0.0
+		displayFolder: Energy and Environment
+		lineageTag: 4c8777bd-4c0a-50e2-8a0f-0fbd6af21f6c
+
+	measure 'Carbon per 1000 Tablets' = DIVIDE([Total Carbon], SUM(Packing[Tablets Packed])) * 1000000
+		formatString: 0.00
+		displayFolder: Energy and Environment
+		lineageTag: 09f508a5-26ce-5e8f-9a12-6ac2d93bba9f
+
+	measure 'Water Taken In' = SUM('Water Records'[Taken In])
+		formatString: #,##0
+		displayFolder: Energy and Environment
+		lineageTag: 147daccb-e389-5905-9028-df86b58bd14c
+
+	measure 'Water Reused' = DIVIDE(SUM('Water Records'[Reused]), [Water Taken In])
+		formatString: 0.0%
+		displayFolder: Energy and Environment
+		lineageTag: 16fe5e2e-7b46-5997-b418-b81c418a80cc
+
+	measure 'Total Waste' = SUM('Waste Made'[Kg])
+		formatString: #,##0
+		displayFolder: Energy and Environment
+		lineageTag: fdc2b2b8-807a-5773-89a7-aed0e9998d10
+
+	measure 'Hazardous Waste' = CALCULATE([Total Waste], 'Waste Made'[Class] = "Hazardous")
+		formatString: #,##0
+		displayFolder: Energy and Environment
+		lineageTag: 4f5f1989-ff9f-5ea2-9e53-ed4e308ab814
+
+	measure 'Waste Recycled' = DIVIDE(CALCULATE(SUM('Waste Taken Away'[Kg]), 'Waste Taken Away'[Way Out] = "Recycling"), SUM('Waste Taken Away'[Kg]))
+		formatString: 0.0%
+		displayFolder: Energy and Environment
+		lineageTag: 3e2b8728-6c17-5b1b-8eb7-f1b6e2ee9b20
+
+	measure 'People Present' = SUM(Attendance[Present])
+		formatString: #,##0
+		displayFolder: People
+		lineageTag: d65e1f97-4133-5bd3-9c20-78796e18bcf5
+
+	measure 'Man-days Absent' = SUM(Attendance[Absent])
+		formatString: #,##0
+		displayFolder: People
+		lineageTag: 65d105b5-14cf-5084-8c2e-f6f3da84d81c
+
+	measure Absenteeism = DIVIDE([Man-days Absent], [Man-days Absent] + [People Present])
+		formatString: 0.0%
+		displayFolder: People
+		lineageTag: 22e02eef-b97e-5e7e-8e16-3805773190a2
+
+	measure Overtime = SUM(Attendance[Overtime Hours])
+		formatString: #,##0
+		displayFolder: People
+		lineageTag: 83d2adc3-9a51-5e13-a330-6fa904c7345b
+
+	measure 'Hours Worked' = SUM(Attendance[Hours Worked])
+		formatString: #,##0
+		displayFolder: People
+		lineageTag: a0b3492e-0d7e-530c-a58d-34de6c400f07
+
+	measure 'Overtime Share' = DIVIDE([Overtime], [Hours Worked])
+		formatString: 0.0%
+		displayFolder: People
+		lineageTag: e3cfc7ee-b4be-5f13-a532-18cbaa3dc2bd
+
+	measure 'Thousand Tablets per Man-day' = DIVIDE(DIVIDE(SUM(Packing[Tablets Packed]), [People Present]), 1000)
+		formatString: #,##0.0
+		displayFolder: People
+		lineageTag: e461256d-00d5-54f1-a473-01af4561f570
+
+	measure 'Forecasts Made' = COUNTROWS(Forecasts)
+		formatString: #,##0
+		displayFolder: Forecasts and Data
+		lineageTag: d5aff13b-35b1-51f8-8d5e-ea0af218f405
+
+	measure 'Useful Forecasts' = COUNTROWS(FILTER(Forecasts, Forecasts[Verdict] = "Useful")) + 0
+		formatString: #,##0
+		displayFolder: Forecasts and Data
+		lineageTag: 30c924c1-1ca7-5b3e-ac59-db3f73f2c409
+
+	measure 'Better than a Simple Rule' = MAX(Forecasts[Gain])
+		formatString: 0.0%
+		displayFolder: Forecasts and Data
+		lineageTag: 3282aea1-1016-523c-8883-aa3ce322b7c8
+
+	measure 'Better, Last 60 Days' = MAX(Forecasts[Gain 60 Days])
+		formatString: 0.0%
+		displayFolder: Forecasts and Data
+		lineageTag: 9f113320-31e5-5b96-bd1d-ff77a9c9ded4
+
+	measure 'Forecast Colour' = SWITCH(SELECTEDVALUE(Forecasts[Verdict]), "Useful", "#2E7D32", "Weak", "#C77700", "#6B7280")
+		displayFolder: Forecasts and Data
+		lineageTag: 18a8577a-ce91-54cc-a9ad-c265466eff29
+
+	measure 'Rows Checked' = SUM('Data Quality'[Rows])
+		formatString: #,##0
+		displayFolder: Forecasts and Data
+		lineageTag: 0e598cfd-2ee2-5e43-a87d-50982c81f8f2
+
+	measure 'Rows Held' = SUM('Data Quality'[Held Rows]) + 0
+		formatString: #,##0
+		displayFolder: Forecasts and Data
+		lineageTag: b707d036-4582-53e8-befd-4c9b5838802c
+
+	measure 'Good Data' = DIVIDE(SUM('Data Quality'[Good Rows]), [Rows Checked])
+		formatString: 0.00%
+		displayFolder: Forecasts and Data
+		lineageTag: 7a2b1b94-8423-5e70-9c42-4cc6b18d041f
+
+	measure 'Machines at Risk' = COUNTROWS(FILTER('Machine Risk', 'Machine Risk'[Risk 7 Days] > 0.5)) + 0
+		formatString: #,##0
+		displayFolder: Forecasts and Data
+		lineageTag: 06f36946-86c2-52ed-995c-338ddd8273f8
+
+	measure 'This Year' =
+			VAR Unit = SELECTEDVALUE('Year Score'[Unit])
+			VAR Actual = MAX('Year Score'[This Year])
+			RETURN SWITCH(Unit, "%", FORMAT(Actual, "0.0%"), "lakh", FORMAT(Actual, "#,##0") & " lakh", "kg", FORMAT(Actual, "0.00") & " kg", FORMAT(Actual, "0"))
+		displayFolder: Year Score
+		lineageTag: 672565b1-967f-5fe4-b20e-e5a849caf79c
+
+	measure 'Last Year' =
+			VAR Unit = SELECTEDVALUE('Year Score'[Unit])
+			VAR Actual = MAX('Year Score'[Last Year])
+			RETURN SWITCH(Unit, "%", FORMAT(Actual, "0.0%"), "lakh", FORMAT(Actual, "#,##0") & " lakh", "kg", FORMAT(Actual, "0.00") & " kg", FORMAT(Actual, "0"))
+		displayFolder: Year Score
+		lineageTag: abe0a7ff-2799-5b24-9017-a9e58afce75a
+
+	measure 'Year Gap' = (MAX('Year Score'[This Year]) - MAX('Year Score'[Last Year])) * MAX('Year Score'[Better])
+		formatString: 0.0000
+		displayFolder: Year Score
+		lineageTag: 813655e0-1b54-5843-8630-8291ba819eda
+
+	measure 'Year Result' = IF(ABS([Year Gap]) < 0.0005, "Same", IF([Year Gap] > 0, "Better", "Worse"))
+		displayFolder: Year Score
+		lineageTag: 1755db06-e780-5f83-ac24-0e66fe50e90e
+
+	measure 'Year Colour' = IF(ABS([Year Gap]) < 0.0005, "#6B7280", IF([Year Gap] > 0, "#2E7D32", "#C0392B"))
+		displayFolder: Year Score
+		lineageTag: 2a86e007-1eb9-5471-8759-e60bb06eebc0
+
+	measure 'Figures Better' = COUNTROWS(FILTER('Year Score', ('Year Score'[This Year] - 'Year Score'[Last Year]) * 'Year Score'[Better] >= 0.0005)) + 0
+		formatString: #,##0
+		displayFolder: Year Score
+		lineageTag: 779a3dff-b2e9-5a84-836c-f950e87beaca
+
+	measure 'Figures Worse' = COUNTROWS(FILTER('Year Score', ('Year Score'[This Year] - 'Year Score'[Last Year]) * 'Year Score'[Better] <= 0 - 0.0005)) + 0
+		formatString: #,##0
+		displayFolder: Year Score
+		lineageTag: b72547f8-5eb5-5e45-8d18-0934844fcdb7
+
 	measure 'Scorecard Actual' =
 			VAR Figure = SELECTEDVALUE(Targets[Figure])
 			VAR Actual = [Scorecard Value]
@@ -605,6 +997,227 @@ table 'Key Measures'
 			RETURN FORMAT([Supplier On-Time], "0%") & " of deliveries were on time against a target of " & FORMAT(Goal, "0%") & ". " & IF(Low = 0, "No material has less than 14 days of stock.", IF(Low = 1, "1 material has", FORMAT(Low, "0") & " materials have") & " less than 14 days of stock today.")
 		displayFolder: Words and Colours
 		lineageTag: 7fbf435a-d7cf-534a-85d4-94f73743137c
+
+	measure 'Growth Note' = IF(ISBLANK([Sales Growth]), "No figures a year ago", FORMAT(ABS([Sales Growth]), "0.0%") & IF([Sales Growth] >= 0, " above", " below") & " last year")
+		displayFolder: Words and Colours
+		lineageTag: 945ca644-341a-5c7f-a99a-4921ce73a9c9
+
+	measure 'Growth Colour' = IF(ISBLANK([Sales Growth]), "#6B7280", IF([Sales Growth] >= 0, "#2E7D32", "#C0392B"))
+		displayFolder: Words and Colours
+		lineageTag: d5ef2aa3-40ef-5d02-86f0-79bd6fde1f3b
+
+	measure 'Order Note' = FORMAT([Orders Received], "0") & " orders"
+		displayFolder: Words and Colours
+		lineageTag: 388de8e9-f9f0-5f3d-bc52-0c1eea641201
+
+	measure 'Win Note' = FORMAT([Enquiries Won], "0") & " won, " & FORMAT([Enquiries Lost], "0") & " lost"
+		displayFolder: Words and Colours
+		lineageTag: 37c18a1f-69ce-50ae-a7e4-a407347a77ee
+
+	measure 'Lost Note' = FORMAT([Value Lost], "#,##0.0") & " lakh lost"
+		displayFolder: Words and Colours
+		lineageTag: d7f48979-1d18-5600-bc32-c4c993fad1a3
+
+	measure 'Delivery Note' = FORMAT([Orders Delivered], "0") & " orders delivered"
+		displayFolder: Words and Colours
+		lineageTag: 2e653200-ad60-5137-bd2b-1f7f0e19484f
+
+	measure 'Export Note' = "INR " & FORMAT([Price per 1000 Tablets], "#,##0") & " per 1000 tablets"
+		displayFolder: Words and Colours
+		lineageTag: b19a4772-57d8-55b6-8514-c59b2c301ba5
+
+	measure 'Open Order Note' = FORMAT([Open Orders Today] + 0, "0") & " orders open today"
+		displayFolder: Words and Colours
+		lineageTag: e9fbea3d-0178-5596-8a4e-d1953e883e82
+
+	measure 'Campaign Note' = FORMAT([Campaign Spend], "0.0") & " lakh spent this year"
+		displayFolder: Words and Colours
+		lineageTag: 572e040e-5525-54cb-a0d6-158c63db7f66
+
+	measure 'Cash Note' = "Before wages, energy and tax"
+		displayFolder: Words and Colours
+		lineageTag: fb38122e-fa39-519e-a83d-e3b13698cddd
+
+	measure 'Receivables Note' = FORMAT([Receivables Overdue], "#,##0.0") & " lakh overdue"
+		displayFolder: Words and Colours
+		lineageTag: adad221e-5f2b-5010-83f9-57e4b2885b4d
+
+	measure 'Receivables Colour' = IF([Receivables Overdue] > 0, "#C0392B", "#2E7D32")
+		displayFolder: Words and Colours
+		lineageTag: 70f4d72b-a5a8-5cff-98ac-31964afaed8a
+
+	measure 'Tied Up Note' = "Stock + customers - suppliers"
+		displayFolder: Words and Colours
+		lineageTag: f275632e-7b99-5e8b-9de5-832d6baeaeb1
+
+	measure 'In Period Note' = "In this period"
+		displayFolder: Words and Colours
+		lineageTag: bdf94aa8-6372-5a2b-8c01-768891be666f
+
+	measure 'Release Note' = FORMAT([Batches Waiting], "0") & " batches wait today"
+		displayFolder: Words and Colours
+		lineageTag: c32b68aa-85a0-507c-a469-33c6b0ad26fa
+
+	measure 'Deviation Note' = FORMAT([Open Deviations], "0") & " still open"
+		displayFolder: Words and Colours
+		lineageTag: faee0a51-b14a-56f1-b90d-a65811918a8d
+
+	measure 'OOS Note' = FORMAT(SUM('Lab Tests'[Lots Tested]), "#,##0") & " lots tested"
+		displayFolder: Words and Colours
+		lineageTag: f14dc729-4c7f-52e4-a306-65b75241d972
+
+	measure 'Injury Note' = FORMAT([Days Lost], "0") & " days lost"
+		displayFolder: Words and Colours
+		lineageTag: 31e25d7b-6c14-5530-857a-3ad410806b95
+
+	measure 'Zero Colour' = IF([Lost Time Injuries] = 0, "#2E7D32", "#C0392B")
+		displayFolder: Words and Colours
+		lineageTag: 2673b207-b9a0-50dc-803e-0b41f1169b62
+
+	measure 'Zero Note' = IF([Lost Time Injuries] = 0, "None in this period", "Target 0")
+		displayFolder: Words and Colours
+		lineageTag: 51002367-4a84-5d8c-8c3c-80a27ee7e603
+
+	measure 'Report Note' = "Early warnings"
+		displayFolder: Words and Colours
+		lineageTag: 7a3db262-864a-5de8-955b-b9bfc4d9866c
+
+	measure 'Action Note' = FORMAT([Safety Actions Open], "0") & " actions open today"
+		displayFolder: Words and Colours
+		lineageTag: c493a314-956d-5788-9846-0acaa9a74760
+
+	measure 'Action Colour' = IF([Safety Actions Late] = 0, "#2E7D32", "#C0392B")
+		displayFolder: Words and Colours
+		lineageTag: f342757e-9037-5914-bb68-b4ce4bb6334d
+
+	measure 'Power Note' = FORMAT([Power Used], "#,##0") & " kWh"
+		displayFolder: Words and Colours
+		lineageTag: 13f43433-933c-5267-bb89-80b35a949e8b
+
+	measure 'Carbon Note' = "tonnes CO2e, scope 1 and 2"
+		displayFolder: Words and Colours
+		lineageTag: aa4e17c0-3dc5-51f3-b9dc-0d1a3918c507
+
+	measure 'Carbon Unit Note' = "kg CO2e per 1000 tablets"
+		displayFolder: Words and Colours
+		lineageTag: 4f129334-b2ae-545b-bbda-4bd79ce3b27d
+
+	measure 'Carbon Tile Note' = FORMAT([Total Carbon], "#,##0") & " tonnes in total"
+		displayFolder: Words and Colours
+		lineageTag: f0229fb7-9d25-5b61-9bf9-264342cad6bc
+
+	measure 'Water Note' = FORMAT([Water Taken In], "#,##0") & " KL taken in"
+		displayFolder: Words and Colours
+		lineageTag: f814df72-441e-58a7-970e-52602e8e9d31
+
+	measure 'Waste Note' = FORMAT([Total Waste], "#,##0") & " kg made"
+		displayFolder: Words and Colours
+		lineageTag: ca2c635c-b2b9-51d8-8183-aa523dcd518f
+
+	measure 'Absence Note' = FORMAT([Man-days Absent], "#,##0") & " man-days absent"
+		displayFolder: Words and Colours
+		lineageTag: ce326181-8faf-541e-8832-14852530fd0c
+
+	measure 'Overtime Note' = FORMAT([Overtime Share], "0.0%") & " of hours worked"
+		displayFolder: Words and Colours
+		lineageTag: 514ca4c4-5f6d-5022-bd3b-6fb4cd398428
+
+	measure 'Tablet Note' = "Thousand tablets"
+		displayFolder: Words and Colours
+		lineageTag: de1ed5c3-f5d7-5c2a-8a25-28aa83430abd
+
+	measure 'Man-day Note' = "Man-days"
+		displayFolder: Words and Colours
+		lineageTag: 43234faf-b5fd-55e6-87f2-289f1abfa0cb
+
+	measure 'Forecast Note' = IF(ISBLANK([Forecasts Made]), "Not trained yet", "of " & FORMAT([Forecasts Made], "0") & " beat a simple rule")
+		displayFolder: Words and Colours
+		lineageTag: 99824e84-68f3-5de7-944b-a6f1ffe2be85
+
+	measure 'Data Note' = FORMAT([Rows Held], "#,##0") & " rows held back"
+		displayFolder: Words and Colours
+		lineageTag: 6d20fa07-772c-59de-8ae4-c1ab42508c8e
+
+	measure 'Risk Note' = "More than 50% in 7 days"
+		displayFolder: Words and Colours
+		lineageTag: 5896ae03-8800-5aee-acb6-47f0dc8d7a57
+
+	measure 'Year Note' = FORMAT([Figures Worse], "0") & " worse than last year"
+		displayFolder: Words and Colours
+		lineageTag: 58d9687e-760a-5057-b644-4f51398130fa
+
+	measure 'Procurement Note' = FORMAT([Materials under 14 Days], "0") & " materials under 14 days"
+		displayFolder: Words and Colours
+		lineageTag: a06317b7-7ad9-59d8-b148-443d486461ae
+
+	measure 'Finance Tile Note' = IF(ISBLANK([EBITDA %]), "Month not closed yet", FORMAT([EBITDA %], "0.0%") & " of sales")
+		displayFolder: Words and Colours
+		lineageTag: 55d1d5f7-b90a-57f9-8f03-91f0b56bc3d0
+
+	measure 'Machine Tile Note' = FORMAT([Breakdown Hours], "#,##0.0") & " breakdown hours"
+		displayFolder: Words and Colours
+		lineageTag: 1b918943-ed24-5c85-9199-876428a8479a
+
+	measure 'Machine Headline' =
+			VAR Worst = MAXX(TOPN(1, FILTER(VALUES(Machine[Machine]), [Breakdown Hours] > 0), [Breakdown Hours], DESC), Machine[Machine])
+			VAR Next = MAXX(TOPN(1, FILTER(VALUES(Machine[Machine]), NOT ISBLANK([Failure Risk 7 Days])), [Failure Risk 7 Days], DESC), Machine[Machine])
+			RETURN IF(ISBLANK(Worst), "No machine broke down in this period. ", Worst & " lost the most hours to breakdowns, " & FORMAT(CALCULATE([Breakdown Hours], Machine[Machine] = Worst), "0.0") & ". ") & IF(ISBLANK(Next), "", Next & " has the highest chance of a breakdown in the next 7 days, " & FORMAT(CALCULATE([Failure Risk 7 Days], Machine[Machine] = Next), "0%") & ".")
+		displayFolder: Words and Colours
+		lineageTag: d7fb2c86-241a-5f86-b7fb-157f337bd82c
+
+	measure 'Supplier Headline' =
+			VAR Dear = MAXX(TOPN(1, FILTER(VALUES(Supplier[Supplier]), [Paid over Standard] > 0), [Paid over Standard], DESC), Supplier[Supplier])
+			RETURN FORMAT([Late Deliveries], "0") & " of " & FORMAT([Deliveries], "0") & " deliveries came late." & IF(ISBLANK(Dear), "", " " & Dear & " cost INR " & FORMAT(CALCULATE([Paid over Standard], Supplier[Supplier] = Dear), "0.0") & " lakh more than the standard price.")
+		displayFolder: Words and Colours
+		lineageTag: 7e704d22-3db2-5cc7-9970-9408e7bd7b13
+
+	measure 'Home Headline' = FORMAT([Open Orders Today] + 0, "0") & " customer orders are open, " & FORMAT([Batches Waiting] + 0, "0") & " batches wait for QA and " & FORMAT([Safety Actions Late] + 0, "0") & " safety actions are late."
+		displayFolder: Words and Colours
+		lineageTag: 18e17b67-f3a2-5ec5-8a51-5b72fdae3d25
+
+	measure 'Stakeholder Headline' = "Against last year, " & FORMAT([Figures Better], "0") & " of " & FORMAT(COUNTROWS('Year Score'), "0") & " figures are better and " & FORMAT([Figures Worse], "0") & " are worse, in the closed months of this financial year."
+		displayFolder: Words and Colours
+		lineageTag: 3b531825-3009-5df1-afa7-750c1d8e3115
+
+	measure 'Cash Headline' =
+			VAR Late = MAXX(TOPN(1, VALUES(Customer[Customer]), CALCULATE([Owed Today], 'Unpaid by Customers'[Age No] > 1), DESC), Customer[Customer])
+			RETURN "Customers paid INR " & FORMAT([Received from Customers], "#,##0.0") & " lakh and suppliers got " & FORMAT([Paid to Suppliers], "#,##0.0") & " lakh. " & Late & " owes the most late money today."
+		displayFolder: Words and Colours
+		lineageTag: 3a43210f-864f-58f0-9032-b179c7db29df
+
+	measure 'Sales Headline' =
+			VAR Reason = MAXX(TOPN(1, FILTER(VALUES(Enquiries[Lost Reason]), Enquiries[Lost Reason] <> ""), [Value Lost], DESC), Enquiries[Lost Reason])
+			RETURN "Sales were INR " & FORMAT([Net Sales], "#,##0.0") & " lakh, " & [Growth Note] & ". Main reason for lost orders: " & Reason & "."
+		displayFolder: Words and Colours
+		lineageTag: 06e935f6-903e-5869-b622-f90c4e93987b
+
+	measure 'Order Headline' = IF(ISBLANK([Open Order Value]), "No customer order is open today.", FORMAT([Open Orders Today], "0") & " orders worth INR " & FORMAT([Open Order Value], "#,##0.0") & " lakh are open today. " & FORMAT([Ready to Ship] + 0, "0%") & " of the value can ship from released stock.")
+		displayFolder: Words and Colours
+		lineageTag: 9582e368-d0b8-57cd-b5e1-98ecc026ed3a
+
+	measure 'Quality Headline' =
+			VAR Weak = MAXX(TOPN(1, FILTER(VALUES(Supplier[Supplier]), NOT ISBLANK([Average Dissolution])), [Average Dissolution], ASC), Supplier[Supplier])
+			RETURN "Right first time was " & FORMAT([Right First Time], "0.0%") & ". Tablets made with material from " & Weak & " dissolve least, " & FORMAT(CALCULATE([Average Dissolution], Supplier[Supplier] = Weak), "0.0%") & " against a limit of 80%."
+		displayFolder: Words and Colours
+		lineageTag: fd559e7d-618a-5340-ac38-040fa8faee3e
+
+	measure 'Safety Headline' = FORMAT([Injuries], "0") & IF([Injuries] = 1, " injury and ", " injuries and ") & FORMAT([Near Misses] + [Unsafe Conditions], "0") & " early reports in this period. " & FORMAT([Safety Actions Late], "0") & " safety actions are late today."
+		displayFolder: Words and Colours
+		lineageTag: c5fe4e64-7331-5645-83ea-6a72799f9c4a
+
+	measure 'Energy Headline' = "Each 1000 tablets took " & FORMAT([Power per 1000 Tablets], "0.00") & " kWh and " & FORMAT([Carbon per 1000 Tablets], "0.00") & " kg of CO2e. Energy and water cost INR " & FORMAT([Energy Cost], "#,##0.0") & " lakh."
+		displayFolder: Words and Colours
+		lineageTag: 3073c96f-0207-59d1-94cd-c11ada2ed501
+
+	measure 'People Headline' =
+			VAR Worst = MAXX(TOPN(1, VALUES(Attendance[Department]), [Absenteeism], DESC), Attendance[Department])
+			RETURN "Absenteeism was " & FORMAT([Absenteeism], "0.0%") & ", highest in " & Worst & ". Overtime was " & FORMAT([Overtime], "#,##0") & " hours."
+		displayFolder: Words and Colours
+		lineageTag: 188dce62-c5e6-5782-b04d-4756463f4042
+
+	measure 'Forecast Headline' = IF(ISBLANK([Forecasts Made]), "The forecasts are not trained yet.", FORMAT([Useful Forecasts], "0") & " of " & FORMAT([Forecasts Made], "0") & " forecasts beat a simple rule in a back-test over a year. The rest are shown, but not used.")
+		displayFolder: Words and Colours
+		lineageTag: f5fba0f1-28c6-5ead-8f18-cf9ac8f3d73e
 
 	measure Footer = "Synthetic data, plant PH01.  Data until " & FORMAT(MAX(About[Data Until]), "dd mmm yyyy") & ".  Money in INR lakh, tablets in lakh."
 		displayFolder: Words and Colours

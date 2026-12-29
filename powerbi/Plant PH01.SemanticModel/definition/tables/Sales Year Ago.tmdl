@@ -1,0 +1,48 @@
+table 'Sales Year Ago'
+	lineageTag: 4acbbdc6-3edf-5626-9f50-fd8800b730d7
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 53d2c233-8426-5e8e-a31f-b5ddd84d12f6
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: c41db028-8e49-5525-950f-266060147448
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 5bfbe72a-3d96-5380-a73d-6db2dbc8bf9d
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column Tablets
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 23e6aeb2-4683-5a1d-b273-269f8af00103
+		summarizeBy: none
+		sourceColumn: Tablets
+
+	column 'Revenue INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9a0d0d5a-79dd-578e-9b46-5b2f95570323
+		summarizeBy: none
+		sourceColumn: Revenue INR
+
+	partition 'Sales Year Ago' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Sales Year Ago.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Customer ID", type text}, {"Product ID", type text}, {"Tablets", type number}, {"Revenue INR", type number}}, "en-US")
+				in
+				    Typed

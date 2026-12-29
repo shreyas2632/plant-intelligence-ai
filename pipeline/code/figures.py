@@ -153,6 +153,50 @@ jod|Overdue from Customers|overdue receivables, late customer payments, overdue 
 jos|Overdue Share of Customer Debt|share of receivables overdue|Overdue customer invoices as a share of all money owed by customers.|
 jms|Marketing Spend|marketing cost, campaign spend, promotion spend|Money spent on marketing campaigns in the period.|
 jmw|Orders Won from Campaigns|campaign orders, orders from marketing|Value of orders won from enquiries that came during a campaign. It does not prove that the campaign caused them.|""",
+ 'Safety': """
+Yin|Injuries|total injuries, people hurt, accidents, injury, work accidents|First aid, medical treatment and lost time injuries, on the day they happened.|
+Yfa|First Aid Injuries|first aid cases|Injuries that needed first aid only.|
+Ymt|Medical Treatment Injuries|medical treatment cases|Injuries that needed a doctor, without a day lost.|
+Ylt|Lost Time Injuries|lti, lost time accidents, lost time incidents|Injuries after which the person could not work the next day.|
+Yld|Days Lost to Injuries|lost days, days lost|Working days lost, counted on the day of the injury. Known when the case is closed.|
+Yds|Days since the Last Lost Time Injury|days without accident, days without lti, accident free days, safe days|Days since the last lost time injury, at the end of the period.|
+Yfr|LTIFR|lost time injury frequency rate, ltifr last 12 months, injury frequency rate, accident rate|Lost time injuries for each million hours worked, over the 12 months up to the end of the period.|
+Yhr|Hours Worked|working hours, man-hours worked|Hours of all employees with overtime. Contractor hours are not recorded.|
+Ynm|Near Misses|near miss reports|Events where nobody was hurt but someone could have been. More reports can mean that people speak up more.|
+Yuc|Unsafe Conditions|unsafe condition reports, unsafe acts, hazards reported|Dangers that people reported before anything happened.|
+Ysp|Spills|chemical spills|Spills reported.|
+Yfi|Fires|fire incidents|Fires, small ones included.|
+Yao|Safety Actions Opened|new safety actions|Actions opened after a safety event.|
+Yac|Safety Actions Done|safety actions closed|Safety actions finished in the period.|
+Yop|Open Safety Actions|safety actions open|Safety actions not finished, at the end of the period.|
+Yod|Overdue Safety Actions|late safety actions, safety actions past due|Safety actions past their due day and not finished, at the end of the period.|
+Ypt|Work Permits Issued|permits to work, work permits, permits|Permits for electrical isolation, hot work, height and confined space, each from a maintenance order.|
+Ypl|Permits Closed Late|late permits|Permits closed after the time they were valid.|
+Ypi|Permits without Isolation Check|isolation not checked, lock and tag missing|Permits where the lock and tag check was not ticked.|
+Yrs|Safety Round Score|safety inspection score, safety walk score|Points in order as a share of the points checked on the weekly safety rounds.|
+Yth|Safety Training Hours|safety training, training hours|Hours of safety training, people times length.|
+Yta|Training Attendance|training attendance rate|People who came as a share of the people invited.|
+Yxl|Dust and Noise Tests above Limit|exposure tests above limit, dust tests, noise tests|Work place tests of dust and noise above the plant limit. The limits are assumptions of this project.|""",
+ 'Environment': """
+Ygt|Total Carbon|carbon footprint, co2 emissions, carbon emissions, ghg emissions, greenhouse gas emissions, emissions, co2|Carbon from fuel burnt here and electricity bought. Transport, materials and cooling gas are not in it.|
+Yg1|Scope 1 Carbon|scope 1, scope 1 emissions, direct emissions|Carbon from natural gas and diesel burnt in the plant.|
+Yg2|Scope 2 Carbon|scope 2, scope 2 emissions, indirect emissions|Carbon from bought electricity, with the average of the Indian grid for that year. The factor of 2025-26 is used until a newer one is out.|
+Ygp|Carbon per 1000 Tablets|carbon intensity, emission intensity, carbon per tablet|Total carbon for every 1000 tablets packed.|
+Ywi|Water Taken In|water withdrawal, water intake|Raw water taken in, from the meter.|
+Ywr|Water Reused|reused water, recycled water|Treated water used again.|
+Ywd|Water Discharged|effluent discharged, waste water|Treated water that left the plant.|
+Ywp|Share of Water Reused|water reuse rate, water recycling rate|Reused water as a share of the water taken in.|
+Ywt|Water per 1000 Tablets|water intensity, specific water use|Water taken in for every 1000 tablets packed.|
+Yex|Days Effluent out of Limit|effluent limit days, effluent failures|Days with pH, COD, BOD or suspended solids of the treated water outside the limit.|
+Ywa|Total Waste|waste, waste generated|All waste, on the day it came up.|
+Ywh|Hazardous Waste|hazardous waste generated|Rejected product, laboratory chemicals, sludge and used oil.|
+Ywn|Other Waste|non hazardous waste|Film, foil, paper, cartons and general waste.|
+Yrp|Waste Recycled|recycling rate, waste recycling rate|Waste sent to recycling as a share of all waste that left.|
+Yst|Hazardous Waste in Store|hazardous waste stock|Hazardous waste still in the store, at the end of the period.|
+Yso|Hazardous Waste over 90 Days|old hazardous waste, waste over 90 days|Hazardous waste in the store for more than 90 days, at the end of the period.|
+Yct|Compliance Tasks Done|compliance tasks completed|Tasks of the compliance calendar done in the period, such as drills, inspections and returns.|
+Yco|Open Compliance Tasks|compliance tasks open|Compliance tasks not done yet, at the end of the period.|
+Ycl|Overdue Compliance Tasks|late compliance tasks|Compliance tasks past their due day, at the end of the period.|""",
  'Finance': """
 Leb|EBITDA|operating profit before depreciation, profit|Gross margin less operating expenses. Known when the month-end costs are in.|EBITDA
 Lep|EBITDA %|ebitda margin, profitability, profit margin|EBITDA as a share of net sales.|EBITDA %
@@ -178,13 +222,14 @@ FIGURES = {}
 for dept, text in LIST.items():
     for row in text.strip().split('\n'):
         k, name, also, meaning, pbi = row.split('|'); FIGURES[k] = dict(id=k, name=name, dept=dept, also=[a.strip() for a in also.split(',') if a.strip()], meaning=meaning, pbi=pbi or None)
-MORE_PBI = {'Net Sales Budget': 'BRT', 'Revenue': 'Lrv', 'EBITDA Budget': 'Beb', 'EBITDA % Budget': 'Bep', 'Operating Expenses Budget': 'Box'}     # second measures of a figure
+MORE_PBI = {'Net Sales Budget': 'BRT', 'Revenue': 'Lrv', 'EBITDA Budget': 'Beb', 'EBITDA % Budget': 'Bep', 'Operating Expenses Budget': 'Box', **{'Orders Received': 'jon', 'Order Value': 'jov', 'Delivered on Time': 'jot', 'Enquiries Won': 'jew', 'Enquiries Lost': 'jel', 'Win Rate': 'jer', 'Export Share': 'exs', 'Received from Customers': 'jrc', 'Paid to Suppliers': 'jps', 'Receivables': 'jar', 'Receivables Overdue': 'jod', 'Open CAPA': 'cop', 'Injuries': 'Yin', 'Lost Time Injuries': 'Ylt', 'Near Misses': 'Ynm', 'Unsafe Conditions': 'Yuc', 'Days Lost': 'Yld', 'Power Used': 'kwh', 'Power per 1000 Tablets': 'kpt', 'Total Carbon': 'Ygt', 'Carbon per 1000 Tablets': 'Ygp', 'Water Taken In': 'Ywi', 'Water Reused': 'Ywp', 'Total Waste': 'Ywa', 'Hazardous Waste': 'Ywh', 'Waste Recycled': 'Yrp', 'People Present': 'pre', 'Man-days Absent': 'abs', 'Absenteeism': 'abp', 'Overtime': 'ot', 'Hours Worked': 'Yhr', 'Thousand Tablets per Man-day': 'tpm'}}     # second measures of a figure
 PAIRS = {**{x['pbi']: k for k, x in FIGURES.items() if x['pbi']}, **MORE_PBI}
 
 # +1 more is better, -1 less is better, 0 no judgement; and what it is measured against: another figure, 'set' for settings/review.json
 GOAL = {k: (g, t) for _, ls in R.SECTIONS for k, g, t in ls if k in FIGURES}
 GOAL.update({k: (-1, 'BC' + k.lstrip('L')) for k in ('rm', 'pm', 'pow', 'ful', 'mnt', 'Llab', 'Lqlb', 'Lovh', 'Ldep')})
 GOAL.update({k: (-1, None) for k in ('opl', 'rej', 'oos', 'dev', 'd2', 'env', 'stp', 'chg', 'sst', 'brh', 'but', 'brk', 'lat', 'ret', 'ppl', 'scr', 'rwk', 'abs', 'cpt', 'und', 'jcr', 'jdp', 'jar', 'jod', 'jos') if GOAL.get(k, (0, None))[1] is None}); GOAL.update({k: (1, None) for k in ('exp', 'exs', 'pmg', 'pmp', 'Liq', 'avP', 'spP', 'qlP', 'avK', 'spK', 'qlK', 'tpm', 'prc', 'jon', 'jov', 'jot', 'jen', 'jer', 'jrc', 'jnc') if k not in GOAL or not GOAL[k][0]})
+GOAL.update({k: (-1, None) for k in ('Yin', 'Yfa', 'Ymt', 'Ylt', 'Yld', 'Yfr', 'Ysp', 'Yfi', 'Yop', 'Yod', 'Ypl', 'Ypi', 'Yxl', 'Ygt', 'Yg1', 'Yg2', 'Ygp', 'Ywi', 'Ywd', 'Ywt', 'Yex', 'Ywa', 'Ywh', 'Ywn', 'Yst', 'Yso', 'Yco', 'Ycl')}); GOAL.update({k: (1, None) for k in ('Yds', 'Yrs', 'Yth', 'Yta', 'Ywr', 'Ywp', 'Yrp', 'Yac', 'Yct')})      # near misses have no good side: more reports can mean more trust
 AGAINST = {'plan': 'plan', 'set': 'target'}                                    # everything else is a budget
 BOTH = {'capa': ('cap', 'cop'), 'capas': ('cap', 'cop'), **{w: ('oep', 'oek') for w in ('oee', 'overall equipment effectiveness', 'machine efficiency', 'equipment effectiveness')}}                      # one word, two figures
 READ_AS = {'profit': 'Profit was read as EBITDA. Interest and tax are not in the plant data, so there is no net profit.', 'cost': 'Cost was read as Total Cost of the plant.', 'inventory': 'Inventory was read as Total Stock.', 'production': 'Production was read as Tablets Packed.', 'output': 'Output was read as Tablets Packed.'}
@@ -195,7 +240,11 @@ MONTHLY = {'Leb', 'Lep', 'Lei', 'Liq', 'Lox', 'tot', 'cpt', 'Llab', 'Lqlb', 'Lov
 R_, B_ = 'JOIN products r ON r.product_id=', 'JOIN batches b ON b.batch_id='; GOODS = dict(supplier='o.supplier_id', material='o.material_id', material_type='m.material_type'); PO = 'purchase_orders o JOIN materials m ON m.material_id=o.material_id'; STOP = 'equipment_downtime w JOIN equipment e ON e.equipment_id=w.equipment_id'
 PROCESS = f'e.process_stage IN {M.PROCESS}'; MACH = dict(machine='w.equipment_id', stage='e.process_stage', reason='w.downtime_reason', stop_type='w.downtime_category')
 CUST = dict(customer='g.customer_id', region='c.region', customer_type='c.segment', market="CASE WHEN c.segment='EXPORT' THEN 'EXPORT' ELSE 'DOMESTIC' END"); OPEN = lambda when: f'SUM(g.gross_inr-COALESCE((SELECT SUM(q.credit_gross_inr) FROM customer_returns q JOIN invoice_lines l USING(invoice_line_id) WHERE l.invoice_id=g.invoice_id{when}),0))/1e5'
+ROOMS = 'JOIN rooms r ON r.room_id=y.room_id'; EVENT = dict(room='r.room_name', shift='y.shift', department='y.department', machine='y.equipment_id', type='y.hazard', root_cause='y.root_cause', severity='y.severity'); DO_ = dict(department='y.owner_department', type='y.control_level'); BIN = dict(type='y.waste_type', source='y.disposal_route')
 BASE = {
+ 'event': (f'safety_incidents y {ROOMS}', 'y.happened_at', '1=1', EVENT), 'act': ('safety_actions y', 'y.opened_on', '1=1', DO_), 'acted': ('safety_actions y', 'y.completed_on', '1=1', DO_), 'openact': ('safety_actions y', None, 'y.opened_on<:e AND (y.completed_on IS NULL OR y.completed_on>=:e)', DO_), 'lateact': ('safety_actions y', None, "date(y.due_date,'+1 day')<:e AND (y.completed_on IS NULL OR y.completed_on>=:e)", DO_),
+ 'permit': ('work_permits y', 'y.issued_at', '1=1', dict(machine='y.equipment_id', type='y.permit_type')), 'permit_end': ('work_permits y', 'y.closed_at', '1=1', dict(machine='y.equipment_id', type='y.permit_type')), 'round': (f'safety_inspections y {ROOMS}', 'y.inspected_on', '1=1', dict(room='r.room_name')), 'air': (f'workplace_monitoring y {ROOMS}', 'y.measured_on', '1=1', dict(room='r.room_name', type='y.agent')), 'teach': ('safety_training y', 'y.held_on', '1=1', dict(department='y.department', type='y.topic')),
+ 'carbon': ('emission_records y', 'y.emission_date', '1=1', dict(source='y.emission_source')), 'waste': ('waste_records y', 'y.generated_on', '1=1', BIN), 'waste_out': ('waste_records y', 'y.disposed_on', '1=1', BIN), 'waste_in': ('waste_records y', None, "y.hazard_class='HAZARDOUS' AND y.generated_on<:e AND (y.disposed_on IS NULL OR y.disposed_on>=:e)", BIN), 'task': ('compliance_tasks y', 'y.done_on', '1=1', dict(department='y.owner_department', type='y.area')),
  'pack': (f'packaging_operations p {B_}p.batch_id', 'p.finished_at', '1=1', dict(product='b.product_id', machine='p.equipment_id', batch='p.batch_id')),
  'step': (f'batch_steps t {B_}t.batch_id', 't.finished_at', "t.step_status='COMPLETED'", dict(product='b.product_id', machine='t.equipment_id', stage='t.process_stage', batch='t.batch_id')),
  'redo': (f'batch_steps t {B_}t.batch_id', 't.started_at', 't.is_rework=1', dict(product='b.product_id', machine='t.equipment_id', stage='t.process_stage', batch='t.batch_id')),
@@ -227,6 +276,9 @@ BASE = {
 # figure: base, sum, sum below the line, times, what the line below counts, extra condition
 L5 = 1e5; count = 'COUNT(*)'; bad = lambda st, where: ('step', 'SUM(COALESCE(t.rejected_tablets,0))', f'SUM(CASE WHEN {M.LAST_STEP} THEN t.output_qty ELSE 0 END+COALESCE(t.rejected_tablets,0))', 100, 'tablets', where)
 SPLIT = {
+ **{k: ('event', count, None, 1, '', w) for k, w in (('Yin', "y.incident_type='INJURY'"), ('Yfa', "y.severity='FIRST AID'"), ('Ymt', "y.severity='MEDICAL TREATMENT'"), ('Ylt', "y.severity='LOST TIME'"), ('Ynm', "y.incident_type='NEAR MISS'"), ('Yuc', "y.incident_type='UNSAFE CONDITION'"), ('Ysp', "y.incident_type='SPILL'"), ('Yfi', "y.incident_type='FIRE'"))}, 'Yao': ('act', count), 'Yac': ('acted', count), 'Yop': ('openact', count), 'Yod': ('lateact', count),
+ 'Ypt': ('permit', count), 'Ypi': ('permit', count, None, 1, '', 'y.isolation_checked=0'), 'Ypl': ('permit_end', count, None, 1, '', 'y.closed_at>y.valid_until'), 'Yrs': ('round', 'SUM(y.points_ok)', 'SUM(y.points_checked)', 100, 'points checked'), 'Yxl': ('air', count, None, 1, '', 'y.within_limit=0'), 'Yth': ('teach', 'SUM(y.attended*y.hours_each)'), 'Yta': ('teach', 'SUM(y.attended)', 'SUM(y.invited)', 100, 'people invited'),
+ 'Ygt': ('carbon', 'SUM(y.co2e_kg)/1e3'), 'Yg1': ('carbon', 'SUM(y.co2e_kg)/1e3', None, 1, '', 'y.scope=1'), 'Ywa': ('waste', 'SUM(y.quantity_kg)'), 'Ywh': ('waste', 'SUM(y.quantity_kg)', None, 1, '', "y.hazard_class='HAZARDOUS'"), 'Ywn': ('waste', 'SUM(y.quantity_kg)', None, 1, '', "y.hazard_class<>'HAZARDOUS'"), 'Yst': ('waste_in', 'SUM(y.quantity_kg)'), 'Yct': ('task', count),
  'jon': ('sold_order', count), 'jov': ('sold_order', 'SUM(g.order_value_inr)/1e5'), 'jop': ('book', count), 'job': ('book', 'SUM(g.order_value_inr)/1e5'), 'jot': ('done_order', 'SUM(date(g.delivered_on)<=date(g.requested_date))', count, 100, 'orders delivered'), 'jen': ('asked', count), 'jer': ('answered', "SUM(g.outcome='WON')", count, 100, 'enquiries closed'), 'jgr': ('billed', 'SUM(g.gross_inr)/1e5'), 'jgs': ('billed', 'SUM(g.gst_inr)/1e5'), 'jrc': ('cash', 'SUM(g.amount_inr)/1e5'), 'jdp': ('settled', 'SUM(julianday(date(g.paid_on))-julianday(date(g.invoice_date)))', count, 1, 'invoices paid'), 'jar': ('owing', OPEN(' AND q.returned_on<:e')), 'jod': ('owing_late', OPEN('')), 'jms': ('spend', 'SUM(g.amount_inr)/1e5'),
  'packed': ('pack', 'SUM(p.packed_tablets)/1e5', None, 1, '', M.last_pack()), 'plan': ('order', 'SUM(o.order_quantity_tablets)/1e5'), 'ach': ('of', 'packed', 'plan', 100, 'lakh tablets planned'), 'bst': ('begun', count), 'bpk': ('pack', count, None, 1, '', M.last_pack()), 'wip': ('openorder', count), 'rwk': ('redo', count),
  **{f'o{i}': ('step', 'SUM(t.output_qty)' + ('/1e5' if i > 4 else ''), None, 1, '', f"t.process_stage='{a}' AND {M.LAST_STEP}") for i, a in enumerate(M.AREAS[:6], 1)}, **{f'rj{i}': bad(a, f"t.process_stage='{a}'") for i, a in ((5, 'COMPRESSION'), (6, 'COATING'), (7, 'PACKAGING'))}, 'run': ('step', 'SUM(t.run_hours)'),
@@ -251,7 +303,7 @@ GOAL_OF = {('rev', 'product'): 'BR', ('tab', 'product'): 'BQ', ('packed', 'produ
 SHARE = {'Lgm': 'Lgp', 'Leb': 'Lep', 'Lei': 'Liq', 'pmg': 'pmp', 'rej': 'rejp', 'abs': 'abp', 'env': 'evp', 'exp': 'exs', 'pmt': 'pmc', 'lat': 'otp', 'ppl': 'ppv', 'ovd': 'due', 'jod': 'jos'}          # the figure that belongs next to it
 IN_PERCENT = {k: SHARE[k] for k in ('Lgm', 'Leb', 'Lei', 'pmg', 'rej', 'abs', 'env', 'exp')}
 RATIO_READY = {'oep', 'oek', 'pmp'}                                             # the parts of these do not add up, by nature
-NOT = {'jer': {'reason'}, 'jdp': {'product'}, **{k: {'reason'} for k in ('yld', 'dec', 'rel', 'rejp', 'rft')}, **{f'o{i}': {'stage'} for i in range(1, 7)}, **{k: {'stage'} for k in ('rj5', 'rj6', 'rj7')}, **{k: {'stop_type'} for k in ('chg', 'sst', 'brh', 'but', 'brk', 'mttr')}, **{k: {'severity'} for k in ('d1', 'd2', 'd3')}, 'qfp': {'test_type', 'material', 'supplier'}, 'qrm': {'test_type', 'product'}, 'srm': {'product'}, 'iss': {'product'}, 'sfg': {'material', 'material_type'}, 'sfq': {'material', 'material_type'}, 'shp': {'product'}, 'dom': {'market', 'customer_type'}, 'exp': {'market', 'customer_type'}}     # splits that would say nothing
+NOT = {**{k: {'severity'} for k in ('Yfa', 'Ymt', 'Ylt', 'Ynm', 'Yuc', 'Ysp', 'Yfi')}, 'jer': {'reason'}, 'jdp': {'product'}, **{k: {'reason'} for k in ('yld', 'dec', 'rel', 'rejp', 'rft')}, **{f'o{i}': {'stage'} for i in range(1, 7)}, **{k: {'stage'} for k in ('rj5', 'rj6', 'rj7')}, **{k: {'stop_type'} for k in ('chg', 'sst', 'brh', 'but', 'brk', 'mttr')}, **{k: {'severity'} for k in ('d1', 'd2', 'd3')}, 'qfp': {'test_type', 'material', 'supplier'}, 'qrm': {'test_type', 'product'}, 'srm': {'product'}, 'iss': {'product'}, 'sfg': {'material', 'material_type'}, 'sfq': {'material', 'material_type'}, 'shp': {'product'}, 'dom': {'market', 'customer_type'}, 'exp': {'market', 'customer_type'}}     # splits that would say nothing
 def ways(k): return sorted(({w for f, w in READY if f == k} | set(BASE[SPLIT[k][0]][3] if k in SPLIT and SPLIT[k][0] != 'of' else set(ways(SPLIT[k][1])) & set(ways(SPLIT[k][2])) if k in SPLIT else ()) | ({'cause'} if k in ('Leb', 'Lei', 'Lgm', 'Ctr') else set())) - NOT.get(k, set()))
 def install(): M.ITEM.update({x[0]: x for x in EXTRA})
 def add(s):
@@ -266,6 +318,9 @@ TABLES = {
  'production_confirmations': 'quantity, scrap, machine and labour minutes confirmed for each finished step', 'capacity_daily': 'minutes each production machine was available and used, by day', 'purchase_requisitions': 'requests to buy, with approval and the purchase order they became', 'supplier_quotations': 'prices and lead times that suppliers offered, and which one was chosen',
  'sales_orders': 'customer orders: ordered, requested and delivered', 'customer_invoices': 'one row per invoice: net, GST, due day, payment day', 'invoice_lines': 'invoice lines, each from one dispatch line', 'customer_returns': 'goods that came back, with reason and credit', 'customer_receipts': 'money received from customers', 'supplier_payments': 'money paid to suppliers',
  'gl_accounts': 'ledger accounts', 'cost_centres': 'cost centres', 'journal_entries': 'ledger lines, debit and credit. Covers purchases, sales, material, energy and marketing, not wages or overhead, so it is no full profit statement', 'marketing_campaigns': 'campaigns with product, segment, dates and budget', 'marketing_spend': 'marketing spend by day and campaign', 'sales_enquiries': 'customer enquiries: won, lost with reason, or open',
+ 'safety_incidents': 'injuries, near misses, unsafe conditions, spills and fires, with place, danger and cause. No person is named', 'safety_actions': 'what was decided after a safety event, with owner and due day', 'work_permits': 'permits to work, each from a maintenance order', 'safety_inspections': 'weekly safety rounds by room', 'workplace_monitoring': 'dust and noise tests by room, with the plant limit', 'safety_training': 'safety training by department and topic',
+ 'emission_records': 'carbon by day and source: quantity, factor, kg CO2e', 'effluent_daily': 'water taken in, reused and discharged by day, with pH, COD, BOD and solids', 'waste_records': 'waste by type, way out, day it came and day it left', 'compliance_tasks': 'compliance calendar: returns, inspections, drills', 'supplier_esg_reviews': 'yearly review of each supplier: environment, labour, safety, ethics',
+ 'v_safety_open': 'safety actions not done yet', 'v_waste_in_store': 'hazardous waste still in the store', 'v_carbon_monthly': 'carbon by month and source',
  'v_order_book': 'customer orders not delivered yet', 'v_receivables': 'customer invoices not paid yet, after credits', 'v_ledger_balance': 'balance of each ledger account', 'v_campaign_results': 'budget, spend, enquiries and won orders of each campaign',
  'products': 'the five products', 'materials': 'raw and packing materials', 'suppliers': 'suppliers and payment days', 'customers': 'customers, region and segment', 'equipment': 'machines', 'rooms': 'rooms and their limits', 'bill_of_materials': 'recipe: material per batch', 'calendar': 'working days and holidays', 'data_quality_daily': 'score of each file that arrived', 'data_problems': 'data problems found by the checks',
  'forecast_machines': 'breakdown risk of each machine, made this morning', 'forecast_stock': 'stock, daily use, days left and order advice for each material', 'forecast_batches': 'lab risk of batches still in work', 'forecast_other': 'other forecasts, such as demand, delays and cost', 'forecast_reliability': 'which forecasts may be used, and how much better than a simple rule',

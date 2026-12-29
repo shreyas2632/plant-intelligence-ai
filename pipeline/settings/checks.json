@@ -312,7 +312,8 @@
      "RAW WATER",
      "STEAM"
     ]
-   }
+   },
+   "remember": true
   },
   "production_orders": {
    "source": "sap_production",
@@ -4508,6 +4509,934 @@
      "LOST"
     ]
    }
+  },
+  "safety_incidents": {
+   "source": "sap_safety",
+   "key": "incident_id",
+   "columns": {
+    "incident_id": {
+     "type": "id",
+     "pattern": "INC\\-\\d{5}",
+     "example": "INC-00001",
+     "required": true
+    },
+    "happened_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "reported_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "shift": {
+     "type": "text",
+     "allowed": [
+      "A",
+      "B",
+      "C"
+     ],
+     "required": true
+    },
+    "room_id": {
+     "type": "id",
+     "link": "rooms",
+     "required": true
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment"
+    },
+    "person_group": {
+     "type": "text",
+     "allowed": [
+      "CONTRACTOR",
+      "EMPLOYEE",
+      "NOBODY HURT"
+     ],
+     "required": true
+    },
+    "department": {
+     "type": "text",
+     "allowed": [
+      "Maintenance",
+      "Packaging",
+      "Production",
+      "Quality Assurance",
+      "Quality Control",
+      "Warehouse"
+     ],
+     "required": true
+    },
+    "incident_type": {
+     "type": "text",
+     "allowed": [
+      "FIRE",
+      "INJURY",
+      "NEAR MISS",
+      "SPILL",
+      "UNSAFE CONDITION"
+     ],
+     "required": true
+    },
+    "severity": {
+     "type": "text",
+     "allowed": [
+      "FIRST AID",
+      "LOST TIME",
+      "MEDICAL TREATMENT",
+      "NO INJURY"
+     ],
+     "required": true
+    },
+    "hazard": {
+     "type": "text",
+     "allowed": [
+      "BROKEN GLASS",
+      "CHEMICAL",
+      "DUST",
+      "ELECTRICAL",
+      "FALL FROM HEIGHT",
+      "FORKLIFT",
+      "HOT SURFACE",
+      "MANUAL HANDLING",
+      "MOVING MACHINE PART",
+      "NOISE",
+      "SLIP OR TRIP"
+     ],
+     "required": true
+    },
+    "description": {
+     "type": "text",
+     "required": true
+    },
+    "root_cause": {
+     "type": "text",
+     "required": true
+    },
+    "lost_days": {
+     "type": "number",
+     "min": 0
+    },
+    "closed_on": {
+     "type": "date"
+    },
+    "incident_status": {
+     "type": "text",
+     "allowed": [
+      "CLOSED",
+      "OPEN"
+     ],
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "REPORTED BEFORE IT HAPPENED",
+     "test": "reported_at >= happened_at",
+     "why": "a report after the event",
+     "column": "reported_at"
+    },
+    {
+     "name": "SEVERITY DOES NOT FIT",
+     "test": "(incident_type == 'INJURY') == (severity != 'NO INJURY')",
+     "why": "a severity only for an injury",
+     "column": "severity"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(incident_status == 'CLOSED') == (not blank(closed_on))",
+     "why": "a closing day only when CLOSED",
+     "column": "incident_status"
+    },
+    {
+     "name": "CLOSED BEFORE IT HAPPENED",
+     "test": "blank(closed_on) or date(closed_on) >= date(happened_at)",
+     "why": "closed after the event",
+     "column": "closed_on"
+    },
+    {
+     "name": "LOST DAYS WITHOUT A LOST TIME INJURY",
+     "test": "blank(lost_days) or lost_days == 0 or severity == 'LOST TIME'",
+     "why": "lost days only for a lost time injury",
+     "column": "lost_days"
+    }
+   ],
+   "remember": true,
+   "protected": "all"
+  },
+  "safety_actions": {
+   "source": "sap_safety",
+   "key": "safety_action_id",
+   "columns": {
+    "safety_action_id": {
+     "type": "id",
+     "pattern": "SAC\\-\\d{5}",
+     "example": "SAC-00001",
+     "required": true
+    },
+    "incident_id": {
+     "type": "id",
+     "link": "safety_incidents",
+     "required": true
+    },
+    "action_text": {
+     "type": "text",
+     "required": true
+    },
+    "control_level": {
+     "type": "text",
+     "allowed": [
+      "ENGINEERING",
+      "PROCEDURE",
+      "PROTECTIVE EQUIPMENT",
+      "TRAINING"
+     ],
+     "required": true
+    },
+    "owner_department": {
+     "type": "text",
+     "allowed": [
+      "Maintenance",
+      "Packaging",
+      "Production",
+      "Quality Assurance",
+      "Quality Control",
+      "Warehouse"
+     ],
+     "required": true
+    },
+    "opened_on": {
+     "type": "date",
+     "required": true
+    },
+    "due_date": {
+     "type": "date",
+     "required": true,
+     "future": true
+    },
+    "completed_on": {
+     "type": "date"
+    },
+    "action_status": {
+     "type": "text",
+     "allowed": [
+      "DONE",
+      "OPEN"
+     ],
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "DONE BEFORE OPENED",
+     "test": "blank(completed_on) or completed_on >= opened_on",
+     "why": "done after it was opened",
+     "column": "completed_on"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(action_status == 'DONE') == (not blank(completed_on))",
+     "why": "a day only when DONE",
+     "column": "action_status"
+    },
+    {
+     "name": "DUE BEFORE OPENED",
+     "test": "due_date >= opened_on",
+     "why": "due after it was opened",
+     "column": "due_date"
+    }
+   ]
+  },
+  "work_permits": {
+   "source": "sap_safety",
+   "key": "permit_id",
+   "columns": {
+    "permit_id": {
+     "type": "id",
+     "pattern": "PTW\\-\\d{5}",
+     "example": "PTW-00001",
+     "required": true
+    },
+    "order_id": {
+     "type": "id",
+     "link": "maintenance_orders",
+     "required": true
+    },
+    "equipment_id": {
+     "type": "id",
+     "link": "equipment",
+     "required": true
+    },
+    "permit_type": {
+     "type": "text",
+     "allowed": [
+      "CONFINED SPACE",
+      "ELECTRICAL ISOLATION",
+      "HOT WORK",
+      "WORK AT HEIGHT"
+     ],
+     "required": true
+    },
+    "issued_at": {
+     "type": "datetime",
+     "required": true
+    },
+    "valid_until": {
+     "type": "datetime",
+     "required": true,
+     "future": true
+    },
+    "closed_at": {
+     "type": "datetime"
+    },
+    "isolation_checked": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    },
+    "permit_status": {
+     "type": "text",
+     "allowed": [
+      "CLOSED",
+      "OPEN"
+     ],
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "MACHINE DOES NOT MATCH",
+     "test": "equipment_id == ref('maintenance_orders', order_id, 'equipment_id')",
+     "why": "the machine of the maintenance order",
+     "column": "equipment_id"
+    },
+    {
+     "name": "CLOSED BEFORE ISSUED",
+     "test": "blank(closed_at) or closed_at >= issued_at",
+     "why": "closed after it was issued",
+     "column": "closed_at"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(permit_status == 'CLOSED') == (not blank(closed_at))",
+     "why": "a time only when CLOSED",
+     "column": "permit_status"
+    },
+    {
+     "name": "CLOSED TOO LATE",
+     "test": "blank(closed_at) or closed_at <= valid_until",
+     "why": "closed while it is valid",
+     "column": "closed_at",
+     "effect": "flag"
+    }
+   ]
+  },
+  "safety_inspections": {
+   "source": "sap_safety",
+   "key": "safety_round_id",
+   "columns": {
+    "safety_round_id": {
+     "type": "id",
+     "pattern": "SRD\\-\\d{5}",
+     "example": "SRD-00001",
+     "required": true
+    },
+    "inspected_on": {
+     "type": "date",
+     "required": true
+    },
+    "room_id": {
+     "type": "id",
+     "link": "rooms",
+     "required": true
+    },
+    "points_checked": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "points_ok": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "score_pct": {
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "MORE GOOD THAN CHECKED",
+     "test": "points_ok <= points_checked",
+     "why": "not more than the points checked",
+     "column": "points_ok"
+    },
+    {
+     "name": "SCORE IS WRONG",
+     "test": "near(score_pct, 100 * points_ok / points_checked, 0.06, 0)",
+     "why": "points good / points checked",
+     "column": "score_pct"
+    }
+   ]
+  },
+  "workplace_monitoring": {
+   "source": "sap_safety",
+   "key": "exposure_id",
+   "columns": {
+    "exposure_id": {
+     "type": "id",
+     "pattern": "EXP\\-\\d{5}",
+     "example": "EXP-00001",
+     "required": true
+    },
+    "measured_on": {
+     "type": "date",
+     "required": true
+    },
+    "room_id": {
+     "type": "id",
+     "link": "rooms",
+     "required": true
+    },
+    "agent": {
+     "type": "text",
+     "allowed": [
+      "NOISE",
+      "RESPIRABLE DUST"
+     ],
+     "required": true
+    },
+    "measured_value": {
+     "type": "number",
+     "min": 0,
+     "max": 140,
+     "required": true
+    },
+    "plant_limit": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "dB(A)",
+      "mg/m3"
+     ],
+     "required": true
+    },
+    "within_limit": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "LIMIT RESULT IS WRONG",
+     "test": "(within_limit == 1) == (measured_value <= plant_limit)",
+     "why": "compare the value with the limit",
+     "column": "within_limit"
+    }
+   ]
+  },
+  "safety_training": {
+   "source": "sap_safety",
+   "key": "training_id",
+   "columns": {
+    "training_id": {
+     "type": "id",
+     "pattern": "TRN\\-\\d{5}",
+     "example": "TRN-00001",
+     "required": true
+    },
+    "held_on": {
+     "type": "date",
+     "required": true
+    },
+    "topic": {
+     "type": "text",
+     "required": true
+    },
+    "department": {
+     "type": "text",
+     "allowed": [
+      "Maintenance",
+      "Packaging",
+      "Production",
+      "Quality Assurance",
+      "Quality Control",
+      "Warehouse"
+     ],
+     "required": true
+    },
+    "invited": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "attended": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "hours_each": {
+     "type": "number",
+     "min": 0,
+     "max": 8,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "MORE CAME THAN INVITED",
+     "test": "attended <= invited",
+     "why": "not more than invited",
+     "column": "attended"
+    }
+   ]
+  },
+  "emission_records": {
+   "source": "sap_environment",
+   "key": "emission_id",
+   "columns": {
+    "emission_id": {
+     "type": "id",
+     "pattern": "EMI\\-\\d{6}",
+     "example": "EMI-000001",
+     "required": true
+    },
+    "emission_date": {
+     "type": "date",
+     "required": true
+    },
+    "utility_id": {
+     "type": "id",
+     "link": "utility_consumption",
+     "required": true
+    },
+    "emission_source": {
+     "type": "text",
+     "allowed": [
+      "DIESEL",
+      "GRID ELECTRICITY",
+      "NATURAL GAS"
+     ],
+     "required": true
+    },
+    "scope": {
+     "type": "int",
+     "allowed": [
+      1,
+      2
+     ],
+     "min": 1,
+     "required": true
+    },
+    "activity_qty": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "unit": {
+     "type": "text",
+     "allowed": [
+      "L",
+      "SCM",
+      "kWh"
+     ],
+     "required": true
+    },
+    "factor_kg_co2e": {
+     "type": "number",
+     "min": 0,
+     "max": 5,
+     "required": true
+    },
+    "co2e_kg": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "DOES NOT MATCH THE METER",
+     "test": "near(activity_qty, ref('utility_consumption', utility_id, 'consumption'), 0.02, 0)",
+     "why": "the reading of the meter",
+     "column": "activity_qty"
+    },
+    {
+     "name": "CARBON IS WRONG",
+     "test": "near(co2e_kg, activity_qty * factor_kg_co2e, 0.02, 0.0001)",
+     "why": "use x factor",
+     "column": "co2e_kg"
+    },
+    {
+     "name": "SCOPE IS WRONG",
+     "test": "(scope == 2) == (emission_source == 'GRID ELECTRICITY')",
+     "why": "2 for bought electricity, 1 for fuel burnt here",
+     "column": "scope"
+    }
+   ],
+   "unique": [
+    [
+     "emission_date",
+     "emission_source"
+    ]
+   ]
+  },
+  "effluent_daily": {
+   "source": "sap_environment",
+   "key": "effluent_id",
+   "columns": {
+    "effluent_id": {
+     "type": "id",
+     "pattern": "EFF\\-\\d{6}",
+     "example": "EFF-000001",
+     "required": true
+    },
+    "effluent_date": {
+     "type": "date",
+     "required": true
+    },
+    "utility_id": {
+     "type": "id",
+     "link": "utility_consumption",
+     "required": true
+    },
+    "raw_water_kl": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "reused_kl": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "discharged_kl": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "ph": {
+     "type": "number",
+     "min": 0,
+     "max": 14,
+     "required": true
+    },
+    "cod_mg_l": {
+     "type": "number",
+     "min": 0,
+     "max": 3000,
+     "required": true
+    },
+    "bod_mg_l": {
+     "type": "number",
+     "min": 0,
+     "max": 1500,
+     "required": true
+    },
+    "tss_mg_l": {
+     "type": "number",
+     "min": 0,
+     "max": 2000,
+     "required": true
+    },
+    "within_limits": {
+     "type": "flag",
+     "allowed": [
+      0,
+      1
+     ],
+     "min": 0,
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "DOES NOT MATCH THE METER",
+     "test": "near(raw_water_kl, ref('utility_consumption', utility_id, 'consumption'), 0.02, 0)",
+     "why": "the reading of the water meter",
+     "column": "raw_water_kl"
+    },
+    {
+     "name": "MORE OUT THAN IN",
+     "test": "reused_kl + discharged_kl <= raw_water_kl + 0.02",
+     "why": "reused + discharged not more than taken in",
+     "column": "discharged_kl"
+    },
+    {
+     "name": "LIMIT RESULT IS WRONG",
+     "test": "(within_limits == 1) == (ph >= 5.5 and ph <= 9 and cod_mg_l <= 250 and bod_mg_l <= 30 and tss_mg_l <= 100)",
+     "why": "compare the tests with the limits",
+     "column": "within_limits"
+    }
+   ],
+   "unique": [
+    [
+     "effluent_date"
+    ]
+   ]
+  },
+  "waste_records": {
+   "source": "sap_environment",
+   "key": "waste_id",
+   "columns": {
+    "waste_id": {
+     "type": "id",
+     "pattern": "WST\\-\\d{5}",
+     "example": "WST-00001",
+     "required": true
+    },
+    "generated_on": {
+     "type": "date",
+     "required": true
+    },
+    "waste_type": {
+     "type": "text",
+     "allowed": [
+      "EFFLUENT PLANT SLUDGE",
+      "FILM AND FOIL SCRAP",
+      "GENERAL WASTE",
+      "LABORATORY CHEMICALS",
+      "PAPER AND CARTONS",
+      "REJECTED BATCH",
+      "TABLET REJECTS",
+      "USED OIL"
+     ],
+     "required": true
+    },
+    "hazard_class": {
+     "type": "text",
+     "allowed": [
+      "HAZARDOUS",
+      "NON-HAZARDOUS"
+     ],
+     "required": true
+    },
+    "quantity_kg": {
+     "type": "number",
+     "min": 0,
+     "required": true
+    },
+    "batch_id": {
+     "type": "id",
+     "link": "batches"
+    },
+    "disposal_route": {
+     "type": "text",
+     "allowed": [
+      "CO-PROCESSING",
+      "INCINERATION",
+      "LANDFILL",
+      "RECYCLING"
+     ],
+     "required": true
+    },
+    "disposed_on": {
+     "type": "date"
+    },
+    "manifest_no": {
+     "type": "text"
+    },
+    "waste_status": {
+     "type": "text",
+     "allowed": [
+      "DISPOSED",
+      "IN STORE"
+     ],
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "GONE BEFORE IT CAME",
+     "test": "blank(disposed_on) or disposed_on >= generated_on",
+     "why": "disposed after it was generated",
+     "column": "disposed_on"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(waste_status == 'DISPOSED') == (not blank(disposed_on))",
+     "why": "a day only when DISPOSED",
+     "column": "waste_status"
+    },
+    {
+     "name": "NO MANIFEST",
+     "test": "hazard_class != 'HAZARDOUS' or blank(disposed_on) or not blank(manifest_no)",
+     "why": "a manifest number for hazardous waste that left",
+     "column": "manifest_no"
+    },
+    {
+     "name": "WRONG WAY OUT",
+     "test": "hazard_class != 'HAZARDOUS' or disposal_route != 'LANDFILL'",
+     "why": "no landfill for hazardous waste",
+     "column": "disposal_route"
+    }
+   ]
+  },
+  "compliance_tasks": {
+   "source": "sap_esg",
+   "key": "compliance_id",
+   "columns": {
+    "compliance_id": {
+     "type": "id",
+     "pattern": "CPL\\-\\d{4}",
+     "example": "CPL-0001",
+     "required": true
+    },
+    "obligation": {
+     "type": "text",
+     "required": true
+    },
+    "area": {
+     "type": "text",
+     "allowed": [
+      "ENVIRONMENT",
+      "GOVERNANCE",
+      "SAFETY"
+     ],
+     "required": true
+    },
+    "owner_department": {
+     "type": "text",
+     "allowed": [
+      "Maintenance",
+      "Packaging",
+      "Production",
+      "Quality Assurance",
+      "Quality Control",
+      "Warehouse"
+     ],
+     "required": true
+    },
+    "opened_on": {
+     "type": "date",
+     "required": true
+    },
+    "due_date": {
+     "type": "date",
+     "required": true,
+     "future": true
+    },
+    "done_on": {
+     "type": "date"
+    },
+    "task_status": {
+     "type": "text",
+     "allowed": [
+      "DONE",
+      "OPEN"
+     ],
+     "required": true
+    }
+   },
+   "rules": [
+    {
+     "name": "DONE BEFORE OPENED",
+     "test": "blank(done_on) or done_on >= opened_on",
+     "why": "done after it was opened",
+     "column": "done_on"
+    },
+    {
+     "name": "STATUS DOES NOT FIT",
+     "test": "(task_status == 'DONE') == (not blank(done_on))",
+     "why": "a day only when DONE",
+     "column": "task_status"
+    }
+   ]
+  },
+  "supplier_esg_reviews": {
+   "source": "sap_esg",
+   "key": "esg_review_id",
+   "columns": {
+    "esg_review_id": {
+     "type": "id",
+     "pattern": "SER\\-\\d{4}",
+     "example": "SER-0001",
+     "required": true
+    },
+    "assessed_on": {
+     "type": "date",
+     "required": true
+    },
+    "supplier_id": {
+     "type": "id",
+     "link": "suppliers",
+     "required": true
+    },
+    "environment_score": {
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "required": true
+    },
+    "labour_score": {
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "required": true
+    },
+    "safety_score": {
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "required": true
+    },
+    "ethics_score": {
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "required": true
+    },
+    "overall_score": {
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "required": true
+    },
+    "rating": {
+     "type": "text",
+     "allowed": [
+      "GOOD",
+      "HIGH RISK",
+      "IMPROVE"
+     ],
+     "required": true
+    },
+    "next_due": {
+     "type": "date",
+     "required": true,
+     "future": true
+    }
+   },
+   "rules": [
+    {
+     "name": "SCORE IS WRONG",
+     "test": "near(overall_score, (environment_score + labour_score + safety_score + ethics_score) / 4, 0.06, 0)",
+     "why": "the average of the four scores",
+     "column": "overall_score"
+    },
+    {
+     "name": "RATING IS WRONG",
+     "test": "rating == ('GOOD' if overall_score >= 70 else 'IMPROVE' if overall_score >= 55 else 'HIGH RISK')",
+     "why": "70 and more is GOOD, below 55 is HIGH RISK",
+     "column": "rating"
+    }
+   ]
   }
  }
 }

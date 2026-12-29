@@ -1,0 +1,69 @@
+table 'Year Score'
+	lineageTag: ec84c6d4-5ac8-54ca-bab6-98b64386ca88
+
+	column Group
+		dataType: string
+		lineageTag: 46d07c10-67cc-5764-aecd-ab02e55a2f29
+		summarizeBy: none
+		sourceColumn: Group
+		sortByColumn: 'Group No'
+
+	column 'Group No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 47626257-3b82-5e20-ad58-e2b825272edc
+		summarizeBy: none
+		sourceColumn: Group No
+
+	column Figure
+		dataType: string
+		lineageTag: 1a51747b-1e01-5349-a19f-344116302c5e
+		summarizeBy: none
+		sourceColumn: Figure
+		sortByColumn: 'Figure No'
+
+	column 'Figure No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9773a3c8-119f-5a58-9bae-56d9ffb9a907
+		summarizeBy: none
+		sourceColumn: Figure No
+
+	column Unit
+		dataType: string
+		lineageTag: 37a77fee-a721-5eec-a0fc-e51945b51253
+		summarizeBy: none
+		sourceColumn: Unit
+
+	column 'This Year'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 7d49a274-028c-5525-bc34-8895579f5396
+		summarizeBy: none
+		sourceColumn: This Year
+
+	column 'Last Year'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 3f65bf96-f5ca-5e7e-902f-177f6320d6e0
+		summarizeBy: none
+		sourceColumn: Last Year
+
+	column Better
+		dataType: int64
+		formatString: 0
+		lineageTag: 786267a7-805b-5c4a-be4a-bc47846d2982
+		summarizeBy: none
+		sourceColumn: Better
+
+	partition 'Year Score' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Year Score.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Group", type text}, {"Group No", Int64.Type}, {"Figure", type text}, {"Figure No", Int64.Type}, {"Unit", type text}, {"This Year", type number}, {"Last Year", type number}, {"Better", Int64.Type}}, "en-US")
+				in
+				    Typed

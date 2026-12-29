@@ -1,0 +1,39 @@
+table 'Carbon Records'
+	lineageTag: 7d576e2e-87fb-55b0-94a4-1ed1ce3c53ee
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: e11fad29-2052-585f-ad72-ecf3dbdc29ec
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Source
+		dataType: string
+		lineageTag: 4d98e9f2-cfc8-59aa-9d91-56f80d346116
+		summarizeBy: none
+		sourceColumn: Source
+
+	column Scope
+		dataType: string
+		lineageTag: 0c11dc81-b396-569b-bc1b-6e53059d1647
+		summarizeBy: none
+		sourceColumn: Scope
+
+	column Tonnes
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 78e957b7-525a-561a-ac4f-e92460db7346
+		summarizeBy: none
+		sourceColumn: Tonnes
+
+	partition 'Carbon Records' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Carbon Records.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Source", type text}, {"Scope", type text}, {"Tonnes", type number}}, "en-US")
+				in
+				    Typed

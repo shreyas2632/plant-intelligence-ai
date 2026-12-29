@@ -141,7 +141,7 @@ Date,Balance,Balance No,Balance Group,Value
 2024-08-18,Raw Material,1,Stock,20886302.7
 2024-08-19,Raw Material,1,Stock,20886302.7
 2024-08-20,Raw Material,1,Stock,23314920.4
-2024-08-21,Raw Material,1,Stock,23380811
+2024-08-21,Raw Material,1,Stock,23380811.1
 2024-08-22,Raw Material,1,Stock,22589144.6
 2024-08-23,Raw Material,1,Stock,26502390.1
 2024-08-24,Raw Material,1,Stock,25952873.5
@@ -157,7 +157,7 @@ Date,Balance,Balance No,Balance Group,Value
 2024-09-03,Raw Material,1,Stock,22147041.6
 2024-09-04,Raw Material,1,Stock,21598878.9
 2024-09-05,Raw Material,1,Stock,21024417.1
-2024-09-06,Raw Material,1,Stock,20420285.9
+2024-09-06,Raw Material,1,Stock,20420285.8
 2024-09-07,Raw Material,1,Stock,19111417.5
 2024-09-08,Raw Material,1,Stock,19111417.5
 2024-09-09,Raw Material,1,Stock,21539814.9
@@ -189,7 +189,7 @@ Date,Balance,Balance No,Balance Group,Value
 2024-10-05,Raw Material,1,Stock,22799151
 2024-10-06,Raw Material,1,Stock,22799151
 2024-10-07,Raw Material,1,Stock,26187494
-2024-10-08,Raw Material,1,Stock,26349341.7
+2024-10-08,Raw Material,1,Stock,26349341.8
 2024-10-09,Raw Material,1,Stock,26056955.8
 2024-10-10,Raw Material,1,Stock,25967953.5
 2024-10-11,Raw Material,1,Stock,26370027.6
@@ -216,9 +216,9 @@ Date,Balance,Balance No,Balance Group,Value
 2024-11-01,Raw Material,1,Stock,27676700.8
 2024-11-02,Raw Material,1,Stock,26432108.3
 2024-11-03,Raw Material,1,Stock,26432108.3
-2024-11-04,Raw Material,1,Stock,24028504.9
+2024-11-04,Raw Material,1,Stock,24028505
 2024-11-05,Raw Material,1,Stock,22934959.5
-2024-11-06,Raw Material,1,Stock,22984223.4
+2024-11-06,Raw Material,1,Stock,22984223.5
 2024-11-07,Raw Material,1,Stock,21925801.6
 2024-11-08,Raw Material,1,Stock,21507301.4
 2024-11-09,Raw Material,1,Stock,20915303.8
@@ -238,7 +238,7 @@ Date,Balance,Balance No,Balance Group,Value
 2024-11-23,Raw Material,1,Stock,15865915.1
 2024-11-24,Raw Material,1,Stock,15865915.1
 2024-11-25,Raw Material,1,Stock,21631897.1
-2024-11-26,Raw Material,1,Stock,20063361.9
+2024-11-26,Raw Material,1,Stock,20063361.8
 2024-11-27,Raw Material,1,Stock,18778420.5
 2024-11-28,Raw Material,1,Stock,18141499.6
 2024-11-29,Raw Material,1,Stock,17256472.3
@@ -249,15 +249,15 @@ Date,Balance,Balance No,Balance Group,Value
 2024-12-04,Raw Material,1,Stock,21320500
 2024-12-05,Raw Material,1,Stock,20620612.2
 2024-12-06,Raw Material,1,Stock,20216837.2
-2024-12-07,Raw Material,1,Stock,19608977
-2024-12-08,Raw Material,1,Stock,19608977
+2024-12-07,Raw Material,1,Stock,19608977.1
+2024-12-08,Raw Material,1,Stock,19608977.1
 2024-12-09,Raw Material,1,Stock,18726097.1
 2024-12-10,Raw Material,1,Stock,17752800.5
 2024-12-11,Raw Material,1,Stock,17165506.2
 2024-12-12,Raw Material,1,Stock,16133267.2
 2024-12-13,Raw Material,1,Stock,15332744.6
-2024-12-14,Raw Material,1,Stock,17150104.3
-2024-12-15,Raw Material,1,Stock,17150104.3
+2024-12-14,Raw Material,1,Stock,17150104.2
+2024-12-15,Raw Material,1,Stock,17150104.2
 2024-12-16,Raw Material,1,Stock,22281153.5
 2024-12-17,Raw Material,1,Stock,21699163.8
 2024-12-18,Raw Material,1,Stock,16900794.1
@@ -286,10 +286,10 @@ Date,Balance,Balance No,Balance Group,Value
 2025-01-10,Raw Material,1,Stock,21017597.3
 2025-01-11,Raw Material,1,Stock,20552396.2
 2025-01-12,Raw Material,1,Stock,20552396.2
-2025-01-13,Raw Material,1,Stock,24487845.6
+2025-01-13,Raw Material,1,Stock,24487845.7
 2025-01-14,Raw Material,1,Stock,28351444.6
 2025-01-15,Raw Material,1,Stock,27393845.2
-2025-01-16,Raw Material,1,Stock,31577270.8
+2025-01-16,Raw Material,1,Stock,31577270.9
 2025-01-17,Raw Material,1,Stock,31311833.8
 2025-01-18,Raw Material,1,Stock,31229099.5
 2025-01-19,Raw Material,1,Stock,31229099.5
@@ -309,28 +309,28 @@ Date,Balance,Balance No,Balance Group,Value
 2025-02-02,Raw Material,1,Stock,27956737.5
 2025-02-03,Raw Material,1,Stock,27456275.6
 2025-02-04,Raw Material,1,Stock,26986941.7
-2025-02-05,Raw Material,1,Stock,29609291.6
+2025-02-05,Raw Material,1,Stock,29609291.7
 2025-02-06,Raw Material,1,Stock,28893332
-2025-02-07,Raw Material,1,Stock,28153358
+2025-02-07,Raw Material,1,Stock,28153358.1
 2025-02-08,Raw Material,1,Stock,28917621.2
 2025-02-09,Raw Material,1,Stock,28917621.2
-2025-02-10,Raw Material,1,Stock,28704383.5
+2025-02-10,Raw Material,1,Stock,28704383.6
 2025-02-11,Raw Material,1,Stock,28457712.4
 2025-02-12,Raw Material,1,Stock,26209196.5
 2025-02-13,Raw Material,1,Stock,24665099
 2025-02-14,Raw Material,1,Stock,27485141.7
-2025-02-15,Raw Material,1,Stock,26806744.9
-2025-02-16,Raw Material,1,Stock,26806744.9
+2025-02-15,Raw Material,1,Stock,26806745
+2025-02-16,Raw Material,1,Stock,26806745
 2025-02-17,Raw Material,1,Stock,25711357.2
 2025-02-18,Raw Material,1,Stock,25084323.4
 2025-02-19,Raw Material,1,Stock,24274270.1
-2025-02-20,Raw Material,1,Stock,23828095.6
+2025-02-20,Raw Material,1,Stock,23828095.7
 2025-02-21,Raw Material,1,Stock,22493083.8
 2025-02-22,Raw Material,1,Stock,22367635.1
 2025-02-23,Raw Material,1,Stock,22367635.1
-2025-02-24,Raw Material,1,Stock,22078144.4
+2025-02-24,Raw Material,1,Stock,22078144.5
 2025-02-25,Raw Material,1,Stock,21099233.9
-2025-02-26,Raw Material,1,Stock,20772675.6
+2025-02-26,Raw Material,1,Stock,20772675.7
 2025-02-27,Raw Material,1,Stock,20228979.8
 2025-02-28,Raw Material,1,Stock,19686012.3
 2025-03-01,Raw Material,1,Stock,21372079.6
@@ -351,33 +351,33 @@ Date,Balance,Balance No,Balance Group,Value
 2025-03-16,Raw Material,1,Stock,20495796.7
 2025-03-17,Raw Material,1,Stock,20224169.3
 2025-03-18,Raw Material,1,Stock,19680848.5
-2025-03-19,Raw Material,1,Stock,19213116.9
+2025-03-19,Raw Material,1,Stock,19213117
 2025-03-20,Raw Material,1,Stock,18589088.3
-2025-03-21,Raw Material,1,Stock,18181525.2
+2025-03-21,Raw Material,1,Stock,18181525.3
 2025-03-22,Raw Material,1,Stock,17667716.3
 2025-03-23,Raw Material,1,Stock,17667716.3
-2025-03-24,Raw Material,1,Stock,18139518.1
-2025-03-25,Raw Material,1,Stock,18139518.1
-2025-03-26,Raw Material,1,Stock,18139518.1
-2025-03-27,Raw Material,1,Stock,18139518.1
-2025-03-28,Raw Material,1,Stock,18139518.1
-2025-03-29,Raw Material,1,Stock,18139518.1
-2025-03-30,Raw Material,1,Stock,18139518.1
-2025-03-31,Raw Material,1,Stock,18139518.1
+2025-03-24,Raw Material,1,Stock,18139518.2
+2025-03-25,Raw Material,1,Stock,18139518.2
+2025-03-26,Raw Material,1,Stock,18139518.2
+2025-03-27,Raw Material,1,Stock,18139518.2
+2025-03-28,Raw Material,1,Stock,18139518.2
+2025-03-29,Raw Material,1,Stock,18139518.2
+2025-03-30,Raw Material,1,Stock,18139518.2
+2025-03-31,Raw Material,1,Stock,18139518.2
 2025-04-01,Raw Material,1,Stock,20825767.3
 2025-04-02,Raw Material,1,Stock,20282586.2
 2025-04-03,Raw Material,1,Stock,21241149.7
 2025-04-04,Raw Material,1,Stock,21070507.1
-2025-04-05,Raw Material,1,Stock,22431959.7
-2025-04-06,Raw Material,1,Stock,22431959.7
+2025-04-05,Raw Material,1,Stock,22431959.8
+2025-04-06,Raw Material,1,Stock,22431959.8
 2025-04-07,Raw Material,1,Stock,24322412.4
 2025-04-08,Raw Material,1,Stock,22661009
-2025-04-09,Raw Material,1,Stock,22012700
+2025-04-09,Raw Material,1,Stock,22012700.1
 2025-04-10,Raw Material,1,Stock,21547649
 2025-04-11,Raw Material,1,Stock,20743448.5
 2025-04-12,Raw Material,1,Stock,19576183.9
 2025-04-13,Raw Material,1,Stock,19576183.9
-2025-04-14,Raw Material,1,Stock,24107833.8
+2025-04-14,Raw Material,1,Stock,24107833.9
 2025-04-15,Raw Material,1,Stock,23198904.1
 2025-04-16,Raw Material,1,Stock,22649848.5
 2025-04-17,Raw Material,1,Stock,21818467.2
@@ -401,7 +401,7 @@ Date,Balance,Balance No,Balance Group,Value
 2025-05-05,Raw Material,1,Stock,21814146.5
 2025-05-06,Raw Material,1,Stock,21198018.5
 2025-05-07,Raw Material,1,Stock,20643342.6
-2025-05-08,Raw Material,1,Stock,20091951.5
+2025-05-08,Raw Material,1,Stock,20091951.6
 2025-05-09,Raw Material,1,Stock,19540584.6
 2025-05-10,Raw Material,1,Stock,19474585.2
 2025-05-11,Raw Material,1,Stock,19474585.2
@@ -436,12 +436,12 @@ Date,Balance,Balance No,Balance Group,Value
 2025-06-09,Raw Material,1,Stock,21668732.2
 2025-06-10,Raw Material,1,Stock,21412872
 2025-06-11,Raw Material,1,Stock,20780077.1
-2025-06-12,Raw Material,1,Stock,24731774.3
+2025-06-12,Raw Material,1,Stock,24731774.4
 2025-06-13,Raw Material,1,Stock,24201963.8
 2025-06-14,Raw Material,1,Stock,23671704.8
 2025-06-15,Raw Material,1,Stock,23671704.8
 2025-06-16,Raw Material,1,Stock,23141167.4
-2025-06-17,Raw Material,1,Stock,23303483.5
+2025-06-17,Raw Material,1,Stock,23303483.6
 2025-06-18,Raw Material,1,Stock,27460081.7
 2025-06-19,Raw Material,1,Stock,26856910.4
 2025-06-20,Raw Material,1,Stock,26103510.7
@@ -450,13 +450,13 @@ Date,Balance,Balance No,Balance Group,Value
 2025-06-23,Raw Material,1,Stock,24594647.3
 2025-06-24,Raw Material,1,Stock,23858265.5
 2025-06-25,Raw Material,1,Stock,23070428.8
-2025-06-26,Raw Material,1,Stock,21898510.7
+2025-06-26,Raw Material,1,Stock,21898510.8
 2025-06-27,Raw Material,1,Stock,20971273
 2025-06-28,Raw Material,1,Stock,20496127.9
 2025-06-29,Raw Material,1,Stock,20496127.9
-2025-06-30,Raw Material,1,Stock,23949245.3
+2025-06-30,Raw Material,1,Stock,23949245.4
 2025-07-01,Raw Material,1,Stock,24184477.5
-2025-07-02,Raw Material,1,Stock,23338172.1
+2025-07-02,Raw Material,1,Stock,23338172.2
 2025-07-03,Raw Material,1,Stock,22649954.6
 2025-07-04,Raw Material,1,Stock,21881357.9
 2025-07-05,Raw Material,1,Stock,20213816
@@ -464,7 +464,7 @@ Date,Balance,Balance No,Balance Group,Value
 2025-07-07,Raw Material,1,Stock,23344017
 2025-07-08,Raw Material,1,Stock,23344017
 2025-07-09,Raw Material,1,Stock,23259303
-2025-07-10,Raw Material,1,Stock,23706329.3
+2025-07-10,Raw Material,1,Stock,23706329.4
 2025-07-11,Raw Material,1,Stock,21342366.4
 2025-07-12,Raw Material,1,Stock,21624738.6
 2025-07-13,Raw Material,1,Stock,21624738.6
@@ -506,7 +506,7 @@ Date,Balance,Balance No,Balance Group,Value
 2025-08-18,Raw Material,1,Stock,25786937.2
 2025-08-19,Raw Material,1,Stock,24817151.1
 2025-08-20,Raw Material,1,Stock,24412447.3
-2025-08-21,Raw Material,1,Stock,23815345.1
+2025-08-21,Raw Material,1,Stock,23815345.2
 2025-08-22,Raw Material,1,Stock,22585325
 2025-08-23,Raw Material,1,Stock,24247342.9
 2025-08-24,Raw Material,1,Stock,24247342.9
@@ -542,17 +542,17 @@ Date,Balance,Balance No,Balance Group,Value
 2025-09-23,Raw Material,1,Stock,22593343.6
 2025-09-24,Raw Material,1,Stock,22020924.3
 2025-09-25,Raw Material,1,Stock,21331821
-2025-09-26,Raw Material,1,Stock,20770059.3
+2025-09-26,Raw Material,1,Stock,20770059.4
 2025-09-27,Raw Material,1,Stock,26117135.6
 2025-09-28,Raw Material,1,Stock,26117135.6
 2025-09-29,Raw Material,1,Stock,25542896
 2025-09-30,Raw Material,1,Stock,25542896
 2025-10-01,Raw Material,1,Stock,31723576.6
 2025-10-02,Raw Material,1,Stock,31723576.6
-2025-10-03,Raw Material,1,Stock,29865577.1
-2025-10-04,Raw Material,1,Stock,28714923.8
-2025-10-05,Raw Material,1,Stock,28714923.8
-2025-10-06,Raw Material,1,Stock,30582453.6
+2025-10-03,Raw Material,1,Stock,29865577.2
+2025-10-04,Raw Material,1,Stock,28714923.9
+2025-10-05,Raw Material,1,Stock,28714923.9
+2025-10-06,Raw Material,1,Stock,30582453.7
 2025-10-07,Raw Material,1,Stock,29900270.3
 2025-10-08,Raw Material,1,Stock,29718258.6
 2025-10-09,Raw Material,1,Stock,29180058.5
@@ -596,7 +596,7 @@ Date,Balance,Balance No,Balance Group,Value
 2025-11-16,Raw Material,1,Stock,26162640.5
 2025-11-17,Raw Material,1,Stock,25727979.3
 2025-11-18,Raw Material,1,Stock,24926262.9
-2025-11-19,Raw Material,1,Stock,24529815
+2025-11-19,Raw Material,1,Stock,24529815.1
 2025-11-20,Raw Material,1,Stock,27238274.3
 2025-11-21,Raw Material,1,Stock,26661726
 2025-11-22,Raw Material,1,Stock,26094782.2
@@ -612,9 +612,9 @@ Date,Balance,Balance No,Balance Group,Value
 2025-12-02,Raw Material,1,Stock,23120119.8
 2025-12-03,Raw Material,1,Stock,21533465.7
 2025-12-04,Raw Material,1,Stock,21380374.3
-2025-12-05,Raw Material,1,Stock,25650014.6
-2025-12-06,Raw Material,1,Stock,24934758.3
-2025-12-07,Raw Material,1,Stock,24934758.3
+2025-12-05,Raw Material,1,Stock,25650014.7
+2025-12-06,Raw Material,1,Stock,24934758.4
+2025-12-07,Raw Material,1,Stock,24934758.4
 2025-12-08,Raw Material,1,Stock,24410763.5
 2025-12-09,Raw Material,1,Stock,23865781.3
 2025-12-10,Raw Material,1,Stock,23180806.4
@@ -634,8 +634,8 @@ Date,Balance,Balance No,Balance Group,Value
 2025-12-24,Raw Material,1,Stock,23974240.1
 2025-12-25,Raw Material,1,Stock,23974240.1
 2025-12-26,Raw Material,1,Stock,22617210.8
-2025-12-27,Raw Material,1,Stock,21852985.1
-2025-12-28,Raw Material,1,Stock,21852985.1
+2025-12-27,Raw Material,1,Stock,21852985.2
+2025-12-28,Raw Material,1,Stock,21852985.2
 2025-12-29,Raw Material,1,Stock,20604946.3
 2025-12-30,Raw Material,1,Stock,19979192.6
 2025-12-31,Raw Material,1,Stock,18588543
@@ -647,7 +647,7 @@ Date,Balance,Balance No,Balance Group,Value
 2026-01-06,Raw Material,1,Stock,23208024.8
 2026-01-07,Raw Material,1,Stock,22465342.2
 2026-01-08,Raw Material,1,Stock,22475000.6
-2026-01-09,Raw Material,1,Stock,22037057.4
+2026-01-09,Raw Material,1,Stock,22037057.5
 2026-01-10,Raw Material,1,Stock,25965139
 2026-01-11,Raw Material,1,Stock,25965139
 2026-01-12,Raw Material,1,Stock,25762448.7
@@ -660,7 +660,7 @@ Date,Balance,Balance No,Balance Group,Value
 2026-01-19,Raw Material,1,Stock,26410585.5
 2026-01-20,Raw Material,1,Stock,29277855
 2026-01-21,Raw Material,1,Stock,29290613.2
-2026-01-22,Raw Material,1,Stock,28826194.7
+2026-01-22,Raw Material,1,Stock,28826194.8
 2026-01-23,Raw Material,1,Stock,27839180.4
 2026-01-24,Raw Material,1,Stock,27401316.1
 2026-01-25,Raw Material,1,Stock,27401316.1
@@ -682,13 +682,13 @@ Date,Balance,Balance No,Balance Group,Value
 2026-02-10,Raw Material,1,Stock,21442794.1
 2026-02-11,Raw Material,1,Stock,20345403.5
 2026-02-12,Raw Material,1,Stock,19330212.7
-2026-02-13,Raw Material,1,Stock,18446479.2
+2026-02-13,Raw Material,1,Stock,18446479.3
 2026-02-14,Raw Material,1,Stock,18898467.2
 2026-02-15,Raw Material,1,Stock,18898467.2
 2026-02-16,Raw Material,1,Stock,18097525.6
 2026-02-17,Raw Material,1,Stock,20301449.4
 2026-02-18,Raw Material,1,Stock,25026912.9
-2026-02-19,Raw Material,1,Stock,28524417.3
+2026-02-19,Raw Material,1,Stock,28524417.4
 2026-02-20,Raw Material,1,Stock,27392979.7
 2026-02-21,Raw Material,1,Stock,26803056.9
 2026-02-22,Raw Material,1,Stock,26803056.9
@@ -702,7 +702,7 @@ Date,Balance,Balance No,Balance Group,Value
 2026-03-02,Raw Material,1,Stock,25234377.6
 2026-03-03,Raw Material,1,Stock,24249360.8
 2026-03-04,Raw Material,1,Stock,24249360.8
-2026-03-05,Raw Material,1,Stock,23691547.6
+2026-03-05,Raw Material,1,Stock,23691547.7
 2026-03-06,Raw Material,1,Stock,23152404.3
 2026-03-07,Raw Material,1,Stock,22263331.6
 2026-03-08,Raw Material,1,Stock,22263331.6
@@ -750,9 +750,9 @@ Date,Balance,Balance No,Balance Group,Value
 2026-04-19,Raw Material,1,Stock,19449331.9
 2026-04-20,Raw Material,1,Stock,22619464.5
 2026-04-21,Raw Material,1,Stock,21839694.4
-2026-04-22,Raw Material,1,Stock,21843961
+2026-04-22,Raw Material,1,Stock,21843961.1
 2026-04-23,Raw Material,1,Stock,21252467.7
-2026-04-24,Raw Material,1,Stock,20661189.5
+2026-04-24,Raw Material,1,Stock,20661189.6
 2026-04-25,Raw Material,1,Stock,19887058
 2026-04-26,Raw Material,1,Stock,19887058
 2026-04-27,Raw Material,1,Stock,25468783.8
@@ -764,8 +764,8 @@ Date,Balance,Balance No,Balance Group,Value
 2026-05-03,Raw Material,1,Stock,22242349.8
 2026-05-04,Raw Material,1,Stock,22525542.4
 2026-05-05,Raw Material,1,Stock,21721815.2
-2026-05-06,Raw Material,1,Stock,21192584
-2026-05-07,Raw Material,1,Stock,20823396.3
+2026-05-06,Raw Material,1,Stock,21192584.1
+2026-05-07,Raw Material,1,Stock,20823396.4
 2026-05-08,Raw Material,1,Stock,25242780.6
 2026-05-09,Raw Material,1,Stock,28666827
 2026-05-10,Raw Material,1,Stock,28666827
@@ -774,12 +774,12 @@ Date,Balance,Balance No,Balance Group,Value
 2026-05-13,Raw Material,1,Stock,33775924.2
 2026-05-14,Raw Material,1,Stock,32789214.8
 2026-05-15,Raw Material,1,Stock,31865942.6
-2026-05-16,Raw Material,1,Stock,31025282.6
-2026-05-17,Raw Material,1,Stock,31025282.6
-2026-05-18,Raw Material,1,Stock,30721561.5
-2026-05-19,Raw Material,1,Stock,29921567.5
+2026-05-16,Raw Material,1,Stock,31025282.7
+2026-05-17,Raw Material,1,Stock,31025282.7
+2026-05-18,Raw Material,1,Stock,30721561.6
+2026-05-19,Raw Material,1,Stock,29921567.6
 2026-05-20,Raw Material,1,Stock,29121838.6
-2026-05-21,Raw Material,1,Stock,27721876.4
+2026-05-21,Raw Material,1,Stock,27721876.5
 2026-05-22,Raw Material,1,Stock,26925152.6
 2026-05-23,Raw Material,1,Stock,25726914
 2026-05-24,Raw Material,1,Stock,25726914
@@ -800,13 +800,13 @@ Date,Balance,Balance No,Balance Group,Value
 2026-06-08,Raw Material,1,Stock,25620869.2
 2026-06-09,Raw Material,1,Stock,24948076.8
 2026-06-10,Raw Material,1,Stock,24219354
-2026-06-11,Raw Material,1,Stock,23776733.7
+2026-06-11,Raw Material,1,Stock,23776733.8
 2026-06-12,Raw Material,1,Stock,22943594.4
 2026-06-13,Raw Material,1,Stock,21407944.8
 2026-06-14,Raw Material,1,Stock,21407944.8
 2026-06-15,Raw Material,1,Stock,20764392
 2026-06-16,Raw Material,1,Stock,23609487.3
-2026-06-17,Raw Material,1,Stock,24565601.7
+2026-06-17,Raw Material,1,Stock,24565601.8
 2026-06-18,Raw Material,1,Stock,25236994.5
 2026-06-19,Raw Material,1,Stock,30310627.4
 2026-06-20,Raw Material,1,Stock,29381731.7
@@ -835,14 +835,14 @@ Date,Balance,Balance No,Balance Group,Value
 2026-07-13,Raw Material,1,Stock,32210024.4
 2026-07-14,Raw Material,1,Stock,31171401.5
 2026-07-15,Raw Material,1,Stock,30543839.2
-2026-07-16,Raw Material,1,Stock,29973539.4
+2026-07-16,Raw Material,1,Stock,29973539.5
 2026-07-17,Raw Material,1,Stock,29195640.1
 2026-07-18,Raw Material,1,Stock,28402284.4
 2026-07-19,Raw Material,1,Stock,28402284.4
 2026-07-20,Raw Material,1,Stock,26729794.7
 2026-07-21,Raw Material,1,Stock,26153794
 2026-07-22,Raw Material,1,Stock,28883176.2
-2026-07-23,Raw Material,1,Stock,28455489.5
+2026-07-23,Raw Material,1,Stock,28455489.4
 2026-07-24,Raw Material,1,Stock,27675352.1
 2026-07-25,Raw Material,1,Stock,26789352.3
 2026-07-26,Raw Material,1,Stock,26789352.3
@@ -974,7 +974,7 @@ Date,Balance,Balance No,Balance Group,Value
 2026-11-29,Raw Material,1,Stock,19367387.5
 2026-11-30,Raw Material,1,Stock,18670845.3
 2026-12-01,Raw Material,1,Stock,20804564.3
-2026-12-02,Raw Material,1,Stock,24685223.9
+2026-12-02,Raw Material,1,Stock,24685224
 2026-12-03,Raw Material,1,Stock,24608259.1
 2026-12-04,Raw Material,1,Stock,23920642.9
 2026-12-05,Raw Material,1,Stock,28742168.8
@@ -983,7 +983,7 @@ Date,Balance,Balance No,Balance Group,Value
 2026-12-08,Raw Material,1,Stock,27340313.1
 2026-12-09,Raw Material,1,Stock,26605163.5
 2026-12-10,Raw Material,1,Stock,26003179.5
-2026-12-11,Raw Material,1,Stock,25044504.5
+2026-12-11,Raw Material,1,Stock,25044504.6
 2026-12-12,Raw Material,1,Stock,23848908.5
 2026-12-13,Raw Material,1,Stock,23848908.5
 2026-12-14,Raw Material,1,Stock,24154122.6
@@ -994,15 +994,21 @@ Date,Balance,Balance No,Balance Group,Value
 2026-12-19,Raw Material,1,Stock,20641792.8
 2026-12-20,Raw Material,1,Stock,20641792.8
 2026-12-21,Raw Material,1,Stock,20089467
-2026-12-22,Raw Material,1,Stock,19540200.7
+2026-12-22,Raw Material,1,Stock,19540200.8
+2026-12-23,Raw Material,1,Stock,18297333
+2026-12-24,Raw Material,1,Stock,22896839.8
+2026-12-25,Raw Material,1,Stock,22896839.8
+2026-12-26,Raw Material,1,Stock,26039547.2
+2026-12-27,Raw Material,1,Stock,26039547.2
+2026-12-28,Raw Material,1,Stock,33018503.3
 2024-04-01,Packing,2,Stock,11365917.5
 2024-04-02,Packing,2,Stock,11365917.5
 2024-04-03,Packing,2,Stock,11034863.7
 2024-04-04,Packing,2,Stock,10933642.5
 2024-04-05,Packing,2,Stock,10726059.6
-2024-04-06,Packing,2,Stock,10427906.5
+2024-04-06,Packing,2,Stock,10427906.6
 2024-04-07,Packing,2,Stock,10373014.1
-2024-04-08,Packing,2,Stock,10159577.3
+2024-04-08,Packing,2,Stock,10159577.4
 2024-04-09,Packing,2,Stock,10008322.4
 2024-04-10,Packing,2,Stock,9668988.6
 2024-04-11,Packing,2,Stock,9352538
@@ -1010,7 +1016,7 @@ Date,Balance,Balance No,Balance Group,Value
 2024-04-13,Packing,2,Stock,8960411.7
 2024-04-14,Packing,2,Stock,8960411.7
 2024-04-15,Packing,2,Stock,8758761.2
-2024-04-16,Packing,2,Stock,8557626.3
+2024-04-16,Packing,2,Stock,8557626.4
 2024-04-17,Packing,2,Stock,8528944.4
 2024-04-18,Packing,2,Stock,8446822.4
 2024-04-19,Packing,2,Stock,10497421
@@ -1991,6 +1997,12 @@ Date,Balance,Balance No,Balance Group,Value
 2026-12-20,Packing,2,Stock,13225210.4
 2026-12-21,Packing,2,Stock,13384376.2
 2026-12-22,Packing,2,Stock,13066531.8
+2026-12-23,Packing,2,Stock,12720007.5
+2026-12-24,Packing,2,Stock,12311033.9
+2026-12-25,Packing,2,Stock,12250656.3
+2026-12-26,Packing,2,Stock,11934534.1
+2026-12-27,Packing,2,Stock,11848973.1
+2026-12-28,Packing,2,Stock,14993896.7
 2024-04-01,WIP,3,Stock,531994.6
 2024-04-02,WIP,3,Stock,1082914.5
 2024-04-03,WIP,3,Stock,1762453.9
@@ -2987,6 +2999,12 @@ Date,Balance,Balance No,Balance Group,Value
 2026-12-20,WIP,3,Stock,3362032.6
 2026-12-21,WIP,3,Stock,2963731.8
 2026-12-22,WIP,3,Stock,2852757.5
+2026-12-23,WIP,3,Stock,2232351.1
+2026-12-24,WIP,3,Stock,3095342.5
+2026-12-25,WIP,3,Stock,2979193.3
+2026-12-26,WIP,3,Stock,3026336.1
+2026-12-27,WIP,3,Stock,2659263.2
+2026-12-28,WIP,3,Stock,2314731.4
 2024-04-01,Finished Goods,4,Stock,0
 2024-04-02,Finished Goods,4,Stock,0
 2024-04-03,Finished Goods,4,Stock,752777.2
@@ -3037,7 +3055,7 @@ Date,Balance,Balance No,Balance Group,Value
 2024-05-18,Finished Goods,4,Stock,14974214.3
 2024-05-19,Finished Goods,4,Stock,15362877.7
 2024-05-20,Finished Goods,4,Stock,16347969
-2024-05-21,Finished Goods,4,Stock,16805732.3
+2024-05-21,Finished Goods,4,Stock,16805732.2
 2024-05-22,Finished Goods,4,Stock,16571523.9
 2024-05-23,Finished Goods,4,Stock,15787540.1
 2024-05-24,Finished Goods,4,Stock,14945087.2
@@ -3048,13 +3066,13 @@ Date,Balance,Balance No,Balance Group,Value
 2024-05-29,Finished Goods,4,Stock,12742860.3
 2024-05-30,Finished Goods,4,Stock,12213033
 2024-05-31,Finished Goods,4,Stock,11096664.8
-2024-06-01,Finished Goods,4,Stock,11616200.1
-2024-06-02,Finished Goods,4,Stock,11616200.1
+2024-06-01,Finished Goods,4,Stock,11616200
+2024-06-02,Finished Goods,4,Stock,11616200
 2024-06-03,Finished Goods,4,Stock,10916901.6
 2024-06-04,Finished Goods,4,Stock,10339033.6
 2024-06-05,Finished Goods,4,Stock,11190930.2
-2024-06-06,Finished Goods,4,Stock,11729275.2
-2024-06-07,Finished Goods,4,Stock,11990237.5
+2024-06-06,Finished Goods,4,Stock,11729275.1
+2024-06-07,Finished Goods,4,Stock,11990237.4
 2024-06-08,Finished Goods,4,Stock,12216818.9
 2024-06-09,Finished Goods,4,Stock,12216818.9
 2024-06-10,Finished Goods,4,Stock,12984260.3
@@ -3064,9 +3082,9 @@ Date,Balance,Balance No,Balance Group,Value
 2024-06-14,Finished Goods,4,Stock,13838410.8
 2024-06-15,Finished Goods,4,Stock,14135591.5
 2024-06-16,Finished Goods,4,Stock,14323980.8
-2024-06-17,Finished Goods,4,Stock,14295867.4
+2024-06-17,Finished Goods,4,Stock,14295867.3
 2024-06-18,Finished Goods,4,Stock,14740455.2
-2024-06-19,Finished Goods,4,Stock,14679759.3
+2024-06-19,Finished Goods,4,Stock,14679759.2
 2024-06-20,Finished Goods,4,Stock,15754998.9
 2024-06-21,Finished Goods,4,Stock,15765585.1
 2024-06-22,Finished Goods,4,Stock,16590544.1
@@ -3093,7 +3111,7 @@ Date,Balance,Balance No,Balance Group,Value
 2024-07-13,Finished Goods,4,Stock,16789794.8
 2024-07-14,Finished Goods,4,Stock,16976317.5
 2024-07-15,Finished Goods,4,Stock,14837089.5
-2024-07-16,Finished Goods,4,Stock,15564889.8
+2024-07-16,Finished Goods,4,Stock,15564889.7
 2024-07-17,Finished Goods,4,Stock,15374998.1
 2024-07-18,Finished Goods,4,Stock,15730422.7
 2024-07-19,Finished Goods,4,Stock,16597321.2
@@ -3107,8 +3125,8 @@ Date,Balance,Balance No,Balance Group,Value
 2024-07-27,Finished Goods,4,Stock,13192253.7
 2024-07-28,Finished Goods,4,Stock,13767922.3
 2024-07-29,Finished Goods,4,Stock,12730126.8
-2024-07-30,Finished Goods,4,Stock,13000070
-2024-07-31,Finished Goods,4,Stock,12608757.6
+2024-07-30,Finished Goods,4,Stock,13000069.9
+2024-07-31,Finished Goods,4,Stock,12608757.5
 2024-08-01,Finished Goods,4,Stock,13554591.7
 2024-08-02,Finished Goods,4,Stock,14707620.4
 2024-08-03,Finished Goods,4,Stock,15029916.4
@@ -3294,12 +3312,12 @@ Date,Balance,Balance No,Balance Group,Value
 2025-01-30,Finished Goods,4,Stock,14283125.6
 2025-01-31,Finished Goods,4,Stock,14220070.2
 2025-02-01,Finished Goods,4,Stock,14616670.9
-2025-02-02,Finished Goods,4,Stock,14806140.1
+2025-02-02,Finished Goods,4,Stock,14806140
 2025-02-03,Finished Goods,4,Stock,14743835.1
 2025-02-04,Finished Goods,4,Stock,13856131.7
 2025-02-05,Finished Goods,4,Stock,14502647
-2025-02-06,Finished Goods,4,Stock,14725949.8
-2025-02-07,Finished Goods,4,Stock,14455322.2
+2025-02-06,Finished Goods,4,Stock,14725949.7
+2025-02-07,Finished Goods,4,Stock,14455322.1
 2025-02-08,Finished Goods,4,Stock,14462478.7
 2025-02-09,Finished Goods,4,Stock,14462478.7
 2025-02-10,Finished Goods,4,Stock,15227523.4
@@ -3327,9 +3345,9 @@ Date,Balance,Balance No,Balance Group,Value
 2025-03-04,Finished Goods,4,Stock,18517786.3
 2025-03-05,Finished Goods,4,Stock,18883355
 2025-03-06,Finished Goods,4,Stock,17600166.4
-2025-03-07,Finished Goods,4,Stock,16527726.3
-2025-03-08,Finished Goods,4,Stock,17134175.3
-2025-03-09,Finished Goods,4,Stock,17134175.3
+2025-03-07,Finished Goods,4,Stock,16527726.2
+2025-03-08,Finished Goods,4,Stock,17134175.2
+2025-03-09,Finished Goods,4,Stock,17134175.2
 2025-03-10,Finished Goods,4,Stock,17540518.1
 2025-03-11,Finished Goods,4,Stock,18305004.2
 2025-03-12,Finished Goods,4,Stock,16915343.9
@@ -3390,7 +3408,7 @@ Date,Balance,Balance No,Balance Group,Value
 2025-05-06,Finished Goods,4,Stock,12417720
 2025-05-07,Finished Goods,4,Stock,11307008
 2025-05-08,Finished Goods,4,Stock,12518366.8
-2025-05-09,Finished Goods,4,Stock,13810794.4
+2025-05-09,Finished Goods,4,Stock,13810794.3
 2025-05-10,Finished Goods,4,Stock,14541960.2
 2025-05-11,Finished Goods,4,Stock,14923039.7
 2025-05-12,Finished Goods,4,Stock,14658966.6
@@ -3983,6 +4001,12 @@ Date,Balance,Balance No,Balance Group,Value
 2026-12-20,Finished Goods,4,Stock,18525128.9
 2026-12-21,Finished Goods,4,Stock,19339050.4
 2026-12-22,Finished Goods,4,Stock,19483956.8
+2026-12-23,Finished Goods,4,Stock,19799664.7
+2026-12-24,Finished Goods,4,Stock,19329379.7
+2026-12-25,Finished Goods,4,Stock,19494169.4
+2026-12-26,Finished Goods,4,Stock,18995233
+2026-12-27,Finished Goods,4,Stock,19387935.9
+2026-12-28,Finished Goods,4,Stock,19743704.3
 2024-04-01,Payables,5,Payables,0
 2024-04-02,Payables,5,Payables,0
 2024-04-03,Payables,5,Payables,0
@@ -4979,6 +5003,12 @@ Date,Balance,Balance No,Balance Group,Value
 2026-12-20,Payables,5,Payables,47075153
 2026-12-21,Payables,5,Payables,47378082.3
 2026-12-22,Payables,5,Payables,47378082.3
+2026-12-23,Payables,5,Payables,45624799
+2026-12-24,Payables,5,Payables,45471646
+2026-12-25,Payables,5,Payables,45471646
+2026-12-26,Payables,5,Payables,50667852.8
+2026-12-27,Payables,5,Payables,50667852.8
+2026-12-28,Payables,5,Payables,54271201.5
 2024-04-01,Payables Overdue,6,Overdue,0
 2024-04-02,Payables Overdue,6,Overdue,0
 2024-04-03,Payables Overdue,6,Overdue,0
@@ -5892,10 +5922,10 @@ Date,Balance,Balance No,Balance Group,Value
 2026-09-28,Payables Overdue,6,Overdue,30189.3
 2026-09-29,Payables Overdue,6,Overdue,30189.3
 2026-09-30,Payables Overdue,6,Overdue,30189.3
-2026-10-01,Payables Overdue,6,Overdue,3084432.8
-2026-10-02,Payables Overdue,6,Overdue,3084432.8
+2026-10-01,Payables Overdue,6,Overdue,3084432.7
+2026-10-02,Payables Overdue,6,Overdue,3084432.7
 2026-10-03,Payables Overdue,6,Overdue,3490652.8
-2026-10-04,Payables Overdue,6,Overdue,3084432.8
+2026-10-04,Payables Overdue,6,Overdue,3084432.7
 2026-10-05,Payables Overdue,6,Overdue,0
 2026-10-06,Payables Overdue,6,Overdue,0
 2026-10-07,Payables Overdue,6,Overdue,1619460
@@ -5975,6 +6005,12 @@ Date,Balance,Balance No,Balance Group,Value
 2026-12-20,Payables Overdue,6,Overdue,1267632.7
 2026-12-21,Payables Overdue,6,Overdue,713674.5
 2026-12-22,Payables Overdue,6,Overdue,713674.5
+2026-12-23,Payables Overdue,6,Overdue,713674.5
+2026-12-24,Payables Overdue,6,Overdue,560521.5
+2026-12-25,Payables Overdue,6,Overdue,560521.5
+2026-12-26,Payables Overdue,6,Overdue,129285
+2026-12-27,Payables Overdue,6,Overdue,129285
+2026-12-28,Payables Overdue,6,Overdue,2683393.8
 2024-04-01,Open Purchase Orders,7,Open PO,0
 2024-04-02,Open Purchase Orders,7,Open PO,0
 2024-04-03,Open Purchase Orders,7,Open PO,0
@@ -6971,6 +7007,12 @@ Date,Balance,Balance No,Balance Group,Value
 2026-12-20,Open Purchase Orders,7,Open PO,37006629.8
 2026-12-21,Open Purchase Orders,7,Open PO,37795205
 2026-12-22,Open Purchase Orders,7,Open PO,39853376.5
+2026-12-23,Open Purchase Orders,7,Open PO,39853376.5
+2026-12-24,Open Purchase Orders,7,Open PO,34096648.2
+2026-12-25,Open Purchase Orders,7,Open PO,34096648.2
+2026-12-26,Open Purchase Orders,7,Open PO,30504968
+2026-12-27,Open Purchase Orders,7,Open PO,30504968
+2026-12-28,Open Purchase Orders,7,Open PO,19367298
 2024-04-01,Open Deviations,8,Open Deviations,0
 2024-04-02,Open Deviations,8,Open Deviations,0
 2024-04-03,Open Deviations,8,Open Deviations,0
@@ -7967,6 +8009,12 @@ Date,Balance,Balance No,Balance Group,Value
 2026-12-20,Open Deviations,8,Open Deviations,18
 2026-12-21,Open Deviations,8,Open Deviations,21
 2026-12-22,Open Deviations,8,Open Deviations,19
+2026-12-23,Open Deviations,8,Open Deviations,19
+2026-12-24,Open Deviations,8,Open Deviations,22
+2026-12-25,Open Deviations,8,Open Deviations,20
+2026-12-26,Open Deviations,8,Open Deviations,21
+2026-12-27,Open Deviations,8,Open Deviations,21
+2026-12-28,Open Deviations,8,Open Deviations,23
 2024-04-01,Open CAPA,9,Open CAPA,0
 2024-04-02,Open CAPA,9,Open CAPA,0
 2024-04-03,Open CAPA,9,Open CAPA,0
@@ -8963,3 +9011,2013 @@ Date,Balance,Balance No,Balance Group,Value
 2026-12-20,Open CAPA,9,Open CAPA,5
 2026-12-21,Open CAPA,9,Open CAPA,5
 2026-12-22,Open CAPA,9,Open CAPA,5
+2026-12-23,Open CAPA,9,Open CAPA,5
+2026-12-24,Open CAPA,9,Open CAPA,5
+2026-12-25,Open CAPA,9,Open CAPA,5
+2026-12-26,Open CAPA,9,Open CAPA,5
+2026-12-27,Open CAPA,9,Open CAPA,5
+2026-12-28,Open CAPA,9,Open CAPA,5
+2024-04-01,Receivables,10,Receivables,0
+2024-04-02,Receivables,10,Receivables,0
+2024-04-03,Receivables,10,Receivables,0
+2024-04-04,Receivables,10,Receivables,0
+2024-04-05,Receivables,10,Receivables,0
+2024-04-06,Receivables,10,Receivables,0
+2024-04-07,Receivables,10,Receivables,0
+2024-04-08,Receivables,10,Receivables,0
+2024-04-09,Receivables,10,Receivables,0
+2024-04-10,Receivables,10,Receivables,0
+2024-04-11,Receivables,10,Receivables,0
+2024-04-12,Receivables,10,Receivables,0
+2024-04-13,Receivables,10,Receivables,1010056.3
+2024-04-14,Receivables,10,Receivables,1010056.3
+2024-04-15,Receivables,10,Receivables,1432880.9
+2024-04-16,Receivables,10,Receivables,2338518.5
+2024-04-17,Receivables,10,Receivables,3494995.8
+2024-04-18,Receivables,10,Receivables,3911536.1
+2024-04-19,Receivables,10,Receivables,5130329.1
+2024-04-20,Receivables,10,Receivables,5962776.1
+2024-04-21,Receivables,10,Receivables,5962776.1
+2024-04-22,Receivables,10,Receivables,8387220
+2024-04-23,Receivables,10,Receivables,8667564.9
+2024-04-24,Receivables,10,Receivables,8667564.9
+2024-04-25,Receivables,10,Receivables,11305688.6
+2024-04-26,Receivables,10,Receivables,12100019.5
+2024-04-27,Receivables,10,Receivables,13485568.2
+2024-04-28,Receivables,10,Receivables,13485568.2
+2024-04-29,Receivables,10,Receivables,15740971.6
+2024-04-30,Receivables,10,Receivables,16608967.1
+2024-05-01,Receivables,10,Receivables,16608967.1
+2024-05-02,Receivables,10,Receivables,18082155.8
+2024-05-03,Receivables,10,Receivables,19753979.7
+2024-05-04,Receivables,10,Receivables,23057045.6
+2024-05-05,Receivables,10,Receivables,23057045.6
+2024-05-06,Receivables,10,Receivables,24089204.1
+2024-05-07,Receivables,10,Receivables,25349867.1
+2024-05-08,Receivables,10,Receivables,28225016.9
+2024-05-09,Receivables,10,Receivables,30025022.6
+2024-05-10,Receivables,10,Receivables,30025022.6
+2024-05-11,Receivables,10,Receivables,30464107.4
+2024-05-12,Receivables,10,Receivables,30464107.4
+2024-05-13,Receivables,10,Receivables,32040571
+2024-05-14,Receivables,10,Receivables,34102196.8
+2024-05-15,Receivables,10,Receivables,34874896
+2024-05-16,Receivables,10,Receivables,35096302.1
+2024-05-17,Receivables,10,Receivables,38513135.3
+2024-05-18,Receivables,10,Receivables,43257004.7
+2024-05-19,Receivables,10,Receivables,43257004.7
+2024-05-20,Receivables,10,Receivables,42317152.3
+2024-05-21,Receivables,10,Receivables,44659800.9
+2024-05-22,Receivables,10,Receivables,46086495
+2024-05-23,Receivables,10,Receivables,48760056.1
+2024-05-24,Receivables,10,Receivables,52157058.1
+2024-05-25,Receivables,10,Receivables,53929567.3
+2024-05-26,Receivables,10,Receivables,53929567.3
+2024-05-27,Receivables,10,Receivables,55661696.5
+2024-05-28,Receivables,10,Receivables,59535549.1
+2024-05-29,Receivables,10,Receivables,59724930.7
+2024-05-30,Receivables,10,Receivables,61392567.8
+2024-05-31,Receivables,10,Receivables,64789309.3
+2024-06-01,Receivables,10,Receivables,66275789
+2024-06-02,Receivables,10,Receivables,66275789
+2024-06-03,Receivables,10,Receivables,69131317.5
+2024-06-04,Receivables,10,Receivables,70405502.3
+2024-06-05,Receivables,10,Receivables,72075075
+2024-06-06,Receivables,10,Receivables,72199896.7
+2024-06-07,Receivables,10,Receivables,73386877.2
+2024-06-08,Receivables,10,Receivables,72748020.2
+2024-06-09,Receivables,10,Receivables,72748020.2
+2024-06-10,Receivables,10,Receivables,69164759.2
+2024-06-11,Receivables,10,Receivables,71038692.4
+2024-06-12,Receivables,10,Receivables,69847774
+2024-06-13,Receivables,10,Receivables,74001897.2
+2024-06-14,Receivables,10,Receivables,72568673.6
+2024-06-15,Receivables,10,Receivables,73692212
+2024-06-16,Receivables,10,Receivables,73692212
+2024-06-17,Receivables,10,Receivables,75762523.2
+2024-06-18,Receivables,10,Receivables,76416457.6
+2024-06-19,Receivables,10,Receivables,76464846.4
+2024-06-20,Receivables,10,Receivables,75673238.2
+2024-06-21,Receivables,10,Receivables,75555481
+2024-06-22,Receivables,10,Receivables,74804785.3
+2024-06-23,Receivables,10,Receivables,74804785.3
+2024-06-24,Receivables,10,Receivables,72234427.5
+2024-06-25,Receivables,10,Receivables,73905666.9
+2024-06-26,Receivables,10,Receivables,73445939.7
+2024-06-27,Receivables,10,Receivables,76851260.7
+2024-06-28,Receivables,10,Receivables,78787156.6
+2024-06-29,Receivables,10,Receivables,78506811.7
+2024-06-30,Receivables,10,Receivables,78506811.7
+2024-07-01,Receivables,10,Receivables,81477713.2
+2024-07-02,Receivables,10,Receivables,79664630.8
+2024-07-03,Receivables,10,Receivables,79822471.6
+2024-07-04,Receivables,10,Receivables,78650032.1
+2024-07-05,Receivables,10,Receivables,80721996.5
+2024-07-06,Receivables,10,Receivables,80595204.7
+2024-07-07,Receivables,10,Receivables,80595204.7
+2024-07-08,Receivables,10,Receivables,83246565.8
+2024-07-09,Receivables,10,Receivables,84566689
+2024-07-10,Receivables,10,Receivables,85830526.1
+2024-07-11,Receivables,10,Receivables,89185623.9
+2024-07-12,Receivables,10,Receivables,89185623.9
+2024-07-13,Receivables,10,Receivables,88366459.3
+2024-07-14,Receivables,10,Receivables,88366459.3
+2024-07-15,Receivables,10,Receivables,92982657.3
+2024-07-16,Receivables,10,Receivables,94108874.4
+2024-07-17,Receivables,10,Receivables,94721709.3
+2024-07-18,Receivables,10,Receivables,93093655.2
+2024-07-19,Receivables,10,Receivables,91641468.8
+2024-07-20,Receivables,10,Receivables,93152244.1
+2024-07-21,Receivables,10,Receivables,93152244.1
+2024-07-22,Receivables,10,Receivables,90244419.2
+2024-07-23,Receivables,10,Receivables,95279128.7
+2024-07-24,Receivables,10,Receivables,93780404.3
+2024-07-25,Receivables,10,Receivables,95118169
+2024-07-26,Receivables,10,Receivables,97003746.2
+2024-07-27,Receivables,10,Receivables,98274034.5
+2024-07-28,Receivables,10,Receivables,98274034.5
+2024-07-29,Receivables,10,Receivables,100616845.4
+2024-07-30,Receivables,10,Receivables,99432905.1
+2024-07-31,Receivables,10,Receivables,99873306.7
+2024-08-01,Receivables,10,Receivables,99652793.3
+2024-08-02,Receivables,10,Receivables,99717474.1
+2024-08-03,Receivables,10,Receivables,100841629.3
+2024-08-04,Receivables,10,Receivables,100841629.3
+2024-08-05,Receivables,10,Receivables,96107734.5
+2024-08-06,Receivables,10,Receivables,100352714.5
+2024-08-07,Receivables,10,Receivables,98562192.6
+2024-08-08,Receivables,10,Receivables,100402713.3
+2024-08-09,Receivables,10,Receivables,97562196.6
+2024-08-10,Receivables,10,Receivables,98675758.5
+2024-08-11,Receivables,10,Receivables,98675758.5
+2024-08-12,Receivables,10,Receivables,96808659
+2024-08-13,Receivables,10,Receivables,99129020.7
+2024-08-14,Receivables,10,Receivables,98810308
+2024-08-15,Receivables,10,Receivables,95873236.8
+2024-08-16,Receivables,10,Receivables,94276124.8
+2024-08-17,Receivables,10,Receivables,93036771.9
+2024-08-18,Receivables,10,Receivables,93036771.9
+2024-08-19,Receivables,10,Receivables,90080383.3
+2024-08-20,Receivables,10,Receivables,89658314.8
+2024-08-21,Receivables,10,Receivables,90457294.1
+2024-08-22,Receivables,10,Receivables,89402273.6
+2024-08-23,Receivables,10,Receivables,88923323.4
+2024-08-24,Receivables,10,Receivables,85169593.2
+2024-08-25,Receivables,10,Receivables,85169593.2
+2024-08-26,Receivables,10,Receivables,85134385.5
+2024-08-27,Receivables,10,Receivables,84203892.2
+2024-08-28,Receivables,10,Receivables,85339678.6
+2024-08-29,Receivables,10,Receivables,91410328.5
+2024-08-30,Receivables,10,Receivables,94210346.4
+2024-08-31,Receivables,10,Receivables,94399491.9
+2024-09-01,Receivables,10,Receivables,94399491.9
+2024-09-02,Receivables,10,Receivables,93264245.6
+2024-09-03,Receivables,10,Receivables,93839845.8
+2024-09-04,Receivables,10,Receivables,94412638.9
+2024-09-05,Receivables,10,Receivables,95982384.1
+2024-09-06,Receivables,10,Receivables,94994709.9
+2024-09-07,Receivables,10,Receivables,92167535.8
+2024-09-08,Receivables,10,Receivables,92167535.8
+2024-09-09,Receivables,10,Receivables,89271080.6
+2024-09-10,Receivables,10,Receivables,94995729.6
+2024-09-11,Receivables,10,Receivables,94995729.6
+2024-09-12,Receivables,10,Receivables,96002273.6
+2024-09-13,Receivables,10,Receivables,96609176.5
+2024-09-14,Receivables,10,Receivables,95557093.6
+2024-09-15,Receivables,10,Receivables,95557093.6
+2024-09-16,Receivables,10,Receivables,88167974.6
+2024-09-17,Receivables,10,Receivables,84467264.3
+2024-09-18,Receivables,10,Receivables,83692461.1
+2024-09-19,Receivables,10,Receivables,84389304.9
+2024-09-20,Receivables,10,Receivables,84474575.1
+2024-09-21,Receivables,10,Receivables,83658601.6
+2024-09-22,Receivables,10,Receivables,83658601.6
+2024-09-23,Receivables,10,Receivables,81283663.7
+2024-09-24,Receivables,10,Receivables,80668187.8
+2024-09-25,Receivables,10,Receivables,86286618.6
+2024-09-26,Receivables,10,Receivables,85950930.5
+2024-09-27,Receivables,10,Receivables,83099109.1
+2024-09-28,Receivables,10,Receivables,80439507.5
+2024-09-29,Receivables,10,Receivables,80439507.5
+2024-09-30,Receivables,10,Receivables,76072704.7
+2024-10-01,Receivables,10,Receivables,78251034.4
+2024-10-02,Receivables,10,Receivables,76845009.3
+2024-10-03,Receivables,10,Receivables,76857565.4
+2024-10-04,Receivables,10,Receivables,78719939.2
+2024-10-05,Receivables,10,Receivables,77077609.3
+2024-10-06,Receivables,10,Receivables,77077609.3
+2024-10-07,Receivables,10,Receivables,77560040.4
+2024-10-08,Receivables,10,Receivables,82006248.4
+2024-10-09,Receivables,10,Receivables,83807658.7
+2024-10-10,Receivables,10,Receivables,83764981.7
+2024-10-11,Receivables,10,Receivables,83104030.3
+2024-10-12,Receivables,10,Receivables,83680225.6
+2024-10-13,Receivables,10,Receivables,83680225.6
+2024-10-14,Receivables,10,Receivables,81758697.9
+2024-10-15,Receivables,10,Receivables,83310370.8
+2024-10-16,Receivables,10,Receivables,82005422.5
+2024-10-17,Receivables,10,Receivables,79914274.5
+2024-10-18,Receivables,10,Receivables,82539226.4
+2024-10-19,Receivables,10,Receivables,83484020.4
+2024-10-20,Receivables,10,Receivables,83484020.4
+2024-10-21,Receivables,10,Receivables,84461930.4
+2024-10-22,Receivables,10,Receivables,85054768.8
+2024-10-23,Receivables,10,Receivables,86452269.6
+2024-10-24,Receivables,10,Receivables,88124205.5
+2024-10-25,Receivables,10,Receivables,88301926.7
+2024-10-26,Receivables,10,Receivables,86861554
+2024-10-27,Receivables,10,Receivables,86861554
+2024-10-28,Receivables,10,Receivables,87289758.8
+2024-10-29,Receivables,10,Receivables,87595134.4
+2024-10-30,Receivables,10,Receivables,89052422.4
+2024-10-31,Receivables,10,Receivables,89052422.4
+2024-11-01,Receivables,10,Receivables,87320165.5
+2024-11-02,Receivables,10,Receivables,85446995.6
+2024-11-03,Receivables,10,Receivables,85446995.6
+2024-11-04,Receivables,10,Receivables,84686528.2
+2024-11-05,Receivables,10,Receivables,81040462.3
+2024-11-06,Receivables,10,Receivables,80915202.6
+2024-11-07,Receivables,10,Receivables,85871066.6
+2024-11-08,Receivables,10,Receivables,85430546
+2024-11-09,Receivables,10,Receivables,87753693.3
+2024-11-10,Receivables,10,Receivables,87753693.3
+2024-11-11,Receivables,10,Receivables,84749974.5
+2024-11-12,Receivables,10,Receivables,83546237.7
+2024-11-13,Receivables,10,Receivables,81230063.1
+2024-11-14,Receivables,10,Receivables,84834830.6
+2024-11-15,Receivables,10,Receivables,83818342.1
+2024-11-16,Receivables,10,Receivables,84975322.2
+2024-11-17,Receivables,10,Receivables,84975322.2
+2024-11-18,Receivables,10,Receivables,82386978.1
+2024-11-19,Receivables,10,Receivables,80669968.7
+2024-11-20,Receivables,10,Receivables,82874782.8
+2024-11-21,Receivables,10,Receivables,84068097
+2024-11-22,Receivables,10,Receivables,87216259
+2024-11-23,Receivables,10,Receivables,85195907.9
+2024-11-24,Receivables,10,Receivables,85195907.9
+2024-11-25,Receivables,10,Receivables,85469839.6
+2024-11-26,Receivables,10,Receivables,83826866.8
+2024-11-27,Receivables,10,Receivables,88097594.8
+2024-11-28,Receivables,10,Receivables,87205416.2
+2024-11-29,Receivables,10,Receivables,88528182.7
+2024-11-30,Receivables,10,Receivables,91206329.9
+2024-12-01,Receivables,10,Receivables,91206329.9
+2024-12-02,Receivables,10,Receivables,95164275.6
+2024-12-03,Receivables,10,Receivables,95304146.7
+2024-12-04,Receivables,10,Receivables,92680435
+2024-12-05,Receivables,10,Receivables,92263277.6
+2024-12-06,Receivables,10,Receivables,92203817.2
+2024-12-07,Receivables,10,Receivables,92639435.6
+2024-12-08,Receivables,10,Receivables,92639435.6
+2024-12-09,Receivables,10,Receivables,91729489.5
+2024-12-10,Receivables,10,Receivables,92277719.2
+2024-12-11,Receivables,10,Receivables,93755270.2
+2024-12-12,Receivables,10,Receivables,92782433
+2024-12-13,Receivables,10,Receivables,92546970.4
+2024-12-14,Receivables,10,Receivables,89375818
+2024-12-15,Receivables,10,Receivables,89375818
+2024-12-16,Receivables,10,Receivables,85284564.2
+2024-12-17,Receivables,10,Receivables,83807647.3
+2024-12-18,Receivables,10,Receivables,83852540.9
+2024-12-19,Receivables,10,Receivables,86523233.4
+2024-12-20,Receivables,10,Receivables,88446291.4
+2024-12-21,Receivables,10,Receivables,92489227
+2024-12-22,Receivables,10,Receivables,92489227
+2024-12-23,Receivables,10,Receivables,90488383.9
+2024-12-24,Receivables,10,Receivables,92639618.2
+2024-12-25,Receivables,10,Receivables,91385390.7
+2024-12-26,Receivables,10,Receivables,93473727
+2024-12-27,Receivables,10,Receivables,94467311.6
+2024-12-28,Receivables,10,Receivables,89940545.8
+2024-12-29,Receivables,10,Receivables,89940545.8
+2024-12-30,Receivables,10,Receivables,89794876.4
+2024-12-31,Receivables,10,Receivables,91129514
+2025-01-01,Receivables,10,Receivables,90639508.7
+2025-01-02,Receivables,10,Receivables,93349420.4
+2025-01-03,Receivables,10,Receivables,94807279.6
+2025-01-04,Receivables,10,Receivables,91130940.1
+2025-01-05,Receivables,10,Receivables,91130940.1
+2025-01-06,Receivables,10,Receivables,92505084.9
+2025-01-07,Receivables,10,Receivables,93385487.8
+2025-01-08,Receivables,10,Receivables,93187821.3
+2025-01-09,Receivables,10,Receivables,91728891.3
+2025-01-10,Receivables,10,Receivables,91840706.6
+2025-01-11,Receivables,10,Receivables,92820502.8
+2025-01-12,Receivables,10,Receivables,92820502.8
+2025-01-13,Receivables,10,Receivables,92708918.2
+2025-01-14,Receivables,10,Receivables,93065711
+2025-01-15,Receivables,10,Receivables,98823280.6
+2025-01-16,Receivables,10,Receivables,100079009.3
+2025-01-17,Receivables,10,Receivables,101788104.5
+2025-01-18,Receivables,10,Receivables,102006397
+2025-01-19,Receivables,10,Receivables,102006397
+2025-01-20,Receivables,10,Receivables,101679958.9
+2025-01-21,Receivables,10,Receivables,100212551.7
+2025-01-22,Receivables,10,Receivables,102309102.1
+2025-01-23,Receivables,10,Receivables,99817779.7
+2025-01-24,Receivables,10,Receivables,100369208.2
+2025-01-25,Receivables,10,Receivables,99361835.9
+2025-01-26,Receivables,10,Receivables,99361835.9
+2025-01-27,Receivables,10,Receivables,93582009.2
+2025-01-28,Receivables,10,Receivables,94975804.2
+2025-01-29,Receivables,10,Receivables,96489707.3
+2025-01-30,Receivables,10,Receivables,94767449.7
+2025-01-31,Receivables,10,Receivables,90952049.9
+2025-02-01,Receivables,10,Receivables,87345787
+2025-02-02,Receivables,10,Receivables,87345787
+2025-02-03,Receivables,10,Receivables,87774443.1
+2025-02-04,Receivables,10,Receivables,88908528.2
+2025-02-05,Receivables,10,Receivables,89022247.2
+2025-02-06,Receivables,10,Receivables,88322068
+2025-02-07,Receivables,10,Receivables,89959273.9
+2025-02-08,Receivables,10,Receivables,90295867.1
+2025-02-09,Receivables,10,Receivables,90295867.1
+2025-02-10,Receivables,10,Receivables,89411072.7
+2025-02-11,Receivables,10,Receivables,93528234.1
+2025-02-12,Receivables,10,Receivables,91587176.4
+2025-02-13,Receivables,10,Receivables,90416210.8
+2025-02-14,Receivables,10,Receivables,94893628.1
+2025-02-15,Receivables,10,Receivables,96589472
+2025-02-16,Receivables,10,Receivables,96589472
+2025-02-17,Receivables,10,Receivables,93612282.7
+2025-02-18,Receivables,10,Receivables,94264574
+2025-02-19,Receivables,10,Receivables,93311956.9
+2025-02-20,Receivables,10,Receivables,94454603.3
+2025-02-21,Receivables,10,Receivables,92998868.7
+2025-02-22,Receivables,10,Receivables,90954086.2
+2025-02-23,Receivables,10,Receivables,90954086.2
+2025-02-24,Receivables,10,Receivables,91471133.1
+2025-02-25,Receivables,10,Receivables,91209829.6
+2025-02-26,Receivables,10,Receivables,93151385.4
+2025-02-27,Receivables,10,Receivables,94933882.1
+2025-02-28,Receivables,10,Receivables,95661980.7
+2025-03-01,Receivables,10,Receivables,94244184.7
+2025-03-02,Receivables,10,Receivables,94244184.7
+2025-03-03,Receivables,10,Receivables,94592961.6
+2025-03-04,Receivables,10,Receivables,92628599.7
+2025-03-05,Receivables,10,Receivables,94174074.2
+2025-03-06,Receivables,10,Receivables,99228340.7
+2025-03-07,Receivables,10,Receivables,100123841.2
+2025-03-08,Receivables,10,Receivables,100836379.7
+2025-03-09,Receivables,10,Receivables,100836379.7
+2025-03-10,Receivables,10,Receivables,94175724
+2025-03-11,Receivables,10,Receivables,91567505
+2025-03-12,Receivables,10,Receivables,94228510.4
+2025-03-13,Receivables,10,Receivables,91707365.9
+2025-03-14,Receivables,10,Receivables,89805802.9
+2025-03-15,Receivables,10,Receivables,92219734.4
+2025-03-16,Receivables,10,Receivables,92219734.4
+2025-03-17,Receivables,10,Receivables,91355950.7
+2025-03-18,Receivables,10,Receivables,98591857.3
+2025-03-19,Receivables,10,Receivables,97761564.3
+2025-03-20,Receivables,10,Receivables,96317038.2
+2025-03-21,Receivables,10,Receivables,94971098.2
+2025-03-22,Receivables,10,Receivables,94422088.9
+2025-03-23,Receivables,10,Receivables,94422088.9
+2025-03-24,Receivables,10,Receivables,94543310.7
+2025-03-25,Receivables,10,Receivables,94543310.7
+2025-03-26,Receivables,10,Receivables,93313500.3
+2025-03-27,Receivables,10,Receivables,90740540
+2025-03-28,Receivables,10,Receivables,89699210.1
+2025-03-29,Receivables,10,Receivables,89699210.1
+2025-03-30,Receivables,10,Receivables,89699210.1
+2025-03-31,Receivables,10,Receivables,81730914.4
+2025-04-01,Receivables,10,Receivables,81623956.7
+2025-04-02,Receivables,10,Receivables,77259603.6
+2025-04-03,Receivables,10,Receivables,78058701.2
+2025-04-04,Receivables,10,Receivables,78822191.7
+2025-04-05,Receivables,10,Receivables,79302470
+2025-04-06,Receivables,10,Receivables,79302470
+2025-04-07,Receivables,10,Receivables,75782526.7
+2025-04-08,Receivables,10,Receivables,75544383.3
+2025-04-09,Receivables,10,Receivables,79414369.7
+2025-04-10,Receivables,10,Receivables,82048212.3
+2025-04-11,Receivables,10,Receivables,79132846
+2025-04-12,Receivables,10,Receivables,78366944.1
+2025-04-13,Receivables,10,Receivables,78366944.1
+2025-04-14,Receivables,10,Receivables,72077819.2
+2025-04-15,Receivables,10,Receivables,73985280.1
+2025-04-16,Receivables,10,Receivables,70770231.6
+2025-04-17,Receivables,10,Receivables,66662469
+2025-04-18,Receivables,10,Receivables,63939149.8
+2025-04-19,Receivables,10,Receivables,61495293.1
+2025-04-20,Receivables,10,Receivables,61495293.1
+2025-04-21,Receivables,10,Receivables,61398936.4
+2025-04-22,Receivables,10,Receivables,63189272
+2025-04-23,Receivables,10,Receivables,62487943.2
+2025-04-24,Receivables,10,Receivables,61637743.4
+2025-04-25,Receivables,10,Receivables,68180796.9
+2025-04-26,Receivables,10,Receivables,68316110.8
+2025-04-27,Receivables,10,Receivables,68316110.8
+2025-04-28,Receivables,10,Receivables,64316178.7
+2025-04-29,Receivables,10,Receivables,69428609.1
+2025-04-30,Receivables,10,Receivables,69428609.1
+2025-05-01,Receivables,10,Receivables,69428609.1
+2025-05-02,Receivables,10,Receivables,70742976.2
+2025-05-03,Receivables,10,Receivables,73754904.7
+2025-05-04,Receivables,10,Receivables,73754904.7
+2025-05-05,Receivables,10,Receivables,76541960
+2025-05-06,Receivables,10,Receivables,81480014.9
+2025-05-07,Receivables,10,Receivables,83923006.9
+2025-05-08,Receivables,10,Receivables,82773600.1
+2025-05-09,Receivables,10,Receivables,83480526.2
+2025-05-10,Receivables,10,Receivables,85922054.5
+2025-05-11,Receivables,10,Receivables,85922054.5
+2025-05-12,Receivables,10,Receivables,83002249.7
+2025-05-13,Receivables,10,Receivables,85925720.8
+2025-05-14,Receivables,10,Receivables,84961901.5
+2025-05-15,Receivables,10,Receivables,81899671.4
+2025-05-16,Receivables,10,Receivables,81621849.8
+2025-05-17,Receivables,10,Receivables,79581553.8
+2025-05-18,Receivables,10,Receivables,79581553.8
+2025-05-19,Receivables,10,Receivables,80639454.3
+2025-05-20,Receivables,10,Receivables,80693082.1
+2025-05-21,Receivables,10,Receivables,78344504.3
+2025-05-22,Receivables,10,Receivables,79508286.2
+2025-05-23,Receivables,10,Receivables,80494056.5
+2025-05-24,Receivables,10,Receivables,83887026.9
+2025-05-25,Receivables,10,Receivables,83887026.9
+2025-05-26,Receivables,10,Receivables,84170960.3
+2025-05-27,Receivables,10,Receivables,86620272.2
+2025-05-28,Receivables,10,Receivables,91430503.4
+2025-05-29,Receivables,10,Receivables,92922907.5
+2025-05-30,Receivables,10,Receivables,92080023.7
+2025-05-31,Receivables,10,Receivables,90740089.3
+2025-06-01,Receivables,10,Receivables,90740089.3
+2025-06-02,Receivables,10,Receivables,92132601.9
+2025-06-03,Receivables,10,Receivables,92597415.3
+2025-06-04,Receivables,10,Receivables,93244990.9
+2025-06-05,Receivables,10,Receivables,94190380.7
+2025-06-06,Receivables,10,Receivables,89273215.7
+2025-06-07,Receivables,10,Receivables,88851558.5
+2025-06-08,Receivables,10,Receivables,88851558.5
+2025-06-09,Receivables,10,Receivables,80620708.6
+2025-06-10,Receivables,10,Receivables,81209562
+2025-06-11,Receivables,10,Receivables,83320468.6
+2025-06-12,Receivables,10,Receivables,84054762.8
+2025-06-13,Receivables,10,Receivables,87173877.4
+2025-06-14,Receivables,10,Receivables,85466076.7
+2025-06-15,Receivables,10,Receivables,85466076.7
+2025-06-16,Receivables,10,Receivables,82615678.7
+2025-06-17,Receivables,10,Receivables,86487410.7
+2025-06-18,Receivables,10,Receivables,89168389.5
+2025-06-19,Receivables,10,Receivables,85178560.8
+2025-06-20,Receivables,10,Receivables,88309787.9
+2025-06-21,Receivables,10,Receivables,86129792
+2025-06-22,Receivables,10,Receivables,86129792
+2025-06-23,Receivables,10,Receivables,87539349.2
+2025-06-24,Receivables,10,Receivables,89627837.8
+2025-06-25,Receivables,10,Receivables,86027567.5
+2025-06-26,Receivables,10,Receivables,87244403.9
+2025-06-27,Receivables,10,Receivables,83083105.6
+2025-06-28,Receivables,10,Receivables,83222942.5
+2025-06-29,Receivables,10,Receivables,83222942.5
+2025-06-30,Receivables,10,Receivables,84323934.8
+2025-07-01,Receivables,10,Receivables,86802450
+2025-07-02,Receivables,10,Receivables,86352460
+2025-07-03,Receivables,10,Receivables,86941667.9
+2025-07-04,Receivables,10,Receivables,87882891.8
+2025-07-05,Receivables,10,Receivables,91165778.6
+2025-07-06,Receivables,10,Receivables,91165778.6
+2025-07-07,Receivables,10,Receivables,90947227
+2025-07-08,Receivables,10,Receivables,85725424
+2025-07-09,Receivables,10,Receivables,91363597.6
+2025-07-10,Receivables,10,Receivables,92024044.8
+2025-07-11,Receivables,10,Receivables,90410259.2
+2025-07-12,Receivables,10,Receivables,91581225.3
+2025-07-13,Receivables,10,Receivables,91581225.3
+2025-07-14,Receivables,10,Receivables,88755987.2
+2025-07-15,Receivables,10,Receivables,90435309.8
+2025-07-16,Receivables,10,Receivables,89774354.1
+2025-07-17,Receivables,10,Receivables,89965871.8
+2025-07-18,Receivables,10,Receivables,89237193.1
+2025-07-19,Receivables,10,Receivables,85169058.5
+2025-07-20,Receivables,10,Receivables,85169058.5
+2025-07-21,Receivables,10,Receivables,83322244.6
+2025-07-22,Receivables,10,Receivables,82155290.9
+2025-07-23,Receivables,10,Receivables,82819821.6
+2025-07-24,Receivables,10,Receivables,84932942.7
+2025-07-25,Receivables,10,Receivables,85102221.6
+2025-07-26,Receivables,10,Receivables,86019382.2
+2025-07-27,Receivables,10,Receivables,86019382.2
+2025-07-28,Receivables,10,Receivables,84957285.9
+2025-07-29,Receivables,10,Receivables,83493663.1
+2025-07-30,Receivables,10,Receivables,82273181.2
+2025-07-31,Receivables,10,Receivables,85927017.7
+2025-08-01,Receivables,10,Receivables,85904433.8
+2025-08-02,Receivables,10,Receivables,83866403.4
+2025-08-03,Receivables,10,Receivables,83866403.4
+2025-08-04,Receivables,10,Receivables,84072870
+2025-08-05,Receivables,10,Receivables,83575576.6
+2025-08-06,Receivables,10,Receivables,84333234.3
+2025-08-07,Receivables,10,Receivables,83035128.6
+2025-08-08,Receivables,10,Receivables,83836600.6
+2025-08-09,Receivables,10,Receivables,83301436.6
+2025-08-10,Receivables,10,Receivables,83301436.6
+2025-08-11,Receivables,10,Receivables,79463348.9
+2025-08-12,Receivables,10,Receivables,81325954.9
+2025-08-13,Receivables,10,Receivables,81688410.9
+2025-08-14,Receivables,10,Receivables,83789911.7
+2025-08-15,Receivables,10,Receivables,83789911.7
+2025-08-16,Receivables,10,Receivables,86291698.1
+2025-08-17,Receivables,10,Receivables,86291698.1
+2025-08-18,Receivables,10,Receivables,79736471.2
+2025-08-19,Receivables,10,Receivables,80281765.1
+2025-08-20,Receivables,10,Receivables,83763223.5
+2025-08-21,Receivables,10,Receivables,85201313.5
+2025-08-22,Receivables,10,Receivables,89608413.7
+2025-08-23,Receivables,10,Receivables,87666706.5
+2025-08-24,Receivables,10,Receivables,87666706.5
+2025-08-25,Receivables,10,Receivables,82914741.5
+2025-08-26,Receivables,10,Receivables,83138252
+2025-08-27,Receivables,10,Receivables,84272274
+2025-08-28,Receivables,10,Receivables,82307432.6
+2025-08-29,Receivables,10,Receivables,84732358.2
+2025-08-30,Receivables,10,Receivables,82780254
+2025-08-31,Receivables,10,Receivables,82780254
+2025-09-01,Receivables,10,Receivables,84103022.2
+2025-09-02,Receivables,10,Receivables,86337281.2
+2025-09-03,Receivables,10,Receivables,87745190.6
+2025-09-04,Receivables,10,Receivables,91170822.6
+2025-09-05,Receivables,10,Receivables,90675564.2
+2025-09-06,Receivables,10,Receivables,93323707.9
+2025-09-07,Receivables,10,Receivables,93323707.9
+2025-09-08,Receivables,10,Receivables,92342500.5
+2025-09-09,Receivables,10,Receivables,88996839.8
+2025-09-10,Receivables,10,Receivables,88869941.5
+2025-09-11,Receivables,10,Receivables,88458921.4
+2025-09-12,Receivables,10,Receivables,90068964.6
+2025-09-13,Receivables,10,Receivables,91788653.7
+2025-09-14,Receivables,10,Receivables,91788653.7
+2025-09-15,Receivables,10,Receivables,92090270.4
+2025-09-16,Receivables,10,Receivables,95535613.9
+2025-09-17,Receivables,10,Receivables,95726124.6
+2025-09-18,Receivables,10,Receivables,93564828.5
+2025-09-19,Receivables,10,Receivables,90156283.2
+2025-09-20,Receivables,10,Receivables,88769634.2
+2025-09-21,Receivables,10,Receivables,88769634.2
+2025-09-22,Receivables,10,Receivables,88910470.7
+2025-09-23,Receivables,10,Receivables,89934504.2
+2025-09-24,Receivables,10,Receivables,88460001.8
+2025-09-25,Receivables,10,Receivables,92123604.3
+2025-09-26,Receivables,10,Receivables,95602282.3
+2025-09-27,Receivables,10,Receivables,96043583.8
+2025-09-28,Receivables,10,Receivables,96043583.8
+2025-09-29,Receivables,10,Receivables,92987344.7
+2025-09-30,Receivables,10,Receivables,92934076.1
+2025-10-01,Receivables,10,Receivables,93776832.3
+2025-10-02,Receivables,10,Receivables,91965305.2
+2025-10-03,Receivables,10,Receivables,88266097.6
+2025-10-04,Receivables,10,Receivables,89045937.5
+2025-10-05,Receivables,10,Receivables,89045937.5
+2025-10-06,Receivables,10,Receivables,88307669.9
+2025-10-07,Receivables,10,Receivables,92086493
+2025-10-08,Receivables,10,Receivables,91438700.6
+2025-10-09,Receivables,10,Receivables,91916923.9
+2025-10-10,Receivables,10,Receivables,92623262.4
+2025-10-11,Receivables,10,Receivables,94559033.2
+2025-10-12,Receivables,10,Receivables,94559033.2
+2025-10-13,Receivables,10,Receivables,95478443.7
+2025-10-14,Receivables,10,Receivables,94753446.8
+2025-10-15,Receivables,10,Receivables,92546472.1
+2025-10-16,Receivables,10,Receivables,94948533.3
+2025-10-17,Receivables,10,Receivables,97280835.8
+2025-10-18,Receivables,10,Receivables,98401584.8
+2025-10-19,Receivables,10,Receivables,98401584.8
+2025-10-20,Receivables,10,Receivables,95990146.4
+2025-10-21,Receivables,10,Receivables,95249734.6
+2025-10-22,Receivables,10,Receivables,94318445.2
+2025-10-23,Receivables,10,Receivables,97410223.4
+2025-10-24,Receivables,10,Receivables,94167229.1
+2025-10-25,Receivables,10,Receivables,91040400.6
+2025-10-26,Receivables,10,Receivables,91040400.6
+2025-10-27,Receivables,10,Receivables,90838739.3
+2025-10-28,Receivables,10,Receivables,90108196.2
+2025-10-29,Receivables,10,Receivables,90793783.3
+2025-10-30,Receivables,10,Receivables,94126243.6
+2025-10-31,Receivables,10,Receivables,90735040.7
+2025-11-01,Receivables,10,Receivables,87713697.7
+2025-11-02,Receivables,10,Receivables,87713697.7
+2025-11-03,Receivables,10,Receivables,86208520
+2025-11-04,Receivables,10,Receivables,89364442.1
+2025-11-05,Receivables,10,Receivables,86620537.3
+2025-11-06,Receivables,10,Receivables,86620537.3
+2025-11-07,Receivables,10,Receivables,85744542.2
+2025-11-08,Receivables,10,Receivables,85952612.9
+2025-11-09,Receivables,10,Receivables,85952612.9
+2025-11-10,Receivables,10,Receivables,85731856.4
+2025-11-11,Receivables,10,Receivables,83086379.3
+2025-11-12,Receivables,10,Receivables,79595874.8
+2025-11-13,Receivables,10,Receivables,77465388.1
+2025-11-14,Receivables,10,Receivables,80468475.2
+2025-11-15,Receivables,10,Receivables,81555354.4
+2025-11-16,Receivables,10,Receivables,81555354.4
+2025-11-17,Receivables,10,Receivables,79898271.7
+2025-11-18,Receivables,10,Receivables,85084645.9
+2025-11-19,Receivables,10,Receivables,82957218.9
+2025-11-20,Receivables,10,Receivables,86235700.7
+2025-11-21,Receivables,10,Receivables,87426313.4
+2025-11-22,Receivables,10,Receivables,88228222.8
+2025-11-23,Receivables,10,Receivables,88228222.8
+2025-11-24,Receivables,10,Receivables,89134024.7
+2025-11-25,Receivables,10,Receivables,91242393.1
+2025-11-26,Receivables,10,Receivables,90037593.9
+2025-11-27,Receivables,10,Receivables,88184226.3
+2025-11-28,Receivables,10,Receivables,91558520
+2025-11-29,Receivables,10,Receivables,94904598.9
+2025-11-30,Receivables,10,Receivables,94904598.9
+2025-12-01,Receivables,10,Receivables,94376803.9
+2025-12-02,Receivables,10,Receivables,94535546.5
+2025-12-03,Receivables,10,Receivables,92646147.1
+2025-12-04,Receivables,10,Receivables,91147463.9
+2025-12-05,Receivables,10,Receivables,88898022.9
+2025-12-06,Receivables,10,Receivables,92707921.6
+2025-12-07,Receivables,10,Receivables,92707921.6
+2025-12-08,Receivables,10,Receivables,89742619.7
+2025-12-09,Receivables,10,Receivables,87243689.1
+2025-12-10,Receivables,10,Receivables,89213872.3
+2025-12-11,Receivables,10,Receivables,91922669.3
+2025-12-12,Receivables,10,Receivables,89750344.3
+2025-12-13,Receivables,10,Receivables,93275060.9
+2025-12-14,Receivables,10,Receivables,93275060.9
+2025-12-15,Receivables,10,Receivables,90620485.5
+2025-12-16,Receivables,10,Receivables,91880588.5
+2025-12-17,Receivables,10,Receivables,92521016.5
+2025-12-18,Receivables,10,Receivables,92274141
+2025-12-19,Receivables,10,Receivables,94003566.6
+2025-12-20,Receivables,10,Receivables,97107341.8
+2025-12-21,Receivables,10,Receivables,97107341.8
+2025-12-22,Receivables,10,Receivables,94455576.2
+2025-12-23,Receivables,10,Receivables,93503528.3
+2025-12-24,Receivables,10,Receivables,94873198.7
+2025-12-25,Receivables,10,Receivables,93911911.8
+2025-12-26,Receivables,10,Receivables,95026090.9
+2025-12-27,Receivables,10,Receivables,91327917.4
+2025-12-28,Receivables,10,Receivables,91327917.4
+2025-12-29,Receivables,10,Receivables,86940866.1
+2025-12-30,Receivables,10,Receivables,89446246
+2025-12-31,Receivables,10,Receivables,93760873
+2026-01-01,Receivables,10,Receivables,94930510
+2026-01-02,Receivables,10,Receivables,94803959.8
+2026-01-03,Receivables,10,Receivables,93632527.7
+2026-01-04,Receivables,10,Receivables,93632527.7
+2026-01-05,Receivables,10,Receivables,91784921.5
+2026-01-06,Receivables,10,Receivables,90317490.2
+2026-01-07,Receivables,10,Receivables,92992076.5
+2026-01-08,Receivables,10,Receivables,90341351.1
+2026-01-09,Receivables,10,Receivables,91398041.8
+2026-01-10,Receivables,10,Receivables,89224609
+2026-01-11,Receivables,10,Receivables,89224609
+2026-01-12,Receivables,10,Receivables,90396026.8
+2026-01-13,Receivables,10,Receivables,88972440
+2026-01-14,Receivables,10,Receivables,82812268.5
+2026-01-15,Receivables,10,Receivables,85317253.5
+2026-01-16,Receivables,10,Receivables,81477692.7
+2026-01-17,Receivables,10,Receivables,81477692.7
+2026-01-18,Receivables,10,Receivables,81477692.7
+2026-01-19,Receivables,10,Receivables,79821253.5
+2026-01-20,Receivables,10,Receivables,80300368.5
+2026-01-21,Receivables,10,Receivables,81208595.4
+2026-01-22,Receivables,10,Receivables,84394931.4
+2026-01-23,Receivables,10,Receivables,87813530.9
+2026-01-24,Receivables,10,Receivables,86739924.2
+2026-01-25,Receivables,10,Receivables,86739924.2
+2026-01-26,Receivables,10,Receivables,86732051
+2026-01-27,Receivables,10,Receivables,83723872.1
+2026-01-28,Receivables,10,Receivables,85156214.9
+2026-01-29,Receivables,10,Receivables,86942347.2
+2026-01-30,Receivables,10,Receivables,92034069.1
+2026-01-31,Receivables,10,Receivables,90943956
+2026-02-01,Receivables,10,Receivables,90943956
+2026-02-02,Receivables,10,Receivables,92317875.7
+2026-02-03,Receivables,10,Receivables,92319218.4
+2026-02-04,Receivables,10,Receivables,92575067.8
+2026-02-05,Receivables,10,Receivables,90707320.1
+2026-02-06,Receivables,10,Receivables,89575126.1
+2026-02-07,Receivables,10,Receivables,91231753
+2026-02-08,Receivables,10,Receivables,91231753
+2026-02-09,Receivables,10,Receivables,86508948.5
+2026-02-10,Receivables,10,Receivables,88993311.5
+2026-02-11,Receivables,10,Receivables,88003045.8
+2026-02-12,Receivables,10,Receivables,92083972.6
+2026-02-13,Receivables,10,Receivables,96363465
+2026-02-14,Receivables,10,Receivables,98256689.5
+2026-02-15,Receivables,10,Receivables,98256689.5
+2026-02-16,Receivables,10,Receivables,98938596.3
+2026-02-17,Receivables,10,Receivables,96779905.5
+2026-02-18,Receivables,10,Receivables,95659467.9
+2026-02-19,Receivables,10,Receivables,94378642.9
+2026-02-20,Receivables,10,Receivables,95813965.6
+2026-02-21,Receivables,10,Receivables,94080013.1
+2026-02-22,Receivables,10,Receivables,94080013.1
+2026-02-23,Receivables,10,Receivables,97430458.1
+2026-02-24,Receivables,10,Receivables,91403413.9
+2026-02-25,Receivables,10,Receivables,91418559.1
+2026-02-26,Receivables,10,Receivables,93333563.5
+2026-02-27,Receivables,10,Receivables,93044452.5
+2026-02-28,Receivables,10,Receivables,99003984.7
+2026-03-01,Receivables,10,Receivables,99003984.7
+2026-03-02,Receivables,10,Receivables,96245463.6
+2026-03-03,Receivables,10,Receivables,102081747.5
+2026-03-04,Receivables,10,Receivables,97714837.8
+2026-03-05,Receivables,10,Receivables,98878260.9
+2026-03-06,Receivables,10,Receivables,99150586.8
+2026-03-07,Receivables,10,Receivables,95784755.2
+2026-03-08,Receivables,10,Receivables,95784755.2
+2026-03-09,Receivables,10,Receivables,93362499.6
+2026-03-10,Receivables,10,Receivables,92630472
+2026-03-11,Receivables,10,Receivables,90331653.5
+2026-03-12,Receivables,10,Receivables,86702130.9
+2026-03-13,Receivables,10,Receivables,87625706.7
+2026-03-14,Receivables,10,Receivables,88808089.5
+2026-03-15,Receivables,10,Receivables,88808089.5
+2026-03-16,Receivables,10,Receivables,88898844.1
+2026-03-17,Receivables,10,Receivables,90812463.8
+2026-03-18,Receivables,10,Receivables,94537170.8
+2026-03-19,Receivables,10,Receivables,96804747.3
+2026-03-20,Receivables,10,Receivables,99341673.9
+2026-03-21,Receivables,10,Receivables,98986115.7
+2026-03-22,Receivables,10,Receivables,98986115.7
+2026-03-23,Receivables,10,Receivables,97653073.5
+2026-03-24,Receivables,10,Receivables,96859412.1
+2026-03-25,Receivables,10,Receivables,96859412.1
+2026-03-26,Receivables,10,Receivables,93710849.4
+2026-03-27,Receivables,10,Receivables,90029035.6
+2026-03-28,Receivables,10,Receivables,87654886.9
+2026-03-29,Receivables,10,Receivables,87654886.9
+2026-03-30,Receivables,10,Receivables,76463055.9
+2026-03-31,Receivables,10,Receivables,75581430.7
+2026-04-01,Receivables,10,Receivables,78117624.9
+2026-04-02,Receivables,10,Receivables,78445259.9
+2026-04-03,Receivables,10,Receivables,78445259.9
+2026-04-04,Receivables,10,Receivables,79262012.9
+2026-04-05,Receivables,10,Receivables,79262012.9
+2026-04-06,Receivables,10,Receivables,75185418.6
+2026-04-07,Receivables,10,Receivables,74694075.2
+2026-04-08,Receivables,10,Receivables,69235729.5
+2026-04-09,Receivables,10,Receivables,64999379.2
+2026-04-10,Receivables,10,Receivables,65760774.6
+2026-04-11,Receivables,10,Receivables,66434311.8
+2026-04-12,Receivables,10,Receivables,66434311.8
+2026-04-13,Receivables,10,Receivables,67351588.5
+2026-04-14,Receivables,10,Receivables,64852781.7
+2026-04-15,Receivables,10,Receivables,68024134.5
+2026-04-16,Receivables,10,Receivables,65264916.5
+2026-04-17,Receivables,10,Receivables,64299436.6
+2026-04-18,Receivables,10,Receivables,61821778.9
+2026-04-19,Receivables,10,Receivables,61821778.9
+2026-04-20,Receivables,10,Receivables,64065139.7
+2026-04-21,Receivables,10,Receivables,65135577
+2026-04-22,Receivables,10,Receivables,65824054.7
+2026-04-23,Receivables,10,Receivables,67313439.8
+2026-04-24,Receivables,10,Receivables,67603671.3
+2026-04-25,Receivables,10,Receivables,66610190.6
+2026-04-26,Receivables,10,Receivables,66610190.6
+2026-04-27,Receivables,10,Receivables,67751903.6
+2026-04-28,Receivables,10,Receivables,71455889.9
+2026-04-29,Receivables,10,Receivables,74372286.9
+2026-04-30,Receivables,10,Receivables,75566974.7
+2026-05-01,Receivables,10,Receivables,73046290.1
+2026-05-02,Receivables,10,Receivables,70650066.6
+2026-05-03,Receivables,10,Receivables,70650066.6
+2026-05-04,Receivables,10,Receivables,71620031.4
+2026-05-05,Receivables,10,Receivables,70607728.5
+2026-05-06,Receivables,10,Receivables,74037815.5
+2026-05-07,Receivables,10,Receivables,73474439.4
+2026-05-08,Receivables,10,Receivables,75176334
+2026-05-09,Receivables,10,Receivables,74490518.6
+2026-05-10,Receivables,10,Receivables,74490518.6
+2026-05-11,Receivables,10,Receivables,73605511.6
+2026-05-12,Receivables,10,Receivables,74955457.7
+2026-05-13,Receivables,10,Receivables,76309663.7
+2026-05-14,Receivables,10,Receivables,76718602.1
+2026-05-15,Receivables,10,Receivables,77839483
+2026-05-16,Receivables,10,Receivables,78711923.8
+2026-05-17,Receivables,10,Receivables,78711923.8
+2026-05-18,Receivables,10,Receivables,76676112
+2026-05-19,Receivables,10,Receivables,74645045.2
+2026-05-20,Receivables,10,Receivables,75213354.2
+2026-05-21,Receivables,10,Receivables,76933206.9
+2026-05-22,Receivables,10,Receivables,75910897.5
+2026-05-23,Receivables,10,Receivables,74614938.6
+2026-05-24,Receivables,10,Receivables,74614938.6
+2026-05-25,Receivables,10,Receivables,72666607.7
+2026-05-26,Receivables,10,Receivables,71056744.5
+2026-05-27,Receivables,10,Receivables,70293647.6
+2026-05-28,Receivables,10,Receivables,70213721.6
+2026-05-29,Receivables,10,Receivables,69952588.9
+2026-05-30,Receivables,10,Receivables,73960614.2
+2026-05-31,Receivables,10,Receivables,73960614.2
+2026-06-01,Receivables,10,Receivables,73628028.8
+2026-06-02,Receivables,10,Receivables,77405991.8
+2026-06-03,Receivables,10,Receivables,75858073
+2026-06-04,Receivables,10,Receivables,78264469.2
+2026-06-05,Receivables,10,Receivables,75878663.3
+2026-06-06,Receivables,10,Receivables,75103374.8
+2026-06-07,Receivables,10,Receivables,75103374.8
+2026-06-08,Receivables,10,Receivables,77670640.5
+2026-06-09,Receivables,10,Receivables,74877374.9
+2026-06-10,Receivables,10,Receivables,73181567.4
+2026-06-11,Receivables,10,Receivables,74290054.2
+2026-06-12,Receivables,10,Receivables,76250419
+2026-06-13,Receivables,10,Receivables,78459566.5
+2026-06-14,Receivables,10,Receivables,78459566.5
+2026-06-15,Receivables,10,Receivables,79389690.7
+2026-06-16,Receivables,10,Receivables,82388637.7
+2026-06-17,Receivables,10,Receivables,82077577.5
+2026-06-18,Receivables,10,Receivables,82902832.6
+2026-06-19,Receivables,10,Receivables,81920506.5
+2026-06-20,Receivables,10,Receivables,81411163.1
+2026-06-21,Receivables,10,Receivables,81411163.1
+2026-06-22,Receivables,10,Receivables,83627669.8
+2026-06-23,Receivables,10,Receivables,86983744.9
+2026-06-24,Receivables,10,Receivables,90727467.9
+2026-06-25,Receivables,10,Receivables,91498243.4
+2026-06-26,Receivables,10,Receivables,93559102.6
+2026-06-27,Receivables,10,Receivables,96642498.9
+2026-06-28,Receivables,10,Receivables,96642498.9
+2026-06-29,Receivables,10,Receivables,92722384.1
+2026-06-30,Receivables,10,Receivables,92037725.3
+2026-07-01,Receivables,10,Receivables,95369823.7
+2026-07-02,Receivables,10,Receivables,91901289.9
+2026-07-03,Receivables,10,Receivables,91901289.9
+2026-07-04,Receivables,10,Receivables,96204423
+2026-07-05,Receivables,10,Receivables,96204423
+2026-07-06,Receivables,10,Receivables,98427162.7
+2026-07-07,Receivables,10,Receivables,99060252.5
+2026-07-08,Receivables,10,Receivables,95175907.7
+2026-07-09,Receivables,10,Receivables,95845593.5
+2026-07-10,Receivables,10,Receivables,88259974
+2026-07-11,Receivables,10,Receivables,85052707
+2026-07-12,Receivables,10,Receivables,85052707
+2026-07-13,Receivables,10,Receivables,82726304.9
+2026-07-14,Receivables,10,Receivables,82089199.5
+2026-07-15,Receivables,10,Receivables,77946432.8
+2026-07-16,Receivables,10,Receivables,81306678.6
+2026-07-17,Receivables,10,Receivables,87783024.6
+2026-07-18,Receivables,10,Receivables,90631742.1
+2026-07-19,Receivables,10,Receivables,90631742.1
+2026-07-20,Receivables,10,Receivables,95674417.7
+2026-07-21,Receivables,10,Receivables,95383113.3
+2026-07-22,Receivables,10,Receivables,98027960.4
+2026-07-23,Receivables,10,Receivables,100896031.7
+2026-07-24,Receivables,10,Receivables,101160386.7
+2026-07-25,Receivables,10,Receivables,97591087.6
+2026-07-26,Receivables,10,Receivables,97591087.6
+2026-07-27,Receivables,10,Receivables,97570409
+2026-07-28,Receivables,10,Receivables,98560821.7
+2026-07-29,Receivables,10,Receivables,99428082.9
+2026-07-30,Receivables,10,Receivables,98381106.8
+2026-07-31,Receivables,10,Receivables,99500015.2
+2026-08-01,Receivables,10,Receivables,100382024.6
+2026-08-02,Receivables,10,Receivables,100382024.6
+2026-08-03,Receivables,10,Receivables,103423628.9
+2026-08-04,Receivables,10,Receivables,102534226.5
+2026-08-05,Receivables,10,Receivables,105688815.5
+2026-08-06,Receivables,10,Receivables,105688815.5
+2026-08-07,Receivables,10,Receivables,105519448.4
+2026-08-08,Receivables,10,Receivables,102881200.6
+2026-08-09,Receivables,10,Receivables,102881200.6
+2026-08-10,Receivables,10,Receivables,102966223.3
+2026-08-11,Receivables,10,Receivables,97942616.2
+2026-08-12,Receivables,10,Receivables,95922354.9
+2026-08-13,Receivables,10,Receivables,94298288
+2026-08-14,Receivables,10,Receivables,95422378.1
+2026-08-15,Receivables,10,Receivables,91485025.1
+2026-08-16,Receivables,10,Receivables,91485025.1
+2026-08-17,Receivables,10,Receivables,93507109.4
+2026-08-18,Receivables,10,Receivables,97465667.2
+2026-08-19,Receivables,10,Receivables,101414729.2
+2026-08-20,Receivables,10,Receivables,103780096.2
+2026-08-21,Receivables,10,Receivables,103780096.2
+2026-08-22,Receivables,10,Receivables,100354863.9
+2026-08-23,Receivables,10,Receivables,100354863.9
+2026-08-24,Receivables,10,Receivables,98623276.5
+2026-08-25,Receivables,10,Receivables,97344939.3
+2026-08-26,Receivables,10,Receivables,101402053.6
+2026-08-27,Receivables,10,Receivables,102507896.9
+2026-08-28,Receivables,10,Receivables,94809725.3
+2026-08-29,Receivables,10,Receivables,96981900.2
+2026-08-30,Receivables,10,Receivables,96981900.2
+2026-08-31,Receivables,10,Receivables,98116548.8
+2026-09-01,Receivables,10,Receivables,96879972.2
+2026-09-02,Receivables,10,Receivables,93432134.2
+2026-09-03,Receivables,10,Receivables,95042913
+2026-09-04,Receivables,10,Receivables,94073400.2
+2026-09-05,Receivables,10,Receivables,93168098.6
+2026-09-06,Receivables,10,Receivables,93168098.6
+2026-09-07,Receivables,10,Receivables,92841796.3
+2026-09-08,Receivables,10,Receivables,93285428.2
+2026-09-09,Receivables,10,Receivables,92605565.2
+2026-09-10,Receivables,10,Receivables,95551179.2
+2026-09-11,Receivables,10,Receivables,97953175.2
+2026-09-12,Receivables,10,Receivables,97670101.5
+2026-09-13,Receivables,10,Receivables,97670101.5
+2026-09-14,Receivables,10,Receivables,97712551.5
+2026-09-15,Receivables,10,Receivables,102824911.9
+2026-09-16,Receivables,10,Receivables,99821607.4
+2026-09-17,Receivables,10,Receivables,100201230.4
+2026-09-18,Receivables,10,Receivables,98722020.9
+2026-09-19,Receivables,10,Receivables,93858600.9
+2026-09-20,Receivables,10,Receivables,93858600.9
+2026-09-21,Receivables,10,Receivables,94668951.3
+2026-09-22,Receivables,10,Receivables,95988258.5
+2026-09-23,Receivables,10,Receivables,97052652.4
+2026-09-24,Receivables,10,Receivables,98727210.5
+2026-09-25,Receivables,10,Receivables,98991787.4
+2026-09-26,Receivables,10,Receivables,98451097.8
+2026-09-27,Receivables,10,Receivables,98451097.8
+2026-09-28,Receivables,10,Receivables,99700620.9
+2026-09-29,Receivables,10,Receivables,103171796.2
+2026-09-30,Receivables,10,Receivables,104768234.3
+2026-10-01,Receivables,10,Receivables,104045807
+2026-10-02,Receivables,10,Receivables,102757335.2
+2026-10-03,Receivables,10,Receivables,99663697.2
+2026-10-04,Receivables,10,Receivables,99663697.2
+2026-10-05,Receivables,10,Receivables,97260412.6
+2026-10-06,Receivables,10,Receivables,97094353
+2026-10-07,Receivables,10,Receivables,100730551
+2026-10-08,Receivables,10,Receivables,103105263.6
+2026-10-09,Receivables,10,Receivables,103576217.9
+2026-10-10,Receivables,10,Receivables,102997482.9
+2026-10-11,Receivables,10,Receivables,102997482.9
+2026-10-12,Receivables,10,Receivables,103709275.8
+2026-10-13,Receivables,10,Receivables,102656414.9
+2026-10-14,Receivables,10,Receivables,103476881.2
+2026-10-15,Receivables,10,Receivables,103092842.6
+2026-10-16,Receivables,10,Receivables,101594329.8
+2026-10-17,Receivables,10,Receivables,104794336.1
+2026-10-18,Receivables,10,Receivables,104794336.1
+2026-10-19,Receivables,10,Receivables,105796716
+2026-10-20,Receivables,10,Receivables,104175908.9
+2026-10-21,Receivables,10,Receivables,106139875.2
+2026-10-22,Receivables,10,Receivables,105930771.9
+2026-10-23,Receivables,10,Receivables,105432521.3
+2026-10-24,Receivables,10,Receivables,102468721.4
+2026-10-25,Receivables,10,Receivables,102468721.4
+2026-10-26,Receivables,10,Receivables,100612603.7
+2026-10-27,Receivables,10,Receivables,101352497.7
+2026-10-28,Receivables,10,Receivables,102122114.5
+2026-10-29,Receivables,10,Receivables,103519119.6
+2026-10-30,Receivables,10,Receivables,101013612.1
+2026-10-31,Receivables,10,Receivables,101257819
+2026-11-01,Receivables,10,Receivables,101257819
+2026-11-02,Receivables,10,Receivables,97065875.7
+2026-11-03,Receivables,10,Receivables,97867929.4
+2026-11-04,Receivables,10,Receivables,100576335.5
+2026-11-05,Receivables,10,Receivables,101931627.5
+2026-11-06,Receivables,10,Receivables,101033100.5
+2026-11-07,Receivables,10,Receivables,100295573.1
+2026-11-08,Receivables,10,Receivables,100295573.1
+2026-11-09,Receivables,10,Receivables,98809459.8
+2026-11-10,Receivables,10,Receivables,100083032.1
+2026-11-11,Receivables,10,Receivables,99246266.5
+2026-11-12,Receivables,10,Receivables,94811862.7
+2026-11-13,Receivables,10,Receivables,96573524.7
+2026-11-14,Receivables,10,Receivables,96194905.1
+2026-11-15,Receivables,10,Receivables,96194905.1
+2026-11-16,Receivables,10,Receivables,88702000.3
+2026-11-17,Receivables,10,Receivables,92107017
+2026-11-18,Receivables,10,Receivables,91931597.7
+2026-11-19,Receivables,10,Receivables,92206034.1
+2026-11-20,Receivables,10,Receivables,89714227.1
+2026-11-21,Receivables,10,Receivables,92619913.1
+2026-11-22,Receivables,10,Receivables,92619913.1
+2026-11-23,Receivables,10,Receivables,93701325.2
+2026-11-24,Receivables,10,Receivables,94372104
+2026-11-25,Receivables,10,Receivables,91469268
+2026-11-26,Receivables,10,Receivables,90173434.5
+2026-11-27,Receivables,10,Receivables,89684632.3
+2026-11-28,Receivables,10,Receivables,88534676.5
+2026-11-29,Receivables,10,Receivables,88534676.5
+2026-11-30,Receivables,10,Receivables,92070177.4
+2026-12-01,Receivables,10,Receivables,95579792.9
+2026-12-02,Receivables,10,Receivables,97409121.3
+2026-12-03,Receivables,10,Receivables,98612524.2
+2026-12-04,Receivables,10,Receivables,97365059.1
+2026-12-05,Receivables,10,Receivables,93812110.1
+2026-12-06,Receivables,10,Receivables,93812110.1
+2026-12-07,Receivables,10,Receivables,89894358.7
+2026-12-08,Receivables,10,Receivables,84427420.7
+2026-12-09,Receivables,10,Receivables,81102292.3
+2026-12-10,Receivables,10,Receivables,81636801.1
+2026-12-11,Receivables,10,Receivables,84496134.8
+2026-12-12,Receivables,10,Receivables,84893438
+2026-12-13,Receivables,10,Receivables,84893438
+2026-12-14,Receivables,10,Receivables,85971504.5
+2026-12-15,Receivables,10,Receivables,85092850.8
+2026-12-16,Receivables,10,Receivables,88691907.3
+2026-12-17,Receivables,10,Receivables,88576399.1
+2026-12-18,Receivables,10,Receivables,83111324.6
+2026-12-19,Receivables,10,Receivables,85673291
+2026-12-20,Receivables,10,Receivables,85673291
+2026-12-21,Receivables,10,Receivables,83831517.5
+2026-12-22,Receivables,10,Receivables,83015654.3
+2026-12-23,Receivables,10,Receivables,83656946.6
+2026-12-24,Receivables,10,Receivables,85367227.6
+2026-12-25,Receivables,10,Receivables,81714677.6
+2026-12-26,Receivables,10,Receivables,84694719.4
+2026-12-27,Receivables,10,Receivables,84694719.4
+2026-12-28,Receivables,10,Receivables,82730368.9
+2024-04-01,Receivables Overdue,11,Receivables Overdue,0
+2024-04-02,Receivables Overdue,11,Receivables Overdue,0
+2024-04-03,Receivables Overdue,11,Receivables Overdue,0
+2024-04-04,Receivables Overdue,11,Receivables Overdue,0
+2024-04-05,Receivables Overdue,11,Receivables Overdue,0
+2024-04-06,Receivables Overdue,11,Receivables Overdue,0
+2024-04-07,Receivables Overdue,11,Receivables Overdue,0
+2024-04-08,Receivables Overdue,11,Receivables Overdue,0
+2024-04-09,Receivables Overdue,11,Receivables Overdue,0
+2024-04-10,Receivables Overdue,11,Receivables Overdue,0
+2024-04-11,Receivables Overdue,11,Receivables Overdue,0
+2024-04-12,Receivables Overdue,11,Receivables Overdue,0
+2024-04-13,Receivables Overdue,11,Receivables Overdue,0
+2024-04-14,Receivables Overdue,11,Receivables Overdue,0
+2024-04-15,Receivables Overdue,11,Receivables Overdue,0
+2024-04-16,Receivables Overdue,11,Receivables Overdue,0
+2024-04-17,Receivables Overdue,11,Receivables Overdue,0
+2024-04-18,Receivables Overdue,11,Receivables Overdue,0
+2024-04-19,Receivables Overdue,11,Receivables Overdue,0
+2024-04-20,Receivables Overdue,11,Receivables Overdue,0
+2024-04-21,Receivables Overdue,11,Receivables Overdue,0
+2024-04-22,Receivables Overdue,11,Receivables Overdue,0
+2024-04-23,Receivables Overdue,11,Receivables Overdue,0
+2024-04-24,Receivables Overdue,11,Receivables Overdue,0
+2024-04-25,Receivables Overdue,11,Receivables Overdue,0
+2024-04-26,Receivables Overdue,11,Receivables Overdue,0
+2024-04-27,Receivables Overdue,11,Receivables Overdue,0
+2024-04-28,Receivables Overdue,11,Receivables Overdue,0
+2024-04-29,Receivables Overdue,11,Receivables Overdue,0
+2024-04-30,Receivables Overdue,11,Receivables Overdue,0
+2024-05-01,Receivables Overdue,11,Receivables Overdue,0
+2024-05-02,Receivables Overdue,11,Receivables Overdue,0
+2024-05-03,Receivables Overdue,11,Receivables Overdue,0
+2024-05-04,Receivables Overdue,11,Receivables Overdue,0
+2024-05-05,Receivables Overdue,11,Receivables Overdue,0
+2024-05-06,Receivables Overdue,11,Receivables Overdue,0
+2024-05-07,Receivables Overdue,11,Receivables Overdue,0
+2024-05-08,Receivables Overdue,11,Receivables Overdue,0
+2024-05-09,Receivables Overdue,11,Receivables Overdue,0
+2024-05-10,Receivables Overdue,11,Receivables Overdue,0
+2024-05-11,Receivables Overdue,11,Receivables Overdue,0
+2024-05-12,Receivables Overdue,11,Receivables Overdue,0
+2024-05-13,Receivables Overdue,11,Receivables Overdue,0
+2024-05-14,Receivables Overdue,11,Receivables Overdue,1010056.3
+2024-05-15,Receivables Overdue,11,Receivables Overdue,1010056.3
+2024-05-16,Receivables Overdue,11,Receivables Overdue,1432881
+2024-05-17,Receivables Overdue,11,Receivables Overdue,1097640.3
+2024-05-18,Receivables Overdue,11,Receivables Overdue,1744525.4
+2024-05-19,Receivables Overdue,11,Receivables Overdue,1744525.4
+2024-05-20,Receivables Overdue,11,Receivables Overdue,1069709.8
+2024-05-21,Receivables Overdue,11,Receivables Overdue,1069709.8
+2024-05-22,Receivables Overdue,11,Receivables Overdue,422824.6
+2024-05-23,Receivables Overdue,11,Receivables Overdue,1403205.4
+2024-05-24,Receivables Overdue,11,Receivables Overdue,1403205.4
+2024-05-25,Receivables Overdue,11,Receivables Overdue,1403205.4
+2024-05-26,Receivables Overdue,11,Receivables Overdue,1403205.4
+2024-05-27,Receivables Overdue,11,Receivables Overdue,1403205.4
+2024-05-28,Receivables Overdue,11,Receivables Overdue,2304676.6
+2024-05-29,Receivables Overdue,11,Receivables Overdue,1770842.1
+2024-05-30,Receivables Overdue,11,Receivables Overdue,993556.5
+2024-05-31,Receivables Overdue,11,Receivables Overdue,869370.9
+2024-06-01,Receivables Overdue,11,Receivables Overdue,869370.9
+2024-06-02,Receivables Overdue,11,Receivables Overdue,1428417.8
+2024-06-03,Receivables Overdue,11,Receivables Overdue,2483822.9
+2024-06-04,Receivables Overdue,11,Receivables Overdue,4720574.9
+2024-06-05,Receivables Overdue,11,Receivables Overdue,3851204
+2024-06-06,Receivables Overdue,11,Receivables Overdue,4472098.4
+2024-06-07,Receivables Overdue,11,Receivables Overdue,6753999.8
+2024-06-08,Receivables Overdue,11,Receivables Overdue,6194953
+2024-06-09,Receivables Overdue,11,Receivables Overdue,7994958.7
+2024-06-10,Receivables Overdue,11,Receivables Overdue,3429549.8
+2024-06-11,Receivables Overdue,11,Receivables Overdue,2915086.7
+2024-06-12,Receivables Overdue,11,Receivables Overdue,1547992.3
+2024-06-13,Receivables Overdue,11,Receivables Overdue,1547992.3
+2024-06-14,Receivables Overdue,11,Receivables Overdue,1021238.4
+2024-06-15,Receivables Overdue,11,Receivables Overdue,2661933.1
+2024-06-16,Receivables Overdue,11,Receivables Overdue,2661933.1
+2024-06-17,Receivables Overdue,11,Receivables Overdue,2661933.1
+2024-06-18,Receivables Overdue,11,Receivables Overdue,2805714.2
+2024-06-19,Receivables Overdue,11,Receivables Overdue,4994993.9
+2024-06-20,Receivables Overdue,11,Receivables Overdue,4959445.4
+2024-06-21,Receivables Overdue,11,Receivables Overdue,4799059.2
+2024-06-22,Receivables Overdue,11,Receivables Overdue,3794425.9
+2024-06-23,Receivables Overdue,11,Receivables Overdue,7171156.4
+2024-06-24,Receivables Overdue,11,Receivables Overdue,3456477.9
+2024-06-25,Receivables Overdue,11,Receivables Overdue,4418032.9
+2024-06-26,Receivables Overdue,11,Receivables Overdue,5545017.3
+2024-06-27,Receivables Overdue,11,Receivables Overdue,5680239.9
+2024-06-28,Receivables Overdue,11,Receivables Overdue,5216629.9
+2024-06-29,Receivables Overdue,11,Receivables Overdue,5780064.9
+2024-06-30,Receivables Overdue,11,Receivables Overdue,9108012.9
+2024-07-01,Receivables Overdue,11,Receivables Overdue,9437245.6
+2024-07-02,Receivables Overdue,11,Receivables Overdue,7541623
+2024-07-03,Receivables Overdue,11,Receivables Overdue,6322830.1
+2024-07-04,Receivables Overdue,11,Receivables Overdue,4119860.6
+2024-07-05,Receivables Overdue,11,Receivables Overdue,3431961.1
+2024-07-06,Receivables Overdue,11,Receivables Overdue,3431961.1
+2024-07-07,Receivables Overdue,11,Receivables Overdue,3431961.1
+2024-07-08,Receivables Overdue,11,Receivables Overdue,5816316.8
+2024-07-09,Receivables Overdue,11,Receivables Overdue,5377232
+2024-07-10,Receivables Overdue,11,Receivables Overdue,5377232
+2024-07-11,Receivables Overdue,11,Receivables Overdue,5811704.6
+2024-07-12,Receivables Overdue,11,Receivables Overdue,6889458.2
+2024-07-13,Receivables Overdue,11,Receivables Overdue,7156542.4
+2024-07-14,Receivables Overdue,11,Receivables Overdue,9878790
+2024-07-15,Receivables Overdue,11,Receivables Overdue,9878790
+2024-07-16,Receivables Overdue,11,Receivables Overdue,9516451
+2024-07-17,Receivables Overdue,11,Receivables Overdue,11035576.4
+2024-07-18,Receivables Overdue,11,Receivables Overdue,14279243.2
+2024-07-19,Receivables Overdue,11,Receivables Overdue,13480991.2
+2024-07-20,Receivables Overdue,11,Receivables Overdue,13413616.5
+2024-07-21,Receivables Overdue,11,Receivables Overdue,14923900.1
+2024-07-22,Receivables Overdue,11,Receivables Overdue,16251440.7
+2024-07-23,Receivables Overdue,11,Receivables Overdue,16079172.3
+2024-07-24,Receivables Overdue,11,Receivables Overdue,13657017.5
+2024-07-25,Receivables Overdue,11,Receivables Overdue,15553850.9
+2024-07-26,Receivables Overdue,11,Receivables Overdue,15044026.9
+2024-07-27,Receivables Overdue,11,Receivables Overdue,15765798.5
+2024-07-28,Receivables Overdue,11,Receivables Overdue,18702869.7
+2024-07-29,Receivables Overdue,11,Receivables Overdue,17585677.7
+2024-07-30,Receivables Overdue,11,Receivables Overdue,15972913.5
+2024-07-31,Receivables Overdue,11,Receivables Overdue,15740905.2
+2024-08-01,Receivables Overdue,11,Receivables Overdue,16569689.5
+2024-08-02,Receivables Overdue,11,Receivables Overdue,16802009.2
+2024-08-03,Receivables Overdue,11,Receivables Overdue,18766662.8
+2024-08-04,Receivables Overdue,11,Receivables Overdue,19672788.7
+2024-08-05,Receivables Overdue,11,Receivables Overdue,21287460.2
+2024-08-06,Receivables Overdue,11,Receivables Overdue,21287460.2
+2024-08-07,Receivables Overdue,11,Receivables Overdue,17535386.3
+2024-08-08,Receivables Overdue,11,Receivables Overdue,20064967.7
+2024-08-09,Receivables Overdue,11,Receivables Overdue,19916015.6
+2024-08-10,Receivables Overdue,11,Receivables Overdue,18878875.4
+2024-08-11,Receivables Overdue,11,Receivables Overdue,20295949.4
+2024-08-12,Receivables Overdue,11,Receivables Overdue,16306910.4
+2024-08-13,Receivables Overdue,11,Receivables Overdue,18773406.5
+2024-08-14,Receivables Overdue,11,Receivables Overdue,18467082
+2024-08-15,Receivables Overdue,11,Receivables Overdue,17948280.4
+2024-08-16,Receivables Overdue,11,Receivables Overdue,16376830.9
+2024-08-17,Receivables Overdue,11,Receivables Overdue,12395789.8
+2024-08-18,Receivables Overdue,11,Receivables Overdue,12395789.8
+2024-08-19,Receivables Overdue,11,Receivables Overdue,10348806.8
+2024-08-20,Receivables Overdue,11,Receivables Overdue,11856746.3
+2024-08-21,Receivables Overdue,11,Receivables Overdue,9877376.3
+2024-08-22,Receivables Overdue,11,Receivables Overdue,10097878.5
+2024-08-23,Receivables Overdue,11,Receivables Overdue,9631732.2
+2024-08-24,Receivables Overdue,11,Receivables Overdue,10384579.6
+2024-08-25,Receivables Overdue,11,Receivables Overdue,12673057.7
+2024-08-26,Receivables Overdue,11,Receivables Overdue,9012614.9
+2024-08-27,Receivables Overdue,11,Receivables Overdue,10837638.7
+2024-08-28,Receivables Overdue,11,Receivables Overdue,13576481.2
+2024-08-29,Receivables Overdue,11,Receivables Overdue,15574634.8
+2024-08-30,Receivables Overdue,11,Receivables Overdue,17431445.8
+2024-08-31,Receivables Overdue,11,Receivables Overdue,17431445.8
+2024-09-01,Receivables Overdue,11,Receivables Overdue,18518310
+2024-09-02,Receivables Overdue,11,Receivables Overdue,17541169.4
+2024-09-03,Receivables Overdue,11,Receivables Overdue,18665324.6
+2024-09-04,Receivables Overdue,11,Receivables Overdue,16935230.4
+2024-09-05,Receivables Overdue,11,Receivables Overdue,16506785.6
+2024-09-06,Receivables Overdue,11,Receivables Overdue,16724335.6
+2024-09-07,Receivables Overdue,11,Receivables Overdue,11747001.6
+2024-09-08,Receivables Overdue,11,Receivables Overdue,14247131
+2024-09-09,Receivables Overdue,11,Receivables Overdue,12104043.8
+2024-09-10,Receivables Overdue,11,Receivables Overdue,12546166
+2024-09-11,Receivables Overdue,11,Receivables Overdue,12546166
+2024-09-12,Receivables Overdue,11,Receivables Overdue,12546166
+2024-09-13,Receivables Overdue,11,Receivables Overdue,13953864.9
+2024-09-14,Receivables Overdue,11,Receivables Overdue,12893458.7
+2024-09-15,Receivables Overdue,11,Receivables Overdue,13743807.5
+2024-09-16,Receivables Overdue,11,Receivables Overdue,9168660.6
+2024-09-17,Receivables Overdue,11,Receivables Overdue,9615220.3
+2024-09-18,Receivables Overdue,11,Receivables Overdue,9615220.3
+2024-09-19,Receivables Overdue,11,Receivables Overdue,8647465.2
+2024-09-20,Receivables Overdue,11,Receivables Overdue,6551779.5
+2024-09-21,Receivables Overdue,11,Receivables Overdue,8407668.7
+2024-09-22,Receivables Overdue,11,Receivables Overdue,12096677.8
+2024-09-23,Receivables Overdue,11,Receivables Overdue,11666075.3
+2024-09-24,Receivables Overdue,11,Receivables Overdue,11666075.3
+2024-09-25,Receivables Overdue,11,Receivables Overdue,11666075.3
+2024-09-26,Receivables Overdue,11,Receivables Overdue,13601116.6
+2024-09-27,Receivables Overdue,11,Receivables Overdue,13675175.4
+2024-09-28,Receivables Overdue,11,Receivables Overdue,8251002
+2024-09-29,Receivables Overdue,11,Receivables Overdue,12500197.4
+2024-09-30,Receivables Overdue,11,Receivables Overdue,8490066.5
+2024-10-01,Receivables Overdue,11,Receivables Overdue,9106113.5
+2024-10-02,Receivables Overdue,11,Receivables Overdue,9659086.5
+2024-10-03,Receivables Overdue,11,Receivables Overdue,6525313
+2024-10-04,Receivables Overdue,11,Receivables Overdue,4878505.4
+2024-10-05,Receivables Overdue,11,Receivables Overdue,5380247.4
+2024-10-06,Receivables Overdue,11,Receivables Overdue,6508360.4
+2024-10-07,Receivables Overdue,11,Receivables Overdue,3583184.8
+2024-10-08,Receivables Overdue,11,Receivables Overdue,4305271.2
+2024-10-09,Receivables Overdue,11,Receivables Overdue,4529920.8
+2024-10-10,Receivables Overdue,11,Receivables Overdue,6530655.8
+2024-10-11,Receivables Overdue,11,Receivables Overdue,9506231.5
+2024-10-12,Receivables Overdue,11,Receivables Overdue,8943663.5
+2024-10-13,Receivables Overdue,11,Receivables Overdue,9120851.5
+2024-10-14,Receivables Overdue,11,Receivables Overdue,5975835.5
+2024-10-15,Receivables Overdue,11,Receivables Overdue,6194504.2
+2024-10-16,Receivables Overdue,11,Receivables Overdue,3760374.2
+2024-10-17,Receivables Overdue,11,Receivables Overdue,2174206.2
+2024-10-18,Receivables Overdue,11,Receivables Overdue,2174206.2
+2024-10-19,Receivables Overdue,11,Receivables Overdue,2461965.6
+2024-10-20,Receivables Overdue,11,Receivables Overdue,2959003.7
+2024-10-21,Receivables Overdue,11,Receivables Overdue,2237316
+2024-10-22,Receivables Overdue,11,Receivables Overdue,3575778.7
+2024-10-23,Receivables Overdue,11,Receivables Overdue,4424593.7
+2024-10-24,Receivables Overdue,11,Receivables Overdue,4424593.7
+2024-10-25,Receivables Overdue,11,Receivables Overdue,3994914.7
+2024-10-26,Receivables Overdue,11,Receivables Overdue,5239256.5
+2024-10-27,Receivables Overdue,11,Receivables Overdue,5457649.8
+2024-10-28,Receivables Overdue,11,Receivables Overdue,5474070.6
+2024-10-29,Receivables Overdue,11,Receivables Overdue,8026840.7
+2024-10-30,Receivables Overdue,11,Receivables Overdue,10335648.7
+2024-10-31,Receivables Overdue,11,Receivables Overdue,10335648.7
+2024-11-01,Receivables Overdue,11,Receivables Overdue,10047889.3
+2024-11-02,Receivables Overdue,11,Receivables Overdue,11402913.5
+2024-11-03,Receivables Overdue,11,Receivables Overdue,12150311.9
+2024-11-04,Receivables Overdue,11,Receivables Overdue,12718629.3
+2024-11-05,Receivables Overdue,11,Receivables Overdue,11307739.9
+2024-11-06,Receivables Overdue,11,Receivables Overdue,11307739.9
+2024-11-07,Receivables Overdue,11,Receivables Overdue,14129785.9
+2024-11-08,Receivables Overdue,11,Receivables Overdue,14440572.5
+2024-11-09,Receivables Overdue,11,Receivables Overdue,14151005.5
+2024-11-10,Receivables Overdue,11,Receivables Overdue,16410841.9
+2024-11-11,Receivables Overdue,11,Receivables Overdue,12105264.6
+2024-11-12,Receivables Overdue,11,Receivables Overdue,11021262.5
+2024-11-13,Receivables Overdue,11,Receivables Overdue,12128928
+2024-11-14,Receivables Overdue,11,Receivables Overdue,12605764.2
+2024-11-15,Receivables Overdue,11,Receivables Overdue,11696980.5
+2024-11-16,Receivables Overdue,11,Receivables Overdue,11354500.2
+2024-11-17,Receivables Overdue,11,Receivables Overdue,11354500.2
+2024-11-18,Receivables Overdue,11,Receivables Overdue,13241838.4
+2024-11-19,Receivables Overdue,11,Receivables Overdue,13736842.6
+2024-11-20,Receivables Overdue,11,Receivables Overdue,13736842.6
+2024-11-21,Receivables Overdue,11,Receivables Overdue,14082101.9
+2024-11-22,Receivables Overdue,11,Receivables Overdue,13794221.3
+2024-11-23,Receivables Overdue,11,Receivables Overdue,11924628.3
+2024-11-24,Receivables Overdue,11,Receivables Overdue,11924628.3
+2024-11-25,Receivables Overdue,11,Receivables Overdue,11881226.2
+2024-11-26,Receivables Overdue,11,Receivables Overdue,10804127.8
+2024-11-27,Receivables Overdue,11,Receivables Overdue,10804127.8
+2024-11-28,Receivables Overdue,11,Receivables Overdue,10893058.2
+2024-11-29,Receivables Overdue,11,Receivables Overdue,8492544.3
+2024-11-30,Receivables Overdue,11,Receivables Overdue,8762452.9
+2024-12-01,Receivables Overdue,11,Receivables Overdue,10993798.7
+2024-12-02,Receivables Overdue,11,Receivables Overdue,8602720.7
+2024-12-03,Receivables Overdue,11,Receivables Overdue,9027782.9
+2024-12-04,Receivables Overdue,11,Receivables Overdue,8961203.6
+2024-12-05,Receivables Overdue,11,Receivables Overdue,7395336.1
+2024-12-06,Receivables Overdue,11,Receivables Overdue,7337052.9
+2024-12-07,Receivables Overdue,11,Receivables Overdue,7337052.9
+2024-12-08,Receivables Overdue,11,Receivables Overdue,11588654.2
+2024-12-09,Receivables Overdue,11,Receivables Overdue,10514015.2
+2024-12-10,Receivables Overdue,11,Receivables Overdue,11873924.4
+2024-12-11,Receivables Overdue,11,Receivables Overdue,13283643.6
+2024-12-12,Receivables Overdue,11,Receivables Overdue,14085313
+2024-12-13,Receivables Overdue,11,Receivables Overdue,11280180.5
+2024-12-14,Receivables Overdue,11,Receivables Overdue,10513974.3
+2024-12-15,Receivables Overdue,11,Receivables Overdue,12807280.7
+2024-12-16,Receivables Overdue,11,Receivables Overdue,9177164.5
+2024-12-17,Receivables Overdue,11,Receivables Overdue,8102585.1
+2024-12-18,Receivables Overdue,11,Receivables Overdue,7122340.3
+2024-12-19,Receivables Overdue,11,Receivables Overdue,6854232.4
+2024-12-20,Receivables Overdue,11,Receivables Overdue,8792329.7
+2024-12-21,Receivables Overdue,11,Receivables Overdue,10053859.6
+2024-12-22,Receivables Overdue,11,Receivables Overdue,11951957.2
+2024-12-23,Receivables Overdue,11,Receivables Overdue,12656701.5
+2024-12-24,Receivables Overdue,11,Receivables Overdue,12656701.5
+2024-12-25,Receivables Overdue,11,Receivables Overdue,13200218
+2024-12-26,Receivables Overdue,11,Receivables Overdue,13732634
+2024-12-27,Receivables Overdue,11,Receivables Overdue,11934890
+2024-12-28,Receivables Overdue,11,Receivables Overdue,12118678.2
+2024-12-29,Receivables Overdue,11,Receivables Overdue,12118678.2
+2024-12-30,Receivables Overdue,11,Receivables Overdue,13947376.1
+2024-12-31,Receivables Overdue,11,Receivables Overdue,14477351.2
+2025-01-01,Receivables Overdue,11,Receivables Overdue,11989125.1
+2025-01-02,Receivables Overdue,11,Receivables Overdue,11989125.1
+2025-01-03,Receivables Overdue,11,Receivables Overdue,10787686.6
+2025-01-04,Receivables Overdue,11,Receivables Overdue,9187251.4
+2025-01-05,Receivables Overdue,11,Receivables Overdue,10140882.1
+2025-01-06,Receivables Overdue,11,Receivables Overdue,9885123.4
+2025-01-07,Receivables Overdue,11,Receivables Overdue,9624082.7
+2025-01-08,Receivables Overdue,11,Receivables Overdue,9216323.2
+2025-01-09,Receivables Overdue,11,Receivables Overdue,9989285.3
+2025-01-10,Receivables Overdue,11,Receivables Overdue,8574517
+2025-01-11,Receivables Overdue,11,Receivables Overdue,9562304.4
+2025-01-12,Receivables Overdue,11,Receivables Overdue,11243318
+2025-01-13,Receivables Overdue,11,Receivables Overdue,10810058.4
+2025-01-14,Receivables Overdue,11,Receivables Overdue,11768626.4
+2025-01-15,Receivables Overdue,11,Receivables Overdue,11768626.4
+2025-01-16,Receivables Overdue,11,Receivables Overdue,9536734.4
+2025-01-17,Receivables Overdue,11,Receivables Overdue,9536734.4
+2025-01-18,Receivables Overdue,11,Receivables Overdue,13529204
+2025-01-19,Receivables Overdue,11,Receivables Overdue,15783236.5
+2025-01-20,Receivables Overdue,11,Receivables Overdue,16096219
+2025-01-21,Receivables Overdue,11,Receivables Overdue,16421395.3
+2025-01-22,Receivables Overdue,11,Receivables Overdue,15985776.9
+2025-01-23,Receivables Overdue,11,Receivables Overdue,16109310.9
+2025-01-24,Receivables Overdue,11,Receivables Overdue,16735945.2
+2025-01-25,Receivables Overdue,11,Receivables Overdue,18962245.2
+2025-01-26,Receivables Overdue,11,Receivables Overdue,19869982.8
+2025-01-27,Receivables Overdue,11,Receivables Overdue,14160584.6
+2025-01-28,Receivables Overdue,11,Receivables Overdue,16095971.1
+2025-01-29,Receivables Overdue,11,Receivables Overdue,16875839.1
+2025-01-30,Receivables Overdue,11,Receivables Overdue,15360825.2
+2025-01-31,Receivables Overdue,11,Receivables Overdue,12044338.3
+2025-02-01,Receivables Overdue,11,Receivables Overdue,10235347.4
+2025-02-02,Receivables Overdue,11,Receivables Overdue,10365948.4
+2025-02-03,Receivables Overdue,11,Receivables Overdue,12762671.1
+2025-02-04,Receivables Overdue,11,Receivables Overdue,9546863.2
+2025-02-05,Receivables Overdue,11,Receivables Overdue,8466841.6
+2025-02-06,Receivables Overdue,11,Receivables Overdue,8887782.4
+2025-02-07,Receivables Overdue,11,Receivables Overdue,7982466.3
+2025-02-08,Receivables Overdue,11,Receivables Overdue,8679225.2
+2025-02-09,Receivables Overdue,11,Receivables Overdue,8770133.4
+2025-02-10,Receivables Overdue,11,Receivables Overdue,13228061.5
+2025-02-11,Receivables Overdue,11,Receivables Overdue,12320323.9
+2025-02-12,Receivables Overdue,11,Receivables Overdue,11955433.2
+2025-02-13,Receivables Overdue,11,Receivables Overdue,10627571.3
+2025-02-14,Receivables Overdue,11,Receivables Overdue,10741860.6
+2025-02-15,Receivables Overdue,11,Receivables Overdue,11609629.9
+2025-02-16,Receivables Overdue,11,Receivables Overdue,15450136.8
+2025-02-17,Receivables Overdue,11,Receivables Overdue,13563670.4
+2025-02-18,Receivables Overdue,11,Receivables Overdue,13827497.6
+2025-02-19,Receivables Overdue,11,Receivables Overdue,12874880.4
+2025-02-20,Receivables Overdue,11,Receivables Overdue,16210886.7
+2025-02-21,Receivables Overdue,11,Receivables Overdue,13239607.4
+2025-02-22,Receivables Overdue,11,Receivables Overdue,11971015.8
+2025-02-23,Receivables Overdue,11,Receivables Overdue,12678865.8
+2025-02-24,Receivables Overdue,11,Receivables Overdue,11971015.8
+2025-02-25,Receivables Overdue,11,Receivables Overdue,10328912.2
+2025-02-26,Receivables Overdue,11,Receivables Overdue,11000307.4
+2025-02-27,Receivables Overdue,11,Receivables Overdue,11000307.4
+2025-02-28,Receivables Overdue,11,Receivables Overdue,11770796.8
+2025-03-01,Receivables Overdue,11,Receivables Overdue,13289388
+2025-03-02,Receivables Overdue,11,Receivables Overdue,18458041.3
+2025-03-03,Receivables Overdue,11,Receivables Overdue,18547728.3
+2025-03-04,Receivables Overdue,11,Receivables Overdue,17222685.5
+2025-03-05,Receivables Overdue,11,Receivables Overdue,16895935.5
+2025-03-06,Receivables Overdue,11,Receivables Overdue,17597207.9
+2025-03-07,Receivables Overdue,11,Receivables Overdue,18797977.8
+2025-03-08,Receivables Overdue,11,Receivables Overdue,19306871
+2025-03-09,Receivables Overdue,11,Receivables Overdue,21191790.7
+2025-03-10,Receivables Overdue,11,Receivables Overdue,15783341.3
+2025-03-11,Receivables Overdue,11,Receivables Overdue,15544616.7
+2025-03-12,Receivables Overdue,11,Receivables Overdue,14036430.2
+2025-03-13,Receivables Overdue,11,Receivables Overdue,12644019.4
+2025-03-14,Receivables Overdue,11,Receivables Overdue,10869162.1
+2025-03-15,Receivables Overdue,11,Receivables Overdue,11026745
+2025-03-16,Receivables Overdue,11,Receivables Overdue,11026745
+2025-03-17,Receivables Overdue,11,Receivables Overdue,16506072.8
+2025-03-18,Receivables Overdue,11,Receivables Overdue,17406916.8
+2025-03-19,Receivables Overdue,11,Receivables Overdue,14544608.8
+2025-03-20,Receivables Overdue,11,Receivables Overdue,12242964
+2025-03-21,Receivables Overdue,11,Receivables Overdue,10946701.7
+2025-03-22,Receivables Overdue,11,Receivables Overdue,8076147
+2025-03-23,Receivables Overdue,11,Receivables Overdue,10522401.7
+2025-03-24,Receivables Overdue,11,Receivables Overdue,8713746.5
+2025-03-25,Receivables Overdue,11,Receivables Overdue,8895746.5
+2025-03-26,Receivables Overdue,11,Receivables Overdue,9034114.7
+2025-03-27,Receivables Overdue,11,Receivables Overdue,7204133.2
+2025-03-28,Receivables Overdue,11,Receivables Overdue,9525770.8
+2025-03-29,Receivables Overdue,11,Receivables Overdue,18193137.2
+2025-03-30,Receivables Overdue,11,Receivables Overdue,22177562.7
+2025-03-31,Receivables Overdue,11,Receivables Overdue,18670923.4
+2025-04-01,Receivables Overdue,11,Receivables Overdue,16825674.1
+2025-04-02,Receivables Overdue,11,Receivables Overdue,12516081.2
+2025-04-03,Receivables Overdue,11,Receivables Overdue,12108306
+2025-04-04,Receivables Overdue,11,Receivables Overdue,12108306
+2025-04-05,Receivables Overdue,11,Receivables Overdue,14875932
+2025-04-06,Receivables Overdue,11,Receivables Overdue,19339073.8
+2025-04-07,Receivables Overdue,11,Receivables Overdue,15385811.4
+2025-04-08,Receivables Overdue,11,Receivables Overdue,16700928.9
+2025-04-09,Receivables Overdue,11,Receivables Overdue,18862064.1
+2025-04-10,Receivables Overdue,11,Receivables Overdue,18604163.5
+2025-04-11,Receivables Overdue,11,Receivables Overdue,16651450.6
+2025-04-12,Receivables Overdue,11,Receivables Overdue,19787322.9
+2025-04-13,Receivables Overdue,11,Receivables Overdue,19787322.9
+2025-04-14,Receivables Overdue,11,Receivables Overdue,11813272.4
+2025-04-15,Receivables Overdue,11,Receivables Overdue,14471219.4
+2025-04-16,Receivables Overdue,11,Receivables Overdue,9471606.6
+2025-04-17,Receivables Overdue,11,Receivables Overdue,8824372.4
+2025-04-18,Receivables Overdue,11,Receivables Overdue,6101053.2
+2025-04-19,Receivables Overdue,11,Receivables Overdue,7369368
+2025-04-20,Receivables Overdue,11,Receivables Overdue,7369368
+2025-04-21,Receivables Overdue,11,Receivables Overdue,7311589.6
+2025-04-22,Receivables Overdue,11,Receivables Overdue,7169883.8
+2025-04-23,Receivables Overdue,11,Receivables Overdue,8599584
+2025-04-24,Receivables Overdue,11,Receivables Overdue,9856143.4
+2025-04-25,Receivables Overdue,11,Receivables Overdue,9856143.4
+2025-04-26,Receivables Overdue,11,Receivables Overdue,9880167.4
+2025-04-27,Receivables Overdue,11,Receivables Overdue,9880167.4
+2025-04-28,Receivables Overdue,11,Receivables Overdue,5562613.3
+2025-04-29,Receivables Overdue,11,Receivables Overdue,5562613.3
+2025-04-30,Receivables Overdue,11,Receivables Overdue,5562613.3
+2025-05-01,Receivables Overdue,11,Receivables Overdue,7283018
+2025-05-02,Receivables Overdue,11,Receivables Overdue,8254934.9
+2025-05-03,Receivables Overdue,11,Receivables Overdue,8203922.3
+2025-05-04,Receivables Overdue,11,Receivables Overdue,8718791.3
+2025-05-05,Receivables Overdue,11,Receivables Overdue,8718791.3
+2025-05-06,Receivables Overdue,11,Receivables Overdue,8203922.3
+2025-05-07,Receivables Overdue,11,Receivables Overdue,10710667.1
+2025-05-08,Receivables Overdue,11,Receivables Overdue,10606442.1
+2025-05-09,Receivables Overdue,11,Receivables Overdue,10606442.1
+2025-05-10,Receivables Overdue,11,Receivables Overdue,14304060.5
+2025-05-11,Receivables Overdue,11,Receivables Overdue,14304060.5
+2025-05-12,Receivables Overdue,11,Receivables Overdue,13063329.4
+2025-05-13,Receivables Overdue,11,Receivables Overdue,13063329.4
+2025-05-14,Receivables Overdue,11,Receivables Overdue,11455177.4
+2025-05-15,Receivables Overdue,11,Receivables Overdue,8392947.4
+2025-05-16,Receivables Overdue,11,Receivables Overdue,6641850.9
+2025-05-17,Receivables Overdue,11,Receivables Overdue,7592588.1
+2025-05-18,Receivables Overdue,11,Receivables Overdue,9651340.6
+2025-05-19,Receivables Overdue,11,Receivables Overdue,9651340.6
+2025-05-20,Receivables Overdue,11,Receivables Overdue,10129911
+2025-05-21,Receivables Overdue,11,Receivables Overdue,8795837.9
+2025-05-22,Receivables Overdue,11,Receivables Overdue,8795051.8
+2025-05-23,Receivables Overdue,11,Receivables Overdue,10255093.9
+2025-05-24,Receivables Overdue,11,Receivables Overdue,8060788.2
+2025-05-25,Receivables Overdue,11,Receivables Overdue,8060788.2
+2025-05-26,Receivables Overdue,11,Receivables Overdue,8196404.6
+2025-05-27,Receivables Overdue,11,Receivables Overdue,8196404.6
+2025-05-28,Receivables Overdue,11,Receivables Overdue,8196404.6
+2025-05-29,Receivables Overdue,11,Receivables Overdue,6746914
+2025-05-30,Receivables Overdue,11,Receivables Overdue,8298484.9
+2025-05-31,Receivables Overdue,11,Receivables Overdue,8474958.8
+2025-06-01,Receivables Overdue,11,Receivables Overdue,10365617.4
+2025-06-02,Receivables Overdue,11,Receivables Overdue,13646155.6
+2025-06-03,Receivables Overdue,11,Receivables Overdue,16709093.4
+2025-06-04,Receivables Overdue,11,Receivables Overdue,15971251.4
+2025-06-05,Receivables Overdue,11,Receivables Overdue,15971251.4
+2025-06-06,Receivables Overdue,11,Receivables Overdue,10324026.6
+2025-06-07,Receivables Overdue,11,Receivables Overdue,9475885.4
+2025-06-08,Receivables Overdue,11,Receivables Overdue,11328359.9
+2025-06-09,Receivables Overdue,11,Receivables Overdue,4821696.3
+2025-06-10,Receivables Overdue,11,Receivables Overdue,6522704.7
+2025-06-11,Receivables Overdue,11,Receivables Overdue,4757181.5
+2025-06-12,Receivables Overdue,11,Receivables Overdue,5456179.1
+2025-06-13,Receivables Overdue,11,Receivables Overdue,5456179.1
+2025-06-14,Receivables Overdue,11,Receivables Overdue,8549387.3
+2025-06-15,Receivables Overdue,11,Receivables Overdue,10816509.2
+2025-06-16,Receivables Overdue,11,Receivables Overdue,9756199.1
+2025-06-17,Receivables Overdue,11,Receivables Overdue,10127647.1
+2025-06-18,Receivables Overdue,11,Receivables Overdue,10127647.1
+2025-06-19,Receivables Overdue,11,Receivables Overdue,7393194.4
+2025-06-20,Receivables Overdue,11,Receivables Overdue,7393194.4
+2025-06-21,Receivables Overdue,11,Receivables Overdue,3230921.6
+2025-06-22,Receivables Overdue,11,Receivables Overdue,8272444.8
+2025-06-23,Receivables Overdue,11,Receivables Overdue,9236477.6
+2025-06-24,Receivables Overdue,11,Receivables Overdue,11416901.4
+2025-06-25,Receivables Overdue,11,Receivables Overdue,14402433.4
+2025-06-26,Receivables Overdue,11,Receivables Overdue,13635521.9
+2025-06-27,Receivables Overdue,11,Receivables Overdue,7237715.7
+2025-06-28,Receivables Overdue,11,Receivables Overdue,7940549.8
+2025-06-29,Receivables Overdue,11,Receivables Overdue,7940549.8
+2025-06-30,Receivables Overdue,11,Receivables Overdue,7940549.8
+2025-07-01,Receivables Overdue,11,Receivables Overdue,7626457
+2025-07-02,Receivables Overdue,11,Receivables Overdue,7626457
+2025-07-03,Receivables Overdue,11,Receivables Overdue,11455028
+2025-07-04,Receivables Overdue,11,Receivables Overdue,12144488.2
+2025-07-05,Receivables Overdue,11,Receivables Overdue,13051244.6
+2025-07-06,Receivables Overdue,11,Receivables Overdue,14092327.2
+2025-07-07,Receivables Overdue,11,Receivables Overdue,13051244.6
+2025-07-08,Receivables Overdue,11,Receivables Overdue,10690342.9
+2025-07-09,Receivables Overdue,11,Receivables Overdue,10690342.9
+2025-07-10,Receivables Overdue,11,Receivables Overdue,10690342.9
+2025-07-11,Receivables Overdue,11,Receivables Overdue,8452963.7
+2025-07-12,Receivables Overdue,11,Receivables Overdue,11780553.1
+2025-07-13,Receivables Overdue,11,Receivables Overdue,12103208.3
+2025-07-14,Receivables Overdue,11,Receivables Overdue,12646985.1
+2025-07-15,Receivables Overdue,11,Receivables Overdue,12646985.1
+2025-07-16,Receivables Overdue,11,Receivables Overdue,9162558.7
+2025-07-17,Receivables Overdue,11,Receivables Overdue,9893143.7
+2025-07-18,Receivables Overdue,11,Receivables Overdue,8307853.1
+2025-07-19,Receivables Overdue,11,Receivables Overdue,3770054.4
+2025-07-20,Receivables Overdue,11,Receivables Overdue,6054769.3
+2025-07-21,Receivables Overdue,11,Receivables Overdue,3977230.9
+2025-07-22,Receivables Overdue,11,Receivables Overdue,6053932.6
+2025-07-23,Receivables Overdue,11,Receivables Overdue,4968848.6
+2025-07-24,Receivables Overdue,11,Receivables Overdue,6155114.6
+2025-07-25,Receivables Overdue,11,Receivables Overdue,6062745.9
+2025-07-26,Receivables Overdue,11,Receivables Overdue,7778330.6
+2025-07-27,Receivables Overdue,11,Receivables Overdue,8660142.4
+2025-07-28,Receivables Overdue,11,Receivables Overdue,8512317
+2025-07-29,Receivables Overdue,11,Receivables Overdue,8733813.8
+2025-07-30,Receivables Overdue,11,Receivables Overdue,7059639
+2025-07-31,Receivables Overdue,11,Receivables Overdue,7095470
+2025-08-01,Receivables Overdue,11,Receivables Overdue,9716314.8
+2025-08-02,Receivables Overdue,11,Receivables Overdue,8143300
+2025-08-03,Receivables Overdue,11,Receivables Overdue,10689212.3
+2025-08-04,Receivables Overdue,11,Receivables Overdue,9625539.6
+2025-08-05,Receivables Overdue,11,Receivables Overdue,10355322.6
+2025-08-06,Receivables Overdue,11,Receivables Overdue,9514346
+2025-08-07,Receivables Overdue,11,Receivables Overdue,7152051
+2025-08-08,Receivables Overdue,11,Receivables Overdue,7687215
+2025-08-09,Receivables Overdue,11,Receivables Overdue,7756512.7
+2025-08-10,Receivables Overdue,11,Receivables Overdue,7756512.7
+2025-08-11,Receivables Overdue,11,Receivables Overdue,8380106.3
+2025-08-12,Receivables Overdue,11,Receivables Overdue,8154672.9
+2025-08-13,Receivables Overdue,11,Receivables Overdue,7172833.9
+2025-08-14,Receivables Overdue,11,Receivables Overdue,7172833.9
+2025-08-15,Receivables Overdue,11,Receivables Overdue,7737941.1
+2025-08-16,Receivables Overdue,11,Receivables Overdue,7027166.7
+2025-08-17,Receivables Overdue,11,Receivables Overdue,11690566.3
+2025-08-18,Receivables Overdue,11,Receivables Overdue,9087122.9
+2025-08-19,Receivables Overdue,11,Receivables Overdue,9307021.5
+2025-08-20,Receivables Overdue,11,Receivables Overdue,8000196.5
+2025-08-21,Receivables Overdue,11,Receivables Overdue,10405799.7
+2025-08-22,Receivables Overdue,11,Receivables Overdue,8137905
+2025-08-23,Receivables Overdue,11,Receivables Overdue,6024219.5
+2025-08-24,Receivables Overdue,11,Receivables Overdue,7701477.7
+2025-08-25,Receivables Overdue,11,Receivables Overdue,4254750.5
+2025-08-26,Receivables Overdue,11,Receivables Overdue,4254750.5
+2025-08-27,Receivables Overdue,11,Receivables Overdue,1847547.5
+2025-08-28,Receivables Overdue,11,Receivables Overdue,903996.8
+2025-08-29,Receivables Overdue,11,Receivables Overdue,903996.8
+2025-08-30,Receivables Overdue,11,Receivables Overdue,1054518.1
+2025-08-31,Receivables Overdue,11,Receivables Overdue,2443832.2
+2025-09-01,Receivables Overdue,11,Receivables Overdue,4200266.6
+2025-09-02,Receivables Overdue,11,Receivables Overdue,5926210.6
+2025-09-03,Receivables Overdue,11,Receivables Overdue,5288734.6
+2025-09-04,Receivables Overdue,11,Receivables Overdue,4566442.1
+2025-09-05,Receivables Overdue,11,Receivables Overdue,4990112.3
+2025-09-06,Receivables Overdue,11,Receivables Overdue,8088262.4
+2025-09-07,Receivables Overdue,11,Receivables Overdue,11429453.1
+2025-09-08,Receivables Overdue,11,Receivables Overdue,15768801.7
+2025-09-09,Receivables Overdue,11,Receivables Overdue,12875719.1
+2025-09-10,Receivables Overdue,11,Receivables Overdue,12875719.1
+2025-09-11,Receivables Overdue,11,Receivables Overdue,9437094.1
+2025-09-12,Receivables Overdue,11,Receivables Overdue,9163062.1
+2025-09-13,Receivables Overdue,11,Receivables Overdue,5617311.2
+2025-09-14,Receivables Overdue,11,Receivables Overdue,5617311.2
+2025-09-15,Receivables Overdue,11,Receivables Overdue,5358780
+2025-09-16,Receivables Overdue,11,Receivables Overdue,6833282.4
+2025-09-17,Receivables Overdue,11,Receivables Overdue,6003873.1
+2025-09-18,Receivables Overdue,11,Receivables Overdue,8088960.3
+2025-09-19,Receivables Overdue,11,Receivables Overdue,6003873.1
+2025-09-20,Receivables Overdue,11,Receivables Overdue,7274816.7
+2025-09-21,Receivables Overdue,11,Receivables Overdue,7274816.7
+2025-09-22,Receivables Overdue,11,Receivables Overdue,9253497.1
+2025-09-23,Receivables Overdue,11,Receivables Overdue,9527237.8
+2025-09-24,Receivables Overdue,11,Receivables Overdue,8052735.4
+2025-09-25,Receivables Overdue,11,Receivables Overdue,7444383.9
+2025-09-26,Receivables Overdue,11,Receivables Overdue,7602055.2
+2025-09-27,Receivables Overdue,11,Receivables Overdue,8822203.4
+2025-09-28,Receivables Overdue,11,Receivables Overdue,9685342.6
+2025-09-29,Receivables Overdue,11,Receivables Overdue,7848416.2
+2025-09-30,Receivables Overdue,11,Receivables Overdue,7518766.6
+2025-10-01,Receivables Overdue,11,Receivables Overdue,7518766.6
+2025-10-02,Receivables Overdue,11,Receivables Overdue,9125115.4
+2025-10-03,Receivables Overdue,11,Receivables Overdue,5425907.7
+2025-10-04,Receivables Overdue,11,Receivables Overdue,8559090.9
+2025-10-05,Receivables Overdue,11,Receivables Overdue,9320903.7
+2025-10-06,Receivables Overdue,11,Receivables Overdue,9320903.7
+2025-10-07,Receivables Overdue,11,Receivables Overdue,9455671
+2025-10-08,Receivables Overdue,11,Receivables Overdue,10257143
+2025-10-09,Receivables Overdue,11,Receivables Overdue,8870188.3
+2025-10-10,Receivables Overdue,11,Receivables Overdue,9425605.3
+2025-10-11,Receivables Overdue,11,Receivables Overdue,10011347.4
+2025-10-12,Receivables Overdue,11,Receivables Overdue,10764729.9
+2025-10-13,Receivables Overdue,11,Receivables Overdue,10335865.6
+2025-10-14,Receivables Overdue,11,Receivables Overdue,14080238.4
+2025-10-15,Receivables Overdue,11,Receivables Overdue,12580840.6
+2025-10-16,Receivables Overdue,11,Receivables Overdue,17906332.9
+2025-10-17,Receivables Overdue,11,Receivables Overdue,15976295.8
+2025-10-18,Receivables Overdue,11,Receivables Overdue,16551407.8
+2025-10-19,Receivables Overdue,11,Receivables Overdue,18543620.8
+2025-10-20,Receivables Overdue,11,Receivables Overdue,17642407.2
+2025-10-21,Receivables Overdue,11,Receivables Overdue,19128570.9
+2025-10-22,Receivables Overdue,11,Receivables Overdue,17594717.5
+2025-10-23,Receivables Overdue,11,Receivables Overdue,15554094.7
+2025-10-24,Receivables Overdue,11,Receivables Overdue,16429700.2
+2025-10-25,Receivables Overdue,11,Receivables Overdue,15641214.6
+2025-10-26,Receivables Overdue,11,Receivables Overdue,19401103.9
+2025-10-27,Receivables Overdue,11,Receivables Overdue,17297023.7
+2025-10-28,Receivables Overdue,11,Receivables Overdue,14560333.8
+2025-10-29,Receivables Overdue,11,Receivables Overdue,14634174.1
+2025-10-30,Receivables Overdue,11,Receivables Overdue,15644688.8
+2025-10-31,Receivables Overdue,11,Receivables Overdue,13670216.3
+2025-11-01,Receivables Overdue,11,Receivables Overdue,9982514.6
+2025-11-02,Receivables Overdue,11,Receivables Overdue,11502978.6
+2025-11-03,Receivables Overdue,11,Receivables Overdue,11663042.2
+2025-11-04,Receivables Overdue,11,Receivables Overdue,13765142.2
+2025-11-05,Receivables Overdue,11,Receivables Overdue,12244678.2
+2025-11-06,Receivables Overdue,11,Receivables Overdue,13653786.6
+2025-11-07,Receivables Overdue,11,Receivables Overdue,14773758.6
+2025-11-08,Receivables Overdue,11,Receivables Overdue,14773758.6
+2025-11-09,Receivables Overdue,11,Receivables Overdue,15536084.9
+2025-11-10,Receivables Overdue,11,Receivables Overdue,13416597.8
+2025-11-11,Receivables Overdue,11,Receivables Overdue,11098808.2
+2025-11-12,Receivables Overdue,11,Receivables Overdue,8648794.2
+2025-11-13,Receivables Overdue,11,Receivables Overdue,8416850.2
+2025-11-14,Receivables Overdue,11,Receivables Overdue,8416850.2
+2025-11-15,Receivables Overdue,11,Receivables Overdue,9037876.5
+2025-11-16,Receivables Overdue,11,Receivables Overdue,11432265.8
+2025-11-17,Receivables Overdue,11,Receivables Overdue,13724891.8
+2025-11-18,Receivables Overdue,11,Receivables Overdue,15301170.8
+2025-11-19,Receivables Overdue,11,Receivables Overdue,12619356.4
+2025-11-20,Receivables Overdue,11,Receivables Overdue,11599436.4
+2025-11-21,Receivables Overdue,11,Receivables Overdue,10020512.4
+2025-11-22,Receivables Overdue,11,Receivables Overdue,8074461.4
+2025-11-23,Receivables Overdue,11,Receivables Overdue,8074461.4
+2025-11-24,Receivables Overdue,11,Receivables Overdue,6175918.6
+2025-11-25,Receivables Overdue,11,Receivables Overdue,6175918.6
+2025-11-26,Receivables Overdue,11,Receivables Overdue,8202392.6
+2025-11-27,Receivables Overdue,11,Receivables Overdue,8503060.1
+2025-11-28,Receivables Overdue,11,Receivables Overdue,12013739.3
+2025-11-29,Receivables Overdue,11,Receivables Overdue,11012651.3
+2025-11-30,Receivables Overdue,11,Receivables Overdue,11012651.3
+2025-12-01,Receivables Overdue,11,Receivables Overdue,10538918.6
+2025-12-02,Receivables Overdue,11,Receivables Overdue,8472141.4
+2025-12-03,Receivables Overdue,11,Receivables Overdue,6657514.6
+2025-12-04,Receivables Overdue,11,Receivables Overdue,8221541.6
+2025-12-05,Receivables Overdue,11,Receivables Overdue,7553572.7
+2025-12-06,Receivables Overdue,11,Receivables Overdue,7947732.2
+2025-12-07,Receivables Overdue,11,Receivables Overdue,11380047
+2025-12-08,Receivables Overdue,11,Receivables Overdue,8573370.9
+2025-12-09,Receivables Overdue,11,Receivables Overdue,4959283.6
+2025-12-10,Receivables Overdue,11,Receivables Overdue,4959283.6
+2025-12-11,Receivables Overdue,11,Receivables Overdue,7771561.6
+2025-12-12,Receivables Overdue,11,Receivables Overdue,5216178.7
+2025-12-13,Receivables Overdue,11,Receivables Overdue,6040027.6
+2025-12-14,Receivables Overdue,11,Receivables Overdue,6040027.6
+2025-12-15,Receivables Overdue,11,Receivables Overdue,5258830.7
+2025-12-16,Receivables Overdue,11,Receivables Overdue,5217945.4
+2025-12-17,Receivables Overdue,11,Receivables Overdue,6027936.4
+2025-12-18,Receivables Overdue,11,Receivables Overdue,5848715.2
+2025-12-19,Receivables Overdue,11,Receivables Overdue,6973672.6
+2025-12-20,Receivables Overdue,11,Receivables Overdue,7324784.2
+2025-12-21,Receivables Overdue,11,Receivables Overdue,10997476.3
+2025-12-22,Receivables Overdue,11,Receivables Overdue,12629053.4
+2025-12-23,Receivables Overdue,11,Receivables Overdue,14358546.9
+2025-12-24,Receivables Overdue,11,Receivables Overdue,13490595.9
+2025-12-25,Receivables Overdue,11,Receivables Overdue,13490595.9
+2025-12-26,Receivables Overdue,11,Receivables Overdue,11141620
+2025-12-27,Receivables Overdue,11,Receivables Overdue,11460835.2
+2025-12-28,Receivables Overdue,11,Receivables Overdue,11460835.2
+2025-12-29,Receivables Overdue,11,Receivables Overdue,9973358
+2025-12-30,Receivables Overdue,11,Receivables Overdue,15784013.9
+2025-12-31,Receivables Overdue,11,Receivables Overdue,15784013.9
+2026-01-01,Receivables Overdue,11,Receivables Overdue,15528458.6
+2026-01-02,Receivables Overdue,11,Receivables Overdue,13513988.5
+2026-01-03,Receivables Overdue,11,Receivables Overdue,13513988.5
+2026-01-04,Receivables Overdue,11,Receivables Overdue,16170433.9
+2026-01-05,Receivables Overdue,11,Receivables Overdue,14793666.9
+2026-01-06,Receivables Overdue,11,Receivables Overdue,13216558.9
+2026-01-07,Receivables Overdue,11,Receivables Overdue,13216558.9
+2026-01-08,Receivables Overdue,11,Receivables Overdue,13032279.3
+2026-01-09,Receivables Overdue,11,Receivables Overdue,15243372.5
+2026-01-10,Receivables Overdue,11,Receivables Overdue,13069939.7
+2026-01-11,Receivables Overdue,11,Receivables Overdue,14300636.2
+2026-01-12,Receivables Overdue,11,Receivables Overdue,13033242.1
+2026-01-13,Receivables Overdue,11,Receivables Overdue,11924999.7
+2026-01-14,Receivables Overdue,11,Receivables Overdue,9268155.3
+2026-01-15,Receivables Overdue,11,Receivables Overdue,10496586
+2026-01-16,Receivables Overdue,11,Receivables Overdue,5093455.5
+2026-01-17,Receivables Overdue,11,Receivables Overdue,5093455.5
+2026-01-18,Receivables Overdue,11,Receivables Overdue,11781482
+2026-01-19,Receivables Overdue,11,Receivables Overdue,11133206.7
+2026-01-20,Receivables Overdue,11,Receivables Overdue,13761585.6
+2026-01-21,Receivables Overdue,11,Receivables Overdue,11982969.6
+2026-01-22,Receivables Overdue,11,Receivables Overdue,9572950.8
+2026-01-23,Receivables Overdue,11,Receivables Overdue,9746662.8
+2026-01-24,Receivables Overdue,11,Receivables Overdue,6395094.3
+2026-01-25,Receivables Overdue,11,Receivables Overdue,6395094.3
+2026-01-26,Receivables Overdue,11,Receivables Overdue,7527288.3
+2026-01-27,Receivables Overdue,11,Receivables Overdue,3114205.5
+2026-01-28,Receivables Overdue,11,Receivables Overdue,5126772
+2026-01-29,Receivables Overdue,11,Receivables Overdue,6003539.9
+2026-01-30,Receivables Overdue,11,Receivables Overdue,7706316.5
+2026-01-31,Receivables Overdue,11,Receivables Overdue,9592041.9
+2026-02-01,Receivables Overdue,11,Receivables Overdue,11856915.7
+2026-02-02,Receivables Overdue,11,Receivables Overdue,10114192.9
+2026-02-03,Receivables Overdue,11,Receivables Overdue,8183999.9
+2026-02-04,Receivables Overdue,11,Receivables Overdue,5936509.6
+2026-02-05,Receivables Overdue,11,Receivables Overdue,7557970.4
+2026-02-06,Receivables Overdue,11,Receivables Overdue,6425776.4
+2026-02-07,Receivables Overdue,11,Receivables Overdue,7616653.8
+2026-02-08,Receivables Overdue,11,Receivables Overdue,9943291.1
+2026-02-09,Receivables Overdue,11,Receivables Overdue,5736762.2
+2026-02-10,Receivables Overdue,11,Receivables Overdue,8569272.6
+2026-02-11,Receivables Overdue,11,Receivables Overdue,8648811.2
+2026-02-12,Receivables Overdue,11,Receivables Overdue,10824201.2
+2026-02-13,Receivables Overdue,11,Receivables Overdue,11423045.6
+2026-02-14,Receivables Overdue,11,Receivables Overdue,11423045.6
+2026-02-15,Receivables Overdue,11,Receivables Overdue,12496156.1
+2026-02-16,Receivables Overdue,11,Receivables Overdue,10304073.6
+2026-02-17,Receivables Overdue,11,Receivables Overdue,9427705.2
+2026-02-18,Receivables Overdue,11,Receivables Overdue,7360420.7
+2026-02-19,Receivables Overdue,11,Receivables Overdue,9122302.7
+2026-02-20,Receivables Overdue,11,Receivables Overdue,8523458.3
+2026-02-21,Receivables Overdue,11,Receivables Overdue,6834434.3
+2026-02-22,Receivables Overdue,11,Receivables Overdue,9604861.4
+2026-02-23,Receivables Overdue,11,Receivables Overdue,12337803.6
+2026-02-24,Receivables Overdue,11,Receivables Overdue,8718114.3
+2026-02-25,Receivables Overdue,11,Receivables Overdue,10352835.2
+2026-02-26,Receivables Overdue,11,Receivables Overdue,9584576.4
+2026-02-27,Receivables Overdue,11,Receivables Overdue,8770657.4
+2026-02-28,Receivables Overdue,11,Receivables Overdue,9053702.7
+2026-03-01,Receivables Overdue,11,Receivables Overdue,10386906.7
+2026-03-02,Receivables Overdue,11,Receivables Overdue,12965603.4
+2026-03-03,Receivables Overdue,11,Receivables Overdue,13250692.1
+2026-03-04,Receivables Overdue,11,Receivables Overdue,10676587.1
+2026-03-05,Receivables Overdue,11,Receivables Overdue,11864089.8
+2026-03-06,Receivables Overdue,11,Receivables Overdue,12028372.8
+2026-03-07,Receivables Overdue,11,Receivables Overdue,9108161.1
+2026-03-08,Receivables Overdue,11,Receivables Overdue,14389382.8
+2026-03-09,Receivables Overdue,11,Receivables Overdue,10619269.5
+2026-03-10,Receivables Overdue,11,Receivables Overdue,12791961.5
+2026-03-11,Receivables Overdue,11,Receivables Overdue,14050384.6
+2026-03-12,Receivables Overdue,11,Receivables Overdue,7048563.4
+2026-03-13,Receivables Overdue,11,Receivables Overdue,8199877.9
+2026-03-14,Receivables Overdue,11,Receivables Overdue,7118117.5
+2026-03-15,Receivables Overdue,11,Receivables Overdue,8256162.1
+2026-03-16,Receivables Overdue,11,Receivables Overdue,9795402.2
+2026-03-17,Receivables Overdue,11,Receivables Overdue,11881382.6
+2026-03-18,Receivables Overdue,11,Receivables Overdue,11881382.6
+2026-03-19,Receivables Overdue,11,Receivables Overdue,14179017.9
+2026-03-20,Receivables Overdue,11,Receivables Overdue,14024315.1
+2026-03-21,Receivables Overdue,11,Receivables Overdue,13474168.1
+2026-03-22,Receivables Overdue,11,Receivables Overdue,13953283.2
+2026-03-23,Receivables Overdue,11,Receivables Overdue,10846207.1
+2026-03-24,Receivables Overdue,11,Receivables Overdue,12399298.6
+2026-03-25,Receivables Overdue,11,Receivables Overdue,13208029.6
+2026-03-26,Receivables Overdue,11,Receivables Overdue,18159373.8
+2026-03-27,Receivables Overdue,11,Receivables Overdue,16388805
+2026-03-28,Receivables Overdue,11,Receivables Overdue,15494932.6
+2026-03-29,Receivables Overdue,11,Receivables Overdue,19444415.7
+2026-03-30,Receivables Overdue,11,Receivables Overdue,13757530.7
+2026-03-31,Receivables Overdue,11,Receivables Overdue,15802121.1
+2026-04-01,Receivables Overdue,11,Receivables Overdue,17182124.6
+2026-04-02,Receivables Overdue,11,Receivables Overdue,18601173.3
+2026-04-03,Receivables Overdue,11,Receivables Overdue,20407389.6
+2026-04-04,Receivables Overdue,11,Receivables Overdue,22654272
+2026-04-05,Receivables Overdue,11,Receivables Overdue,24754043.1
+2026-04-06,Receivables Overdue,11,Receivables Overdue,20618598.5
+2026-04-07,Receivables Overdue,11,Receivables Overdue,18945276.5
+2026-04-08,Receivables Overdue,11,Receivables Overdue,13917346.8
+2026-04-09,Receivables Overdue,11,Receivables Overdue,14508793.9
+2026-04-10,Receivables Overdue,11,Receivables Overdue,15145679.9
+2026-04-11,Receivables Overdue,11,Receivables Overdue,12629445.2
+2026-04-12,Receivables Overdue,11,Receivables Overdue,15236582.5
+2026-04-13,Receivables Overdue,11,Receivables Overdue,14589467.2
+2026-04-14,Receivables Overdue,11,Receivables Overdue,12412953.7
+2026-04-15,Receivables Overdue,11,Receivables Overdue,12412953.7
+2026-04-16,Receivables Overdue,11,Receivables Overdue,8143434.3
+2026-04-17,Receivables Overdue,11,Receivables Overdue,6516055.1
+2026-04-18,Receivables Overdue,11,Receivables Overdue,6566272.4
+2026-04-19,Receivables Overdue,11,Receivables Overdue,7054993.8
+2026-04-20,Receivables Overdue,11,Receivables Overdue,7097939.1
+2026-04-21,Receivables Overdue,11,Receivables Overdue,5577197.8
+2026-04-22,Receivables Overdue,11,Receivables Overdue,6235932.2
+2026-04-23,Receivables Overdue,11,Receivables Overdue,6804324.5
+2026-04-24,Receivables Overdue,11,Receivables Overdue,7194666.2
+2026-04-25,Receivables Overdue,11,Receivables Overdue,6667763.6
+2026-04-26,Receivables Overdue,11,Receivables Overdue,6667763.6
+2026-04-27,Receivables Overdue,11,Receivables Overdue,6179042.1
+2026-04-28,Receivables Overdue,11,Receivables Overdue,7655567.5
+2026-04-29,Receivables Overdue,11,Receivables Overdue,6696833.5
+2026-04-30,Receivables Overdue,11,Receivables Overdue,6696833.5
+2026-05-01,Receivables Overdue,11,Receivables Overdue,7186699.5
+2026-05-02,Receivables Overdue,11,Receivables Overdue,4784748.9
+2026-05-03,Receivables Overdue,11,Receivables Overdue,7239928.9
+2026-05-04,Receivables Overdue,11,Receivables Overdue,5382520.9
+2026-05-05,Receivables Overdue,11,Receivables Overdue,7043818.3
+2026-05-06,Receivables Overdue,11,Receivables Overdue,7426286
+2026-05-07,Receivables Overdue,11,Receivables Overdue,4633932.1
+2026-05-08,Receivables Overdue,11,Receivables Overdue,5064285.1
+2026-05-09,Receivables Overdue,11,Receivables Overdue,2119439.7
+2026-05-10,Receivables Overdue,11,Receivables Overdue,2119439.7
+2026-05-11,Receivables Overdue,11,Receivables Overdue,1629573.8
+2026-05-12,Receivables Overdue,11,Receivables Overdue,3029338.2
+2026-05-13,Receivables Overdue,11,Receivables Overdue,3463248.6
+2026-05-14,Receivables Overdue,11,Receivables Overdue,3469683
+2026-05-15,Receivables Overdue,11,Receivables Overdue,3789584.4
+2026-05-16,Receivables Overdue,11,Receivables Overdue,9729406.9
+2026-05-17,Receivables Overdue,11,Receivables Overdue,9729406.9
+2026-05-18,Receivables Overdue,11,Receivables Overdue,11952398.7
+2026-05-19,Receivables Overdue,11,Receivables Overdue,9974200
+2026-05-20,Receivables Overdue,11,Receivables Overdue,11821285
+2026-05-21,Receivables Overdue,11,Receivables Overdue,13864317.3
+2026-05-22,Receivables Overdue,11,Receivables Overdue,11190975.3
+2026-05-23,Receivables Overdue,11,Receivables Overdue,9826453.5
+2026-05-24,Receivables Overdue,11,Receivables Overdue,10160038.5
+2026-05-25,Receivables Overdue,11,Receivables Overdue,6980353.6
+2026-05-26,Receivables Overdue,11,Receivables Overdue,6546443.2
+2026-05-27,Receivables Overdue,11,Receivables Overdue,5631710.5
+2026-05-28,Receivables Overdue,11,Receivables Overdue,5551784.5
+2026-05-29,Receivables Overdue,11,Receivables Overdue,8055112.8
+2026-05-30,Receivables Overdue,11,Receivables Overdue,10591468.7
+2026-05-31,Receivables Overdue,11,Receivables Overdue,11755611
+2026-06-01,Receivables Overdue,11,Receivables Overdue,10951932.6
+2026-06-02,Receivables Overdue,11,Receivables Overdue,13091219.8
+2026-06-03,Receivables Overdue,11,Receivables Overdue,13091219.8
+2026-06-04,Receivables Overdue,11,Receivables Overdue,10190911.9
+2026-06-05,Receivables Overdue,11,Receivables Overdue,7805106.1
+2026-06-06,Receivables Overdue,11,Receivables Overdue,7029817.6
+2026-06-07,Receivables Overdue,11,Receivables Overdue,10715050.9
+2026-06-08,Receivables Overdue,11,Receivables Overdue,12122270.1
+2026-06-09,Receivables Overdue,11,Receivables Overdue,7108059.2
+2026-06-10,Receivables Overdue,11,Receivables Overdue,5070879.6
+2026-06-11,Receivables Overdue,11,Receivables Overdue,4924640.9
+2026-06-12,Receivables Overdue,11,Receivables Overdue,3236553.4
+2026-06-13,Receivables Overdue,11,Receivables Overdue,4188759.4
+2026-06-14,Receivables Overdue,11,Receivables Overdue,5208902.7
+2026-06-15,Receivables Overdue,11,Receivables Overdue,5610209.5
+2026-06-16,Receivables Overdue,11,Receivables Overdue,4788840.7
+2026-06-17,Receivables Overdue,11,Receivables Overdue,4777540.8
+2026-06-18,Receivables Overdue,11,Receivables Overdue,4692360.8
+2026-06-19,Receivables Overdue,11,Receivables Overdue,3004569.8
+2026-06-20,Receivables Overdue,11,Receivables Overdue,3429358.6
+2026-06-21,Receivables Overdue,11,Receivables Overdue,5288244.1
+2026-06-22,Receivables Overdue,11,Receivables Overdue,6105346
+2026-06-23,Receivables Overdue,11,Receivables Overdue,9611770.9
+2026-06-24,Receivables Overdue,11,Receivables Overdue,10470394.7
+2026-06-25,Receivables Overdue,11,Receivables Overdue,9137269.6
+2026-06-26,Receivables Overdue,11,Receivables Overdue,9137269.6
+2026-06-27,Receivables Overdue,11,Receivables Overdue,11154875
+2026-06-28,Receivables Overdue,11,Receivables Overdue,11154875
+2026-06-29,Receivables Overdue,11,Receivables Overdue,7102231.7
+2026-06-30,Receivables Overdue,11,Receivables Overdue,12453393.7
+2026-07-01,Receivables Overdue,11,Receivables Overdue,12453393.7
+2026-07-02,Receivables Overdue,11,Receivables Overdue,11142576.8
+2026-07-03,Receivables Overdue,11,Receivables Overdue,13375061.6
+2026-07-04,Receivables Overdue,11,Receivables Overdue,13375061.6
+2026-07-05,Receivables Overdue,11,Receivables Overdue,13968375.6
+2026-07-06,Receivables Overdue,11,Receivables Overdue,17667147.1
+2026-07-07,Receivables Overdue,11,Receivables Overdue,17532002.6
+2026-07-08,Receivables Overdue,11,Receivables Overdue,13647657.8
+2026-07-09,Receivables Overdue,11,Receivables Overdue,14589651.5
+2026-07-10,Receivables Overdue,11,Receivables Overdue,10561492.9
+2026-07-11,Receivables Overdue,11,Receivables Overdue,8502861.9
+2026-07-12,Receivables Overdue,11,Receivables Overdue,8502861.9
+2026-07-13,Receivables Overdue,11,Receivables Overdue,8486021.3
+2026-07-14,Receivables Overdue,11,Receivables Overdue,7318657.6
+2026-07-15,Receivables Overdue,11,Receivables Overdue,4904464.6
+2026-07-16,Receivables Overdue,11,Receivables Overdue,4904464.6
+2026-07-17,Receivables Overdue,11,Receivables Overdue,7434372.4
+2026-07-18,Receivables Overdue,11,Receivables Overdue,7920946.6
+2026-07-19,Receivables Overdue,11,Receivables Overdue,8590406.6
+2026-07-20,Receivables Overdue,11,Receivables Overdue,8297714.9
+2026-07-21,Receivables Overdue,11,Receivables Overdue,7187802.1
+2026-07-22,Receivables Overdue,11,Receivables Overdue,7187802.1
+2026-07-23,Receivables Overdue,11,Receivables Overdue,9079779.2
+2026-07-24,Receivables Overdue,11,Receivables Overdue,12428419.3
+2026-07-25,Receivables Overdue,11,Receivables Overdue,11932339.3
+2026-07-26,Receivables Overdue,11,Receivables Overdue,14036240
+2026-07-27,Receivables Overdue,11,Receivables Overdue,11103351.9
+2026-07-28,Receivables Overdue,11,Receivables Overdue,10182998.7
+2026-07-29,Receivables Overdue,11,Receivables Overdue,8079293.2
+2026-07-30,Receivables Overdue,11,Receivables Overdue,7409833.2
+2026-07-31,Receivables Overdue,11,Receivables Overdue,8051324.4
+2026-08-01,Receivables Overdue,11,Receivables Overdue,10625050.8
+2026-08-02,Receivables Overdue,11,Receivables Overdue,10625050.8
+2026-08-03,Receivables Overdue,11,Receivables Overdue,10148466.9
+2026-08-04,Receivables Overdue,11,Receivables Overdue,16577210.5
+2026-08-05,Receivables Overdue,11,Receivables Overdue,15801831.7
+2026-08-06,Receivables Overdue,11,Receivables Overdue,17446288.2
+2026-08-07,Receivables Overdue,11,Receivables Overdue,14872561.8
+2026-08-08,Receivables Overdue,11,Receivables Overdue,12257797.2
+2026-08-09,Receivables Overdue,11,Receivables Overdue,13481619.5
+2026-08-10,Receivables Overdue,11,Receivables Overdue,12348026.9
+2026-08-11,Receivables Overdue,11,Receivables Overdue,10859214
+2026-08-12,Receivables Overdue,11,Receivables Overdue,7698505.9
+2026-08-13,Receivables Overdue,11,Receivables Overdue,7698188.4
+2026-08-14,Receivables Overdue,11,Receivables Overdue,6474366.2
+2026-08-15,Receivables Overdue,11,Receivables Overdue,5743100
+2026-08-16,Receivables Overdue,11,Receivables Overdue,7743081.2
+2026-08-17,Receivables Overdue,11,Receivables Overdue,7039545.5
+2026-08-18,Receivables Overdue,11,Receivables Overdue,6868185.5
+2026-08-19,Receivables Overdue,11,Receivables Overdue,5449555.7
+2026-08-20,Receivables Overdue,11,Receivables Overdue,11012052.5
+2026-08-21,Receivables Overdue,11,Receivables Overdue,12163558.1
+2026-08-22,Receivables Overdue,11,Receivables Overdue,13196025.5
+2026-08-23,Receivables Overdue,11,Receivables Overdue,13891098.2
+2026-08-24,Receivables Overdue,11,Receivables Overdue,14893220.8
+2026-08-25,Receivables Overdue,11,Receivables Overdue,12629034.4
+2026-08-26,Receivables Overdue,11,Receivables Overdue,13649235.4
+2026-08-27,Receivables Overdue,11,Receivables Overdue,14751109.6
+2026-08-28,Receivables Overdue,11,Receivables Overdue,10668895.4
+2026-08-29,Receivables Overdue,11,Receivables Overdue,10668895.4
+2026-08-30,Receivables Overdue,11,Receivables Overdue,10668895.4
+2026-08-31,Receivables Overdue,11,Receivables Overdue,12499709
+2026-09-01,Receivables Overdue,11,Receivables Overdue,13804842.1
+2026-09-02,Receivables Overdue,11,Receivables Overdue,9685165.9
+2026-09-03,Receivables Overdue,11,Receivables Overdue,9685165.9
+2026-09-04,Receivables Overdue,11,Receivables Overdue,8101691.9
+2026-09-05,Receivables Overdue,11,Receivables Overdue,9239670.9
+2026-09-06,Receivables Overdue,11,Receivables Overdue,10428760.9
+2026-09-07,Receivables Overdue,11,Receivables Overdue,12107115.6
+2026-09-08,Receivables Overdue,11,Receivables Overdue,8524904.4
+2026-09-09,Receivables Overdue,11,Receivables Overdue,7166388.2
+2026-09-10,Receivables Overdue,11,Receivables Overdue,6844080.2
+2026-09-11,Receivables Overdue,11,Receivables Overdue,6844080.2
+2026-09-12,Receivables Overdue,11,Receivables Overdue,9474519.2
+2026-09-13,Receivables Overdue,11,Receivables Overdue,10064015.4
+2026-09-14,Receivables Overdue,11,Receivables Overdue,9307587.5
+2026-09-15,Receivables Overdue,11,Receivables Overdue,10312617.5
+2026-09-16,Receivables Overdue,11,Receivables Overdue,13044905
+2026-09-17,Receivables Overdue,11,Receivables Overdue,13044905
+2026-09-18,Receivables Overdue,11,Receivables Overdue,9974489.7
+2026-09-19,Receivables Overdue,11,Receivables Overdue,6368097.2
+2026-09-20,Receivables Overdue,11,Receivables Overdue,8195213.7
+2026-09-21,Receivables Overdue,11,Receivables Overdue,5579981.4
+2026-09-22,Receivables Overdue,11,Receivables Overdue,9283020
+2026-09-23,Receivables Overdue,11,Receivables Overdue,7107253.7
+2026-09-24,Receivables Overdue,11,Receivables Overdue,7107253.7
+2026-09-25,Receivables Overdue,11,Receivables Overdue,9311718.2
+2026-09-26,Receivables Overdue,11,Receivables Overdue,9089902
+2026-09-27,Receivables Overdue,11,Receivables Overdue,10951264.3
+2026-09-28,Receivables Overdue,11,Receivables Overdue,10708294.3
+2026-09-29,Receivables Overdue,11,Receivables Overdue,11415796.9
+2026-09-30,Receivables Overdue,11,Receivables Overdue,9805430.9
+2026-10-01,Receivables Overdue,11,Receivables Overdue,11363476.6
+2026-10-02,Receivables Overdue,11,Receivables Overdue,12191242
+2026-10-03,Receivables Overdue,11,Receivables Overdue,12192516.7
+2026-10-04,Receivables Overdue,11,Receivables Overdue,15133011.3
+2026-10-05,Receivables Overdue,11,Receivables Overdue,15166141.5
+2026-10-06,Receivables Overdue,11,Receivables Overdue,11718021.2
+2026-10-07,Receivables Overdue,11,Receivables Overdue,11718021.2
+2026-10-08,Receivables Overdue,11,Receivables Overdue,11718021.2
+2026-10-09,Receivables Overdue,11,Receivables Overdue,13563513.1
+2026-10-10,Receivables Overdue,11,Receivables Overdue,11231108.2
+2026-10-11,Receivables Overdue,11,Receivables Overdue,11231108.2
+2026-10-12,Receivables Overdue,11,Receivables Overdue,14704508.7
+2026-10-13,Receivables Overdue,11,Receivables Overdue,13364447.7
+2026-10-14,Receivables Overdue,11,Receivables Overdue,11276007.7
+2026-10-15,Receivables Overdue,11,Receivables Overdue,11059256.9
+2026-10-16,Receivables Overdue,11,Receivables Overdue,9705870
+2026-10-17,Receivables Overdue,11,Receivables Overdue,12988741.2
+2026-10-18,Receivables Overdue,11,Receivables Overdue,16348523.7
+2026-10-19,Receivables Overdue,11,Receivables Overdue,19740699.3
+2026-10-20,Receivables Overdue,11,Receivables Overdue,16204824.6
+2026-10-21,Receivables Overdue,11,Receivables Overdue,17261766.8
+2026-10-22,Receivables Overdue,11,Receivables Overdue,16447958
+2026-10-23,Receivables Overdue,11,Receivables Overdue,16752020.1
+2026-10-24,Receivables Overdue,11,Receivables Overdue,13597712.6
+2026-10-25,Receivables Overdue,11,Receivables Overdue,13597712.6
+2026-10-26,Receivables Overdue,11,Receivables Overdue,12657313.7
+2026-10-27,Receivables Overdue,11,Receivables Overdue,12953207.9
+2026-10-28,Receivables Overdue,11,Receivables Overdue,12649145.7
+2026-10-29,Receivables Overdue,11,Receivables Overdue,12507327.5
+2026-10-30,Receivables Overdue,11,Receivables Overdue,8863293.5
+2026-10-31,Receivables Overdue,11,Receivables Overdue,9755839.7
+2026-11-01,Receivables Overdue,11,Receivables Overdue,10252027.7
+2026-11-02,Receivables Overdue,11,Receivables Overdue,5157552.6
+2026-11-03,Receivables Overdue,11,Receivables Overdue,7449492.6
+2026-11-04,Receivables Overdue,11,Receivables Overdue,8063453.9
+2026-11-05,Receivables Overdue,11,Receivables Overdue,9956850.6
+2026-11-06,Receivables Overdue,11,Receivables Overdue,12795909.9
+2026-11-07,Receivables Overdue,11,Receivables Overdue,9307700.7
+2026-11-08,Receivables Overdue,11,Receivables Overdue,16010754.7
+2026-11-09,Receivables Overdue,11,Receivables Overdue,16520787.5
+2026-11-10,Receivables Overdue,11,Receivables Overdue,17174389
+2026-11-11,Receivables Overdue,11,Receivables Overdue,18570455
+2026-11-12,Receivables Overdue,11,Receivables Overdue,15808465
+2026-11-13,Receivables Overdue,11,Receivables Overdue,12764999.4
+2026-11-14,Receivables Overdue,11,Receivables Overdue,11938415.9
+2026-11-15,Receivables Overdue,11,Receivables Overdue,13228586.3
+2026-11-16,Receivables Overdue,11,Receivables Overdue,4511189.4
+2026-11-17,Receivables Overdue,11,Receivables Overdue,4855301.7
+2026-11-18,Receivables Overdue,11,Receivables Overdue,5170116.9
+2026-11-19,Receivables Overdue,11,Receivables Overdue,5170116.9
+2026-11-20,Receivables Overdue,11,Receivables Overdue,6046638
+2026-11-21,Receivables Overdue,11,Receivables Overdue,8860460.5
+2026-11-22,Receivables Overdue,11,Receivables Overdue,10034812
+2026-11-23,Receivables Overdue,11,Receivables Overdue,8830310.8
+2026-11-24,Receivables Overdue,11,Receivables Overdue,11290243.3
+2026-11-25,Receivables Overdue,11,Receivables Overdue,6776915.1
+2026-11-26,Receivables Overdue,11,Receivables Overdue,8092670.1
+2026-11-27,Receivables Overdue,11,Receivables Overdue,7964159.6
+2026-11-28,Receivables Overdue,11,Receivables Overdue,9031306
+2026-11-29,Receivables Overdue,11,Receivables Overdue,13234442.6
+2026-11-30,Receivables Overdue,11,Receivables Overdue,12650501.6
+2026-12-01,Receivables Overdue,11,Receivables Overdue,10656318.2
+2026-12-02,Receivables Overdue,11,Receivables Overdue,10874168.4
+2026-12-03,Receivables Overdue,11,Receivables Overdue,12754860.2
+2026-12-04,Receivables Overdue,11,Receivables Overdue,12754860.2
+2026-12-05,Receivables Overdue,11,Receivables Overdue,11272181.6
+2026-12-06,Receivables Overdue,11,Receivables Overdue,11272181.6
+2026-12-07,Receivables Overdue,11,Receivables Overdue,13985927.3
+2026-12-08,Receivables Overdue,11,Receivables Overdue,12390097.7
+2026-12-09,Receivables Overdue,11,Receivables Overdue,8563301.3
+2026-12-10,Receivables Overdue,11,Receivables Overdue,8960577.5
+2026-12-11,Receivables Overdue,11,Receivables Overdue,10033190.3
+2026-12-12,Receivables Overdue,11,Receivables Overdue,8290129.4
+2026-12-13,Receivables Overdue,11,Receivables Overdue,8290129.4
+2026-12-14,Receivables Overdue,11,Receivables Overdue,13424130.6
+2026-12-15,Receivables Overdue,11,Receivables Overdue,13028763.6
+2026-12-16,Receivables Overdue,11,Receivables Overdue,13150725.3
+2026-12-17,Receivables Overdue,11,Receivables Overdue,13150725.3
+2026-12-18,Receivables Overdue,11,Receivables Overdue,10868105.1
+2026-12-19,Receivables Overdue,11,Receivables Overdue,12397888.4
+2026-12-20,Receivables Overdue,11,Receivables Overdue,14784490.1
+2026-12-21,Receivables Overdue,11,Receivables Overdue,13408094
+2026-12-22,Receivables Overdue,11,Receivables Overdue,12272165.2
+2026-12-23,Receivables Overdue,11,Receivables Overdue,12272165.2
+2026-12-24,Receivables Overdue,11,Receivables Overdue,12536689.6
+2026-12-25,Receivables Overdue,11,Receivables Overdue,9815325.8
+2026-12-26,Receivables Overdue,11,Receivables Overdue,10072807.9
+2026-12-27,Receivables Overdue,11,Receivables Overdue,11507805.1
+2026-12-28,Receivables Overdue,11,Receivables Overdue,9071771.5

@@ -48,8 +48,16 @@ PACKED = '(SELECT batch_id, MAX(finished_at) f FROM packaging_operations GROUP B
 COSTS = [('rm', 'Raw Material', 'RAW MATERIAL'), ('pm', 'Packing Material', 'PACKAGING MATERIAL'), ('pow', 'Electricity', 'ELECTRICITY'), ('ful', 'Fuel & Water', 'FUEL AND WATER'), ('mnt', 'Maintenance', 'MAINTENANCE'), ('lab', 'Labour', 'LABOUR'), ('qlb', 'Quality & Laboratory', 'QUALITY AND LABORATORY'), ('dep', 'Depreciation', 'DEPRECIATION'), ('ovh', 'Plant Overhead', 'PLANT OVERHEAD')]
 DAILYCOST = ['rm', 'pm', 'pow', 'ful', 'mnt']; FIXED = ['lab', 'qlb', 'dep', 'ovh']; DONE = '/({me}>0)'                          # DONE: empty until the month-end file is in
 
+SAFE, GREEN = 'Safety', 'Environment'
+def hurt(kind): return per('happened_at', 'COUNT(*)', 'safety_incidents', f"severity='{kind}'")
+def seen(kind): return per('happened_at', 'COUNT(*)', 'safety_incidents', f"incident_type='{kind}'")
+def after_due(t, due, done): return balance(f"SELECT date({due},'+1 day') d, 1 v FROM {t} WHERE {done} IS NULL OR date({done})>date({due})", f'SELECT date({done}), -1 FROM {t} WHERE date({done})>date({due})')
+def carbon(where): return per('emission_date', 'SUM(co2e_kg)/1000.0', 'emission_records', where)
+def waste(where, day='generated_on'): return per(day, 'SUM(quantity_kg)', 'waste_records', where)
+HAZ = "hazard_class='HAZARDOUS'"; OLD = "date(generated_on,'+91 day')"                                # hazardous waste may stay 90 days
+
 # Sheets > sections > lines: id, name, UOM, how, divide by, decimals, look, files (D daily, M monthly).
-# how: SQL = sum of days | 'close:' balance at the end | '=' worked out from other lines | 'cost:' and 'budget:' month-end file.  look: b bold total, s red to green, h darker is worse, f red when above zero, v over is red, n minus is red, c adds up from the 1st of the month
+# how: SQL = sum of days | 'close:' balance at the end | '=' worked out from other lines | 'roll:a/b' last 12 months, per million | 'since:' days since the last one | 'cost:' and 'budget:' month-end file.  look: b bold total, s red to green, h darker is worse, f red when above zero, v over is red, n minus is red, c adds up from the 1st of the month
 S = [
  ('Operations', [
   ('Production Plan', [
@@ -108,6 +116,18 @@ S = [
   ('Owed by Customers (Closing)', [(f'jo{i}', n, 'INR Lakh', owed(f"segment='{k}'"), LAKH, 2, '') for i, (k, n) in enumerate(SEGMENT)] + [('jar', 'Total Owed', 'INR Lakh', plus(*[f'jo{i}' for i in range(len(SEGMENT))]), 1, 2, 'b')]),
   ('Overdue (Closing)', [('jl1', '1 to 30 Days Late', 'INR Lakh', late(1, 30), LAKH, 2, ''), ('jl2', '31 to 60 Days Late', 'INR Lakh', late(31, 60), LAKH, 2, 'h'), ('jl3', 'Over 60 Days Late', 'INR Lakh', late(61), LAKH, 2, 'f'), ('jod', 'Total Overdue', 'INR Lakh', plus('jl1', 'jl2', 'jl3'), 1, 2, 'bh'), ('jos', 'Overdue Share', '%', '={jod}/{jar}*100', 1, 1, 'h')]),
   ('Marketing', [('jms', 'Marketing Spend', 'INR Lakh', per('spent_on', 'SUM(amount_inr)', 'marketing_spend'), LAKH, 2, ''), ('jmr', 'Spend to Revenue', '%', '={jms}/{rev}*100', 1, 2, ''), ('jme', 'Enquiries from Campaigns', 'Nos', per('received_on', 'SUM(campaign_id IS NOT NULL)', 'sales_enquiries'), 1, 0, ''), ('jmw', 'Orders Won from Campaigns', 'INR Lakh', per('e.closed_on', 'SUM(o.order_value_inr)', 'sales_enquiries e JOIN sales_orders o USING(sales_order_id)', "e.outcome='WON' AND e.campaign_id IS NOT NULL"), LAKH, 2, 'b')])]),
+ (SAFE, [
+  ('Injuries', [('Yfa', 'First Aid Injuries', 'Nos', hurt('FIRST AID'), 1, 0, ''), ('Ymt', 'Medical Treatment Injuries', 'Nos', hurt('MEDICAL TREATMENT'), 1, 0, 'f'), ('Ylt', 'Lost Time Injuries', 'Nos', hurt('LOST TIME'), 1, 0, 'f'), ('Yin', 'Total Injuries', 'Nos', plus('Yfa', 'Ymt', 'Ylt'), 1, 0, 'b'), ('Yld', 'Days Lost', 'Days', per('happened_at', 'SUM(lost_days)', 'safety_incidents'), 1, 0, 'f'),
+   ('Yds', 'Days since the Last Lost Time Injury', 'Days', 'since:Ylt', 1, 0, ''), ('Yfr', 'LTIFR, Last 12 Months', 'per mn hrs', 'roll:Ylt/Yhr', 1, 2, 'h'), ('Yhr', 'Hours Worked', 'Hrs', staff('SUM(COALESCE(regular_hours,0)+COALESCE(overtime_hours,0))'), 1, 0, '')]),
+  ('Reported before Someone Is Hurt', [('Ynm', 'Near Misses', 'Nos', seen('NEAR MISS'), 1, 0, ''), ('Yuc', 'Unsafe Conditions', 'Nos', seen('UNSAFE CONDITION'), 1, 0, ''), ('Ysp', 'Spills', 'Nos', seen('SPILL'), 1, 0, 'h'), ('Yfi', 'Fires', 'Nos', seen('FIRE'), 1, 0, 'f')]),
+  ('Safety Actions', [('Yao', 'Actions Opened', 'Nos', per('opened_on', 'COUNT(*)', 'safety_actions'), 1, 0, ''), ('Yac', 'Actions Done', 'Nos', per('completed_on', 'COUNT(*)', 'safety_actions'), 1, 0, ''), ('Yop', 'Open Actions (Closing)', 'Nos', balance('SELECT date(opened_on) d, 1 v FROM safety_actions', 'SELECT date(completed_on), -1 FROM safety_actions WHERE completed_on IS NOT NULL'), 1, 0, 'h'), ('Yod', 'Overdue Actions (Closing)', 'Nos', after_due('safety_actions', 'due_date', 'completed_on'), 1, 0, 'f')]),
+  ('Controls', [('Ypt', 'Work Permits Issued', 'Nos', per('issued_at', 'COUNT(*)', 'work_permits'), 1, 0, ''), ('Ypl', 'Permits Closed Late', 'Nos', per('closed_at', 'SUM(closed_at>valid_until)', 'work_permits'), 1, 0, 'f'), ('Ypi', 'Permits without Isolation Check', 'Nos', per('issued_at', 'SUM(isolation_checked=0)', 'work_permits'), 1, 0, 'f'), ('Yrs', 'Safety Round Score', '%', '={Yrg}/{Yrc}*100', 1, 1, 's'), ('Yth', 'Safety Training', 'Man-hours', per('held_on', 'SUM(attended*hours_each)', 'safety_training'), 1, 0, ''), ('Yta', 'Training Attendance', '%', '={Ytg}/{Yti}*100', 1, 1, 's'), ('Yxl', 'Dust and Noise Tests above Limit', 'Nos', per('measured_on', 'SUM(within_limit=0)', 'workplace_monitoring'), 1, 0, 'f')])]),
+ (GREEN, [
+  ('Carbon', [('Yg1', 'Fuel Burnt Here (Scope 1)', 'tCO2e', carbon('scope=1'), 1, 2, ''), ('Yg2', 'Bought Electricity (Scope 2)', 'tCO2e', carbon('scope=2'), 1, 2, ''), ('Ygt', 'Total Carbon', 'tCO2e', plus('Yg1', 'Yg2'), 1, 2, 'b'), ('Ygp', 'Carbon per 1000 Tablets', 'kg CO2e', '={Ygt}/{packed}*10', 1, 2, 'h')]),
+  ('Water', [('Ywi', 'Water Taken In', 'KL', per('effluent_date', 'SUM(raw_water_kl)', 'effluent_daily'), 1, 1, ''), ('Ywr', 'Water Reused', 'KL', per('effluent_date', 'SUM(reused_kl)', 'effluent_daily'), 1, 1, ''), ('Ywd', 'Water Discharged', 'KL', per('effluent_date', 'SUM(discharged_kl)', 'effluent_daily'), 1, 1, ''), ('Ywp', 'Water Reused', '%', '={Ywr}/{Ywi}*100', 1, 1, 's'), ('Ywt', 'Water per 1000 Tablets', 'Ltr', '={Ywi}/{packed}*10', 1, 1, 'h'), ('Yex', 'Days Effluent out of Limit', 'Days', per('effluent_date', 'SUM(within_limits=0)', 'effluent_daily'), 1, 0, 'f')]),
+  ('Waste', [('Ywh', 'Hazardous Waste', 'Kg', waste(HAZ), 1, 0, ''), ('Ywn', 'Other Waste', 'Kg', waste("hazard_class<>'HAZARDOUS'"), 1, 0, ''), ('Ywa', 'Total Waste', 'Kg', plus('Ywh', 'Ywn'), 1, 0, 'b'), ('Yrp', 'Waste Recycled', '%', '={Yrk}/{Ygo}*100', 1, 1, 's'), ('Yst', 'Hazardous Waste in Store (Closing)', 'Kg', balance(f'SELECT date(generated_on) d, quantity_kg v FROM waste_records WHERE {HAZ}', f'SELECT date(disposed_on), -quantity_kg FROM waste_records WHERE {HAZ} AND disposed_on IS NOT NULL'), 1, 0, 'h'),
+   ('Yso', 'Of which over 90 Days (Closing)', 'Kg', balance(f'SELECT {OLD} d, quantity_kg v FROM waste_records WHERE {HAZ} AND (disposed_on IS NULL OR date(disposed_on)>={OLD})', f'SELECT date(disposed_on), -quantity_kg FROM waste_records WHERE {HAZ} AND date(disposed_on)>={OLD}'), 1, 0, 'f')]),
+  ('Compliance Calendar', [('Yct', 'Tasks Done', 'Nos', per('done_on', 'COUNT(*)', 'compliance_tasks'), 1, 0, ''), ('Yco', 'Open Tasks (Closing)', 'Nos', balance('SELECT date(opened_on) d, 1 v FROM compliance_tasks', 'SELECT date(done_on), -1 FROM compliance_tasks WHERE done_on IS NOT NULL'), 1, 0, ''), ('Ycl', 'Overdue Tasks (Closing)', 'Nos', after_due('compliance_tasks', 'due_date', 'done_on'), 1, 0, 'f')])]),
  ('Finance', [
   ('Revenue', [('frv', 'Revenue', 'INR Lakh', '={rev}', 1, 2, 'b')]),
   ('Variable Cost', [
@@ -117,7 +137,7 @@ S = [
   ('Total Cost against Budget', [
    ('tot', 'Total Cost', 'INR Lakh', '=(' + '+'.join('{k%s}' % k for k, *_ in COSTS) + ')' + DONE, 1, 2, 'b', 'M'), ('bud', 'Budget', 'INR Lakh', '=(' + '+'.join('{z%s}' % k for k, *_ in COSTS) + ')' + DONE, 1, 2, '', 'M'), ('bvr', 'Over / (Under) Budget', 'INR Lakh', '={tot}-{bud}', 1, 2, 'v', 'M'), ('bvp', 'Over / (Under) Budget', '%', '={bvr}/{bud}*100', 1, 1, 'v', 'M'), ('cpt', 'Total Cost per 1000 Tablets', 'INR', '={tot}/{kpk}*1000', 1, 0, '', 'M'), ('net', 'Revenue less Total Cost', 'INR Lakh', '={krv}-{tot}', 1, 2, 'bn', 'M')]),
   ('Over / (Under) Budget by Cost Head', [(f'w{k}', n, 'INR Lakh', '=({k%s}-{z%s})%s' % (k, k, DONE), 1, 2, 'v', 'M') for k, n, _ in COSTS])])]
-SUMMARY = [('Operations', ['plan', 'packed', 'ach', 'bpk', 'wip', 'yld']), ('Quality', ['rel', 'rej', 'rejp', 'rft', 'und', 'oos', 'dev', 'dop']), ('Engineering', ['oep', 'oek', 'brh', 'pmc']), ('Utilities', ['kwh', 'kpt']), ('Manpower', ['pre', 'abp', 'ot']), ('Procurement', ['pov', 'grv', 'otp', 'due']), ('Stock', ['srm', 'sfq', 'sfg']), ('Sales', ['tab', 'rev']), (CASH, ['jov', 'job', 'jer', 'jrc', 'jar', 'jod', 'jos']), ('Finance', ['var', 'mrg', 'tot', 'bud', 'bvp', 'net'])]
+SUMMARY = [('Operations', ['plan', 'packed', 'ach', 'bpk', 'wip', 'yld']), ('Quality', ['rel', 'rej', 'rejp', 'rft', 'und', 'oos', 'dev', 'dop']), ('Engineering', ['oep', 'oek', 'brh', 'pmc']), ('Utilities', ['kwh', 'kpt']), ('Manpower', ['pre', 'abp', 'ot']), ('Procurement', ['pov', 'grv', 'otp', 'due']), ('Stock', ['srm', 'sfq', 'sfg']), ('Sales', ['tab', 'rev']), (CASH, ['jov', 'job', 'jer', 'jrc', 'jar', 'jod', 'jos']), (SAFE, ['Yin', 'Ylt', 'Yds', 'Ynm', 'Yod']), (GREEN, ['Ygt', 'Ygp', 'Ywp', 'Ywa', 'Yso', 'Ycl']), ('Finance', ['var', 'mrg', 'tot', 'bud', 'bvp', 'net'])]
 ITEM = {x[0]: x for _, sec in S for _, lines in sec for x in lines}; HOME_OF = {x[0]: sh for sh, sec in S for _, lines in sec for x in lines}
 def month_end(d): return d.replace(day=calendar.monthrange(d.year, d.month)[1])
 def back(d, n):
@@ -153,17 +173,28 @@ class Mis:
         s.asof = getattr(s, 'until', None) or day(s.q('SELECT MAX(data_day) FROM data_quality_daily')[0][0]) or day(s.q('SELECT MAX(dispatch_date) FROM dispatches')[0][0])
         s.n = (s.asof - FIRST).days + 1; s.days = [FIRST + dt.timedelta(i) for i in range(s.n)]; s.v = {}; s.balance = set()
         for k, x in ITEM.items():
-            if x[3][0] != '=': s.v[k] = s.series(x[3], x[4], k)
+            if x[3][0] != '=' and not x[3].startswith(('roll:', 'since:')): s.v[k] = s.series(x[3], x[4], k)
         for k, sql, by in (('x5', step('COMPRESSION', 'rejected_tablets'), LAKH), ('x6', step('COATING', 'rejected_tablets'), LAKH), ('x7', step('PACKAGING', 'rejected_tablets'), LAKH), ('decided', per('qa_decision_at', 'SUM(packed_tablets)', 'batches'), LAKH), ('could', per('qa_decision_at', 'SUM(theoretical_tablets)', 'batches', 'packed_tablets IS NOT NULL'), LAKH),
                            ('rftn', per('qa_decision_at', "SUM(batch_status='RELEASED' AND rework_count=0)", 'batches'), 1), ('qad', per('qa_decision_at', 'SUM(julianday(qa_decision_at)-julianday(f))', f'batches JOIN {PACKED} USING(batch_id)'), 1), ('qab', per('qa_decision_at', 'COUNT(*)', f'batches JOIN {PACKED} USING(batch_id)'), 1), ('std', got('SUM(received_qty*base_price_inr)'), LAKH),
-                           ('jdt', per('delivered_on', 'SUM(date(delivered_on)<=date(requested_date))', 'sales_orders'), 1), ('jdn', per('delivered_on', 'COUNT(*)', 'sales_orders'), 1), ('jpd', per('paid_on', 'SUM(julianday(date(paid_on))-julianday(date(invoice_date)))', 'customer_invoices'), 1), ('jpn', per('paid_on', 'COUNT(*)', 'customer_invoices'), 1)): s.v[k] = s.series(sql, by, k)
+                           ('jdt', per('delivered_on', 'SUM(date(delivered_on)<=date(requested_date))', 'sales_orders'), 1), ('jdn', per('delivered_on', 'COUNT(*)', 'sales_orders'), 1), ('jpd', per('paid_on', 'SUM(julianday(date(paid_on))-julianday(date(invoice_date)))', 'customer_invoices'), 1), ('jpn', per('paid_on', 'COUNT(*)', 'customer_invoices'), 1),
+                           ('Yrg', per('inspected_on', 'SUM(points_ok)', 'safety_inspections'), 1), ('Yrc', per('inspected_on', 'SUM(points_checked)', 'safety_inspections'), 1), ('Ytg', per('held_on', 'SUM(attended)', 'safety_training'), 1), ('Yti', per('held_on', 'SUM(invited)', 'safety_training'), 1), ('Yrk', waste("disposal_route='RECYCLING'", 'disposed_on'), 1), ('Ygo', waste('1=1', 'disposed_on'), 1)): s.v[k] = s.series(sql, by, k)
+        s.running()
         s.machine_parts(); s.month_end_file(); off = {day(d) for d, in s.q("SELECT calendar_date FROM calendar WHERE day_type<>'WORKING'")}; s.off = [int(d in off or d.weekday() == 6) for d in s.days]
         s.load = s.q("SELECT load_id FROM _load_log WHERE result<>'FAILED' ORDER BY load_id DESC LIMIT 1")[0][0]
+    def running(s):
+        """Two safety figures that look back: injuries for each million hours over the last 12 months, and days since the last one. Each day holds its own value."""
+        for k, x in ITEM.items():
+            kind, _, what = x[3].partition(':')
+            if kind == 'roll': a, b = (s.v[z] for z in what.split('/')); s.v[k] = [round(1e6 * math.fsum(a[max(0, i - 364):i + 1]) / h, 6) if (h := math.fsum(b[max(0, i - 364):i + 1])) else 0.0 for i in range(s.n)]; s.balance.add(k)
+            if kind == 'since':
+                n, out = 0, []
+                for v in s.v[what]: n = 0 if v else n + 1; out.append(float(n))
+                s.v[k] = out; s.balance.add(k)
     def series(s, sql, by, k):
         close = sql.startswith('close:'); x = [0.0] * s.n
         try: rows = s.q(sql[6:] if close else sql)
         except sqlite3.OperationalError as e:
-            if k[0] != 'j' or 'no such table' not in str(e): raise                                       # a plant without the sales and cash files still gets its MIS
+            if k[0] not in 'jY' or 'no such table' not in str(e): raise                                       # a plant without the sales, cash or safety files still gets its MIS
             rows = []
         for d, v in rows:
             i = (day(d) - FIRST).days if d else s.n
@@ -171,7 +202,7 @@ class Mis:
         if close:
             t = 0.0; s.balance.add(k)
             for i in range(s.n): t += x[i]; x[i] = t
-        return [round(v / by, 6) for v in x]
+        return [round(v / by, 6) + 0.0 for v in x]
     def machine_parts(s):
         """Parts of OEE for each press and packing line, on worked time: running, speed and good tablets. The same meaning as in ml/explore.py."""
         rate = dict(s.q("SELECT equipment_id, rated_capacity FROM equipment WHERE equipment_class='TABLET PRESS'")); O = {f'{m} {p}': [0.0] * s.n for m in [m for m, _ in MACHINE] + ['Press', 'Packing'] for p in PART}; group = lambda e: 'Press' if e.startswith('TCP') else 'Packing'
@@ -287,7 +318,7 @@ class Mis:
     def summary(s, w):
         s.head(w, 'Summary'); r = TOP
         for j, (sh, ids) in enumerate(SUMMARY):
-            s.band(w, r, 'ABCDEFGHIJ'[j], sh); w.write_url(r, 1, f"internal:'{sh}'!A1", s.F(bold=True, bg_color=PALE, font_color=NAVY), sh); r += 1
+            s.band(w, r, 'ABCDEFGHIJKLMN'[j], sh); w.write_url(r, 1, f"internal:'{sh}'!A1", s.F(bold=True, bg_color=PALE, font_color=NAVY), sh); r += 1
             for n, k in enumerate(k for k in ids if k in s.row):
                 src = s.row[k]; s.line(w, r, n + 1, ITEM[k], lambda c, i, src=src: f"={quoted(src[0])}!{L(c)}{src[1] + 1}"); r += 1
         r += 2
@@ -324,7 +355,15 @@ class Mis:
             for k, n, el in COSTS[:5]: add(f'{n} against month-end file', s.value(k, FIRST, e), act('actual_inr', el))
             add('Total cost against month-end file', s.value('tot', FIRST, e), act('actual_inr')); add('Budget against month-end file', s.value('bud', FIRST, e), act('budget_inr'))
 
-        if type(s) is Mis: s.cash_checks(add)                                                        # once, not again in the finance workbook
+        if type(s) is Mis: s.safety_checks(add); s.cash_checks(add)                                                        # once, not again in the finance workbook
+    def safety_checks(s, add):
+        """Safety and environment against the meters, attendance and the lists, up to the last day of those files."""
+        try:
+            if not s.q('SELECT 1 FROM emission_records LIMIT 1'): return
+        except sqlite3.OperationalError: return
+        e = min(s.asof, day(s.q('SELECT MAX(emission_date) FROM emission_records')[0][0])); d1 = (e + dt.timedelta(1)).isoformat(); one = lambda sql: float(s.q(sql, d1)[0][0] or 0); T = lambda k: s.value(k, FIRST, e)
+        add('Carbon against meters x factor', T('Ygt'), one('SELECT SUM(u.consumption*r.factor_kg_co2e)/1000 FROM utility_consumption u JOIN emission_records r USING(utility_id) WHERE u.usage_date<?1'), .05); add('Water taken in against the meter', T('Ywi'), T('raw'), .5); add('Injuries against the incident list', T('Yin'), one("SELECT COUNT(*) FROM safety_incidents WHERE incident_type='INJURY' AND happened_at<?1"))
+        add('Overdue actions against the action list', T('Yod'), one("SELECT COUNT(*) FROM safety_actions WHERE date(due_date)<date(?1,'-1 day') AND (completed_on IS NULL OR completed_on>=?1)")); add('Hazardous waste in store against the waste list', T('Yst'), one(f'SELECT SUM(quantity_kg) FROM waste_records WHERE {HAZ} AND generated_on<?1 AND (disposed_on IS NULL OR disposed_on>=?1)'))
     def cash_checks(s, add):
         """Sales and cash against other files, up to the last day that all of them hold, so a file that is one day late is not called a wrong total."""
         try:

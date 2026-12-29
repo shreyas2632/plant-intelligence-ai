@@ -23,11 +23,11 @@
                       "Entity": "Key Measures"
                     }
                   },
-                  "Property": "Operations Headline"
+                  "Property": "Machine Headline"
                 }
               },
-              "queryRef": "Key Measures.Operations Headline",
-              "nativeQueryRef": "Operations Headline"
+              "queryRef": "Key Measures.Machine Headline",
+              "nativeQueryRef": "Machine Headline"
             }
           ]
         }

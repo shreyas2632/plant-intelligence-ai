@@ -43,7 +43,7 @@ class Links(unittest.TestCase):
 class Register(Base2):
     def setUp(s): super().setUp(); s.with_master()
     def test_every_table_is_listed_and_true(s):
-        reg, links, _ = R.build(s.dir); s.assertEqual(len(reg), 53); s.assertEqual(len({r['Dataset_ID'] for r in reg}), 53); w = openpyxl.load_workbook(s.dir / '12_quality/Dataset_Register.xlsx'); s.assertEqual(w['Register'].max_row, 54)
+        reg, links, _ = R.build(s.dir); s.assertEqual(len(reg), 64); s.assertEqual(len({r['Dataset_ID'] for r in reg}), 64); w = openpyxl.load_workbook(s.dir / '12_quality/Dataset_Register.xlsx'); s.assertEqual(w['Register'].max_row, 65)
         for r in reg: s.assertEqual(r['Rows_Now'], s.m(f"SELECT COUNT(*) FROM {r['Table_Name']}")[0][0]); s.assertEqual(r['Primary_Key'], [c[1] for c in s.m(f"PRAGMA table_info({r['Table_Name']})") if c[5]][0])
         s.assertEqual({(a, b, c) for a, b, c, _ in links}, {(r['Table_Name'], *x.split(' > ')) for r in reg if r['Foreign_Keys'] != 'None' for x in r['Foreign_Keys'].split(', ')}); s.assertEqual({r['Availability_Status'] for r in reg} - {'AVAILABLE, SYNTHETIC', 'NO DATA YET'}, set())
     def test_catalogue_is_compared_and_nothing_is_invented(s):

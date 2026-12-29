@@ -1,0 +1,26 @@
+Forecast,Made,Verdict,Gain,Quarters Won,Checked,Gain 60 Days
+"Tablet dissolution, before production starts",when raw material is weighed,Useful,0.62778,4 of 4,198,0.607997
+"Tablet dissolution, before packing",after pressing and coating,Useful,0.6127,4 of 4,207,0.637509
+How long a production step takes,when the step starts,Useful,0.490783,4 of 4,1256,0.480187
+"Content uniformity (AV), before packing",after pressing,Useful,0.413965,4 of 4,207,0.458136
+Hours from weighing to packed,when raw material is weighed,Useful,0.400992,4 of 4,202,0.462529
+"Water in tablets, before packing",after pressing,Useful,0.400131,4 of 4,207,0.415809
+Raw material used in the next 4 weeks,every Monday,Useful,0.271065,4 of 4,100,0.522326
+"Cost next month, by cost type",on the 1st,Useful,0.261271,3 of 4,9,
+"Cartons sent in the next 4 weeks, by product",every Monday,Useful,0.235225,4 of 4,25,0.24811
+"Power, gas, steam and water use of the day",every morning,Useful,0.197609,4 of 4,354,0.110957
+Batch will fail in the laboratory,after pressing and coating,Useful,0.182885,4 of 4,207,0.358648
+Tablet weight variation of the next batch,before pressing starts,Useful,0.181183,4 of 4,211,0.215474
+"Wear breakdown within 7 days, production machines",every morning,Useful,0.15457,4 of 4,742,0.159507
+"Wear breakdown within 3 days, production machines",every morning,Useful,0.125303,4 of 4,798,0.150995
+Moisture left after drying,when drying starts,Useful,0.056493,4 of 4,144,0.077562
+Days a delivery will be late,when the order is placed,Useful,0.055566,4 of 4,36,0.222193
+"Any breakdown within 7 days, all machines",every morning,Useful,0.046145,4 of 4,1272,0.034792
+Spare parts used in the next 4 weeks,every Monday,Useful,0.035178,4 of 4,55,0.006507
+Room goes out of limits in the next 24 hours,every morning,Weak,0.031983,4 of 4,413,0.068362
+Quality deviations next week,every Monday,Weak,0.031128,4 of 4,8,
+"Assay (active content), before packing",after pressing,Weak,0.018425,4 of 4,206,0.031949
+Tablets rejected in packing,before packing starts,Not used,0.00212,2 of 4,217,0
+"People absent today, by department",every morning,Not used,0.000292,1 of 4,288,0.003706
+Days from packed to QA decision,when packing ends,Not used,-0.002348,1 of 4,193,-0.015276
+Days to release an incoming lot,on arrival,Not used,-0.009709,2 of 4,35,0.017897

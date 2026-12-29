@@ -1,0 +1,58 @@
+table 'Waiting for QA'
+	lineageTag: 9ca1dcad-6806-5b32-a1fc-eac70f66b963
+
+	column Batch
+		dataType: string
+		lineageTag: ed589797-93a3-548e-b0e8-a7e3235c619c
+		summarizeBy: none
+		sourceColumn: Batch
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: fcc4eb59-968c-52f6-8242-501009cf4558
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column State
+		dataType: string
+		lineageTag: 4dcb1bd4-18c3-5541-88ad-cd2bf8efe93d
+		summarizeBy: none
+		sourceColumn: State
+
+	column Since
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: acedb91e-0be3-5551-b899-f296c925f3db
+		summarizeBy: none
+		sourceColumn: Since
+
+	column 'Days Waiting'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c8dd9bfd-c0b3-5232-aea5-165b273261f9
+		summarizeBy: none
+		sourceColumn: Days Waiting
+
+	column Laboratory
+		dataType: string
+		lineageTag: c2c916c7-5dbb-5534-8533-4b556c142dc1
+		summarizeBy: none
+		sourceColumn: Laboratory
+
+	column 'Open Deviations'
+		dataType: int64
+		formatString: 0
+		lineageTag: 50159df8-bd02-52c2-bafc-16c5a426f952
+		summarizeBy: none
+		sourceColumn: Open Deviations
+
+	partition 'Waiting for QA' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Waiting for QA.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Batch", type text}, {"Product ID", type text}, {"State", type text}, {"Since", type date}, {"Days Waiting", type number}, {"Laboratory", type text}, {"Open Deviations", Int64.Type}}, "en-US")
+				in
+				    Typed

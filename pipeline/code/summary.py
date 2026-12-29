@@ -16,7 +16,7 @@ from mis import PRODUCT, day, fy_start, month_end
 VERSION = 1; NAME = dict(PRODUCT); NUM = re.compile(r'\d+(?:,\d{2,3})*(?:\.\d+)?'); BANNED = re.compile(r'complian|certif|GMP|FDA|regulat|guarante|https?:|@|<|>', re.I)
 MANY = 'two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred thousand half double twice triple quarter'.split()
 f1 = lambda v: f'{v:,.1f}'; f2 = lambda v: f'{v:,.2f}'; f0 = lambda v: f'{v:,.0f}'
-URGENT = ['batch', 'stock', 'machine', 'quality', 'cost', 'data', 'sales', 'payables', 'output', 'breakdown']                       # what cannot wait comes first
+URGENT = ['safety', 'batch', 'stock', 'machine', 'quality', 'cost', 'data', 'sales', 'payables', 'output', 'breakdown']                       # what cannot wait comes first
 urgent = lambda x: (-x['bad'], URGENT.index(x['id']))
 def plural(n, one, many=None): return f'{n:,.0f} ' + (one if round(n) == 1 else many or one + 's')
 
@@ -41,6 +41,8 @@ class Summary:
         def add(i, area, text, bad=0, do=None): out.append(dict(id=i, area=area, text=text, bad=bad, do=do))
         pk, plan, ach = v('packed'), mtd('plan'), mtd('ach'); add('output', 'Production', f'{f1(pk)} lakh tablets were packed. The month stands at {f1(mtd("packed"))} lakh against {f1(plan)} lakh planned so far, which is {f1(ach)}%.' if plan else f'{f1(pk)} lakh tablets were packed.', 1 if plan and ach < 90 else 0)
         rel, rej = v('rel'), v('rej'); add('quality', 'Quality', f'{plural(rel, "batch", "batches")} released and {f0(rej)} rejected. {plural(mtd("rej"), "batch", "batches")} rejected this month, {f1(mtd("rejp"))}% of all decisions.', 2 if rej else 0, f'Review the {plural(rej, "rejected batch", "rejected batches")} with QA' if rej else None)
+        hurt, lost, fire = v('Yin'), v('Ylt'), v('Yfi')                                                      # only numbers: who was hurt stays in the plant
+        if hurt or fire: add('safety', 'Safety', ' '.join(([f'{plural(hurt, "injury", "injuries")} on this day' + (f', {f0(lost)} with lost time.' if lost else ', none with lost time.')] if hurt else []) + ([f'{plural(fire, "fire")} on this day.'] if fire else [])), 2, 'Go through the event with the shift and agree the safety action')
         w = s.m.q("SELECT equipment_id, SUM(duration_minutes)/60.0 h FROM equipment_downtime WHERE downtime_category='BREAKDOWN' AND date(started_at)=? AND ended_at IS NOT NULL GROUP BY 1 ORDER BY 2 DESC LIMIT 1", d.isoformat()); h = v('brh') + v('but'); add('breakdown', 'Engineering', f'Breakdowns took {f1(h)} hours.' + (f' The longest was {f1(w[0][1])} hours on {w[0][0]}.' if w else ''), 1 if h >= 8 else 0)
         rev = mtd('rev'); bud = sum(v(f'Br{p}', a, d) for p, _ in PRODUCT)
         if bud:

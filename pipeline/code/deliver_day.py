@@ -30,6 +30,11 @@ HIDE = {
  'sales_orders': {'delivered_on': ['delivered_on', 'shipment_id', 'delivered_cartons'], 'cancelled_on': ['cancelled_on']},
  'customer_invoices': {'paid_on': ['paid_on', 'paid_inr'], '_status': ('paid_on', 'invoice_status', 'UNPAID')},
  'sales_enquiries': {'closed_on': ['closed_on', 'lost_reason', 'sales_order_id'], '_status': ('closed_on', 'outcome', 'OPEN')},
+ 'safety_incidents': {'closed_on': ['closed_on', 'lost_days', 'root_cause'], '_status': ('closed_on', 'incident_status', 'OPEN')},
+ 'safety_actions': {'completed_on': ['completed_on'], '_status': ('completed_on', 'action_status', 'OPEN')},
+ 'work_permits': {'closed_at': ['closed_at'], '_status': ('closed_at', 'permit_status', 'OPEN')},
+ 'waste_records': {'disposed_on': ['disposed_on', 'manifest_no'], '_status': ('disposed_on', 'waste_status', 'IN STORE')},
+ 'compliance_tasks': {'done_on': ['done_on'], '_status': ('done_on', 'task_status', 'OPEN')},
  'capas': {'completed_date': ['completed_date', 'effectiveness_check'], '_status': ('completed_date', 'capa_status', 'OPEN')}}
 class Source:
     def __init__(s, dataset, home=HOME):
@@ -68,6 +73,7 @@ class Source:
         if t == 'material_lots':
             u = d.released_date == ''; ins = s.table('qc_inspections').set_index('material_lot_id'); dec = d.material_lot_id.map(ins[ins.index != ''].decided_at).fillna(''); rej = (d.lot_status == 'REJECTED') & (dec != '') & (dec <= end); d.loc[u & ~rej, 'lot_status'] = 'QUARANTINE'
         if t == 'deviations': d.loc[d.closed_at == '', 'root_cause_category'] = 'UNDER INVESTIGATION'
+        if t == 'safety_incidents': d.loc[d.closed_on == '', 'root_cause'] = 'UNDER INVESTIGATION'
         if t == 'capas': d.loc[~(pd.to_datetime(d.completed_date, errors='coerce') + pd.Timedelta(days=45) <= end), 'effectiveness_check'] = ''
         if t == 'qc_inspections': r = s.table('qc_results'); bad = set(r[(r.test_result == 'FAIL') & (r.tested_at <= end)].inspection_id); d['is_oos'] = d.inspection_id.isin(bad).astype(int).astype(str)
         return d[spec['columns']]

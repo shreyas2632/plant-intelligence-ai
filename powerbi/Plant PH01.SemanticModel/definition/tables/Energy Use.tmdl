@@ -1,0 +1,46 @@
+table 'Energy Use'
+	lineageTag: 1e60e521-339c-5ee2-bd4f-7b1818d62e62
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 94f97e60-3f19-5932-93b9-5851735f8d50
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Utility
+		dataType: string
+		lineageTag: b8df209d-12de-5fbc-bacd-fecd7490bc36
+		summarizeBy: none
+		sourceColumn: Utility
+
+	column Quantity
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: b608f67f-96c6-55f3-b422-33a32dc6d82e
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	column Unit
+		dataType: string
+		lineageTag: 9baef7b8-07ed-5a00-80ce-3d8dcabcea7c
+		summarizeBy: none
+		sourceColumn: Unit
+
+	column 'Cost INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c018b4f7-2293-5009-8241-f5c6c214089a
+		summarizeBy: none
+		sourceColumn: Cost INR
+
+	partition 'Energy Use' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Energy Use.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Utility", type text}, {"Quantity", type number}, {"Unit", type text}, {"Cost INR", type number}}, "en-US")
+				in
+				    Typed

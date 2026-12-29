@@ -1,0 +1,47 @@
+table 'Data Quality'
+	lineageTag: 3859ca09-df3f-5b73-8c33-f1f33ec8cbb4
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: e9899a7e-a8a1-5079-8374-7d25f4c2d150
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Source
+		dataType: string
+		lineageTag: 97353a7f-5204-5f11-b22d-ce71e5ba7d00
+		summarizeBy: none
+		sourceColumn: Source
+
+	column Rows
+		dataType: int64
+		formatString: 0
+		lineageTag: c47c2220-a979-54da-9cdb-48b969cf6f9c
+		summarizeBy: none
+		sourceColumn: Rows
+
+	column 'Good Rows'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5618a67a-b87b-570c-b252-1f12efd82e8b
+		summarizeBy: none
+		sourceColumn: Good Rows
+
+	column 'Held Rows'
+		dataType: int64
+		formatString: 0
+		lineageTag: aff86370-7408-5a84-b8a8-51f77eb47fe0
+		summarizeBy: none
+		sourceColumn: Held Rows
+
+	partition 'Data Quality' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Data Quality.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Source", type text}, {"Rows", Int64.Type}, {"Good Rows", Int64.Type}, {"Held Rows", Int64.Type}}, "en-US")
+				in
+				    Typed

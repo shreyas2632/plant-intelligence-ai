@@ -1,0 +1,66 @@
+table 'Open Orders'
+	lineageTag: c6753fbc-6739-56e9-9f11-3e75bba9d76e
+
+	column Order
+		dataType: string
+		lineageTag: 76533fef-51ef-5965-adeb-c683d55b4cba
+		summarizeBy: none
+		sourceColumn: Order
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: a4abf714-f951-53fb-a1e6-57609a6ca16d
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 67449440-b87a-509d-b097-b994ec127122
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column 'Asked for'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 5c637f9a-5bd7-5af0-8496-df24036fac71
+		summarizeBy: none
+		sourceColumn: Asked for
+
+	column 'Days Left'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 2103f637-40d3-5efe-9974-66da993ca725
+		summarizeBy: none
+		sourceColumn: Days Left
+
+	column 'Can It Go'
+		dataType: string
+		lineageTag: 4ed6e1a5-da72-5fcc-890b-333dd8db6fd0
+		summarizeBy: none
+		sourceColumn: Can It Go
+
+	column Cartons
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: e3706de7-70ea-5caa-b7fb-041a312edab3
+		summarizeBy: none
+		sourceColumn: Cartons
+
+	column 'Order Value INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 734c094f-6156-51a4-9e33-b6398c8ec77d
+		summarizeBy: none
+		sourceColumn: Order Value INR
+
+	partition 'Open Orders' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Open Orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Order", type text}, {"Customer ID", type text}, {"Product ID", type text}, {"Asked for", type date}, {"Days Left", type number}, {"Can It Go", type text}, {"Cartons", type number}, {"Order Value INR", type number}}, "en-US")
+				in
+				    Typed

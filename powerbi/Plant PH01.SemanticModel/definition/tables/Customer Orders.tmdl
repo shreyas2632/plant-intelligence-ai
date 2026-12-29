@@ -1,0 +1,53 @@
+table 'Customer Orders'
+	lineageTag: 0a903aa6-7701-5ea9-af23-0f2b93786d58
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 0076d9ac-6f6e-5396-a3ba-c1cb4a93704e
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: 0521db62-df4b-509c-984f-1df70ada5ad0
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: f6deb01e-f980-58d9-a794-a2b381766f53
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column Order
+		dataType: string
+		lineageTag: 3d1daa81-d7b8-59d3-881d-adbcecff3f6c
+		summarizeBy: none
+		sourceColumn: Order
+
+	column Status
+		dataType: string
+		lineageTag: fa1241f7-ebae-5db6-8219-c9e545e5f28b
+		summarizeBy: none
+		sourceColumn: Status
+
+	column 'Order Value INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: a816946e-88ad-5a19-8092-9c63128f6d22
+		summarizeBy: none
+		sourceColumn: Order Value INR
+
+	partition 'Customer Orders' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Customer Orders.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Customer ID", type text}, {"Product ID", type text}, {"Order", type text}, {"Status", type text}, {"Order Value INR", type number}}, "en-US")
+				in
+				    Typed

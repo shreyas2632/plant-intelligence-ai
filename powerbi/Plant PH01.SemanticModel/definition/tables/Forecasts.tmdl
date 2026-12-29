@@ -1,0 +1,57 @@
+table Forecasts
+	lineageTag: e1595b2c-4b70-556a-8e81-263f1308583b
+
+	column Forecast
+		dataType: string
+		lineageTag: b2a36100-5cb9-5644-82cb-9282a36f1ceb
+		summarizeBy: none
+		sourceColumn: Forecast
+
+	column Made
+		dataType: string
+		lineageTag: 00272ca7-97df-5e52-aaf8-22d94b6c0814
+		summarizeBy: none
+		sourceColumn: Made
+
+	column Verdict
+		dataType: string
+		lineageTag: 73debad1-fcc7-5060-b19b-cbffe1b3b38d
+		summarizeBy: none
+		sourceColumn: Verdict
+
+	column Gain
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 5cb548aa-54f4-5460-b9b7-c1135d7598e0
+		summarizeBy: none
+		sourceColumn: Gain
+
+	column 'Quarters Won'
+		dataType: string
+		lineageTag: 0ec7a809-e8b4-5ea2-b3ef-8ddae90ff9ef
+		summarizeBy: none
+		sourceColumn: Quarters Won
+
+	column Checked
+		dataType: int64
+		formatString: 0
+		lineageTag: 318cc151-34a5-5a46-8fd3-ad2ca8a13def
+		summarizeBy: none
+		sourceColumn: Checked
+
+	column 'Gain 60 Days'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 339bce98-ce80-579d-9355-f7767cc1a297
+		summarizeBy: none
+		sourceColumn: Gain 60 Days
+
+	partition Forecasts = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Forecasts.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Forecast", type text}, {"Made", type text}, {"Verdict", type text}, {"Gain", type number}, {"Quarters Won", type text}, {"Checked", Int64.Type}, {"Gain 60 Days", type number}}, "en-US")
+				in
+				    Typed

@@ -1,0 +1,50 @@
+table 'Open Safety Actions'
+	lineageTag: 399a53f5-0b9a-5740-b4c3-b70241078ff0
+
+	column 'Action No'
+		dataType: string
+		lineageTag: dd65c1e7-0b04-5bac-864a-b663dd4301ef
+		summarizeBy: none
+		sourceColumn: Action No
+
+	column Action
+		dataType: string
+		lineageTag: cd57c955-8799-5feb-bc30-6bc1a7f82218
+		summarizeBy: none
+		sourceColumn: Action
+
+	column Place
+		dataType: string
+		lineageTag: f40bbdba-b053-5812-9d66-29a55e8f241f
+		summarizeBy: none
+		sourceColumn: Place
+
+	column Owner
+		dataType: string
+		lineageTag: f386b487-02b4-5c64-97a8-946614da7cfc
+		summarizeBy: none
+		sourceColumn: Owner
+
+	column Due
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 6e3e9830-09c7-5499-b76a-a9cae75e92b7
+		summarizeBy: none
+		sourceColumn: Due
+
+	column 'Days Late'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 479e7eb8-962b-5a6a-89d5-4dc6d34c9f56
+		summarizeBy: none
+		sourceColumn: Days Late
+
+	partition 'Open Safety Actions' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Open Safety Actions.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Action No", type text}, {"Action", type text}, {"Place", type text}, {"Owner", type text}, {"Due", type date}, {"Days Late", type number}}, "en-US")
+				in
+				    Typed

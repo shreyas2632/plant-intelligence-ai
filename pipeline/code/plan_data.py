@@ -285,6 +285,12 @@ class Numbers:
             if o: add('Sales', 'Ship the late customer orders', many(len(o), 'order', max(x for x, _ in o)), '', math.fsum(v for _, v in o), 'Stores', 1)
             p = [(c - p, v / LAKH) for _, _, _, a, p, r, b, e, v, _ in s.po if not r and p < c]
             if p: add('Purchasing', 'Chase the late deliveries', many(len(p), 'order', max(x for x, _ in p)), '', math.fsum(v for _, v in p), 'Purchasing', 1)
+        if s.f.v.get('Yhr') and s.q("SELECT 1 FROM sqlite_master WHERE name='safety_actions'"):
+            n = s.asof.isoformat(); late = [x for x, in s.q('SELECT CAST(julianday(?1)-julianday(date(due_date)) AS INT) FROM safety_actions WHERE completed_on IS NULL AND date(due_date)<?1', n)]
+            if late: add('Safety', 'Finish the late safety actions', many(len(late), 'action', max(late)), '', None, 'Plant Head', 1, 0)
+            old = s.q("SELECT CAST(julianday(?1)-julianday(date(MIN(generated_on))) AS INT), SUM(quantity_kg) FROM waste_records WHERE hazard_class='HAZARDOUS' AND disposed_on IS NULL", n)[0]
+            if old[0] and old[0] >= 75: add('Environment', 'Send the hazardous waste away', f'oldest {old[0]} days in the store, {old[1]:,.0f} kg', '90 days at most', None, 'Engineering', 1, 0)
+            for t, who, d in s.q('SELECT obligation, owner_department, CAST(julianday(date(due_date))-julianday(?1) AS INT) FROM compliance_tasks WHERE done_on IS NULL AND julianday(date(due_date))-julianday(?1)<=7 ORDER BY due_date', n): add('Compliance', t, f'{-d} days late' if d < 0 else f'due in {d} days', '', None, who, 1 if d < 2 else 2, 0)
         y = back(fy_start(s.asof), -12); p = s.home / '7_mis' / f'aop_{y.year}-{(y.year + 1) % 100:02d}.json'
         if (y - s.asof).days <= 45 and p.exists():
             j = json.loads(p.read_text(encoding='utf-8'))

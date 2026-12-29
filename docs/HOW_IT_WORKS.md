@@ -22,7 +22,7 @@ All data is synthetic. Stage 3, further down, checks the values inside.
 
 A file that changed in the last 60 seconds waits for the next run, because it may still be downloading. A file for a day that has not ended waits until after midnight.
 
-## The nineteen sources
+## The twenty-two sources
 
 | Source | What it holds | How it arrives | Due by | Each file holds | Critical |
 |---|---|---|---|---|---|
@@ -184,7 +184,7 @@ python3 code/load.py status     last loads and health
 Proof: history plus 15 daily deliveries gave all 675,603 records the plant has for these 34 tables, apart from 151 duplicate sensor rows dropped on purpose. The only other differences are sensor values blanked because they could not be trusted.
 Two faults in the daily files were found this way and fixed: HR sent nothing for Sunday call-outs, and SAP did not send old lots again when they were rejected later. Ask for the same in a real plant: exports must follow the date of change, not the date of creation.
 
-Tests: `test_intake.py` (46), `test_check.py` (65), `test_fix_load.py` (32), `test_ai.py` (31), `test_mis.py` (24), `test_finance.py` (13), `test_month_end.py` (13), `test_summary.py` (31), `test_review.py` (15), `test_feed.py` (12), `test_audit.py` (16), `test_powerbi.py` (10), `test_ask.py` (42), `test_quality.py` (24), `test_business.py` (21), `test_plan.py` (23), `test_aop.py` (15), `ml/test_ml.py` (65), `ml/lab/test_lab.py` (6).
+Tests: `test_intake.py` (46), `test_check.py` (65), `test_fix_load.py` (32), `test_ai.py` (31), `test_mis.py` (24), `test_finance.py` (13), `test_month_end.py` (13), `test_summary.py` (31), `test_review.py` (15), `test_feed.py` (12), `test_audit.py` (16), `test_powerbi.py` (15), `test_ask.py` (42), `test_quality.py` (24), `test_business.py` (21), `test_plan.py` (23), `test_aop.py` (15), `test_esg.py` (24), `test_dept.py` (12), `test_backup.py` (8), `ml/test_ml.py` (65), `ml/lab/test_lab.py` (6).
 
 ## Data monitor
 
@@ -194,7 +194,7 @@ Tests: `test_intake.py` (46), `test_check.py` (65), `test_fix_load.py` (32), `te
 
 ## MIS workbooks
 
-`7_mis/Daily_MIS.xlsx` has the dates across and `7_mis/Monthly_MIS.xlsx` has the months across. Both have a Summary and ten department sheets: Operations, Quality, Engineering, Utilities, Manpower, Procurement, Stock, Sales, Sales & Cash and Finance. Every scheduled run makes both again after a good load.
+`7_mis/Daily_MIS.xlsx` has the dates across and `7_mis/Monthly_MIS.xlsx` has the months across. Both have a Summary and twelve department sheets: Operations, Quality, Engineering, Utilities, Manpower, Procurement, Stock, Sales, Sales & Cash, Safety, Environment and Finance. Every scheduled run makes both again after a good load.
 
 ```
 python3 code/mis.py run        make both now
@@ -209,7 +209,7 @@ python3 code/test_mis.py       the tests
 - Money is in INR lakh, tablets in lakh. OEE and yield are never averages of days.
 - Fixed cost comes with the month-end file. Budget is compared with complete months only.
 - Sales & Cash shows the order book, enquiries, billing, money in and out, what customers owe, how late it is, and marketing. An invoice due today is not late yet.
-- 26 totals are worked out a second way in every run; see `7_mis/status.json`. `7_mis/archive` keeps the last version of each month.
+- 31 totals are worked out a second way in every run; see `7_mis/status.json`. `7_mis/archive` keeps the last version of each month.
 - A batch that is packed, coated or dried a second time counts once. Until 25 December 2026 it counted twice, so tablets packed was 0.7% to 2.2% too high in 11 of 33 months (15 batches; October 2026 showed 853.71, correct is 841.47 lakh). The test of the assistant found it.
 - `code/vendor` holds a copy of xlsxwriter (BSD licence), used only if it is not installed.
 
@@ -242,6 +242,46 @@ python3 code/test_mis.py       the tests
 - Worth so far in the Decision Log is the change of the figure times its value. It does not prove that the decision caused it.
 - EBIT does not include marketing cost (about 8 lakh a month). The cash forecast does.
 - Tests: `python3 code/test_plan.py` (23). Result of the last run: `7_mis/plan_status.json`.
+
+### Department files
+
+`code/dept.py` makes three workbooks after every run. A department head needs only one of them. Result: `7_mis/dept_status.json`, 21 totals against the MIS.
+
+| File | Sheets |
+|---|---|
+| `Operations_Report.xlsx` | Summary, Batches Now, Plan, Machines, Stops, People, Batch Register |
+| `Procurement_Report.xlsx` | Summary, To Buy, Open Orders, Bills to Pay, Suppliers, Prices, Quotations, Order Register |
+| `Sales_Report.xlsx` | Summary, Open Orders, Stock to Sell, Customers, Products, Money to Collect, Enquiries, Returns and Campaigns, Order Register |
+
+- Summary compares the day, the month so far with the same days of last month, and the year so far with the same days of last year.
+- Open work is sorted with the most urgent row first. The registers hold every record of the financial year, newest first, with filters.
+- To Buy uses the use per day and the reorder point of the daily forecast. Order by is the day the stock, the lots in test and the open orders fall to that point.
+- In Open Orders of the sales file the released stock goes to the order asked for first. An order that needs a batch still in test says so.
+- Hours Behind compares a batch with the middle value of the last 90 days for the same product and step.
+- The files show the plant's data and decide nothing. No employee is named.
+- Tests: `python3 code/test_dept.py` (12).
+
+### Safety and ESG
+
+Three more SAP-style files arrive every day from 29 December 2026. They are laid out like exports of an environment, health and safety system. The column names are my own, not SAP fields.
+
+| File | Tables |
+|---|---|
+| `sap_safety` | Injuries and near misses, safety actions, work permits, safety rounds, dust and noise tests, training |
+| `sap_environment` | Carbon, effluent, waste |
+| `sap_esg` | Compliance calendar, supplier reviews |
+
+`generator/esg_tables.py` makes them from what the plant already has. Carbon and water come from the meters, permits from maintenance orders, waste from rejected tablets and batches, and hours from attendance. The checks hold a row that does not agree with those records.
+
+- `code/esg.py` makes `Safety_Report.xlsx` and `ESG_Report.xlsx` after every run. Result: `7_mis/esg_status.json`.
+- The MIS has two new pages, Safety and Environment. The assistant answers from the same figures.
+- Grid power uses the average of the Indian grid for each year: 0.710 kg CO2 per kWh for 2024-25 and 0.675 for 2025-26 (CEA). The 2025-26 factor stays until a newer one is out. When a new factor comes, change it in the source of the file, not in the report.
+- The cleaner grid lowers carbon without any work in the plant. The Carbon sheet therefore shows a second column with one factor for all months.
+- An injury is health data. No name and no employee number is kept with it, and the AI step never sees these rows.
+- Hazardous waste may stay in the store for 90 days. The Action List warns from day 75.
+- Assumptions: 3 mg/m3 dust, 85 dB(A) noise, 36 MJ per SCM of gas, the dates of the compliance calendar and the points for suppliers.
+- Not in it: scope 3, cooling gas, contractor hours, gender, cost of waste. The sheet BRSR Core lists what is missing.
+- Tests: `python3 code/test_esg.py` (24).
 
 ### Annual Operating Plan (AOP)
 
@@ -339,6 +379,18 @@ If you import the workflow copies into a new n8n account, first create three dat
 
 The sales budget is synthetic: last year's volume evened out over three months plus 5%, at last year's fourth-quarter price plus 2%. The December cost budget is the dataset's, brought back from 22 days to the full month.
 
+## Backup
+
+`code/backup.py` makes one zip a week that is enough to bring the whole plant back: raw files, databases, forecast history, models, decisions, finished packs, settings and the program. It opens the zip, reads the databases back and compares the rows before it counts. The last three are kept.
+
+- Put a folder on another drive into `settings/backup.json`. Until then the zip stays on the same Mac, and that does not help if the Mac is lost.
+- The signing key and `local.json` are never in the zip.
+- To go back: unzip it into an empty PlantPipeline folder and run `run_intake.command`. The reports are written again in that run. The alarm service and the AI step need the setup steps again, because their keys are not in the zip.
+
+## When a run is slow
+
+`logs/run_times.txt` holds start and end of each run. A line SLEPT gives the seconds the Mac was asleep in the middle. The monitor turns it into a warning. A normal first run takes one to two minutes, and about ten more on the day of the week when the models learn again.
+
 ## Audit files
 
 When a month closes, `9_audit/<year>/<month>/` gets a new set of seven Excel files for the financial year to that month: index, operations, quality, procurement, inventory, finance and data records. The last full year has its own set.
@@ -421,13 +473,27 @@ python3 code/test_summary.py            the tests; no network, no tokens
 
 ## Power BI dashboards
 
-`10_powerbi/` holds one Power BI project: three dashboards (Executive, Operations & Quality, Supply Chain & Procurement), each with a detail page, on one data model. `code/powerbi.py` writes the tables in `10_powerbi/data/` after every run, straight from the master database. Totals are read twice and must agree; otherwise the old files stay.
+`10_powerbi/` holds one Power BI project with a home page and 15 dashboards on one data model:
+
+| For | Dashboards |
+|---|---|
+| Upper management | Executive, Stakeholders |
+| Finance | Profit, Cash |
+| Sales | Sales, Order Book |
+| Procurement | Procurement, Suppliers |
+| Plant | Operations, Machines, Quality, People |
+| Safety and environment | Safety, Energy & Carbon |
+| Data team | Forecasts & Data |
+
+The home page shows one figure of each dashboard with a button to open it. `10_powerbi/Dashboards.html` is the same set as one web page, made by `code/powerbi_view.py` after every run. It opens in any browser without Power BI or internet and has four periods to choose from; clicking on a bar to filter works only in Power BI.
+
+`code/powerbi.py` writes the tables in `10_powerbi/data/` after every run, straight from the master database. Totals are read twice and must agree; otherwise the old files stay.
 
 - **Open it (Windows, Power BI Desktop):** copy the folder `10_powerbi`, open `Plant PH01.pbip`, choose Transform data > Edit parameters, set `DataFolder` to the folder with the CSV files, then Refresh. Publish puts it in your workspace online.
 - **Refresh without a Windows computer:** keep the CSV files in OneDrive for work or school. Put the synced folder in `settings/powerbi.json` as `copy_to`, and make the project again with `python3 code/powerbi_build.py --folder https://...` (the web address of that folder). Power BI online then reads the files itself on a schedule.
 - `Period` on every page follows the data: latest closed month, year to date, last 12 months, last year, the open month, or any one month. Trend charts always show the last 12 closed months.
 - Profit is shown for closed months only. Budgets are shown only when every day of the period has one.
-- `code/powerbi_check.py` works out the measures from the DAX text and the CSV files and compares 176 figures with the MIS and Finance engine. It is a check, not Power BI itself.
+- `code/powerbi_check.py` works out the measures from the DAX text and the CSV files and compares 304 figures with the MIS and Finance engine. It is a check, not Power BI itself.
 - To change a page or a measure, edit the lists in `code/powerbi_build.py` and run it.
 
 ## Tables for Excel
@@ -438,7 +504,7 @@ python3 code/test_summary.py            the tests; no network, no tokens
 
 You ask Claude, for example "Why was EBITDA below budget in November?", and Claude reads the answer from this pipeline. Python works out every figure. Claude picks the tool and explains the answer.
 
-1. `code/figures.py` is the one list of 127 figures: name, other names, meaning, target. The MIS engine, Power BI and the assistant use the same names.
+1. `code/figures.py` is the one list of 187 figures: name, other names, meaning, target. The MIS engine, Power BI and the assistant use the same names.
 2. `code/ask_data.py` makes a safe copy after every run: `11_ask/plant.db`. Employee numbers and names are left out. The master database is never opened by the assistant.
 3. The copy is used only when 60 of 60 test questions are right. Otherwise the copy of the day before stays. The figures are also compared with the Power BI files. If one of the two checks fails, the alarm is told.
 4. `code/ask_plant.py` answers through nine read-only tools. `11_ask/Plant_Intelligence.mcpb` connects them to the Claude app.

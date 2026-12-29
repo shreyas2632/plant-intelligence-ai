@@ -28,6 +28,9 @@ VIEWS = {
  'v_ledger_balance': """SELECT a.gl_account, a.account_name, a.account_type, ROUND(SUM(j.debit_inr), 2) AS debit_inr, ROUND(SUM(j.credit_inr), 2) AS credit_inr, ROUND(SUM(j.debit_inr) - SUM(j.credit_inr), 2) AS balance_inr FROM journal_entries j JOIN gl_accounts a USING(gl_account) GROUP BY 1, 2, 3""",
  'v_campaign_results': """SELECT m.campaign_id, m.campaign_name, m.budget_inr, (SELECT ROUND(SUM(s.amount_inr), 2) FROM marketing_spend s WHERE s.campaign_id = m.campaign_id) AS spent_inr, (SELECT COUNT(*) FROM sales_enquiries e WHERE e.campaign_id = m.campaign_id) AS enquiries,
    (SELECT COUNT(*) FROM sales_enquiries e WHERE e.campaign_id = m.campaign_id AND e.outcome = 'WON') AS won, (SELECT ROUND(SUM(o.order_value_inr), 2) FROM sales_enquiries e JOIN sales_orders o USING(sales_order_id) WHERE e.campaign_id = m.campaign_id) AS order_value_inr FROM marketing_campaigns m""",
+ 'v_safety_open': """SELECT a.safety_action_id, a.action_text, a.owner_department, a.opened_on, a.due_date, i.incident_type, i.severity, i.hazard, r.room_name FROM safety_actions a JOIN safety_incidents i USING(incident_id) JOIN rooms r USING(room_id) WHERE a.action_status = 'OPEN'""",
+ 'v_waste_in_store': """SELECT waste_id, waste_type, generated_on, quantity_kg, disposal_route FROM waste_records WHERE hazard_class = 'HAZARDOUS' AND waste_status = 'IN STORE'""",
+ 'v_carbon_monthly': """SELECT strftime('%Y-%m', emission_date) AS month, emission_source, scope, ROUND(SUM(activity_qty), 1) AS quantity, unit, ROUND(SUM(co2e_kg) / 1000, 3) AS co2e_tonnes FROM emission_records GROUP BY 1, 2, 3, 5""",
  'v_data_quality': """SELECT data_day, source, rows, good, flagged, held, values_blanked, copies_dropped, formats_fixed, score, verdict FROM data_quality_daily"""}
 
 class Loader:

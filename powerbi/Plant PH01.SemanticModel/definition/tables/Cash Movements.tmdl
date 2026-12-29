@@ -1,0 +1,33 @@
+table 'Cash Movements'
+	lineageTag: 9ae9af03-4067-5008-8ba1-041bcfa89c15
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 827b060a-6cab-59e4-ad1e-eae29848427e
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Flow
+		dataType: string
+		lineageTag: b421cf74-fee6-5141-9a15-bcb749b08aee
+		summarizeBy: none
+		sourceColumn: Flow
+
+	column 'Amount INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c0898eac-df3b-5a7f-93a7-3bb2cdf4844a
+		summarizeBy: none
+		sourceColumn: Amount INR
+
+	partition 'Cash Movements' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Cash Movements.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Flow", type text}, {"Amount INR", type number}}, "en-US")
+				in
+				    Typed

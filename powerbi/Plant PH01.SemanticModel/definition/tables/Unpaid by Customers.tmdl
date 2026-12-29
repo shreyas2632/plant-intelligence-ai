@@ -1,0 +1,61 @@
+table 'Unpaid by Customers'
+	lineageTag: 78d1a922-f3df-5b74-9239-366d1fb518be
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: 38669342-ebaf-54d9-87a2-88feb6c8064e
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column Invoice
+		dataType: string
+		lineageTag: 5dde621a-3bfa-5957-9fbb-d7a2643b578e
+		summarizeBy: none
+		sourceColumn: Invoice
+
+	column 'Due Date'
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: f5a66a34-9269-5366-9949-e5f6d44b20bd
+		summarizeBy: none
+		sourceColumn: Due Date
+
+	column 'Days Late'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 4405f1e6-d9b8-590a-8c84-4730f31bf507
+		summarizeBy: none
+		sourceColumn: Days Late
+
+	column Age
+		dataType: string
+		lineageTag: 9b896d39-914b-57e0-8c8a-919af0424ccf
+		summarizeBy: none
+		sourceColumn: Age
+		sortByColumn: 'Age No'
+
+	column 'Age No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 38efd89a-0c15-5f79-9817-4e648d98ec7c
+		summarizeBy: none
+		sourceColumn: Age No
+
+	column 'Open INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 19e28dc7-0ddb-5dce-a350-d8cd94a952f1
+		summarizeBy: none
+		sourceColumn: Open INR
+
+	partition 'Unpaid by Customers' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Unpaid by Customers.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Customer ID", type text}, {"Invoice", type text}, {"Due Date", type date}, {"Days Late", type number}, {"Age", type text}, {"Age No", Int64.Type}, {"Open INR", type number}}, "en-US")
+				in
+				    Typed

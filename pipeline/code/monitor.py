@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); HOME = HERE.parent
 import intake as I, connect as K, mis as M
 X = M.xlsxwriter
-JOBS = [('MIS workbooks', '7_mis/status.json'), ('Finance workbook', '7_mis/finance_status.json'), ('Planning workbooks', '7_mis/plan_status.json'), ('Annual plan', '7_mis/aop_status.json'), ('Daily summary', '7_mis/summary_status.json'), ('Review packs', '8_reviews/review_status.json'), ('Audit files', '9_audit/audit_status.json'), ('Power BI data', '10_powerbi/powerbi_status.json'), ('Plant Intelligence assistant', '11_ask/ask_status.json')]
+JOBS = [('MIS workbooks', '7_mis/status.json'), ('Finance workbook', '7_mis/finance_status.json'), ('Safety and ESG', '7_mis/esg_status.json'), ('Department files', '7_mis/dept_status.json'), ('Planning workbooks', '7_mis/plan_status.json'), ('Annual plan', '7_mis/aop_status.json'), ('Backup', 'logs/backup_status.json'), ('Daily summary', '7_mis/summary_status.json'), ('Review packs', '8_reviews/review_status.json'), ('Audit files', '9_audit/audit_status.json'), ('Power BI data', '10_powerbi/powerbi_status.json'), ('Dashboards', '10_powerbi/view_status.json'), ('Plant Intelligence assistant', '11_ask/ask_status.json')]
 def ro(p):
     c = sqlite3.connect(f'{Path(p).resolve().as_uri()}?mode=ro', uri=True); c.row_factory = sqlite3.Row; return c
 SLOW, MODEL_DAYS = 40, 9                                                                             # minutes; the weekly learning takes about 10
@@ -60,10 +60,12 @@ class Monitor:
         return dict(made_at=f'{s.t:%Y-%m-%d %H:%M:%S}', plant=k.cfg['plant_id'], day=day, result='ATTENTION' if attention else 'OK', last_good=good, expected=len(exp), received=len(got), accepted=F.get('ACCEPTED', 0), held_files=F.get('HELD', 0), refused_files=F.get('REJECTED', 0), duplicate_files=F.get('DUPLICATE', 0), records=rows, new=up[0], updated=up[1], removed=up[2], held_rows=T('held'), copies=T('copies_dropped'), blanked=T('values_blanked'), broken_links=fk, score=score, reconciliation=rec, jobs=jobs, failed=fail, links=links, ml=ml, warnings=warn, unsent=unsent, model_age=age, run_minutes=t_runs, missing=miss, sources=src, trend=trend, problems=prob, refused=refused, history=[batches[0][:10] if batches[0] else None, batches[1]], load_day=first)
     def runs(s):
         """Minutes of this run so far, and runs of the last two days that were cut off or took far too long, which on a Mac usually means that it slept."""
-        p = s.home / 'logs/run_times.txt'; start = {}; ends = {}; out = []; me = os.environ.get('PLANT_RUN'); now = None
+        p = s.home / 'logs/run_times.txt'; start = {}; ends = {}; nap = {}; out = []; me = os.environ.get('PLANT_RUN'); now = None
         if not p.exists(): return None, []
         for l in p.read_text(encoding='utf-8', errors='replace').splitlines()[-400:]:
             m = re.fullmatch(r'(START|END) (\S+) (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)', l)
+            z = re.fullmatch(r'SLEPT (\S+) (\d+)', l)
+            if z: nap[z[1]] = int(z[2]) / 60
             if m: (start if m[1] == 'START' else ends)[m[2]] = dt.datetime.fromisoformat(m[3])
         for k, a in start.items():
             if k == me: now = round((s.t - a).total_seconds() / 60, 1); b = s.t
@@ -71,6 +73,7 @@ class Monitor:
             if (s.t - a).total_seconds() > 2 * 86400: continue
             if b is None:
                 if (s.t - a).total_seconds() > 3 * 3600: out.append(f'The run of {a:%d %b %H:%M} did not finish. The Mac was probably switched off')
+            elif k in nap: out.append(f'The run of {a:%d %b %H:%M} took {(b - a).total_seconds() / 60:.0f} minutes, because the Mac slept for {nap[k]:.0f} of them. Keep it plugged in with the lid open')
             elif (b - a).total_seconds() > SLOW * 60: out.append(f'The run of {a:%d %b %H:%M} took {(b - a).total_seconds() / 60:.0f} minutes. The Mac probably slept')
         return now, out
     def page(s, d):

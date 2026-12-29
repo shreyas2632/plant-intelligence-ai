@@ -6,7 +6,7 @@ from pathlib import Path
 warnings.filterwarnings('ignore'); HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); sys.dont_write_bytecode = True
 import intake as I, check as C, load as L, deliver_day as D, openpyxl
 FEED = Path(sys.argv.pop(1) if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else HERE.parent / ('feed' if (HERE.parent / 'feed').exists() else 'dataset')).resolve(); MASTER = Path(sys.argv.pop(1) if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else HERE.parent / '5_master/master.db').resolve(); SETS = HERE.parent / 'settings'
-CFG = json.loads((SETS / 'sources.json').read_text()); NEW = [f for f in CFG['sources'] if f.get('starts_on')]; T = json.loads((SETS / 'checks.json').read_text())['tables']; TABS = [t for f in NEW for t in f['sheets']]; DAY = dt.date.fromisoformat(NEW[0]['starts_on']); BASE = None
+CFG = json.loads((SETS / 'sources.json').read_text()); NEW = [f for f in CFG['sources'] if f.get('starts_on') and f['name'] not in ('sap_safety', 'sap_environment', 'sap_esg')]; T = json.loads((SETS / 'checks.json').read_text())['tables']; TABS = [t for f in NEW for t in f['sheets']]; DAY = dt.date.fromisoformat(NEW[0]['starts_on']); BASE = None
 at = lambda d=DAY, h='09:10': dt.datetime.fromisoformat(f'{d + dt.timedelta(days=1)}T{h}')
 class Base(unittest.TestCase):
     @classmethod

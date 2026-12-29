@@ -4,10 +4,10 @@
   "position": {
     "x": 1012,
     "y": 10,
-    "z": 9,
+    "z": 6,
     "width": 124,
     "height": 28,
-    "tabOrder": 9
+    "tabOrder": 6
   },
   "visual": {
     "visualType": "actionButton",
@@ -52,7 +52,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Supply Chain'"
+                  "Value": "'Procurement'"
                 }
               }
             },
@@ -279,7 +279,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Go to Supply Chain'"
+                  "Value": "'Go to Procurement'"
                 }
               }
             }

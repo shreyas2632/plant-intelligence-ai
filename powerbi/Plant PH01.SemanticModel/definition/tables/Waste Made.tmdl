@@ -1,0 +1,39 @@
+table 'Waste Made'
+	lineageTag: f9728940-57e7-5446-ab35-7237e715a706
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 248b913c-b27f-5456-9bb5-95dec9b406ac
+		summarizeBy: none
+		sourceColumn: Date
+
+	column Waste
+		dataType: string
+		lineageTag: d30ac467-2279-5e1e-bdd6-35038444f6af
+		summarizeBy: none
+		sourceColumn: Waste
+
+	column Class
+		dataType: string
+		lineageTag: 9dcae0c8-ec83-5886-9631-f0533dbddbcb
+		summarizeBy: none
+		sourceColumn: Class
+
+	column Kg
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 9b617c63-dfc4-5fce-b03a-800749925bf0
+		summarizeBy: none
+		sourceColumn: Kg
+
+	partition 'Waste Made' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Waste Made.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Waste", type text}, {"Class", type text}, {"Kg", type number}}, "en-US")
+				in
+				    Typed

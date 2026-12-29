@@ -1156,6 +1156,226 @@
      "min_rows": 0
     }
    }
+  },
+  {
+   "name": "sap_safety",
+   "what": "Safety events, actions, permits, safety rounds, exposure and training",
+   "system": "SAP",
+   "arrives": "New Excel file with the date in its name",
+   "starts_on": "2026-12-29",
+   "pattern": "PH01_sap_safety_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 14,
+   "day_from": "info",
+   "min_share": 0.2,
+   "critical": false,
+   "sheets": {
+    "safety_incidents": {
+     "columns": [
+      "incident_id",
+      "happened_at",
+      "reported_at",
+      "shift",
+      "room_id",
+      "equipment_id",
+      "person_group",
+      "department",
+      "incident_type",
+      "severity",
+      "hazard",
+      "description",
+      "root_cause",
+      "lost_days",
+      "closed_on",
+      "incident_status"
+     ],
+     "date_column": "reported_at",
+     "min_rows": 0
+    },
+    "safety_actions": {
+     "columns": [
+      "safety_action_id",
+      "incident_id",
+      "action_text",
+      "control_level",
+      "owner_department",
+      "opened_on",
+      "due_date",
+      "completed_on",
+      "action_status"
+     ],
+     "date_column": "opened_on",
+     "min_rows": 0
+    },
+    "work_permits": {
+     "columns": [
+      "permit_id",
+      "order_id",
+      "equipment_id",
+      "permit_type",
+      "issued_at",
+      "valid_until",
+      "closed_at",
+      "isolation_checked",
+      "permit_status"
+     ],
+     "date_column": "issued_at",
+     "min_rows": 0
+    },
+    "safety_inspections": {
+     "columns": [
+      "safety_round_id",
+      "inspected_on",
+      "room_id",
+      "points_checked",
+      "points_ok",
+      "score_pct"
+     ],
+     "date_column": "inspected_on",
+     "min_rows": 0
+    },
+    "workplace_monitoring": {
+     "columns": [
+      "exposure_id",
+      "measured_on",
+      "room_id",
+      "agent",
+      "measured_value",
+      "plant_limit",
+      "unit",
+      "within_limit"
+     ],
+     "date_column": "measured_on",
+     "min_rows": 0
+    },
+    "safety_training": {
+     "columns": [
+      "training_id",
+      "held_on",
+      "topic",
+      "department",
+      "invited",
+      "attended",
+      "hours_each"
+     ],
+     "date_column": "held_on",
+     "min_rows": 0
+    }
+   }
+  },
+  {
+   "name": "sap_environment",
+   "what": "Carbon, effluent and waste",
+   "system": "SAP",
+   "arrives": "New Excel file with the date in its name",
+   "starts_on": "2026-12-29",
+   "pattern": "PH01_sap_environment_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 7,
+   "day_from": "info",
+   "min_share": 0.2,
+   "critical": false,
+   "sheets": {
+    "emission_records": {
+     "columns": [
+      "emission_id",
+      "emission_date",
+      "utility_id",
+      "emission_source",
+      "scope",
+      "activity_qty",
+      "unit",
+      "factor_kg_co2e",
+      "co2e_kg"
+     ],
+     "date_column": "emission_date",
+     "min_rows": 3
+    },
+    "effluent_daily": {
+     "columns": [
+      "effluent_id",
+      "effluent_date",
+      "utility_id",
+      "raw_water_kl",
+      "reused_kl",
+      "discharged_kl",
+      "ph",
+      "cod_mg_l",
+      "bod_mg_l",
+      "tss_mg_l",
+      "within_limits"
+     ],
+     "date_column": "effluent_date",
+     "min_rows": 1
+    },
+    "waste_records": {
+     "columns": [
+      "waste_id",
+      "generated_on",
+      "waste_type",
+      "hazard_class",
+      "quantity_kg",
+      "batch_id",
+      "disposal_route",
+      "disposed_on",
+      "manifest_no",
+      "waste_status"
+     ],
+     "date_column": "generated_on",
+     "min_rows": 0
+    }
+   }
+  },
+  {
+   "name": "sap_esg",
+   "what": "Compliance calendar and supplier ESG reviews",
+   "system": "SAP",
+   "arrives": "New Excel file with the date in its name",
+   "starts_on": "2026-12-29",
+   "pattern": "PH01_sap_esg_\\d{4}-\\d{2}-\\d{2}( \\(\\d+\\))?\\.xlsx",
+   "type": "xlsx",
+   "frequency": "daily",
+   "expected_by": "07:00",
+   "holds_days": 30,
+   "day_from": "info",
+   "min_share": 0,
+   "critical": false,
+   "sheets": {
+    "compliance_tasks": {
+     "columns": [
+      "compliance_id",
+      "obligation",
+      "area",
+      "owner_department",
+      "opened_on",
+      "due_date",
+      "done_on",
+      "task_status"
+     ],
+     "date_column": "opened_on",
+     "min_rows": 0
+    },
+    "supplier_esg_reviews": {
+     "columns": [
+      "esg_review_id",
+      "assessed_on",
+      "supplier_id",
+      "environment_score",
+      "labour_score",
+      "safety_score",
+      "ethics_score",
+      "overall_score",
+      "rating",
+      "next_due"
+     ],
+     "date_column": "assessed_on",
+     "min_rows": 0
+    }
+   }
   }
  ]
 }

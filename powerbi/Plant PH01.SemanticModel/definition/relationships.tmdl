@@ -58,6 +58,62 @@ relationship 3e93daae-935e-5fca-a280-702398e155f2
 	fromColumn: 'Profit and Loss'.Date
 	toColumn: Date.Date
 
+relationship 12d98035-2248-5807-b90e-f72ef47d2ba1
+	fromColumn: 'Sales Year Ago'.Date
+	toColumn: Date.Date
+
+relationship a1ab376f-77ab-58e6-95ac-32e313f4d5ea
+	fromColumn: 'Customer Orders'.Date
+	toColumn: Date.Date
+
+relationship fdd4ff19-2e72-56b3-ac6b-8e32b5278c69
+	fromColumn: 'Customer Deliveries'.Date
+	toColumn: Date.Date
+
+relationship 795f24af-da8a-507e-b2b8-a8bef5b4c8e0
+	fromColumn: Enquiries.Date
+	toColumn: Date.Date
+
+relationship aaadd93a-2a92-57ac-a632-b709ee88b2fd
+	fromColumn: 'Cash Movements'.Date
+	toColumn: Date.Date
+
+relationship 6299780c-c887-5151-94d6-03a8a1febb19
+	fromColumn: 'Dissolution Tests'.Date
+	toColumn: Date.Date
+
+relationship c8ca260c-1f8b-551f-901b-b65e5d8cc326
+	fromColumn: 'Safety Events'.Date
+	toColumn: Date.Date
+
+relationship 7a4f9ec0-2192-5c5f-ba3e-f12f93ecff41
+	fromColumn: 'Energy Use'.Date
+	toColumn: Date.Date
+
+relationship 418c9409-f2e8-5686-8133-f48d5d716587
+	fromColumn: 'Carbon Records'.Date
+	toColumn: Date.Date
+
+relationship 77d8066f-b8ea-5995-9bf1-db2bcad56517
+	fromColumn: 'Water Records'.Date
+	toColumn: Date.Date
+
+relationship fcbb7ab6-3f39-5ddf-b4b5-ce91e7871320
+	fromColumn: 'Waste Made'.Date
+	toColumn: Date.Date
+
+relationship 27c6a381-2fd6-5e4c-93db-c2d01d4fa379
+	fromColumn: 'Waste Taken Away'.Date
+	toColumn: Date.Date
+
+relationship f518aecb-e2e7-51b2-9d07-1328d2f4a205
+	fromColumn: Attendance.Date
+	toColumn: Date.Date
+
+relationship 5c0a3949-f37f-5590-a6fa-be4de5c46117
+	fromColumn: 'Data Quality'.Date
+	toColumn: Date.Date
+
 relationship 930c0a2e-2608-53e7-b6b9-b9a58a008c53
 	fromColumn: 'Production Plan'.'Product ID'
 	toColumn: Product.'Product ID'
@@ -76,6 +132,38 @@ relationship 6027d729-21bb-58ce-b36b-a283055e7f6c
 
 relationship e7589a5a-b6a8-554c-8b43-c2c7bb34889d
 	fromColumn: 'Sales Budget'.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship aed4eed5-c224-523d-a179-611a6cf33aed
+	fromColumn: 'Sales Year Ago'.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship e05c4850-08a5-5296-b69b-9f3f4fd9b06d
+	fromColumn: 'Customer Orders'.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship adea0dd6-87e6-57e9-a19c-8ea99c49013a
+	fromColumn: 'Customer Deliveries'.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship b35a3222-7aba-52d4-9f84-9038903ff015
+	fromColumn: 'Open Orders'.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship 1bea1f0f-aa57-5d08-a18a-9d9dad478aab
+	fromColumn: Enquiries.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship 9b28fc50-aaf7-5631-8f12-3552b19c9838
+	fromColumn: Campaigns.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship bfbe6496-a639-5727-8444-60141fad53a3
+	fromColumn: 'Dissolution Tests'.'Product ID'
+	toColumn: Product.'Product ID'
+
+relationship 9f87d857-d8b6-501b-a5e8-f311a084acce
+	fromColumn: 'Waiting for QA'.'Product ID'
 	toColumn: Product.'Product ID'
 
 relationship 54a989af-42b5-5427-b393-40fb91bed94e
@@ -106,6 +194,30 @@ relationship cc915963-21a3-5785-b16a-f7c383290844
 	fromColumn: Sales.'Customer ID'
 	toColumn: Customer.'Customer ID'
 
+relationship b33ee4eb-1b9c-50a3-93f0-c6893f95f32b
+	fromColumn: 'Sales Year Ago'.'Customer ID'
+	toColumn: Customer.'Customer ID'
+
+relationship af83182c-df6c-5538-9095-9c281d706c1f
+	fromColumn: 'Customer Orders'.'Customer ID'
+	toColumn: Customer.'Customer ID'
+
+relationship 17a6314e-6ce8-5f59-8828-c413ce884a92
+	fromColumn: 'Customer Deliveries'.'Customer ID'
+	toColumn: Customer.'Customer ID'
+
+relationship 4edb28b5-d584-5060-853a-80b41d6534af
+	fromColumn: 'Open Orders'.'Customer ID'
+	toColumn: Customer.'Customer ID'
+
+relationship ac831b61-2bdd-5692-97d1-c179592170d7
+	fromColumn: Enquiries.'Customer ID'
+	toColumn: Customer.'Customer ID'
+
+relationship 90b0944c-1f14-5d2b-8220-5348e42e2808
+	fromColumn: 'Unpaid by Customers'.'Customer ID'
+	toColumn: Customer.'Customer ID'
+
 relationship 322968d5-5710-5363-ad40-4b6b4be92dbf
 	fromColumn: 'Purchase Orders'.'Supplier ID'
 	toColumn: Supplier.'Supplier ID'
@@ -116,6 +228,10 @@ relationship 507562dc-c84a-5e13-84b1-d460754aea1e
 
 relationship 9e09fed6-9269-5492-bd79-89a37761d612
 	fromColumn: 'Unpaid Invoices'.'Supplier ID'
+	toColumn: Supplier.'Supplier ID'
+
+relationship be68bdc0-1bf3-5d41-bdd7-219b77a8c412
+	fromColumn: 'Dissolution Tests'.'Supplier ID'
 	toColumn: Supplier.'Supplier ID'
 
 relationship 3282c11a-8dee-535d-8952-ce36bc6aaf2f

@@ -1,0 +1,14 @@
+Group,Group No,Figure,Figure No,Unit,This Year,Last Year,Better
+Growth and Profit,1,Net Sales,1,lakh,4423.38144,4239.52267,1
+Growth and Profit,1,EBITDA,2,lakh,810.255488,829.330724,1
+Growth and Profit,1,EBITDA to Sales,3,%,0.183176,0.195619,1
+Growth and Profit,1,Export Share,4,%,0.229086,0.22498,1
+Customers,2,Delivered by the Asked Day,5,%,0.885856,0.908163,1
+Customers,2,Enquiries Won,6,%,0.596774,0.635983,1
+Quality,3,Right First Time,7,%,0.963134,0.978597,1
+Quality,3,Batch Rejection,8,%,0.023041,0.007134,-1
+People,4,Lost Time Injuries,9,,0,0,-1
+People,4,Absenteeism,10,%,0.019399,0.01771,-1
+Environment,5,Carbon per 1000 Tablets,11,kg,2.726635,2.776724,-1
+Environment,5,Water Reused,12,%,0.232392,0.194438,1
+Environment,5,Waste Recycled,13,%,0.480682,0.59352,1

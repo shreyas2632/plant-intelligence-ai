@@ -1,0 +1,5008 @@
+Date,Department,Present,Absent,Leave,Overtime Hours,Hours Worked
+2024-04-01,Maintenance,18,0,0,6,150
+2024-04-01,Packaging,32,0,4,3,259
+2024-04-01,Production,49,1,4,6,398
+2024-04-01,Quality Assurance,10,1,1,0,80
+2024-04-01,Quality Control,15,0,3,7,127
+2024-04-01,Warehouse,11,0,1,0,88
+2024-04-02,Maintenance,18,0,0,8,152
+2024-04-02,Packaging,34,1,1,11,283
+2024-04-02,Production,50,1,3,6,406
+2024-04-02,Quality Assurance,12,0,0,2,98
+2024-04-02,Quality Control,15,1,2,2,122
+2024-04-02,Warehouse,12,0,0,2,98
+2024-04-03,Maintenance,17,0,1,0,136
+2024-04-03,Packaging,35,0,1,4,284
+2024-04-03,Production,53,1,0,8,432
+2024-04-03,Quality Assurance,12,0,0,2,98
+2024-04-03,Quality Control,17,0,1,1,137
+2024-04-03,Warehouse,12,0,0,0,96
+2024-04-04,Maintenance,18,0,0,12,156
+2024-04-04,Packaging,35,0,1,8,288
+2024-04-04,Production,50,1,3,0,400
+2024-04-04,Quality Assurance,12,0,0,0,96
+2024-04-04,Quality Control,16,1,1,2,130
+2024-04-04,Warehouse,12,0,0,0,96
+2024-04-05,Maintenance,17,0,1,0,136
+2024-04-05,Packaging,33,0,3,4,268
+2024-04-05,Production,48,2,4,7,391
+2024-04-05,Quality Assurance,12,0,0,0,96
+2024-04-05,Quality Control,16,0,2,2,130
+2024-04-05,Warehouse,11,1,0,0,88
+2024-04-06,Maintenance,18,0,0,0,144
+2024-04-06,Packaging,34,0,2,7,279
+2024-04-06,Production,47,1,6,8,384
+2024-04-06,Quality Assurance,10,0,2,2,82
+2024-04-06,Quality Control,16,1,1,2,130
+2024-04-06,Warehouse,11,0,1,1,89
+2024-04-07,Maintenance,0,0,0,10.75,10.75
+2024-04-08,Maintenance,17,0,1,2,138
+2024-04-08,Packaging,32,2,2,9,265
+2024-04-08,Production,51,2,1,13,421
+2024-04-08,Quality Assurance,11,0,1,0,88
+2024-04-08,Quality Control,16,2,0,2,130
+2024-04-08,Warehouse,12,0,0,0,96
+2024-04-09,Maintenance,16,0,2,2,130
+2024-04-09,Packaging,35,1,0,2,282
+2024-04-09,Production,51,1,2,2,410
+2024-04-09,Quality Assurance,11,0,1,2,90
+2024-04-09,Quality Control,16,1,1,4,132
+2024-04-09,Warehouse,12,0,0,2,98
+2024-04-10,Maintenance,15,2,1,0,120
+2024-04-10,Packaging,31,0,5,1,249
+2024-04-10,Production,50,2,2,3,403
+2024-04-10,Quality Assurance,11,0,1,2,90
+2024-04-10,Quality Control,15,1,2,2,122
+2024-04-10,Warehouse,11,0,1,4,92
+2024-04-11,Maintenance,15,0,3,2,122
+2024-04-11,Packaging,34,0,2,4,276
+2024-04-11,Production,47,1,6,7,383
+2024-04-11,Quality Assurance,10,0,2,0,80
+2024-04-11,Quality Control,17,0,1,0,136
+2024-04-11,Warehouse,12,0,0,0,96
+2024-04-12,Maintenance,17,0,1,2,138
+2024-04-12,Packaging,33,0,3,3,267
+2024-04-12,Production,50,0,4,5,405
+2024-04-12,Quality Assurance,11,0,1,5,93
+2024-04-12,Quality Control,18,0,0,2,146
+2024-04-12,Warehouse,12,0,0,2,98
+2024-04-13,Maintenance,18,0,0,0,144
+2024-04-13,Packaging,33,0,3,5,269
+2024-04-13,Production,51,1,2,0,408
+2024-04-13,Quality Assurance,12,0,0,2,98
+2024-04-13,Quality Control,17,0,1,0,136
+2024-04-13,Warehouse,11,0,1,0,88
+2024-04-15,Maintenance,18,0,0,2,146
+2024-04-15,Packaging,31,4,1,5,253
+2024-04-15,Production,49,0,5,8,400
+2024-04-15,Quality Assurance,11,1,0,2,90
+2024-04-15,Quality Control,16,0,2,2,130
+2024-04-15,Warehouse,12,0,0,2,98
+2024-04-16,Maintenance,17,0,1,6,142
+2024-04-16,Packaging,35,0,1,6,286
+2024-04-16,Production,46,2,6,7,375
+2024-04-16,Quality Assurance,12,0,0,4,100
+2024-04-16,Quality Control,16,0,2,0,128
+2024-04-16,Warehouse,7,4,1,0,56
+2024-04-17,Maintenance,17,0,1,1,137
+2024-04-17,Packaging,34,0,2,2,274
+2024-04-17,Production,50,1,3,9,409
+2024-04-17,Quality Assurance,12,0,0,7,103
+2024-04-17,Quality Control,17,0,1,5,141
+2024-04-17,Warehouse,12,0,0,2,98
+2024-04-18,Maintenance,17,0,1,3,139
+2024-04-18,Packaging,34,1,1,11,283
+2024-04-18,Production,46,3,5,6,374
+2024-04-18,Quality Assurance,12,0,0,2,98
+2024-04-18,Quality Control,18,0,0,4,148
+2024-04-18,Warehouse,11,0,1,1,89
+2024-04-19,Maintenance,18,0,0,8,152
+2024-04-19,Packaging,36,0,0,7,295
+2024-04-19,Production,51,2,1,12,420
+2024-04-19,Quality Assurance,11,0,1,2,90
+2024-04-19,Quality Control,18,0,0,0,144
+2024-04-19,Warehouse,12,0,0,0,96
+2024-04-20,Maintenance,16,0,2,0,128
+2024-04-20,Packaging,32,1,3,0,256
+2024-04-20,Production,53,1,0,15,439
+2024-04-20,Quality Assurance,9,1,2,2,74
+2024-04-20,Quality Control,18,0,0,3,147
+2024-04-20,Warehouse,11,1,0,0,88
+2024-04-21,Maintenance,0,0,0,9.25,9.25
+2024-04-22,Maintenance,17,1,0,0,136
+2024-04-22,Packaging,32,2,2,6,262
+2024-04-22,Production,51,1,2,11,419
+2024-04-22,Quality Assurance,12,0,0,0,96
+2024-04-22,Quality Control,17,1,0,3,139
+2024-04-22,Warehouse,12,0,0,5,101
+2024-04-23,Maintenance,15,1,2,8,128
+2024-04-23,Packaging,35,1,0,4,284
+2024-04-23,Production,51,1,2,12,420
+2024-04-23,Quality Assurance,12,0,0,2,98
+2024-04-23,Quality Control,18,0,0,4,148
+2024-04-23,Warehouse,12,0,0,0,96
+2024-04-24,Maintenance,17,1,0,5,141
+2024-04-24,Packaging,34,1,1,8,280
+2024-04-24,Production,50,1,3,8,408
+2024-04-24,Quality Assurance,11,0,1,0,88
+2024-04-24,Quality Control,18,0,0,0,144
+2024-04-24,Warehouse,11,0,1,1,89
+2024-04-25,Maintenance,16,1,1,1,129
+2024-04-25,Packaging,31,0,5,6,254
+2024-04-25,Production,51,0,3,2,410
+2024-04-25,Quality Assurance,12,0,0,4,100
+2024-04-25,Quality Control,18,0,0,3,147
+2024-04-25,Warehouse,12,0,0,2,98
+2024-04-26,Maintenance,18,0,0,2,146
+2024-04-26,Packaging,31,2,3,4,252
+2024-04-26,Production,52,1,1,4,420
+2024-04-26,Quality Assurance,12,0,0,0,96
+2024-04-26,Quality Control,15,1,2,0,120
+2024-04-26,Warehouse,10,0,2,2,82
+2024-04-27,Maintenance,16,0,2,0,128
+2024-04-27,Packaging,34,0,2,4,276
+2024-04-27,Production,52,1,1,0,416
+2024-04-27,Quality Assurance,11,0,1,4,92
+2024-04-27,Quality Control,17,1,0,0,136
+2024-04-27,Warehouse,10,1,1,2,82
+2024-04-29,Maintenance,18,0,0,2,146
+2024-04-29,Packaging,36,0,0,11,299
+2024-04-29,Production,50,1,3,4,404
+2024-04-29,Quality Assurance,12,0,0,0,96
+2024-04-29,Quality Control,17,0,1,0,136
+2024-04-29,Warehouse,11,0,1,3,91
+2024-04-30,Maintenance,15,0,3,1,121
+2024-04-30,Packaging,33,0,3,6,270
+2024-04-30,Production,47,3,4,1,377
+2024-04-30,Quality Assurance,11,1,0,0,88
+2024-04-30,Quality Control,17,0,1,0,136
+2024-04-30,Warehouse,11,0,1,2,90
+2024-05-01,Maintenance,0,0,0,2.75,2.75
+2024-05-02,Maintenance,16,2,0,1,129
+2024-05-02,Packaging,34,0,2,2,274
+2024-05-02,Production,49,3,2,11,403
+2024-05-02,Quality Assurance,11,0,1,2,90
+2024-05-02,Quality Control,16,0,2,0,128
+2024-05-02,Warehouse,11,0,1,3,91
+2024-05-03,Maintenance,15,1,2,2,122
+2024-05-03,Packaging,34,1,1,2,274
+2024-05-03,Production,48,2,4,6,390
+2024-05-03,Quality Assurance,10,0,2,0,80
+2024-05-03,Quality Control,17,0,1,2,138
+2024-05-03,Warehouse,9,0,3,0,72
+2024-05-04,Maintenance,17,0,1,2,138
+2024-05-04,Packaging,32,1,3,2,258
+2024-05-04,Production,47,2,5,7,383
+2024-05-04,Quality Assurance,11,0,1,0,88
+2024-05-04,Quality Control,17,0,1,3,139
+2024-05-04,Warehouse,9,1,2,5,77
+2024-05-05,Maintenance,0,0,0,5.25,5.25
+2024-05-06,Maintenance,17,0,1,5,141
+2024-05-06,Packaging,35,0,1,2,282
+2024-05-06,Production,50,2,2,0,400
+2024-05-06,Quality Assurance,12,0,0,2,98
+2024-05-06,Quality Control,16,0,2,0,128
+2024-05-06,Warehouse,12,0,0,2,98
+2024-05-07,Maintenance,15,1,2,1,121
+2024-05-07,Packaging,33,1,2,5,269
+2024-05-07,Production,47,2,5,9,385
+2024-05-07,Quality Assurance,12,0,0,0,96
+2024-05-07,Quality Control,16,2,0,0,128
+2024-05-07,Warehouse,11,0,1,2,90
+2024-05-08,Maintenance,16,0,2,0,128
+2024-05-08,Packaging,33,0,3,8,272
+2024-05-08,Production,49,1,4,4,396
+2024-05-08,Quality Assurance,11,0,1,5,93
+2024-05-08,Quality Control,18,0,0,6,150
+2024-05-08,Warehouse,12,0,0,4,100
+2024-05-09,Maintenance,17,0,1,0,136
+2024-05-09,Packaging,33,1,2,5,269
+2024-05-09,Production,46,0,8,6,374
+2024-05-09,Quality Assurance,12,0,0,13,109
+2024-05-09,Quality Control,18,0,0,3,147
+2024-05-09,Warehouse,12,0,0,0,96
+2024-05-10,Maintenance,17,0,1,1,137
+2024-05-10,Packaging,33,0,3,4,268
+2024-05-10,Production,45,0,9,12,372
+2024-05-10,Quality Assurance,12,0,0,1,97
+2024-05-10,Quality Control,17,0,1,0,136
+2024-05-10,Warehouse,12,0,0,4,100
+2024-05-11,Maintenance,17,1,0,4,140
+2024-05-11,Packaging,33,2,1,0,264
+2024-05-11,Production,44,6,4,6,358
+2024-05-11,Quality Assurance,10,0,2,0,80
+2024-05-11,Quality Control,13,0,5,0,104
+2024-05-11,Warehouse,10,0,2,1,81
+2024-05-13,Maintenance,17,0,1,0,136
+2024-05-13,Packaging,32,0,4,5,261
+2024-05-13,Production,50,0,4,9,409
+2024-05-13,Quality Assurance,11,0,1,0,88
+2024-05-13,Quality Control,15,0,3,1,121
+2024-05-13,Warehouse,10,0,2,0,80
+2024-05-14,Maintenance,16,0,2,2,130
+2024-05-14,Packaging,36,0,0,0,288
+2024-05-14,Production,52,0,2,2,418
+2024-05-14,Quality Assurance,12,0,0,0,96
+2024-05-14,Quality Control,16,0,2,0,128
+2024-05-14,Warehouse,12,0,0,0,96
+2024-05-15,Maintenance,18,0,0,0,144
+2024-05-15,Packaging,33,0,3,8,272
+2024-05-15,Production,48,1,5,5,389
+2024-05-15,Quality Assurance,10,1,1,0,80
+2024-05-15,Quality Control,17,0,1,0,136
+2024-05-15,Warehouse,11,0,1,0,88
+2024-05-16,Maintenance,17,0,1,6,142
+2024-05-16,Packaging,30,1,5,6,246
+2024-05-16,Production,50,2,2,8,408
+2024-05-16,Quality Assurance,12,0,0,0,96
+2024-05-16,Quality Control,17,1,0,7,143
+2024-05-16,Warehouse,12,0,0,0,96
+2024-05-17,Maintenance,18,0,0,10,154
+2024-05-17,Packaging,35,0,1,4,284
+2024-05-17,Production,50,0,4,3,403
+2024-05-17,Quality Assurance,11,0,1,0,88
+2024-05-17,Quality Control,14,3,1,2,114
+2024-05-17,Warehouse,10,0,2,0,80
+2024-05-18,Maintenance,17,0,1,9,145
+2024-05-18,Packaging,32,0,4,4,260
+2024-05-18,Production,48,2,4,3,387
+2024-05-18,Quality Assurance,11,0,1,0,88
+2024-05-18,Quality Control,15,1,2,0,120
+2024-05-18,Warehouse,12,0,0,4,100
+2024-05-20,Maintenance,16,1,1,4,132
+2024-05-20,Packaging,34,1,1,4,276
+2024-05-20,Production,47,1,6,11,387
+2024-05-20,Quality Assurance,11,0,1,5,93
+2024-05-20,Quality Control,15,0,3,0,120
+2024-05-20,Warehouse,12,0,0,0,96
+2024-05-21,Maintenance,17,0,1,0,136
+2024-05-21,Packaging,36,0,0,0,288
+2024-05-21,Production,47,2,5,3,379
+2024-05-21,Quality Assurance,11,0,1,0,88
+2024-05-21,Quality Control,15,1,2,0,120
+2024-05-21,Warehouse,10,1,1,1,81
+2024-05-22,Maintenance,18,0,0,0,144
+2024-05-22,Packaging,33,0,3,9,273
+2024-05-22,Production,51,0,3,12,420
+2024-05-22,Quality Assurance,11,0,1,0,88
+2024-05-22,Quality Control,17,0,1,0,136
+2024-05-22,Warehouse,11,0,1,1,89
+2024-05-23,Maintenance,14,1,3,5,117
+2024-05-23,Packaging,33,0,3,0,264
+2024-05-23,Production,50,1,3,12,412
+2024-05-23,Quality Assurance,11,0,1,0,88
+2024-05-23,Quality Control,18,0,0,2,146
+2024-05-23,Warehouse,8,1,3,0,64
+2024-05-24,Maintenance,17,0,1,3,139
+2024-05-24,Packaging,34,0,2,9,281
+2024-05-24,Production,53,0,1,16,440
+2024-05-24,Quality Assurance,12,0,0,0,96
+2024-05-24,Quality Control,17,0,1,4,140
+2024-05-24,Warehouse,12,0,0,6,102
+2024-05-25,Maintenance,16,1,1,2,130
+2024-05-25,Packaging,34,0,2,2,274
+2024-05-25,Production,48,3,3,12,396
+2024-05-25,Quality Assurance,12,0,0,4,100
+2024-05-25,Quality Control,16,1,1,3,131
+2024-05-25,Warehouse,10,0,2,2,82
+2024-05-26,Maintenance,0,0,0,4.75,4.75
+2024-05-27,Maintenance,17,0,1,0,136
+2024-05-27,Packaging,33,1,2,9,273
+2024-05-27,Production,53,0,1,1,425
+2024-05-27,Quality Assurance,12,0,0,0,96
+2024-05-27,Quality Control,17,0,1,0,136
+2024-05-27,Warehouse,11,0,1,0,88
+2024-05-28,Maintenance,16,0,2,0,128
+2024-05-28,Packaging,31,2,3,8,256
+2024-05-28,Production,46,4,4,0,368
+2024-05-28,Quality Assurance,12,0,0,0,96
+2024-05-28,Quality Control,16,0,2,0,128
+2024-05-28,Warehouse,11,1,0,0,88
+2024-05-29,Maintenance,16,0,2,0,128
+2024-05-29,Packaging,35,1,0,2,282
+2024-05-29,Production,51,0,3,4,412
+2024-05-29,Quality Assurance,10,0,2,0,80
+2024-05-29,Quality Control,16,0,2,2,130
+2024-05-29,Warehouse,11,0,1,2,90
+2024-05-30,Maintenance,14,1,3,2,114
+2024-05-30,Packaging,35,1,0,8,288
+2024-05-30,Production,51,1,2,6,414
+2024-05-30,Quality Assurance,12,0,0,4,100
+2024-05-30,Quality Control,15,2,1,2,122
+2024-05-30,Warehouse,12,0,0,0,96
+2024-05-31,Maintenance,16,0,2,0,128
+2024-05-31,Packaging,30,0,6,10,250
+2024-05-31,Production,49,2,3,8,400
+2024-05-31,Quality Assurance,10,1,1,9,89
+2024-05-31,Quality Control,17,0,1,0,136
+2024-05-31,Warehouse,9,0,3,0,72
+2024-06-01,Maintenance,16,1,1,4,132
+2024-06-01,Packaging,32,0,4,5,261
+2024-06-01,Production,53,0,1,4,428
+2024-06-01,Quality Assurance,11,0,1,0,88
+2024-06-01,Quality Control,15,0,3,0,120
+2024-06-01,Warehouse,11,0,1,0,88
+2024-06-03,Maintenance,16,2,0,6,134
+2024-06-03,Packaging,32,0,4,1,257
+2024-06-03,Production,47,2,5,12,388
+2024-06-03,Quality Assurance,11,0,1,1,89
+2024-06-03,Quality Control,17,0,1,2,138
+2024-06-03,Warehouse,10,0,2,0,80
+2024-06-04,Maintenance,16,1,1,5,133
+2024-06-04,Packaging,35,0,1,8,288
+2024-06-04,Production,49,3,2,9,401
+2024-06-04,Quality Assurance,11,0,1,0,88
+2024-06-04,Quality Control,18,0,0,2,146
+2024-06-04,Warehouse,11,1,0,1,89
+2024-06-05,Maintenance,16,1,1,4,132
+2024-06-05,Packaging,32,0,4,4,260
+2024-06-05,Production,51,1,2,2,410
+2024-06-05,Quality Assurance,11,1,0,2,90
+2024-06-05,Quality Control,15,2,1,0,120
+2024-06-05,Warehouse,12,0,0,0,96
+2024-06-06,Maintenance,16,2,0,0,128
+2024-06-06,Packaging,33,1,2,3,267
+2024-06-06,Production,52,1,1,4,420
+2024-06-06,Quality Assurance,11,1,0,0,88
+2024-06-06,Quality Control,18,0,0,0,144
+2024-06-06,Warehouse,12,0,0,2,98
+2024-06-07,Maintenance,17,0,1,4,140
+2024-06-07,Packaging,32,0,4,2,258
+2024-06-07,Production,53,1,0,6,430
+2024-06-07,Quality Assurance,12,0,0,3,99
+2024-06-07,Quality Control,18,0,0,2,146
+2024-06-07,Warehouse,10,0,2,4,84
+2024-06-08,Maintenance,16,0,2,2,130
+2024-06-08,Packaging,35,0,1,6,286
+2024-06-08,Production,51,1,2,12,420
+2024-06-08,Quality Assurance,11,1,0,0,88
+2024-06-08,Quality Control,17,0,1,2,138
+2024-06-08,Warehouse,12,0,0,0,96
+2024-06-10,Maintenance,13,1,4,1,105
+2024-06-10,Packaging,33,0,3,4,268
+2024-06-10,Production,53,0,1,8,432
+2024-06-10,Quality Assurance,11,0,1,3,91
+2024-06-10,Quality Control,17,1,0,2,138
+2024-06-10,Warehouse,10,1,1,4,84
+2024-06-11,Maintenance,16,0,2,0,128
+2024-06-11,Packaging,35,0,1,0,280
+2024-06-11,Production,52,0,2,9,425
+2024-06-11,Quality Assurance,10,1,1,1,81
+2024-06-11,Quality Control,18,0,0,0,144
+2024-06-11,Warehouse,11,1,0,2,90
+2024-06-12,Maintenance,18,0,0,2,146
+2024-06-12,Packaging,33,0,3,8,272
+2024-06-12,Production,49,3,2,6,398
+2024-06-12,Quality Assurance,11,0,1,0,88
+2024-06-12,Quality Control,17,0,1,0,136
+2024-06-12,Warehouse,10,1,1,0,80
+2024-06-13,Maintenance,15,1,2,2,122
+2024-06-13,Packaging,31,1,4,7,255
+2024-06-13,Production,50,1,3,10,410
+2024-06-13,Quality Assurance,12,0,0,0,96
+2024-06-13,Quality Control,16,1,1,2,130
+2024-06-13,Warehouse,10,2,0,4,84
+2024-06-14,Maintenance,18,0,0,4,148
+2024-06-14,Packaging,31,1,4,1,249
+2024-06-14,Production,47,3,4,2,378
+2024-06-14,Quality Assurance,11,1,0,0,88
+2024-06-14,Quality Control,18,0,0,0,144
+2024-06-14,Warehouse,12,0,0,6,102
+2024-06-15,Maintenance,17,0,1,3,139
+2024-06-15,Packaging,34,1,1,1,273
+2024-06-15,Production,49,1,4,6,398
+2024-06-15,Quality Assurance,12,0,0,2,98
+2024-06-15,Quality Control,18,0,0,0,144
+2024-06-15,Warehouse,12,0,0,0,96
+2024-06-17,Maintenance,16,1,1,0,128
+2024-06-17,Packaging,33,2,1,3,267
+2024-06-17,Production,48,1,5,9,393
+2024-06-17,Quality Assurance,12,0,0,4,100
+2024-06-17,Quality Control,17,1,0,2,138
+2024-06-17,Warehouse,12,0,0,0,96
+2024-06-18,Maintenance,17,0,1,0,136
+2024-06-18,Packaging,33,0,3,2,266
+2024-06-18,Production,50,2,2,5,405
+2024-06-18,Quality Assurance,11,0,1,2,90
+2024-06-18,Quality Control,17,0,1,0,136
+2024-06-18,Warehouse,12,0,0,0,96
+2024-06-19,Maintenance,17,0,1,1,137
+2024-06-19,Packaging,35,1,0,3,283
+2024-06-19,Production,50,1,3,11,411
+2024-06-19,Quality Assurance,12,0,0,7,103
+2024-06-19,Quality Control,18,0,0,0,144
+2024-06-19,Warehouse,12,0,0,4,100
+2024-06-20,Maintenance,16,1,1,0,128
+2024-06-20,Packaging,35,0,1,0,280
+2024-06-20,Production,53,0,1,16,440
+2024-06-20,Quality Assurance,12,0,0,4,100
+2024-06-20,Quality Control,18,0,0,8,152
+2024-06-20,Warehouse,11,0,1,0,88
+2024-06-21,Maintenance,16,2,0,0,128
+2024-06-21,Packaging,32,1,3,10,266
+2024-06-21,Production,51,0,3,5,413
+2024-06-21,Quality Assurance,12,0,0,0,96
+2024-06-21,Quality Control,16,0,2,4,132
+2024-06-21,Warehouse,11,0,1,2,90
+2024-06-22,Maintenance,17,1,0,1,137
+2024-06-22,Packaging,34,1,1,0,272
+2024-06-22,Production,52,1,1,15,431
+2024-06-22,Quality Assurance,11,0,1,0,88
+2024-06-22,Quality Control,18,0,0,0,144
+2024-06-22,Warehouse,12,0,0,0,96
+2024-06-23,Maintenance,0,0,0,2.25,2.25
+2024-06-24,Maintenance,17,0,1,0,136
+2024-06-24,Packaging,35,0,1,4,284
+2024-06-24,Production,52,1,1,4,420
+2024-06-24,Quality Assurance,12,0,0,0,96
+2024-06-24,Quality Control,16,1,1,6,134
+2024-06-24,Warehouse,11,0,1,2,90
+2024-06-25,Maintenance,18,0,0,4,148
+2024-06-25,Packaging,34,0,2,0,272
+2024-06-25,Production,53,0,1,3,427
+2024-06-25,Quality Assurance,11,0,1,0,88
+2024-06-25,Quality Control,17,1,0,0,136
+2024-06-25,Warehouse,11,0,1,0,88
+2024-06-26,Maintenance,17,0,1,2,138
+2024-06-26,Packaging,36,0,0,10,298
+2024-06-26,Production,49,0,5,9,401
+2024-06-26,Quality Assurance,10,2,0,4,84
+2024-06-26,Quality Control,18,0,0,1,145
+2024-06-26,Warehouse,11,0,1,6,94
+2024-06-27,Maintenance,17,0,1,2,138
+2024-06-27,Packaging,33,2,1,1,265
+2024-06-27,Production,49,2,3,3,395
+2024-06-27,Quality Assurance,12,0,0,4,100
+2024-06-27,Quality Control,16,1,1,0,128
+2024-06-27,Warehouse,12,0,0,8,104
+2024-06-28,Maintenance,16,1,1,0,128
+2024-06-28,Packaging,35,0,1,5,285
+2024-06-28,Production,52,1,1,11,427
+2024-06-28,Quality Assurance,10,2,0,0,80
+2024-06-28,Quality Control,17,0,1,0,136
+2024-06-28,Warehouse,11,0,1,0,88
+2024-06-29,Maintenance,17,0,1,2,138
+2024-06-29,Packaging,32,0,4,11,267
+2024-06-29,Production,51,1,2,1,409
+2024-06-29,Quality Assurance,10,0,2,0,80
+2024-06-29,Quality Control,16,0,2,1,129
+2024-06-29,Warehouse,10,0,2,1,81
+2024-06-30,Maintenance,0,0,0,3.75,3.75
+2024-07-01,Maintenance,17,0,1,2,138
+2024-07-01,Packaging,35,1,0,2,282
+2024-07-01,Production,48,1,5,6,390
+2024-07-01,Quality Assurance,11,1,0,4,92
+2024-07-01,Quality Control,18,0,0,2,146
+2024-07-01,Warehouse,12,0,0,0,96
+2024-07-02,Maintenance,16,1,1,4,132
+2024-07-02,Packaging,35,1,0,1,281
+2024-07-02,Production,46,2,6,8,376
+2024-07-02,Quality Assurance,10,0,2,0,80
+2024-07-02,Quality Control,17,0,1,2,138
+2024-07-02,Warehouse,10,0,2,0,80
+2024-07-03,Maintenance,17,0,1,4,140
+2024-07-03,Packaging,31,1,4,10,258
+2024-07-03,Production,50,1,3,7,407
+2024-07-03,Quality Assurance,12,0,0,1,97
+2024-07-03,Quality Control,15,1,2,8,128
+2024-07-03,Warehouse,11,0,1,0,88
+2024-07-04,Maintenance,16,1,1,0,128
+2024-07-04,Packaging,33,1,2,2,266
+2024-07-04,Production,49,0,5,4,396
+2024-07-04,Quality Assurance,12,0,0,1,97
+2024-07-04,Quality Control,17,0,1,1,137
+2024-07-04,Warehouse,12,0,0,2,98
+2024-07-05,Maintenance,15,0,3,4,124
+2024-07-05,Packaging,33,1,2,1,265
+2024-07-05,Production,52,1,1,15,431
+2024-07-05,Quality Assurance,12,0,0,0,96
+2024-07-05,Quality Control,18,0,0,0,144
+2024-07-05,Warehouse,11,1,0,0,88
+2024-07-06,Maintenance,16,1,1,4,132
+2024-07-06,Packaging,33,1,2,0,264
+2024-07-06,Production,48,1,5,3,387
+2024-07-06,Quality Assurance,12,0,0,2,98
+2024-07-06,Quality Control,18,0,0,6,150
+2024-07-06,Warehouse,10,1,1,2,82
+2024-07-07,Maintenance,0,0,0,3,3
+2024-07-08,Maintenance,18,0,0,4,148
+2024-07-08,Packaging,35,0,1,10,290
+2024-07-08,Production,49,0,5,14,406
+2024-07-08,Quality Assurance,11,0,1,0,88
+2024-07-08,Quality Control,16,1,1,6,134
+2024-07-08,Warehouse,12,0,0,1,97
+2024-07-09,Maintenance,18,0,0,4,148
+2024-07-09,Packaging,32,2,2,0,256
+2024-07-09,Production,52,0,2,9,425
+2024-07-09,Quality Assurance,11,0,1,0,88
+2024-07-09,Quality Control,18,0,0,0,144
+2024-07-09,Warehouse,11,0,1,2,90
+2024-07-10,Maintenance,17,0,1,2,138
+2024-07-10,Packaging,33,0,3,4,268
+2024-07-10,Production,52,0,2,0,416
+2024-07-10,Quality Assurance,12,0,0,0,96
+2024-07-10,Quality Control,17,0,1,0,136
+2024-07-10,Warehouse,12,0,0,0,96
+2024-07-11,Maintenance,17,1,0,1,137
+2024-07-11,Packaging,33,1,2,2,266
+2024-07-11,Production,47,3,4,7,383
+2024-07-11,Quality Assurance,12,0,0,0,96
+2024-07-11,Quality Control,18,0,0,6,150
+2024-07-11,Warehouse,10,0,2,0,80
+2024-07-12,Maintenance,16,1,1,0,128
+2024-07-12,Packaging,32,0,4,3,259
+2024-07-12,Production,50,3,1,18,418
+2024-07-12,Quality Assurance,11,0,1,0,88
+2024-07-12,Quality Control,18,0,0,4,148
+2024-07-12,Warehouse,11,0,1,0,88
+2024-07-13,Maintenance,18,0,0,8,152
+2024-07-13,Packaging,34,1,1,4,276
+2024-07-13,Production,49,0,5,6,398
+2024-07-13,Quality Assurance,10,0,2,4,84
+2024-07-13,Quality Control,17,0,1,5,141
+2024-07-13,Warehouse,10,0,2,1,81
+2024-07-15,Maintenance,18,0,0,4,148
+2024-07-15,Packaging,29,2,5,6,238
+2024-07-15,Production,53,0,1,16,440
+2024-07-15,Quality Assurance,11,0,1,3,91
+2024-07-15,Quality Control,17,0,1,0,136
+2024-07-15,Warehouse,12,0,0,6,102
+2024-07-16,Maintenance,15,1,2,0,120
+2024-07-16,Packaging,34,0,2,7,279
+2024-07-16,Production,53,0,1,12,436
+2024-07-16,Quality Assurance,11,0,1,2,90
+2024-07-16,Quality Control,16,2,0,6,134
+2024-07-16,Warehouse,11,1,0,1,89
+2024-07-17,Maintenance,15,0,3,2,122
+2024-07-17,Packaging,34,1,1,0,272
+2024-07-17,Production,52,2,0,2,418
+2024-07-17,Quality Assurance,12,0,0,4,100
+2024-07-17,Quality Control,16,2,0,2,130
+2024-07-17,Warehouse,11,0,1,0,88
+2024-07-18,Maintenance,16,1,1,6,134
+2024-07-18,Packaging,34,1,1,1,273
+2024-07-18,Production,50,1,3,2,402
+2024-07-18,Quality Assurance,12,0,0,2,98
+2024-07-18,Quality Control,17,0,1,5,141
+2024-07-18,Warehouse,11,0,1,0,88
+2024-07-19,Maintenance,14,1,3,1,113
+2024-07-19,Packaging,30,3,3,1,241
+2024-07-19,Production,52,0,2,1,417
+2024-07-19,Quality Assurance,11,1,0,4,92
+2024-07-19,Quality Control,18,0,0,0,144
+2024-07-19,Warehouse,12,0,0,3,99
+2024-07-20,Maintenance,16,0,2,0,128
+2024-07-20,Packaging,34,1,1,8,280
+2024-07-20,Production,50,0,4,14,414
+2024-07-20,Quality Assurance,12,0,0,4,100
+2024-07-20,Quality Control,18,0,0,0,144
+2024-07-20,Warehouse,12,0,0,1,97
+2024-07-22,Maintenance,18,0,0,6,150
+2024-07-22,Packaging,35,0,1,2,282
+2024-07-22,Production,52,1,1,3,419
+2024-07-22,Quality Assurance,11,0,1,2,90
+2024-07-22,Quality Control,17,1,0,1,137
+2024-07-22,Warehouse,12,0,0,0,96
+2024-07-23,Maintenance,17,0,1,1,137
+2024-07-23,Packaging,34,0,2,9,281
+2024-07-23,Production,49,2,3,8,400
+2024-07-23,Quality Assurance,11,0,1,0,88
+2024-07-23,Quality Control,17,1,0,7,143
+2024-07-23,Warehouse,12,0,0,8,104
+2024-07-24,Maintenance,14,0,4,0,112
+2024-07-24,Packaging,33,1,2,5,269
+2024-07-24,Production,51,1,2,6,414
+2024-07-24,Quality Assurance,12,0,0,0,96
+2024-07-24,Quality Control,17,1,0,0,136
+2024-07-24,Warehouse,12,0,0,0,96
+2024-07-25,Maintenance,18,0,0,2,146
+2024-07-25,Packaging,34,2,0,9,281
+2024-07-25,Production,49,2,3,6,398
+2024-07-25,Quality Assurance,10,0,2,4,84
+2024-07-25,Quality Control,17,0,1,4,140
+2024-07-25,Warehouse,12,0,0,2,98
+2024-07-26,Maintenance,15,0,3,0,120
+2024-07-26,Packaging,34,0,2,6,278
+2024-07-26,Production,50,1,3,6,406
+2024-07-26,Quality Assurance,12,0,0,2,98
+2024-07-26,Quality Control,17,0,1,0,136
+2024-07-26,Warehouse,12,0,0,0,96
+2024-07-27,Maintenance,18,0,0,4,148
+2024-07-27,Packaging,33,2,1,1,265
+2024-07-27,Production,53,0,1,6,430
+2024-07-27,Quality Assurance,12,0,0,0,96
+2024-07-27,Quality Control,18,0,0,0,144
+2024-07-27,Warehouse,11,1,0,0,88
+2024-07-28,Maintenance,0,0,0,4.75,4.75
+2024-07-29,Maintenance,12,2,4,0,96
+2024-07-29,Packaging,34,0,2,4,276
+2024-07-29,Production,53,1,0,10,434
+2024-07-29,Quality Assurance,11,0,1,2,90
+2024-07-29,Quality Control,17,0,1,0,136
+2024-07-29,Warehouse,12,0,0,0,96
+2024-07-30,Maintenance,17,1,0,2,138
+2024-07-30,Packaging,35,0,1,5,285
+2024-07-30,Production,52,1,1,6,422
+2024-07-30,Quality Assurance,9,1,2,0,72
+2024-07-30,Quality Control,15,0,3,5,125
+2024-07-30,Warehouse,11,1,0,1,89
+2024-07-31,Maintenance,17,0,1,8,144
+2024-07-31,Packaging,33,1,2,2,266
+2024-07-31,Production,51,0,3,8,416
+2024-07-31,Quality Assurance,12,0,0,4,100
+2024-07-31,Quality Control,14,0,4,2,114
+2024-07-31,Warehouse,11,0,1,2,90
+2024-08-01,Maintenance,16,0,2,0,128
+2024-08-01,Packaging,34,0,2,5,277
+2024-08-01,Production,50,0,4,2,402
+2024-08-01,Quality Assurance,12,0,0,2,98
+2024-08-01,Quality Control,17,0,1,2,138
+2024-08-01,Warehouse,12,0,0,5,101
+2024-08-02,Maintenance,16,0,2,0,128
+2024-08-02,Packaging,35,0,1,10,290
+2024-08-02,Production,51,0,3,6,414
+2024-08-02,Quality Assurance,11,0,1,2,90
+2024-08-02,Quality Control,17,0,1,2,138
+2024-08-02,Warehouse,12,0,0,3,99
+2024-08-03,Maintenance,14,1,3,4,116
+2024-08-03,Packaging,35,0,1,2,282
+2024-08-03,Production,50,1,3,9,409
+2024-08-03,Quality Assurance,9,1,2,8,80
+2024-08-03,Quality Control,16,1,1,2,130
+2024-08-03,Warehouse,10,0,2,6,86
+2024-08-05,Maintenance,18,0,0,4,148
+2024-08-05,Packaging,35,1,0,0,280
+2024-08-05,Production,51,2,1,10,418
+2024-08-05,Quality Assurance,12,0,0,0,96
+2024-08-05,Quality Control,18,0,0,0,144
+2024-08-05,Warehouse,11,0,1,1,89
+2024-08-06,Maintenance,16,1,1,9,137
+2024-08-06,Packaging,30,3,3,1,241
+2024-08-06,Production,52,2,0,7,423
+2024-08-06,Quality Assurance,12,0,0,1,97
+2024-08-06,Quality Control,15,1,2,0,120
+2024-08-06,Warehouse,10,1,1,4,84
+2024-08-07,Maintenance,16,0,2,0,128
+2024-08-07,Packaging,35,0,1,2,282
+2024-08-07,Production,49,1,4,3,395
+2024-08-07,Quality Assurance,12,0,0,0,96
+2024-08-07,Quality Control,17,0,1,2,138
+2024-08-07,Warehouse,10,0,2,5,85
+2024-08-08,Maintenance,18,0,0,2,146
+2024-08-08,Packaging,35,1,0,4,284
+2024-08-08,Production,51,3,0,5,413
+2024-08-08,Quality Assurance,10,0,2,0,80
+2024-08-08,Quality Control,16,1,1,0,128
+2024-08-08,Warehouse,9,0,3,7,79
+2024-08-09,Maintenance,13,1,4,4,108
+2024-08-09,Packaging,33,1,2,7,271
+2024-08-09,Production,51,1,2,1,409
+2024-08-09,Quality Assurance,11,1,0,0,88
+2024-08-09,Quality Control,16,0,2,6,134
+2024-08-09,Warehouse,12,0,0,0,96
+2024-08-10,Maintenance,17,0,1,13,149
+2024-08-10,Packaging,35,0,1,4,284
+2024-08-10,Production,44,5,5,14,366
+2024-08-10,Quality Assurance,11,0,1,6,94
+2024-08-10,Quality Control,17,0,1,6,142
+2024-08-10,Warehouse,11,0,1,2,90
+2024-08-12,Maintenance,18,0,0,0,144
+2024-08-12,Packaging,35,0,1,10,290
+2024-08-12,Production,47,1,6,6,382
+2024-08-12,Quality Assurance,11,0,1,0,88
+2024-08-12,Quality Control,18,0,0,0,144
+2024-08-12,Warehouse,12,0,0,0,96
+2024-08-13,Maintenance,17,0,1,2,138
+2024-08-13,Packaging,33,0,3,5,269
+2024-08-13,Production,49,2,3,10,402
+2024-08-13,Quality Assurance,11,0,1,10,98
+2024-08-13,Quality Control,15,1,2,6,126
+2024-08-13,Warehouse,10,1,1,4,84
+2024-08-14,Maintenance,17,0,1,1,137
+2024-08-14,Packaging,31,1,4,0,248
+2024-08-14,Production,49,2,3,12,404
+2024-08-14,Quality Assurance,8,1,3,0,64
+2024-08-14,Quality Control,17,0,1,0,136
+2024-08-14,Warehouse,12,0,0,4,100
+2024-08-15,Maintenance,0,0,0,5,5
+2024-08-16,Maintenance,16,1,1,2,130
+2024-08-16,Packaging,32,1,3,3,259
+2024-08-16,Production,50,0,4,9,409
+2024-08-16,Quality Assurance,10,1,1,0,80
+2024-08-16,Quality Control,18,0,0,1,145
+2024-08-16,Warehouse,11,1,0,2,90
+2024-08-17,Maintenance,18,0,0,6,150
+2024-08-17,Packaging,34,0,2,6,278
+2024-08-17,Production,53,1,0,6,430
+2024-08-17,Quality Assurance,12,0,0,2,98
+2024-08-17,Quality Control,17,0,1,4,140
+2024-08-17,Warehouse,10,0,2,5,85
+2024-08-18,Maintenance,0,0,0,1.5,1.5
+2024-08-19,Maintenance,0,0,0,1.5,1.5
+2024-08-20,Maintenance,16,0,2,2,130
+2024-08-20,Packaging,32,2,2,6,262
+2024-08-20,Production,50,1,3,7,407
+2024-08-20,Quality Assurance,10,1,1,2,82
+2024-08-20,Quality Control,17,0,1,2,138
+2024-08-20,Warehouse,12,0,0,8,104
+2024-08-21,Maintenance,18,0,0,3,147
+2024-08-21,Packaging,35,0,1,10,290
+2024-08-21,Production,49,1,4,8,400
+2024-08-21,Quality Assurance,12,0,0,1,97
+2024-08-21,Quality Control,18,0,0,12,156
+2024-08-21,Warehouse,10,0,2,0,80
+2024-08-22,Maintenance,17,0,1,1,137
+2024-08-22,Packaging,32,2,2,3,259
+2024-08-22,Production,51,1,2,10,418
+2024-08-22,Quality Assurance,11,0,1,2,90
+2024-08-22,Quality Control,17,0,1,0,136
+2024-08-22,Warehouse,12,0,0,0,96
+2024-08-23,Maintenance,18,0,0,2,146
+2024-08-23,Packaging,33,1,2,6,270
+2024-08-23,Production,51,0,3,1,409
+2024-08-23,Quality Assurance,11,0,1,0,88
+2024-08-23,Quality Control,17,0,1,0,136
+2024-08-23,Warehouse,12,0,0,4,100
+2024-08-24,Maintenance,17,0,1,0,136
+2024-08-24,Packaging,34,2,0,4,276
+2024-08-24,Production,49,1,4,6,398
+2024-08-24,Quality Assurance,12,0,0,0,96
+2024-08-24,Quality Control,13,1,4,1,105
+2024-08-24,Warehouse,10,1,1,6,86
+2024-08-26,Maintenance,18,0,0,0,144
+2024-08-26,Packaging,32,0,4,6,262
+2024-08-26,Production,52,1,1,0,416
+2024-08-26,Quality Assurance,11,0,1,0,88
+2024-08-26,Quality Control,17,1,0,0,136
+2024-08-26,Warehouse,9,0,3,0,72
+2024-08-27,Maintenance,17,1,0,0,136
+2024-08-27,Packaging,35,0,1,4,284
+2024-08-27,Production,47,2,5,5,381
+2024-08-27,Quality Assurance,11,1,0,2,90
+2024-08-27,Quality Control,16,1,1,0,128
+2024-08-27,Warehouse,12,0,0,2,98
+2024-08-28,Maintenance,17,1,0,8,144
+2024-08-28,Packaging,34,1,1,3,275
+2024-08-28,Production,50,0,4,13,413
+2024-08-28,Quality Assurance,12,0,0,8,104
+2024-08-28,Quality Control,18,0,0,1,145
+2024-08-28,Warehouse,11,0,1,0,88
+2024-08-29,Maintenance,18,0,0,0,144
+2024-08-29,Packaging,35,0,1,4,284
+2024-08-29,Production,49,1,4,9,401
+2024-08-29,Quality Assurance,12,0,0,0,96
+2024-08-29,Quality Control,18,0,0,0,144
+2024-08-29,Warehouse,9,0,3,5,77
+2024-08-30,Maintenance,18,0,0,4,148
+2024-08-30,Packaging,34,0,2,13,285
+2024-08-30,Production,51,1,2,8,416
+2024-08-30,Quality Assurance,12,0,0,0,96
+2024-08-30,Quality Control,15,2,1,1,121
+2024-08-30,Warehouse,11,1,0,0,88
+2024-08-31,Maintenance,17,1,0,3,139
+2024-08-31,Packaging,33,2,1,5,269
+2024-08-31,Production,50,1,3,3,403
+2024-08-31,Quality Assurance,12,0,0,0,96
+2024-08-31,Quality Control,17,0,1,9,145
+2024-08-31,Warehouse,11,0,1,4,92
+2024-09-02,Maintenance,17,0,1,0,136
+2024-09-02,Packaging,29,3,4,4,236
+2024-09-02,Production,50,0,4,6,406
+2024-09-02,Quality Assurance,10,0,2,0,80
+2024-09-02,Quality Control,16,1,1,0,128
+2024-09-02,Warehouse,11,0,1,0,88
+2024-09-03,Maintenance,18,0,0,3,147
+2024-09-03,Packaging,36,0,0,0,288
+2024-09-03,Production,50,2,2,5,405
+2024-09-03,Quality Assurance,12,0,0,1,97
+2024-09-03,Quality Control,17,0,1,6,142
+2024-09-03,Warehouse,12,0,0,4,100
+2024-09-04,Maintenance,16,0,2,0,128
+2024-09-04,Packaging,33,1,2,4,268
+2024-09-04,Production,51,0,3,2,410
+2024-09-04,Quality Assurance,11,0,1,4,92
+2024-09-04,Quality Control,18,0,0,1,145
+2024-09-04,Warehouse,12,0,0,0,96
+2024-09-05,Maintenance,17,0,1,0,136
+2024-09-05,Packaging,33,1,2,3,267
+2024-09-05,Production,45,5,4,4,364
+2024-09-05,Quality Assurance,11,0,1,2,90
+2024-09-05,Quality Control,17,0,1,4,140
+2024-09-05,Warehouse,11,0,1,0,88
+2024-09-06,Maintenance,16,1,1,2,130
+2024-09-06,Packaging,36,0,0,3,291
+2024-09-06,Production,49,2,3,6,398
+2024-09-06,Quality Assurance,12,0,0,0,96
+2024-09-06,Quality Control,17,0,1,3,139
+2024-09-06,Warehouse,10,1,1,1,81
+2024-09-07,Maintenance,17,0,1,2,138
+2024-09-07,Packaging,34,0,2,5,277
+2024-09-07,Production,53,1,0,10,434
+2024-09-07,Quality Assurance,12,0,0,4,100
+2024-09-07,Quality Control,18,0,0,4,148
+2024-09-07,Warehouse,11,0,1,2,90
+2024-09-08,Maintenance,0,0,0,5.5,5.5
+2024-09-09,Maintenance,15,1,2,0,120
+2024-09-09,Packaging,32,4,0,3,259
+2024-09-09,Production,51,1,2,0,408
+2024-09-09,Quality Assurance,12,0,0,0,96
+2024-09-09,Quality Control,16,1,1,2,130
+2024-09-09,Warehouse,11,0,1,0,88
+2024-09-10,Maintenance,16,2,0,4,132
+2024-09-10,Packaging,34,0,2,6,278
+2024-09-10,Production,52,1,1,2,418
+2024-09-10,Quality Assurance,11,0,1,0,88
+2024-09-10,Quality Control,17,1,0,0,136
+2024-09-10,Warehouse,12,0,0,2,98
+2024-09-11,Maintenance,18,0,0,6,150
+2024-09-11,Packaging,33,1,2,10,274
+2024-09-11,Production,47,2,5,2,378
+2024-09-11,Quality Assurance,9,0,3,0,72
+2024-09-11,Quality Control,16,0,2,4,132
+2024-09-11,Warehouse,12,0,0,0,96
+2024-09-12,Maintenance,17,0,1,0,136
+2024-09-12,Packaging,34,2,0,4,276
+2024-09-12,Production,49,1,4,0,392
+2024-09-12,Quality Assurance,12,0,0,0,96
+2024-09-12,Quality Control,16,0,2,4,132
+2024-09-12,Warehouse,12,0,0,2,98
+2024-09-13,Maintenance,16,0,2,2,130
+2024-09-13,Packaging,34,0,2,3,275
+2024-09-13,Production,48,1,5,9,393
+2024-09-13,Quality Assurance,11,0,1,2,90
+2024-09-13,Quality Control,17,1,0,5,141
+2024-09-13,Warehouse,12,0,0,0,96
+2024-09-14,Maintenance,18,0,0,0,144
+2024-09-14,Packaging,34,1,1,0,272
+2024-09-14,Production,51,1,2,20,428
+2024-09-14,Quality Assurance,11,0,1,2,90
+2024-09-14,Quality Control,15,0,3,0,120
+2024-09-14,Warehouse,11,0,1,0,88
+2024-09-16,Maintenance,15,0,3,4,124
+2024-09-16,Packaging,34,0,2,0,272
+2024-09-16,Production,49,1,4,14,406
+2024-09-16,Quality Assurance,10,1,1,0,80
+2024-09-16,Quality Control,17,1,0,0,136
+2024-09-16,Warehouse,12,0,0,0,96
+2024-09-17,Maintenance,17,1,0,4,140
+2024-09-17,Packaging,36,0,0,7,295
+2024-09-17,Production,52,2,0,9,425
+2024-09-17,Quality Assurance,12,0,0,0,96
+2024-09-17,Quality Control,18,0,0,4,148
+2024-09-17,Warehouse,11,0,1,2,90
+2024-09-18,Maintenance,17,0,1,1,137
+2024-09-18,Packaging,35,0,1,1,281
+2024-09-18,Production,52,0,2,13,429
+2024-09-18,Quality Assurance,12,0,0,3,99
+2024-09-18,Quality Control,18,0,0,1,145
+2024-09-18,Warehouse,12,0,0,0,96
+2024-09-19,Maintenance,17,0,1,2,138
+2024-09-19,Packaging,33,0,3,6,270
+2024-09-19,Production,47,3,4,2,378
+2024-09-19,Quality Assurance,11,0,1,0,88
+2024-09-19,Quality Control,17,0,1,1,137
+2024-09-19,Warehouse,7,3,2,4,60
+2024-09-20,Maintenance,16,1,1,0,128
+2024-09-20,Packaging,32,2,2,2,258
+2024-09-20,Production,48,2,4,1,385
+2024-09-20,Quality Assurance,12,0,0,4,100
+2024-09-20,Quality Control,17,1,0,0,136
+2024-09-20,Warehouse,12,0,0,4,100
+2024-09-21,Maintenance,16,1,1,4,132
+2024-09-21,Packaging,30,5,1,14,254
+2024-09-21,Production,50,2,2,3,403
+2024-09-21,Quality Assurance,11,1,0,6,94
+2024-09-21,Quality Control,16,1,1,0,128
+2024-09-21,Warehouse,11,0,1,0,88
+2024-09-23,Maintenance,18,0,0,0,144
+2024-09-23,Packaging,35,0,1,1,281
+2024-09-23,Production,53,0,1,4,428
+2024-09-23,Quality Assurance,10,0,2,2,82
+2024-09-23,Quality Control,18,0,0,4,148
+2024-09-23,Warehouse,11,1,0,2,90
+2024-09-24,Maintenance,15,1,2,0,120
+2024-09-24,Packaging,36,0,0,9,297
+2024-09-24,Production,50,1,3,10,410
+2024-09-24,Quality Assurance,11,0,1,5,93
+2024-09-24,Quality Control,17,1,0,2,138
+2024-09-24,Warehouse,12,0,0,2,98
+2024-09-25,Maintenance,16,1,1,2,130
+2024-09-25,Packaging,33,2,1,9,273
+2024-09-25,Production,49,0,5,4,396
+2024-09-25,Quality Assurance,11,0,1,0,88
+2024-09-25,Quality Control,15,0,3,2,122
+2024-09-25,Warehouse,11,0,1,0,88
+2024-09-26,Maintenance,15,1,2,0,120
+2024-09-26,Packaging,34,1,1,4,276
+2024-09-26,Production,54,0,0,4,436
+2024-09-26,Quality Assurance,11,0,1,0,88
+2024-09-26,Quality Control,15,3,0,0,120
+2024-09-26,Warehouse,12,0,0,1,97
+2024-09-27,Maintenance,17,1,0,0,136
+2024-09-27,Packaging,34,0,2,2,274
+2024-09-27,Production,52,1,1,7,423
+2024-09-27,Quality Assurance,12,0,0,0,96
+2024-09-27,Quality Control,17,1,0,2,138
+2024-09-27,Warehouse,12,0,0,0,96
+2024-09-28,Maintenance,17,1,0,4,140
+2024-09-28,Packaging,34,1,1,6,278
+2024-09-28,Production,53,0,1,3,427
+2024-09-28,Quality Assurance,12,0,0,0,96
+2024-09-28,Quality Control,15,1,2,1,121
+2024-09-28,Warehouse,9,1,2,2,74
+2024-09-30,Maintenance,18,0,0,6,150
+2024-09-30,Packaging,33,1,2,6,270
+2024-09-30,Production,47,4,3,8,384
+2024-09-30,Quality Assurance,12,0,0,0,96
+2024-09-30,Quality Control,16,0,2,1,129
+2024-09-30,Warehouse,12,0,0,2,98
+2024-10-01,Maintenance,16,0,2,2,130
+2024-10-01,Packaging,32,3,1,4,260
+2024-10-01,Production,49,0,5,4,396
+2024-10-01,Quality Assurance,12,0,0,0,96
+2024-10-01,Quality Control,17,0,1,4,140
+2024-10-01,Warehouse,12,0,0,2,98
+2024-10-03,Maintenance,17,0,1,2,138
+2024-10-03,Packaging,33,2,1,2,266
+2024-10-03,Production,51,0,3,4,412
+2024-10-03,Quality Assurance,11,0,1,0,88
+2024-10-03,Quality Control,17,0,1,0,136
+2024-10-03,Warehouse,11,0,1,2,90
+2024-10-04,Maintenance,18,0,0,1,145
+2024-10-04,Packaging,33,0,3,8,272
+2024-10-04,Production,49,0,5,3,395
+2024-10-04,Quality Assurance,12,0,0,0,96
+2024-10-04,Quality Control,18,0,0,5,149
+2024-10-04,Warehouse,10,0,2,2,82
+2024-10-05,Maintenance,18,0,0,2,146
+2024-10-05,Packaging,34,0,2,0,272
+2024-10-05,Production,50,1,3,10,410
+2024-10-05,Quality Assurance,10,0,2,0,80
+2024-10-05,Quality Control,18,0,0,4,148
+2024-10-05,Warehouse,12,0,0,5,101
+2024-10-07,Maintenance,17,0,1,0,136
+2024-10-07,Packaging,32,0,4,2,258
+2024-10-07,Production,50,2,2,8,408
+2024-10-07,Quality Assurance,12,0,0,0,96
+2024-10-07,Quality Control,16,0,2,1,129
+2024-10-07,Warehouse,12,0,0,7,103
+2024-10-08,Maintenance,18,0,0,1,145
+2024-10-08,Packaging,33,2,1,1,265
+2024-10-08,Production,49,3,2,15,407
+2024-10-08,Quality Assurance,10,2,0,0,80
+2024-10-08,Quality Control,16,0,2,0,128
+2024-10-08,Warehouse,11,0,1,0,88
+2024-10-09,Maintenance,17,0,1,5,141
+2024-10-09,Packaging,32,0,4,2,258
+2024-10-09,Production,46,0,8,8,376
+2024-10-09,Quality Assurance,12,0,0,4,100
+2024-10-09,Quality Control,15,0,3,0,120
+2024-10-09,Warehouse,12,0,0,4,100
+2024-10-10,Maintenance,17,0,1,10,146
+2024-10-10,Packaging,34,2,0,3,275
+2024-10-10,Production,50,1,3,6,406
+2024-10-10,Quality Assurance,11,0,1,0,88
+2024-10-10,Quality Control,16,0,2,1,129
+2024-10-10,Warehouse,12,0,0,0,96
+2024-10-11,Maintenance,15,1,2,1,121
+2024-10-11,Packaging,31,1,4,0,248
+2024-10-11,Production,53,1,0,7,431
+2024-10-11,Quality Assurance,12,0,0,4,100
+2024-10-11,Quality Control,17,0,1,0,136
+2024-10-11,Warehouse,11,0,1,0,88
+2024-10-12,Maintenance,17,0,1,0,136
+2024-10-12,Packaging,26,3,7,8,216
+2024-10-12,Production,48,1,5,14,398
+2024-10-12,Quality Assurance,11,0,1,0,88
+2024-10-12,Quality Control,18,0,0,1,145
+2024-10-12,Warehouse,10,1,1,0,80
+2024-10-14,Maintenance,16,0,2,7,135
+2024-10-14,Packaging,32,3,1,4,260
+2024-10-14,Production,49,2,3,9,401
+2024-10-14,Quality Assurance,10,0,2,4,84
+2024-10-14,Quality Control,17,0,1,2,138
+2024-10-14,Warehouse,9,0,3,0,72
+2024-10-15,Maintenance,16,2,0,0,128
+2024-10-15,Packaging,32,2,2,9,265
+2024-10-15,Production,50,0,4,1,401
+2024-10-15,Quality Assurance,11,0,1,0,88
+2024-10-15,Quality Control,17,1,0,0,136
+2024-10-15,Warehouse,11,0,1,2,90
+2024-10-16,Maintenance,13,1,4,0,104
+2024-10-16,Packaging,33,1,2,5,269
+2024-10-16,Production,48,4,2,11,395
+2024-10-16,Quality Assurance,11,1,0,3,91
+2024-10-16,Quality Control,17,0,1,4,140
+2024-10-16,Warehouse,11,0,1,1,89
+2024-10-17,Maintenance,16,1,1,2,130
+2024-10-17,Packaging,30,1,5,8,248
+2024-10-17,Production,53,1,0,4,428
+2024-10-17,Quality Assurance,12,0,0,0,96
+2024-10-17,Quality Control,17,1,0,6,142
+2024-10-17,Warehouse,12,0,0,0,96
+2024-10-18,Maintenance,16,0,2,0,128
+2024-10-18,Packaging,31,0,5,6,254
+2024-10-18,Production,53,0,1,1,425
+2024-10-18,Quality Assurance,10,0,2,0,80
+2024-10-18,Quality Control,16,1,1,5,133
+2024-10-18,Warehouse,10,2,0,1,81
+2024-10-19,Maintenance,13,1,4,0,104
+2024-10-19,Packaging,32,1,3,2,258
+2024-10-19,Production,50,0,4,12,412
+2024-10-19,Quality Assurance,11,0,1,6,94
+2024-10-19,Quality Control,17,0,1,0,136
+2024-10-19,Warehouse,10,0,2,10,90
+2024-10-21,Maintenance,17,0,1,4,140
+2024-10-21,Packaging,34,0,2,4,276
+2024-10-21,Production,53,0,1,6,430
+2024-10-21,Quality Assurance,12,0,0,0,96
+2024-10-21,Quality Control,17,1,0,12,148
+2024-10-21,Warehouse,10,0,2,0,80
+2024-10-22,Maintenance,18,0,0,4,148
+2024-10-22,Packaging,32,1,3,3,259
+2024-10-22,Production,48,1,5,23,407
+2024-10-22,Quality Assurance,12,0,0,0,96
+2024-10-22,Quality Control,18,0,0,0,144
+2024-10-22,Warehouse,11,0,1,4,92
+2024-10-23,Maintenance,15,1,2,0,120
+2024-10-23,Packaging,31,2,3,5,253
+2024-10-23,Production,45,3,6,4,364
+2024-10-23,Quality Assurance,12,0,0,0,96
+2024-10-23,Quality Control,17,1,0,2,138
+2024-10-23,Warehouse,12,0,0,1,97
+2024-10-24,Maintenance,16,0,2,4,132
+2024-10-24,Packaging,34,1,1,11,283
+2024-10-24,Production,50,1,3,6,406
+2024-10-24,Quality Assurance,12,0,0,2,98
+2024-10-24,Quality Control,16,0,2,2,130
+2024-10-24,Warehouse,12,0,0,0,96
+2024-10-25,Maintenance,16,1,1,0,128
+2024-10-25,Packaging,32,0,4,2,258
+2024-10-25,Production,49,1,4,11,403
+2024-10-25,Quality Assurance,12,0,0,4,100
+2024-10-25,Quality Control,16,1,1,2,130
+2024-10-25,Warehouse,10,1,1,1,81
+2024-10-26,Maintenance,18,0,0,2,146
+2024-10-26,Packaging,29,1,6,5,237
+2024-10-26,Production,48,1,5,6,390
+2024-10-26,Quality Assurance,12,0,0,0,96
+2024-10-26,Quality Control,14,0,4,5,117
+2024-10-26,Warehouse,12,0,0,2,98
+2024-10-27,Maintenance,0,0,0,2.5,2.5
+2024-10-28,Maintenance,15,1,2,0,120
+2024-10-28,Packaging,31,1,4,0,248
+2024-10-28,Production,46,3,5,7,375
+2024-10-28,Quality Assurance,11,0,1,0,88
+2024-10-28,Quality Control,15,0,3,0,120
+2024-10-28,Warehouse,11,0,1,3,91
+2024-10-29,Maintenance,18,0,0,5,149
+2024-10-29,Packaging,32,1,3,7,263
+2024-10-29,Production,50,2,2,5,405
+2024-10-29,Quality Assurance,8,0,4,0,64
+2024-10-29,Quality Control,17,1,0,2,138
+2024-10-29,Warehouse,11,1,0,2,90
+2024-10-30,Maintenance,18,0,0,0,144
+2024-10-30,Packaging,34,1,1,4,276
+2024-10-30,Production,49,2,3,4,396
+2024-10-30,Quality Assurance,12,0,0,1,97
+2024-10-30,Quality Control,14,1,3,0,112
+2024-10-30,Warehouse,11,0,1,0,88
+2024-11-02,Maintenance,17,0,1,2,138
+2024-11-02,Packaging,33,0,3,4,268
+2024-11-02,Production,48,0,6,11,395
+2024-11-02,Quality Assurance,12,0,0,0,96
+2024-11-02,Quality Control,16,1,1,0,128
+2024-11-02,Warehouse,10,0,2,0,80
+2024-11-03,Maintenance,0,0,0,3.5,3.5
+2024-11-04,Maintenance,13,3,2,0,104
+2024-11-04,Packaging,35,0,1,0,280
+2024-11-04,Production,49,0,5,3,395
+2024-11-04,Quality Assurance,10,0,2,0,80
+2024-11-04,Quality Control,16,0,2,0,128
+2024-11-04,Warehouse,12,0,0,2,98
+2024-11-05,Maintenance,14,0,4,0,112
+2024-11-05,Packaging,30,1,5,8,248
+2024-11-05,Production,48,0,6,1,385
+2024-11-05,Quality Assurance,11,1,0,0,88
+2024-11-05,Quality Control,17,0,1,0,136
+2024-11-05,Warehouse,11,0,1,3,91
+2024-11-06,Maintenance,17,1,0,7,143
+2024-11-06,Packaging,35,0,1,2,282
+2024-11-06,Production,48,1,5,8,392
+2024-11-06,Quality Assurance,10,0,2,4,84
+2024-11-06,Quality Control,14,2,2,1,113
+2024-11-06,Warehouse,12,0,0,2,98
+2024-11-07,Maintenance,17,0,1,2,138
+2024-11-07,Packaging,32,0,4,2,258
+2024-11-07,Production,47,0,7,12,388
+2024-11-07,Quality Assurance,11,0,1,0,88
+2024-11-07,Quality Control,15,1,2,2,122
+2024-11-07,Warehouse,11,0,1,5,93
+2024-11-08,Maintenance,14,0,4,2,114
+2024-11-08,Packaging,34,0,2,4,276
+2024-11-08,Production,44,2,8,6,358
+2024-11-08,Quality Assurance,11,0,1,1,89
+2024-11-08,Quality Control,17,0,1,4,140
+2024-11-08,Warehouse,11,0,1,0,88
+2024-11-09,Maintenance,16,0,2,4,132
+2024-11-09,Packaging,34,1,1,7,279
+2024-11-09,Production,47,2,5,5,381
+2024-11-09,Quality Assurance,10,1,1,5,85
+2024-11-09,Quality Control,18,0,0,4,148
+2024-11-09,Warehouse,12,0,0,0,96
+2024-11-11,Maintenance,15,0,3,2,122
+2024-11-11,Packaging,35,0,1,16,296
+2024-11-11,Production,50,0,4,6,406
+2024-11-11,Quality Assurance,12,0,0,0,96
+2024-11-11,Quality Control,17,0,1,0,136
+2024-11-11,Warehouse,11,0,1,4,92
+2024-11-12,Maintenance,16,0,2,1,129
+2024-11-12,Packaging,31,1,4,4,252
+2024-11-12,Production,50,1,3,10,410
+2024-11-12,Quality Assurance,9,0,3,1,73
+2024-11-12,Quality Control,16,1,1,0,128
+2024-11-12,Warehouse,11,0,1,0,88
+2024-11-13,Maintenance,18,0,0,2,146
+2024-11-13,Packaging,31,0,5,3,251
+2024-11-13,Production,48,1,5,12,396
+2024-11-13,Quality Assurance,11,0,1,2,90
+2024-11-13,Quality Control,16,0,2,1,129
+2024-11-13,Warehouse,12,0,0,0,96
+2024-11-14,Maintenance,15,1,2,2,122
+2024-11-14,Packaging,34,1,1,6,278
+2024-11-14,Production,51,0,3,2,410
+2024-11-14,Quality Assurance,11,0,1,6,94
+2024-11-14,Quality Control,16,1,1,4,132
+2024-11-14,Warehouse,11,0,1,0,88
+2024-11-15,Maintenance,16,0,2,5,133
+2024-11-15,Packaging,35,0,1,9,289
+2024-11-15,Production,48,2,4,1,385
+2024-11-15,Quality Assurance,9,1,2,4,76
+2024-11-15,Quality Control,16,1,1,0,128
+2024-11-15,Warehouse,11,0,1,2,90
+2024-11-16,Maintenance,16,0,2,0,128
+2024-11-16,Packaging,31,3,2,8,256
+2024-11-16,Production,47,2,5,2,378
+2024-11-16,Quality Assurance,11,0,1,6,94
+2024-11-16,Quality Control,16,0,2,2,130
+2024-11-16,Warehouse,12,0,0,1,97
+2024-11-17,Maintenance,0,0,0,8,8
+2024-11-18,Maintenance,16,0,2,2,130
+2024-11-18,Packaging,31,1,4,1,249
+2024-11-18,Production,49,0,5,12,404
+2024-11-18,Quality Assurance,11,0,1,0,88
+2024-11-18,Quality Control,18,0,0,2,146
+2024-11-18,Warehouse,12,0,0,1,97
+2024-11-19,Maintenance,16,0,2,0,128
+2024-11-19,Packaging,32,1,3,2,258
+2024-11-19,Production,49,1,4,6,398
+2024-11-19,Quality Assurance,11,0,1,0,88
+2024-11-19,Quality Control,16,1,1,1,129
+2024-11-19,Warehouse,11,0,1,2,90
+2024-11-20,Maintenance,16,0,2,2,130
+2024-11-20,Packaging,28,4,4,3,227
+2024-11-20,Production,46,2,6,3,371
+2024-11-20,Quality Assurance,11,0,1,3,91
+2024-11-20,Quality Control,18,0,0,2,146
+2024-11-20,Warehouse,12,0,0,6,102
+2024-11-21,Maintenance,15,0,3,0,120
+2024-11-21,Packaging,29,1,6,4,236
+2024-11-21,Production,52,0,2,9,425
+2024-11-21,Quality Assurance,9,0,3,0,72
+2024-11-21,Quality Control,17,0,1,1,137
+2024-11-21,Warehouse,9,0,3,0,72
+2024-11-22,Maintenance,15,0,3,8,128
+2024-11-22,Packaging,29,0,7,3,235
+2024-11-22,Production,47,2,5,1,377
+2024-11-22,Quality Assurance,12,0,0,0,96
+2024-11-22,Quality Control,17,0,1,4,140
+2024-11-22,Warehouse,9,2,1,0,72
+2024-11-23,Maintenance,18,0,0,6,150
+2024-11-23,Packaging,32,1,3,0,256
+2024-11-23,Production,52,0,2,10,426
+2024-11-23,Quality Assurance,11,0,1,0,88
+2024-11-23,Quality Control,18,0,0,2,146
+2024-11-23,Warehouse,12,0,0,0,96
+2024-11-24,Maintenance,0,0,0,3.75,3.75
+2024-11-25,Maintenance,16,1,1,2,130
+2024-11-25,Packaging,35,0,1,12,292
+2024-11-25,Production,47,0,7,2,378
+2024-11-25,Quality Assurance,11,0,1,3,91
+2024-11-25,Quality Control,17,0,1,4,140
+2024-11-25,Warehouse,11,0,1,0,88
+2024-11-26,Maintenance,18,0,0,2,146
+2024-11-26,Packaging,31,0,5,3,251
+2024-11-26,Production,48,1,5,9,393
+2024-11-26,Quality Assurance,12,0,0,4,100
+2024-11-26,Quality Control,17,0,1,2,138
+2024-11-26,Warehouse,11,0,1,0,88
+2024-11-27,Maintenance,15,2,1,2,122
+2024-11-27,Packaging,34,1,1,4,276
+2024-11-27,Production,47,0,7,4,380
+2024-11-27,Quality Assurance,11,0,1,4,92
+2024-11-27,Quality Control,17,0,1,6,142
+2024-11-27,Warehouse,12,0,0,0,96
+2024-11-28,Maintenance,16,0,2,2,130
+2024-11-28,Packaging,32,0,4,2,258
+2024-11-28,Production,50,2,2,7,407
+2024-11-28,Quality Assurance,12,0,0,0,96
+2024-11-28,Quality Control,17,1,0,3,139
+2024-11-28,Warehouse,12,0,0,0,96
+2024-11-29,Maintenance,15,0,3,2,122
+2024-11-29,Packaging,34,0,2,8,280
+2024-11-29,Production,48,1,5,8,392
+2024-11-29,Quality Assurance,12,0,0,0,96
+2024-11-29,Quality Control,17,0,1,5,141
+2024-11-29,Warehouse,10,1,1,0,80
+2024-11-30,Maintenance,17,0,1,1,137
+2024-11-30,Packaging,32,1,3,2,258
+2024-11-30,Production,50,2,2,7,407
+2024-11-30,Quality Assurance,12,0,0,2,98
+2024-11-30,Quality Control,17,0,1,5,141
+2024-11-30,Warehouse,11,0,1,0,88
+2024-12-01,Maintenance,0,0,0,2.25,2.25
+2024-12-02,Maintenance,15,0,3,0,120
+2024-12-02,Packaging,34,1,1,6,278
+2024-12-02,Production,49,0,5,5,397
+2024-12-02,Quality Assurance,10,0,2,0,80
+2024-12-02,Quality Control,16,2,0,0,128
+2024-12-02,Warehouse,11,0,1,4,92
+2024-12-03,Maintenance,17,0,1,0,136
+2024-12-03,Packaging,35,0,1,9,289
+2024-12-03,Production,52,0,2,8,424
+2024-12-03,Quality Assurance,11,1,0,3,91
+2024-12-03,Quality Control,14,2,2,0,112
+2024-12-03,Warehouse,11,0,1,0,88
+2024-12-04,Maintenance,16,0,2,0,128
+2024-12-04,Packaging,33,1,2,4,268
+2024-12-04,Production,52,1,1,4,420
+2024-12-04,Quality Assurance,12,0,0,8,104
+2024-12-04,Quality Control,17,0,1,0,136
+2024-12-04,Warehouse,11,1,0,2,90
+2024-12-05,Maintenance,16,1,1,11,139
+2024-12-05,Packaging,33,1,2,1,265
+2024-12-05,Production,50,0,4,6,406
+2024-12-05,Quality Assurance,12,0,0,0,96
+2024-12-05,Quality Control,17,0,1,0,136
+2024-12-05,Warehouse,12,0,0,2,98
+2024-12-06,Maintenance,18,0,0,0,144
+2024-12-06,Packaging,33,0,3,0,264
+2024-12-06,Production,47,2,5,3,379
+2024-12-06,Quality Assurance,10,1,1,4,84
+2024-12-06,Quality Control,17,1,0,0,136
+2024-12-06,Warehouse,12,0,0,4,100
+2024-12-07,Maintenance,16,0,2,2,130
+2024-12-07,Packaging,34,0,2,0,272
+2024-12-07,Production,50,2,2,9,409
+2024-12-07,Quality Assurance,12,0,0,0,96
+2024-12-07,Quality Control,16,0,2,0,128
+2024-12-07,Warehouse,12,0,0,0,96
+2024-12-09,Maintenance,18,0,0,2,146
+2024-12-09,Packaging,32,1,3,8,264
+2024-12-09,Production,50,1,3,4,404
+2024-12-09,Quality Assurance,11,1,0,2,90
+2024-12-09,Quality Control,14,1,3,4,116
+2024-12-09,Warehouse,12,0,0,0,96
+2024-12-10,Maintenance,18,0,0,0,144
+2024-12-10,Packaging,35,0,1,4,284
+2024-12-10,Production,49,2,3,8,400
+2024-12-10,Quality Assurance,11,0,1,0,88
+2024-12-10,Quality Control,17,0,1,4,140
+2024-12-10,Warehouse,11,0,1,0,88
+2024-12-11,Maintenance,14,1,3,1,113
+2024-12-11,Packaging,34,0,2,6,278
+2024-12-11,Production,50,2,2,4,404
+2024-12-11,Quality Assurance,12,0,0,0,96
+2024-12-11,Quality Control,17,0,1,2,138
+2024-12-11,Warehouse,12,0,0,4,100
+2024-12-12,Maintenance,17,1,0,0,136
+2024-12-12,Packaging,34,0,2,8,280
+2024-12-12,Production,48,1,5,7,391
+2024-12-12,Quality Assurance,12,0,0,0,96
+2024-12-12,Quality Control,17,1,0,2,138
+2024-12-12,Warehouse,12,0,0,5,101
+2024-12-13,Maintenance,18,0,0,0,144
+2024-12-13,Packaging,34,1,1,18,290
+2024-12-13,Production,49,1,4,4,396
+2024-12-13,Quality Assurance,11,1,0,0,88
+2024-12-13,Quality Control,17,0,1,6,142
+2024-12-13,Warehouse,11,0,1,0,88
+2024-12-14,Maintenance,18,0,0,6,150
+2024-12-14,Packaging,35,0,1,7,287
+2024-12-14,Production,50,1,3,3,403
+2024-12-14,Quality Assurance,12,0,0,0,96
+2024-12-14,Quality Control,18,0,0,1,145
+2024-12-14,Warehouse,11,1,0,0,88
+2024-12-16,Maintenance,16,1,1,1,129
+2024-12-16,Packaging,35,1,0,4,284
+2024-12-16,Production,47,1,6,13,389
+2024-12-16,Quality Assurance,11,0,1,2,90
+2024-12-16,Quality Control,17,0,1,0,136
+2024-12-16,Warehouse,10,1,1,0,80
+2024-12-17,Maintenance,17,0,1,2,138
+2024-12-17,Packaging,33,1,2,4,268
+2024-12-17,Production,53,1,0,8,432
+2024-12-17,Quality Assurance,12,0,0,2,98
+2024-12-17,Quality Control,17,0,1,3,139
+2024-12-17,Warehouse,11,0,1,4,92
+2024-12-18,Maintenance,16,1,1,0,128
+2024-12-18,Packaging,34,0,2,6,278
+2024-12-18,Production,52,1,1,8,424
+2024-12-18,Quality Assurance,12,0,0,2,98
+2024-12-18,Quality Control,14,0,4,5,117
+2024-12-18,Warehouse,12,0,0,0,96
+2024-12-19,Maintenance,18,0,0,0,144
+2024-12-19,Packaging,34,1,1,4,276
+2024-12-19,Production,53,0,1,6,430
+2024-12-19,Quality Assurance,8,1,3,4,68
+2024-12-19,Quality Control,17,0,1,1,137
+2024-12-19,Warehouse,10,1,1,0,80
+2024-12-20,Maintenance,16,0,2,0,128
+2024-12-20,Packaging,35,1,0,2,282
+2024-12-20,Production,50,1,3,6,406
+2024-12-20,Quality Assurance,12,0,0,0,96
+2024-12-20,Quality Control,16,2,0,7,135
+2024-12-20,Warehouse,11,1,0,0,88
+2024-12-21,Maintenance,16,0,2,0,128
+2024-12-21,Packaging,34,1,1,0,272
+2024-12-21,Production,53,1,0,14,438
+2024-12-21,Quality Assurance,12,0,0,1,97
+2024-12-21,Quality Control,17,0,1,0,136
+2024-12-21,Warehouse,11,0,1,1,89
+2024-12-23,Maintenance,17,0,1,0,136
+2024-12-23,Packaging,35,0,1,3,283
+2024-12-23,Production,53,0,1,4,428
+2024-12-23,Quality Assurance,10,0,2,4,84
+2024-12-23,Quality Control,16,2,0,4,132
+2024-12-23,Warehouse,11,0,1,0,88
+2024-12-24,Maintenance,18,0,0,0,144
+2024-12-24,Packaging,32,0,4,4,260
+2024-12-24,Production,47,2,5,5,381
+2024-12-24,Quality Assurance,11,0,1,0,88
+2024-12-24,Quality Control,18,0,0,0,144
+2024-12-24,Warehouse,12,0,0,0,96
+2024-12-25,Maintenance,0,0,0,6,6
+2024-12-26,Maintenance,16,0,2,0,128
+2024-12-26,Packaging,35,0,1,5,285
+2024-12-26,Production,49,1,4,1,393
+2024-12-26,Quality Assurance,12,0,0,0,96
+2024-12-26,Quality Control,18,0,0,4,148
+2024-12-26,Warehouse,12,0,0,2,98
+2024-12-27,Maintenance,16,1,1,2,130
+2024-12-27,Packaging,36,0,0,6,294
+2024-12-27,Production,53,0,1,21,445
+2024-12-27,Quality Assurance,12,0,0,0,96
+2024-12-27,Quality Control,17,1,0,4,140
+2024-12-27,Warehouse,11,0,1,0,88
+2024-12-28,Maintenance,17,1,0,3,139
+2024-12-28,Packaging,36,0,0,0,288
+2024-12-28,Production,50,1,3,10,410
+2024-12-28,Quality Assurance,11,0,1,0,88
+2024-12-28,Quality Control,18,0,0,2,146
+2024-12-28,Warehouse,10,0,2,0,80
+2024-12-29,Maintenance,0,0,0,6.5,6.5
+2024-12-30,Maintenance,17,0,1,0,136
+2024-12-30,Packaging,33,2,1,0,264
+2024-12-30,Production,51,2,1,10,418
+2024-12-30,Quality Assurance,12,0,0,4,100
+2024-12-30,Quality Control,17,1,0,1,137
+2024-12-30,Warehouse,12,0,0,4,100
+2024-12-31,Maintenance,17,0,1,6,142
+2024-12-31,Packaging,32,3,1,4,260
+2024-12-31,Production,52,0,2,0,416
+2024-12-31,Quality Assurance,12,0,0,0,96
+2024-12-31,Quality Control,18,0,0,5,149
+2024-12-31,Warehouse,12,0,0,4,100
+2025-01-01,Maintenance,18,0,0,3,147
+2025-01-01,Packaging,34,0,2,4,276
+2025-01-01,Production,51,1,2,9,417
+2025-01-01,Quality Assurance,11,0,1,0,88
+2025-01-01,Quality Control,18,0,0,0,144
+2025-01-01,Warehouse,12,0,0,2,98
+2025-01-02,Maintenance,18,0,0,0,144
+2025-01-02,Packaging,34,0,2,2,274
+2025-01-02,Production,52,1,1,0,416
+2025-01-02,Quality Assurance,9,1,2,0,72
+2025-01-02,Quality Control,17,1,0,1,137
+2025-01-02,Warehouse,12,0,0,2,98
+2025-01-03,Maintenance,14,1,3,0,112
+2025-01-03,Packaging,33,2,1,5,269
+2025-01-03,Production,51,1,2,10,418
+2025-01-03,Quality Assurance,12,0,0,2,98
+2025-01-03,Quality Control,16,0,2,0,128
+2025-01-03,Warehouse,12,0,0,2,98
+2025-01-04,Maintenance,17,0,1,0,136
+2025-01-04,Packaging,35,1,0,2,282
+2025-01-04,Production,53,0,1,6,430
+2025-01-04,Quality Assurance,11,1,0,4,92
+2025-01-04,Quality Control,16,1,1,8,136
+2025-01-04,Warehouse,9,2,1,0,72
+2025-01-06,Maintenance,16,1,1,2,130
+2025-01-06,Packaging,33,1,2,2,266
+2025-01-06,Production,49,2,3,5,397
+2025-01-06,Quality Assurance,12,0,0,0,96
+2025-01-06,Quality Control,18,0,0,2,146
+2025-01-06,Warehouse,10,0,2,1,81
+2025-01-07,Maintenance,17,0,1,5,141
+2025-01-07,Packaging,35,1,0,0,280
+2025-01-07,Production,53,0,1,10,434
+2025-01-07,Quality Assurance,12,0,0,2,98
+2025-01-07,Quality Control,16,0,2,6,134
+2025-01-07,Warehouse,12,0,0,4,100
+2025-01-08,Maintenance,16,0,2,0,128
+2025-01-08,Packaging,32,1,3,8,264
+2025-01-08,Production,48,3,3,4,388
+2025-01-08,Quality Assurance,12,0,0,0,96
+2025-01-08,Quality Control,16,2,0,2,130
+2025-01-08,Warehouse,8,2,2,0,64
+2025-01-09,Maintenance,18,0,0,0,144
+2025-01-09,Packaging,30,3,3,0,240
+2025-01-09,Production,50,2,2,2,402
+2025-01-09,Quality Assurance,12,0,0,0,96
+2025-01-09,Quality Control,16,0,2,0,128
+2025-01-09,Warehouse,11,0,1,0,88
+2025-01-10,Maintenance,16,1,1,2,130
+2025-01-10,Packaging,35,0,1,2,282
+2025-01-10,Production,48,2,4,12,396
+2025-01-10,Quality Assurance,11,0,1,0,88
+2025-01-10,Quality Control,17,0,1,4,140
+2025-01-10,Warehouse,11,1,0,4,92
+2025-01-11,Maintenance,18,0,0,4,148
+2025-01-11,Packaging,33,1,2,2,266
+2025-01-11,Production,51,2,1,10,418
+2025-01-11,Quality Assurance,12,0,0,1,97
+2025-01-11,Quality Control,17,1,0,0,136
+2025-01-11,Warehouse,8,1,3,4,68
+2025-01-13,Maintenance,16,1,1,0,128
+2025-01-13,Packaging,33,0,3,6,270
+2025-01-13,Production,52,1,1,7,423
+2025-01-13,Quality Assurance,12,0,0,5,101
+2025-01-13,Quality Control,18,0,0,2,146
+2025-01-13,Warehouse,11,1,0,0,88
+2025-01-14,Maintenance,15,0,3,0,120
+2025-01-14,Packaging,34,1,1,5,277
+2025-01-14,Production,51,1,2,12,420
+2025-01-14,Quality Assurance,12,0,0,0,96
+2025-01-14,Quality Control,17,0,1,2,138
+2025-01-14,Warehouse,10,1,1,0,80
+2025-01-15,Maintenance,18,0,0,6,150
+2025-01-15,Packaging,34,0,2,4,276
+2025-01-15,Production,50,2,2,3,403
+2025-01-15,Quality Assurance,12,0,0,4,100
+2025-01-15,Quality Control,16,2,0,0,128
+2025-01-15,Warehouse,11,0,1,0,88
+2025-01-16,Maintenance,16,1,1,0,128
+2025-01-16,Packaging,32,0,4,6,262
+2025-01-16,Production,50,3,1,16,416
+2025-01-16,Quality Assurance,11,0,1,1,89
+2025-01-16,Quality Control,18,0,0,0,144
+2025-01-16,Warehouse,10,1,1,0,80
+2025-01-17,Maintenance,18,0,0,0,144
+2025-01-17,Packaging,35,0,1,4,284
+2025-01-17,Production,51,2,1,10,418
+2025-01-17,Quality Assurance,12,0,0,0,96
+2025-01-17,Quality Control,17,1,0,2,138
+2025-01-17,Warehouse,12,0,0,4,100
+2025-01-18,Maintenance,17,1,0,0,136
+2025-01-18,Packaging,33,0,3,5,269
+2025-01-18,Production,52,0,2,5,421
+2025-01-18,Quality Assurance,10,0,2,0,80
+2025-01-18,Quality Control,16,0,2,2,130
+2025-01-18,Warehouse,10,1,1,0,80
+2025-01-19,Maintenance,0,0,0,6.5,6.5
+2025-01-20,Maintenance,16,0,2,0,128
+2025-01-20,Packaging,33,1,2,9,273
+2025-01-20,Production,50,2,2,6,406
+2025-01-20,Quality Assurance,12,0,0,2,98
+2025-01-20,Quality Control,17,0,1,0,136
+2025-01-20,Warehouse,12,0,0,1,97
+2025-01-21,Maintenance,15,0,3,0,120
+2025-01-21,Packaging,34,1,1,7,279
+2025-01-21,Production,50,1,3,1,401
+2025-01-21,Quality Assurance,12,0,0,2,98
+2025-01-21,Quality Control,18,0,0,4,148
+2025-01-21,Warehouse,10,0,2,8,88
+2025-01-22,Maintenance,17,0,1,0,136
+2025-01-22,Packaging,30,2,4,2,242
+2025-01-22,Production,49,1,4,6,398
+2025-01-22,Quality Assurance,10,1,1,4,84
+2025-01-22,Quality Control,16,1,1,2,130
+2025-01-22,Warehouse,12,0,0,2,98
+2025-01-23,Maintenance,17,1,0,0,136
+2025-01-23,Packaging,35,0,1,5,285
+2025-01-23,Production,52,1,1,0,416
+2025-01-23,Quality Assurance,10,0,2,2,82
+2025-01-23,Quality Control,18,0,0,4,148
+2025-01-23,Warehouse,10,0,2,0,80
+2025-01-24,Maintenance,17,1,0,4,140
+2025-01-24,Packaging,35,0,1,5,285
+2025-01-24,Production,48,0,6,7,391
+2025-01-24,Quality Assurance,11,1,0,0,88
+2025-01-24,Quality Control,18,0,0,0,144
+2025-01-24,Warehouse,9,0,3,0,72
+2025-01-25,Maintenance,17,0,1,2,138
+2025-01-25,Packaging,34,0,2,0,272
+2025-01-25,Production,52,1,1,6,422
+2025-01-25,Quality Assurance,11,0,1,0,88
+2025-01-25,Quality Control,17,0,1,0,136
+2025-01-25,Warehouse,10,0,2,0,80
+2025-01-26,Maintenance,0,0,0,3,3
+2025-01-27,Maintenance,17,0,1,1,137
+2025-01-27,Packaging,33,1,2,5,269
+2025-01-27,Production,49,2,3,11,403
+2025-01-27,Quality Assurance,12,0,0,0,96
+2025-01-27,Quality Control,18,0,0,5,149
+2025-01-27,Warehouse,12,0,0,4,100
+2025-01-28,Maintenance,17,0,1,2,138
+2025-01-28,Packaging,36,0,0,8,296
+2025-01-28,Production,50,0,4,2,402
+2025-01-28,Quality Assurance,10,0,2,3,83
+2025-01-28,Quality Control,18,0,0,2,146
+2025-01-28,Warehouse,11,0,1,0,88
+2025-01-29,Maintenance,16,1,1,0,128
+2025-01-29,Packaging,33,1,2,7,271
+2025-01-29,Production,49,1,4,4,396
+2025-01-29,Quality Assurance,12,0,0,0,96
+2025-01-29,Quality Control,18,0,0,0,144
+2025-01-29,Warehouse,12,0,0,1,97
+2025-01-30,Maintenance,17,0,1,8,144
+2025-01-30,Packaging,34,0,2,8,280
+2025-01-30,Production,53,0,1,10,434
+2025-01-30,Quality Assurance,10,1,1,2,82
+2025-01-30,Quality Control,16,1,1,0,128
+2025-01-30,Warehouse,12,0,0,2,98
+2025-01-31,Maintenance,17,1,0,2,138
+2025-01-31,Packaging,36,0,0,2,290
+2025-01-31,Production,47,2,5,8,384
+2025-01-31,Quality Assurance,12,0,0,6,102
+2025-01-31,Quality Control,17,0,1,1,137
+2025-01-31,Warehouse,10,1,1,2,82
+2025-02-01,Maintenance,17,0,1,2,138
+2025-02-01,Packaging,35,0,1,11,291
+2025-02-01,Production,52,1,1,11,427
+2025-02-01,Quality Assurance,12,0,0,0,96
+2025-02-01,Quality Control,17,0,1,4,140
+2025-02-01,Warehouse,12,0,0,0,96
+2025-02-02,Maintenance,0,0,0,6.5,6.5
+2025-02-03,Maintenance,17,0,1,0,136
+2025-02-03,Packaging,32,0,4,4,260
+2025-02-03,Production,48,1,5,3,387
+2025-02-03,Quality Assurance,10,0,2,1,81
+2025-02-03,Quality Control,17,0,1,3,139
+2025-02-03,Warehouse,10,0,2,0,80
+2025-02-04,Maintenance,16,1,1,1,129
+2025-02-04,Packaging,34,0,2,5,277
+2025-02-04,Production,49,2,3,2,394
+2025-02-04,Quality Assurance,11,0,1,2,90
+2025-02-04,Quality Control,18,0,0,1,145
+2025-02-04,Warehouse,11,1,0,0,88
+2025-02-05,Maintenance,17,0,1,0,136
+2025-02-05,Packaging,35,0,1,3,283
+2025-02-05,Production,53,0,1,13,437
+2025-02-05,Quality Assurance,12,0,0,0,96
+2025-02-05,Quality Control,17,0,1,0,136
+2025-02-05,Warehouse,12,0,0,0,96
+2025-02-06,Maintenance,16,1,1,2,130
+2025-02-06,Packaging,35,0,1,3,283
+2025-02-06,Production,51,1,2,3,411
+2025-02-06,Quality Assurance,11,1,0,2,90
+2025-02-06,Quality Control,16,0,2,2,130
+2025-02-06,Warehouse,12,0,0,4,100
+2025-02-07,Maintenance,18,0,0,9,153
+2025-02-07,Packaging,33,2,1,12,276
+2025-02-07,Production,52,0,2,9,425
+2025-02-07,Quality Assurance,11,1,0,0,88
+2025-02-07,Quality Control,17,1,0,2,138
+2025-02-07,Warehouse,11,0,1,1,89
+2025-02-08,Maintenance,16,0,2,2,130
+2025-02-08,Packaging,31,2,3,2,250
+2025-02-08,Production,54,0,0,5,437
+2025-02-08,Quality Assurance,11,0,1,1,89
+2025-02-08,Quality Control,18,0,0,0,144
+2025-02-08,Warehouse,11,0,1,0,88
+2025-02-10,Maintenance,18,0,0,2,146
+2025-02-10,Packaging,32,1,3,2,258
+2025-02-10,Production,48,1,5,3,387
+2025-02-10,Quality Assurance,10,2,0,2,82
+2025-02-10,Quality Control,18,0,0,7,151
+2025-02-10,Warehouse,10,0,2,0,80
+2025-02-11,Maintenance,18,0,0,2,146
+2025-02-11,Packaging,35,0,1,8,288
+2025-02-11,Production,48,2,4,8,392
+2025-02-11,Quality Assurance,11,0,1,8,96
+2025-02-11,Quality Control,15,0,3,0,120
+2025-02-11,Warehouse,11,1,0,2,90
+2025-02-12,Maintenance,18,0,0,0,144
+2025-02-12,Packaging,33,2,1,10,274
+2025-02-12,Production,52,1,1,7,423
+2025-02-12,Quality Assurance,12,0,0,0,96
+2025-02-12,Quality Control,17,1,0,8,144
+2025-02-12,Warehouse,12,0,0,2,98
+2025-02-13,Maintenance,16,0,2,2,130
+2025-02-13,Packaging,33,0,3,7,271
+2025-02-13,Production,46,1,7,10,378
+2025-02-13,Quality Assurance,12,0,0,4,100
+2025-02-13,Quality Control,16,0,2,0,128
+2025-02-13,Warehouse,11,0,1,1,89
+2025-02-14,Maintenance,18,0,0,0,144
+2025-02-14,Packaging,34,0,2,8,280
+2025-02-14,Production,50,0,4,16,416
+2025-02-14,Quality Assurance,12,0,0,0,96
+2025-02-14,Quality Control,18,0,0,2,146
+2025-02-14,Warehouse,12,0,0,2,98
+2025-02-15,Maintenance,17,1,0,0,136
+2025-02-15,Packaging,33,1,2,0,264
+2025-02-15,Production,53,0,1,7,431
+2025-02-15,Quality Assurance,10,2,0,8,88
+2025-02-15,Quality Control,17,0,1,0,136
+2025-02-15,Warehouse,11,0,1,0,88
+2025-02-16,Maintenance,0,0,0,3.5,3.5
+2025-02-17,Maintenance,17,0,1,0,136
+2025-02-17,Packaging,33,1,2,4,268
+2025-02-17,Production,50,1,3,8,408
+2025-02-17,Quality Assurance,11,0,1,4,92
+2025-02-17,Quality Control,16,1,1,0,128
+2025-02-17,Warehouse,11,0,1,0,88
+2025-02-18,Maintenance,18,0,0,0,144
+2025-02-18,Packaging,34,0,2,8,280
+2025-02-18,Production,52,0,2,6,422
+2025-02-18,Quality Assurance,12,0,0,4,100
+2025-02-18,Quality Control,16,0,2,0,128
+2025-02-18,Warehouse,11,0,1,4,92
+2025-02-19,Maintenance,18,0,0,5,149
+2025-02-19,Packaging,34,1,1,1,273
+2025-02-19,Production,50,2,2,1,401
+2025-02-19,Quality Assurance,12,0,0,0,96
+2025-02-19,Quality Control,17,0,1,1,137
+2025-02-19,Warehouse,11,0,1,0,88
+2025-02-20,Maintenance,18,0,0,2,146
+2025-02-20,Packaging,33,2,1,7,271
+2025-02-20,Production,47,1,6,2,378
+2025-02-20,Quality Assurance,11,0,1,0,88
+2025-02-20,Quality Control,16,0,2,4,132
+2025-02-20,Warehouse,12,0,0,0,96
+2025-02-21,Maintenance,15,1,2,4,124
+2025-02-21,Packaging,32,1,3,6,262
+2025-02-21,Production,52,0,2,5,421
+2025-02-21,Quality Assurance,11,0,1,0,88
+2025-02-21,Quality Control,14,2,2,2,114
+2025-02-21,Warehouse,10,0,2,1,81
+2025-02-22,Maintenance,15,1,2,4,124
+2025-02-22,Packaging,32,1,3,3,259
+2025-02-22,Production,50,1,3,12,412
+2025-02-22,Quality Assurance,10,0,2,2,82
+2025-02-22,Quality Control,17,0,1,4,140
+2025-02-22,Warehouse,11,0,1,0,88
+2025-02-23,Maintenance,0,0,0,3.5,3.5
+2025-02-24,Maintenance,17,0,1,0,136
+2025-02-24,Packaging,34,1,1,8,280
+2025-02-24,Production,49,2,3,3,395
+2025-02-24,Quality Assurance,11,0,1,2,90
+2025-02-24,Quality Control,17,0,1,0,136
+2025-02-24,Warehouse,10,0,2,4,84
+2025-02-25,Maintenance,15,0,3,0,120
+2025-02-25,Packaging,34,0,2,3,275
+2025-02-25,Production,50,2,2,6,406
+2025-02-25,Quality Assurance,9,0,3,0,72
+2025-02-25,Quality Control,15,1,2,0,120
+2025-02-25,Warehouse,11,0,1,2,90
+2025-02-26,Maintenance,15,1,2,0,120
+2025-02-26,Packaging,33,0,3,2,266
+2025-02-26,Production,52,2,0,9,425
+2025-02-26,Quality Assurance,11,1,0,0,88
+2025-02-26,Quality Control,16,1,1,8,136
+2025-02-26,Warehouse,8,0,4,1,65
+2025-02-27,Maintenance,16,1,1,0,128
+2025-02-27,Packaging,33,1,2,8,272
+2025-02-27,Production,47,2,5,6,382
+2025-02-27,Quality Assurance,11,0,1,0,88
+2025-02-27,Quality Control,17,0,1,6,142
+2025-02-27,Warehouse,10,1,1,4,84
+2025-02-28,Maintenance,18,0,0,0,144
+2025-02-28,Packaging,34,1,1,6,278
+2025-02-28,Production,52,0,2,5,421
+2025-02-28,Quality Assurance,12,0,0,4,100
+2025-02-28,Quality Control,15,1,2,2,122
+2025-02-28,Warehouse,11,0,1,0,88
+2025-03-01,Maintenance,17,0,1,12,148
+2025-03-01,Packaging,35,0,1,5,285
+2025-03-01,Production,51,1,2,4,412
+2025-03-01,Quality Assurance,9,2,1,2,74
+2025-03-01,Quality Control,17,0,1,0,136
+2025-03-01,Warehouse,12,0,0,2,98
+2025-03-02,Maintenance,0,0,0,10.75,10.75
+2025-03-03,Maintenance,17,0,1,5,141
+2025-03-03,Packaging,33,0,3,2,266
+2025-03-03,Production,50,0,4,6,406
+2025-03-03,Quality Assurance,11,0,1,0,88
+2025-03-03,Quality Control,16,0,2,7,135
+2025-03-03,Warehouse,12,0,0,4,100
+2025-03-04,Maintenance,15,1,2,2,122
+2025-03-04,Packaging,32,0,4,2,258
+2025-03-04,Production,52,1,1,5,421
+2025-03-04,Quality Assurance,11,0,1,2,90
+2025-03-04,Quality Control,18,0,0,3,147
+2025-03-04,Warehouse,12,0,0,2,98
+2025-03-05,Maintenance,17,0,1,2,138
+2025-03-05,Packaging,34,1,1,2,274
+2025-03-05,Production,50,0,4,8,408
+2025-03-05,Quality Assurance,11,0,1,0,88
+2025-03-05,Quality Control,17,0,1,0,136
+2025-03-05,Warehouse,11,0,1,2,90
+2025-03-06,Maintenance,17,0,1,0,136
+2025-03-06,Packaging,32,2,2,3,259
+2025-03-06,Production,52,0,2,17,433
+2025-03-06,Quality Assurance,12,0,0,0,96
+2025-03-06,Quality Control,18,0,0,1,145
+2025-03-06,Warehouse,11,0,1,2,90
+2025-03-07,Maintenance,17,0,1,9,145
+2025-03-07,Packaging,32,1,3,6,262
+2025-03-07,Production,45,2,7,4,364
+2025-03-07,Quality Assurance,10,0,2,0,80
+2025-03-07,Quality Control,18,0,0,4,148
+2025-03-07,Warehouse,11,0,1,4,92
+2025-03-08,Maintenance,16,1,1,1,129
+2025-03-08,Packaging,34,0,2,3,275
+2025-03-08,Production,50,2,2,7,407
+2025-03-08,Quality Assurance,10,2,0,6,86
+2025-03-08,Quality Control,18,0,0,2,146
+2025-03-08,Warehouse,9,1,2,1,73
+2025-03-10,Maintenance,17,0,1,0,136
+2025-03-10,Packaging,34,0,2,11,283
+2025-03-10,Production,53,0,1,13,437
+2025-03-10,Quality Assurance,11,0,1,1,89
+2025-03-10,Quality Control,16,1,1,14,142
+2025-03-10,Warehouse,12,0,0,0,96
+2025-03-11,Maintenance,18,0,0,8,152
+2025-03-11,Packaging,35,1,0,1,281
+2025-03-11,Production,50,2,2,8,408
+2025-03-11,Quality Assurance,11,0,1,1,89
+2025-03-11,Quality Control,17,0,1,8,144
+2025-03-11,Warehouse,12,0,0,0,96
+2025-03-12,Maintenance,17,0,1,0,136
+2025-03-12,Packaging,34,0,2,6,278
+2025-03-12,Production,53,1,0,6,430
+2025-03-12,Quality Assurance,8,0,4,0,64
+2025-03-12,Quality Control,16,0,2,0,128
+2025-03-12,Warehouse,11,0,1,3,91
+2025-03-13,Maintenance,17,1,0,12,148
+2025-03-13,Packaging,33,1,2,3,267
+2025-03-13,Production,50,2,2,4,404
+2025-03-13,Quality Assurance,10,0,2,0,80
+2025-03-13,Quality Control,17,1,0,0,136
+2025-03-13,Warehouse,9,1,2,0,72
+2025-03-14,Maintenance,0,0,0,1.5,1.5
+2025-03-15,Maintenance,16,0,2,0,128
+2025-03-15,Packaging,32,1,3,3,259
+2025-03-15,Production,51,2,1,8,416
+2025-03-15,Quality Assurance,12,0,0,0,96
+2025-03-15,Quality Control,17,1,0,4,140
+2025-03-15,Warehouse,12,0,0,7,103
+2025-03-16,Maintenance,0,0,0,4.5,4.5
+2025-03-17,Maintenance,18,0,0,0,144
+2025-03-17,Packaging,31,0,5,2,250
+2025-03-17,Production,51,1,2,2,410
+2025-03-17,Quality Assurance,12,0,0,2,98
+2025-03-17,Quality Control,18,0,0,0,144
+2025-03-17,Warehouse,10,1,1,3,83
+2025-03-18,Maintenance,16,1,1,4,132
+2025-03-18,Packaging,30,2,4,4,244
+2025-03-18,Production,46,1,7,16,384
+2025-03-18,Quality Assurance,10,1,1,0,80
+2025-03-18,Quality Control,18,0,0,0,144
+2025-03-18,Warehouse,11,0,1,3,91
+2025-03-19,Maintenance,18,0,0,4,148
+2025-03-19,Packaging,35,0,1,5,285
+2025-03-19,Production,50,2,2,9,409
+2025-03-19,Quality Assurance,10,1,1,0,80
+2025-03-19,Quality Control,17,0,1,0,136
+2025-03-19,Warehouse,12,0,0,0,96
+2025-03-20,Maintenance,16,0,2,2,130
+2025-03-20,Packaging,35,0,1,8,288
+2025-03-20,Production,52,0,2,5,421
+2025-03-20,Quality Assurance,12,0,0,0,96
+2025-03-20,Quality Control,18,0,0,0,144
+2025-03-20,Warehouse,11,0,1,0,88
+2025-03-21,Maintenance,15,1,2,2,122
+2025-03-21,Packaging,33,1,2,4,268
+2025-03-21,Production,52,1,1,10,426
+2025-03-21,Quality Assurance,12,0,0,6,102
+2025-03-21,Quality Control,17,0,1,6,142
+2025-03-21,Warehouse,10,0,2,4,84
+2025-03-22,Maintenance,16,0,2,3,131
+2025-03-22,Packaging,34,0,2,1,273
+2025-03-22,Production,48,1,5,10,394
+2025-03-22,Quality Assurance,12,0,0,0,96
+2025-03-22,Quality Control,16,1,1,0,128
+2025-03-22,Warehouse,12,0,0,4,100
+2025-03-24,Maintenance,16,2,0,0,128
+2025-03-24,Packaging,34,2,0,8,280
+2025-03-24,Production,53,0,1,5,429
+2025-03-24,Quality Assurance,10,1,1,0,80
+2025-03-24,Quality Control,17,0,1,0,136
+2025-03-24,Warehouse,11,0,1,0,88
+2025-03-29,Maintenance,0,0,0,5,5
+2025-04-01,Maintenance,18,0,0,2,146
+2025-04-01,Packaging,33,1,2,6,270
+2025-04-01,Production,53,0,1,8,432
+2025-04-01,Quality Assurance,12,0,0,0,96
+2025-04-01,Quality Control,16,0,2,4,132
+2025-04-01,Warehouse,11,0,1,1,89
+2025-04-02,Maintenance,15,1,2,6,126
+2025-04-02,Packaging,32,2,2,11,267
+2025-04-02,Production,50,0,4,0,400
+2025-04-02,Quality Assurance,12,0,0,0,96
+2025-04-02,Quality Control,18,0,0,1,145
+2025-04-02,Warehouse,11,0,1,3,91
+2025-04-03,Maintenance,18,0,0,6,150
+2025-04-03,Packaging,33,1,2,3,267
+2025-04-03,Production,52,0,2,5,421
+2025-04-03,Quality Assurance,11,0,1,0,88
+2025-04-03,Quality Control,17,0,1,0,136
+2025-04-03,Warehouse,11,0,1,0,88
+2025-04-04,Maintenance,17,0,1,2,138
+2025-04-04,Packaging,33,1,2,0,264
+2025-04-04,Production,49,3,2,8,400
+2025-04-04,Quality Assurance,12,0,0,0,96
+2025-04-04,Quality Control,17,0,1,2,138
+2025-04-04,Warehouse,11,0,1,0,88
+2025-04-05,Maintenance,18,0,0,4,148
+2025-04-05,Packaging,33,2,1,0,264
+2025-04-05,Production,48,1,5,2,386
+2025-04-05,Quality Assurance,11,0,1,6,94
+2025-04-05,Quality Control,17,1,0,0,136
+2025-04-05,Warehouse,11,0,1,0,88
+2025-04-06,Maintenance,0,0,0,12,12
+2025-04-07,Maintenance,17,1,0,0,136
+2025-04-07,Packaging,34,0,2,7,279
+2025-04-07,Production,51,2,1,8,416
+2025-04-07,Quality Assurance,8,0,4,2,66
+2025-04-07,Quality Control,18,0,0,6,150
+2025-04-07,Warehouse,11,0,1,0,88
+2025-04-08,Maintenance,14,0,4,0,112
+2025-04-08,Packaging,33,2,1,4,268
+2025-04-08,Production,51,2,1,2,410
+2025-04-08,Quality Assurance,12,0,0,0,96
+2025-04-08,Quality Control,17,0,1,6,142
+2025-04-08,Warehouse,12,0,0,0,96
+2025-04-09,Maintenance,16,0,2,0,128
+2025-04-09,Packaging,34,1,1,4,276
+2025-04-09,Production,51,2,1,0,408
+2025-04-09,Quality Assurance,12,0,0,2,98
+2025-04-09,Quality Control,15,0,3,2,122
+2025-04-09,Warehouse,12,0,0,2,98
+2025-04-10,Maintenance,18,0,0,4,148
+2025-04-10,Packaging,35,0,1,5,285
+2025-04-10,Production,49,0,5,12,404
+2025-04-10,Quality Assurance,11,0,1,1,89
+2025-04-10,Quality Control,18,0,0,0,144
+2025-04-10,Warehouse,11,0,1,6,94
+2025-04-11,Maintenance,18,0,0,0,144
+2025-04-11,Packaging,36,0,0,7,295
+2025-04-11,Production,50,0,4,2,402
+2025-04-11,Quality Assurance,11,0,1,5,93
+2025-04-11,Quality Control,17,1,0,2,138
+2025-04-11,Warehouse,11,0,1,4,92
+2025-04-12,Maintenance,17,0,1,1,137
+2025-04-12,Packaging,34,0,2,3,275
+2025-04-12,Production,51,1,2,2,410
+2025-04-12,Quality Assurance,11,0,1,2,90
+2025-04-12,Quality Control,17,0,1,4,140
+2025-04-12,Warehouse,11,1,0,0,88
+2025-04-13,Maintenance,0,0,0,3.5,3.5
+2025-04-14,Maintenance,15,1,2,0,120
+2025-04-14,Packaging,33,2,1,0,264
+2025-04-14,Production,50,2,2,14,414
+2025-04-14,Quality Assurance,9,1,2,0,72
+2025-04-14,Quality Control,16,0,2,3,131
+2025-04-14,Warehouse,11,0,1,2,90
+2025-04-15,Maintenance,16,1,1,0,128
+2025-04-15,Packaging,35,0,1,4,284
+2025-04-15,Production,53,0,1,10,434
+2025-04-15,Quality Assurance,11,0,1,4,92
+2025-04-15,Quality Control,18,0,0,4,148
+2025-04-15,Warehouse,12,0,0,0,96
+2025-04-16,Maintenance,18,0,0,1,145
+2025-04-16,Packaging,35,0,1,12,292
+2025-04-16,Production,48,1,5,6,390
+2025-04-16,Quality Assurance,11,0,1,0,88
+2025-04-16,Quality Control,16,1,1,0,128
+2025-04-16,Warehouse,12,0,0,1,97
+2025-04-17,Maintenance,16,0,2,4,132
+2025-04-17,Packaging,34,1,1,1,273
+2025-04-17,Production,54,0,0,9,441
+2025-04-17,Quality Assurance,11,0,1,0,88
+2025-04-17,Quality Control,18,0,0,2,146
+2025-04-17,Warehouse,12,0,0,5,101
+2025-04-18,Maintenance,17,0,1,0,136
+2025-04-18,Packaging,32,1,3,0,256
+2025-04-18,Production,49,2,3,8,400
+2025-04-18,Quality Assurance,12,0,0,0,96
+2025-04-18,Quality Control,15,2,1,0,120
+2025-04-18,Warehouse,10,0,2,2,82
+2025-04-19,Maintenance,17,0,1,1,137
+2025-04-19,Packaging,31,1,4,9,257
+2025-04-19,Production,53,0,1,4,428
+2025-04-19,Quality Assurance,11,1,0,0,88
+2025-04-19,Quality Control,17,1,0,1,137
+2025-04-19,Warehouse,11,1,0,2,90
+2025-04-21,Maintenance,16,0,2,0,128
+2025-04-21,Packaging,32,0,4,9,265
+2025-04-21,Production,51,0,3,7,415
+2025-04-21,Quality Assurance,12,0,0,6,102
+2025-04-21,Quality Control,18,0,0,2,146
+2025-04-21,Warehouse,9,0,3,1,73
+2025-04-22,Maintenance,16,0,2,1,129
+2025-04-22,Packaging,33,0,3,8,272
+2025-04-22,Production,50,1,3,9,409
+2025-04-22,Quality Assurance,11,1,0,6,94
+2025-04-22,Quality Control,15,1,2,3,123
+2025-04-22,Warehouse,11,1,0,2,90
+2025-04-23,Maintenance,17,1,0,5,141
+2025-04-23,Packaging,32,1,3,0,256
+2025-04-23,Production,52,0,2,19,435
+2025-04-23,Quality Assurance,11,0,1,0,88
+2025-04-23,Quality Control,18,0,0,7,151
+2025-04-23,Warehouse,12,0,0,2,98
+2025-04-24,Maintenance,18,0,0,4,148
+2025-04-24,Packaging,30,2,4,11,251
+2025-04-24,Production,52,1,1,2,418
+2025-04-24,Quality Assurance,9,2,1,0,72
+2025-04-24,Quality Control,18,0,0,2,146
+2025-04-24,Warehouse,9,1,2,0,72
+2025-04-25,Maintenance,16,1,1,0,128
+2025-04-25,Packaging,29,2,5,4,236
+2025-04-25,Production,50,0,4,8,408
+2025-04-25,Quality Assurance,10,1,1,3,83
+2025-04-25,Quality Control,16,1,1,2,130
+2025-04-25,Warehouse,11,0,1,5,93
+2025-04-26,Maintenance,18,0,0,0,144
+2025-04-26,Packaging,33,1,2,0,264
+2025-04-26,Production,51,1,2,3,411
+2025-04-26,Quality Assurance,10,0,2,2,82
+2025-04-26,Quality Control,17,0,1,0,136
+2025-04-26,Warehouse,12,0,0,0,96
+2025-04-28,Maintenance,16,0,2,0,128
+2025-04-28,Packaging,33,0,3,4,268
+2025-04-28,Production,53,0,1,2,426
+2025-04-28,Quality Assurance,12,0,0,6,102
+2025-04-28,Quality Control,18,0,0,2,146
+2025-04-28,Warehouse,10,1,1,0,80
+2025-04-29,Maintenance,18,0,0,0,144
+2025-04-29,Packaging,34,0,2,8,280
+2025-04-29,Production,53,0,1,4,428
+2025-04-29,Quality Assurance,12,0,0,0,96
+2025-04-29,Quality Control,18,0,0,4,148
+2025-04-29,Warehouse,9,0,3,1,73
+2025-04-30,Maintenance,15,0,3,2,122
+2025-04-30,Packaging,35,0,1,6,286
+2025-04-30,Production,49,0,5,4,396
+2025-04-30,Quality Assurance,11,0,1,0,88
+2025-04-30,Quality Control,17,0,1,2,138
+2025-04-30,Warehouse,12,0,0,2,98
+2025-05-02,Maintenance,18,0,0,0,144
+2025-05-02,Packaging,33,1,2,0,264
+2025-05-02,Production,48,0,6,0,384
+2025-05-02,Quality Assurance,11,1,0,2,90
+2025-05-02,Quality Control,16,0,2,0,128
+2025-05-02,Warehouse,11,0,1,0,88
+2025-05-03,Maintenance,16,1,1,2,130
+2025-05-03,Packaging,31,2,3,6,254
+2025-05-03,Production,48,2,4,8,392
+2025-05-03,Quality Assurance,11,0,1,2,90
+2025-05-03,Quality Control,16,1,1,0,128
+2025-05-03,Warehouse,10,0,2,0,80
+2025-05-05,Maintenance,17,0,1,7,143
+2025-05-05,Packaging,33,1,2,1,265
+2025-05-05,Production,52,1,1,6,422
+2025-05-05,Quality Assurance,11,0,1,4,92
+2025-05-05,Quality Control,16,1,1,0,128
+2025-05-05,Warehouse,9,2,1,4,76
+2025-05-06,Maintenance,15,0,3,3,123
+2025-05-06,Packaging,34,0,2,8,280
+2025-05-06,Production,45,1,8,0,360
+2025-05-06,Quality Assurance,12,0,0,2,98
+2025-05-06,Quality Control,17,0,1,6,142
+2025-05-06,Warehouse,12,0,0,6,102
+2025-05-07,Maintenance,14,1,3,2,114
+2025-05-07,Packaging,31,1,4,3,251
+2025-05-07,Production,50,0,4,0,400
+2025-05-07,Quality Assurance,11,1,0,0,88
+2025-05-07,Quality Control,17,0,1,0,136
+2025-05-07,Warehouse,10,0,2,0,80
+2025-05-08,Maintenance,18,0,0,3,147
+2025-05-08,Packaging,35,0,1,3,283
+2025-05-08,Production,50,0,4,3,403
+2025-05-08,Quality Assurance,10,1,1,0,80
+2025-05-08,Quality Control,14,2,2,2,114
+2025-05-08,Warehouse,10,0,2,0,80
+2025-05-09,Maintenance,16,1,1,4,132
+2025-05-09,Packaging,33,1,2,12,276
+2025-05-09,Production,47,4,3,4,380
+2025-05-09,Quality Assurance,12,0,0,0,96
+2025-05-09,Quality Control,16,1,1,4,132
+2025-05-09,Warehouse,11,0,1,2,90
+2025-05-10,Maintenance,16,0,2,0,128
+2025-05-10,Packaging,35,1,0,0,280
+2025-05-10,Production,49,0,5,2,394
+2025-05-10,Quality Assurance,12,0,0,0,96
+2025-05-10,Quality Control,15,0,3,4,124
+2025-05-10,Warehouse,12,0,0,2,98
+2025-05-12,Maintenance,17,0,1,0,136
+2025-05-12,Packaging,33,1,2,4,268
+2025-05-12,Production,48,1,5,4,388
+2025-05-12,Quality Assurance,8,2,2,0,64
+2025-05-12,Quality Control,17,0,1,7,143
+2025-05-12,Warehouse,11,0,1,0,88
+2025-05-13,Maintenance,16,0,2,0,128
+2025-05-13,Packaging,32,0,4,10,266
+2025-05-13,Production,52,1,1,4,420
+2025-05-13,Quality Assurance,12,0,0,2,98
+2025-05-13,Quality Control,17,0,1,3,139
+2025-05-13,Warehouse,11,0,1,0,88
+2025-05-14,Maintenance,16,0,2,0,128
+2025-05-14,Packaging,32,1,3,0,256
+2025-05-14,Production,46,2,6,6,374
+2025-05-14,Quality Assurance,12,0,0,0,96
+2025-05-14,Quality Control,18,0,0,0,144
+2025-05-14,Warehouse,11,0,1,0,88
+2025-05-15,Maintenance,16,0,2,0,128
+2025-05-15,Packaging,34,1,1,1,273
+2025-05-15,Production,51,1,2,8,416
+2025-05-15,Quality Assurance,12,0,0,0,96
+2025-05-15,Quality Control,17,0,1,0,136
+2025-05-15,Warehouse,11,0,1,0,88
+2025-05-16,Maintenance,16,1,1,4,132
+2025-05-16,Packaging,33,0,3,0,264
+2025-05-16,Production,49,0,5,2,394
+2025-05-16,Quality Assurance,10,0,2,0,80
+2025-05-16,Quality Control,16,0,2,4,132
+2025-05-16,Warehouse,11,1,0,0,88
+2025-05-17,Maintenance,18,0,0,0,144
+2025-05-17,Packaging,34,0,2,2,274
+2025-05-17,Production,49,2,3,9,401
+2025-05-17,Quality Assurance,10,0,2,1,81
+2025-05-17,Quality Control,16,0,2,0,128
+2025-05-17,Warehouse,10,0,2,0,80
+2025-05-19,Maintenance,18,0,0,2,146
+2025-05-19,Packaging,35,0,1,4,284
+2025-05-19,Production,46,0,8,7,375
+2025-05-19,Quality Assurance,11,0,1,0,88
+2025-05-19,Quality Control,16,0,2,2,130
+2025-05-19,Warehouse,11,1,0,2,90
+2025-05-20,Maintenance,16,0,2,8,136
+2025-05-20,Packaging,34,0,2,8,280
+2025-05-20,Production,50,2,2,3,403
+2025-05-20,Quality Assurance,11,0,1,0,88
+2025-05-20,Quality Control,17,0,1,4,140
+2025-05-20,Warehouse,10,2,0,2,82
+2025-05-21,Maintenance,15,1,2,2,122
+2025-05-21,Packaging,35,0,1,10,290
+2025-05-21,Production,53,0,1,10,434
+2025-05-21,Quality Assurance,10,1,1,2,82
+2025-05-21,Quality Control,18,0,0,2,146
+2025-05-21,Warehouse,11,1,0,0,88
+2025-05-22,Maintenance,18,0,0,4,148
+2025-05-22,Packaging,34,1,1,6,278
+2025-05-22,Production,51,0,3,2,410
+2025-05-22,Quality Assurance,9,0,3,1,73
+2025-05-22,Quality Control,17,1,0,0,136
+2025-05-22,Warehouse,8,0,4,0,64
+2025-05-23,Maintenance,16,0,2,2,130
+2025-05-23,Packaging,33,1,2,4,268
+2025-05-23,Production,51,0,3,12,420
+2025-05-23,Quality Assurance,9,0,3,0,72
+2025-05-23,Quality Control,14,0,4,0,112
+2025-05-23,Warehouse,10,0,2,4,84
+2025-05-24,Maintenance,17,0,1,0,136
+2025-05-24,Packaging,31,2,3,2,250
+2025-05-24,Production,48,3,3,5,389
+2025-05-24,Quality Assurance,10,1,1,2,82
+2025-05-24,Quality Control,17,0,1,0,136
+2025-05-24,Warehouse,12,0,0,0,96
+2025-05-25,Maintenance,0,0,0,4.5,4.5
+2025-05-26,Maintenance,15,0,3,2,122
+2025-05-26,Packaging,28,2,6,0,224
+2025-05-26,Production,50,1,3,3,403
+2025-05-26,Quality Assurance,12,0,0,0,96
+2025-05-26,Quality Control,15,1,2,0,120
+2025-05-26,Warehouse,10,0,2,0,80
+2025-05-27,Maintenance,16,1,1,2,130
+2025-05-27,Packaging,35,0,1,2,282
+2025-05-27,Production,48,1,5,1,385
+2025-05-27,Quality Assurance,9,1,2,2,74
+2025-05-27,Quality Control,16,0,2,0,128
+2025-05-27,Warehouse,10,0,2,0,80
+2025-05-28,Maintenance,17,0,1,2,138
+2025-05-28,Packaging,33,1,2,5,269
+2025-05-28,Production,52,0,2,7,423
+2025-05-28,Quality Assurance,9,0,3,2,74
+2025-05-28,Quality Control,18,0,0,6,150
+2025-05-28,Warehouse,11,1,0,0,88
+2025-05-29,Maintenance,18,0,0,5,149
+2025-05-29,Packaging,32,1,3,2,258
+2025-05-29,Production,51,1,2,14,422
+2025-05-29,Quality Assurance,9,1,2,0,72
+2025-05-29,Quality Control,17,0,1,0,136
+2025-05-29,Warehouse,12,0,0,2,98
+2025-05-30,Maintenance,17,0,1,8,144
+2025-05-30,Packaging,33,1,2,0,264
+2025-05-30,Production,52,1,1,4,420
+2025-05-30,Quality Assurance,12,0,0,0,96
+2025-05-30,Quality Control,16,0,2,4,132
+2025-05-30,Warehouse,10,0,2,0,80
+2025-05-31,Maintenance,15,0,3,4,124
+2025-05-31,Packaging,29,1,6,0,232
+2025-05-31,Production,52,0,2,2,418
+2025-05-31,Quality Assurance,12,0,0,0,96
+2025-05-31,Quality Control,16,1,1,7,135
+2025-05-31,Warehouse,11,0,1,1,89
+2025-06-02,Maintenance,16,0,2,0,128
+2025-06-02,Packaging,34,0,2,0,272
+2025-06-02,Production,51,1,2,7,415
+2025-06-02,Quality Assurance,11,0,1,0,88
+2025-06-02,Quality Control,17,0,1,6,142
+2025-06-02,Warehouse,10,0,2,2,82
+2025-06-03,Maintenance,17,0,1,3,139
+2025-06-03,Packaging,33,1,2,9,273
+2025-06-03,Production,51,1,2,0,408
+2025-06-03,Quality Assurance,11,1,0,0,88
+2025-06-03,Quality Control,18,0,0,0,144
+2025-06-03,Warehouse,11,1,0,0,88
+2025-06-04,Maintenance,17,0,1,0,136
+2025-06-04,Packaging,35,0,1,3,283
+2025-06-04,Production,48,2,4,17,401
+2025-06-04,Quality Assurance,10,1,1,0,80
+2025-06-04,Quality Control,18,0,0,0,144
+2025-06-04,Warehouse,12,0,0,3,99
+2025-06-05,Maintenance,16,1,1,8,136
+2025-06-05,Packaging,32,2,2,6,262
+2025-06-05,Production,51,1,2,2,410
+2025-06-05,Quality Assurance,11,1,0,2,90
+2025-06-05,Quality Control,18,0,0,0,144
+2025-06-05,Warehouse,12,0,0,8,104
+2025-06-06,Maintenance,18,0,0,3,147
+2025-06-06,Packaging,34,0,2,4,276
+2025-06-06,Production,53,0,1,8,432
+2025-06-06,Quality Assurance,11,1,0,2,90
+2025-06-06,Quality Control,15,0,3,8,128
+2025-06-06,Warehouse,11,0,1,0,88
+2025-06-07,Maintenance,18,0,0,4,148
+2025-06-07,Packaging,34,0,2,11,283
+2025-06-07,Production,49,1,4,11,403
+2025-06-07,Quality Assurance,12,0,0,5,101
+2025-06-07,Quality Control,16,0,2,0,128
+2025-06-07,Warehouse,11,0,1,0,88
+2025-06-09,Maintenance,15,1,2,0,120
+2025-06-09,Packaging,32,2,2,1,257
+2025-06-09,Production,48,1,5,3,387
+2025-06-09,Quality Assurance,12,0,0,1,97
+2025-06-09,Quality Control,14,0,4,0,112
+2025-06-09,Warehouse,12,0,0,0,96
+2025-06-10,Maintenance,14,0,4,0,112
+2025-06-10,Packaging,33,1,2,8,272
+2025-06-10,Production,52,0,2,2,418
+2025-06-10,Quality Assurance,11,0,1,0,88
+2025-06-10,Quality Control,17,0,1,2,138
+2025-06-10,Warehouse,11,0,1,1,89
+2025-06-11,Maintenance,16,1,1,4,132
+2025-06-11,Packaging,35,1,0,10,290
+2025-06-11,Production,51,2,1,11,419
+2025-06-11,Quality Assurance,12,0,0,4,100
+2025-06-11,Quality Control,18,0,0,6,150
+2025-06-11,Warehouse,11,0,1,4,92
+2025-06-12,Maintenance,17,1,0,0,136
+2025-06-12,Packaging,33,2,1,3,267
+2025-06-12,Production,49,2,3,19,411
+2025-06-12,Quality Assurance,12,0,0,2,98
+2025-06-12,Quality Control,18,0,0,0,144
+2025-06-12,Warehouse,10,1,1,4,84
+2025-06-13,Maintenance,17,0,1,1,137
+2025-06-13,Packaging,30,1,5,10,250
+2025-06-13,Production,50,1,3,2,402
+2025-06-13,Quality Assurance,11,0,1,2,90
+2025-06-13,Quality Control,17,0,1,0,136
+2025-06-13,Warehouse,10,0,2,0,80
+2025-06-14,Maintenance,18,0,0,1,145
+2025-06-14,Packaging,35,1,0,5,285
+2025-06-14,Production,50,1,3,13,413
+2025-06-14,Quality Assurance,11,0,1,0,88
+2025-06-14,Quality Control,16,0,2,0,128
+2025-06-14,Warehouse,12,0,0,1,97
+2025-06-15,Maintenance,0,0,0,7.75,7.75
+2025-06-16,Maintenance,17,0,1,0,136
+2025-06-16,Packaging,32,0,4,9,265
+2025-06-16,Production,49,1,4,2,394
+2025-06-16,Quality Assurance,10,1,1,4,84
+2025-06-16,Quality Control,18,0,0,4,148
+2025-06-16,Warehouse,12,0,0,2,98
+2025-06-17,Maintenance,17,0,1,0,136
+2025-06-17,Packaging,34,0,2,3,275
+2025-06-17,Production,51,1,2,4,412
+2025-06-17,Quality Assurance,10,0,2,0,80
+2025-06-17,Quality Control,17,0,1,4,140
+2025-06-17,Warehouse,10,0,2,2,82
+2025-06-18,Maintenance,17,0,1,1,137
+2025-06-18,Packaging,36,0,0,5,293
+2025-06-18,Production,50,1,3,15,415
+2025-06-18,Quality Assurance,10,0,2,0,80
+2025-06-18,Quality Control,15,2,1,2,122
+2025-06-18,Warehouse,11,0,1,0,88
+2025-06-19,Maintenance,16,0,2,2,130
+2025-06-19,Packaging,35,0,1,9,289
+2025-06-19,Production,49,1,4,6,398
+2025-06-19,Quality Assurance,12,0,0,4,100
+2025-06-19,Quality Control,18,0,0,6,150
+2025-06-19,Warehouse,10,0,2,0,80
+2025-06-20,Maintenance,13,2,3,1,105
+2025-06-20,Packaging,33,0,3,4,268
+2025-06-20,Production,51,1,2,2,410
+2025-06-20,Quality Assurance,11,0,1,2,90
+2025-06-20,Quality Control,16,0,2,3,131
+2025-06-20,Warehouse,12,0,0,0,96
+2025-06-21,Maintenance,17,1,0,0,136
+2025-06-21,Packaging,31,1,4,4,252
+2025-06-21,Production,52,0,2,7,423
+2025-06-21,Quality Assurance,12,0,0,2,98
+2025-06-21,Quality Control,17,0,1,7,143
+2025-06-21,Warehouse,11,0,1,1,89
+2025-06-23,Maintenance,17,0,1,0,136
+2025-06-23,Packaging,33,1,2,8,272
+2025-06-23,Production,51,1,2,11,419
+2025-06-23,Quality Assurance,12,0,0,1,97
+2025-06-23,Quality Control,18,0,0,1,145
+2025-06-23,Warehouse,12,0,0,0,96
+2025-06-24,Maintenance,18,0,0,8,152
+2025-06-24,Packaging,34,0,2,2,274
+2025-06-24,Production,52,0,2,10,426
+2025-06-24,Quality Assurance,11,0,1,7,95
+2025-06-24,Quality Control,17,0,1,4,140
+2025-06-24,Warehouse,12,0,0,0,96
+2025-06-25,Maintenance,17,0,1,2,138
+2025-06-25,Packaging,31,0,5,0,248
+2025-06-25,Production,50,2,2,4,404
+2025-06-25,Quality Assurance,12,0,0,4,100
+2025-06-25,Quality Control,18,0,0,8,152
+2025-06-25,Warehouse,12,0,0,3,99
+2025-06-26,Maintenance,17,0,1,2,138
+2025-06-26,Packaging,36,0,0,2,290
+2025-06-26,Production,50,2,2,10,410
+2025-06-26,Quality Assurance,11,0,1,4,92
+2025-06-26,Quality Control,18,0,0,4,148
+2025-06-26,Warehouse,12,0,0,0,96
+2025-06-27,Maintenance,16,1,1,0,128
+2025-06-27,Packaging,30,1,5,5,245
+2025-06-27,Production,51,0,3,6,414
+2025-06-27,Quality Assurance,12,0,0,0,96
+2025-06-27,Quality Control,17,1,0,0,136
+2025-06-27,Warehouse,11,1,0,4,92
+2025-06-28,Maintenance,16,0,2,2,130
+2025-06-28,Packaging,34,0,2,1,273
+2025-06-28,Production,51,0,3,8,416
+2025-06-28,Quality Assurance,11,0,1,0,88
+2025-06-28,Quality Control,14,1,3,0,112
+2025-06-28,Warehouse,12,0,0,0,96
+2025-06-30,Maintenance,17,0,1,0,136
+2025-06-30,Packaging,35,0,1,3,283
+2025-06-30,Production,50,2,2,4,404
+2025-06-30,Quality Assurance,12,0,0,8,104
+2025-06-30,Quality Control,18,0,0,2,146
+2025-06-30,Warehouse,11,0,1,0,88
+2025-07-01,Maintenance,17,0,1,6,142
+2025-07-01,Packaging,32,0,4,4,260
+2025-07-01,Production,46,1,7,11,379
+2025-07-01,Quality Assurance,8,2,2,0,64
+2025-07-01,Quality Control,17,1,0,0,136
+2025-07-01,Warehouse,12,0,0,0,96
+2025-07-02,Maintenance,17,1,0,4,140
+2025-07-02,Packaging,33,0,3,2,266
+2025-07-02,Production,52,0,2,8,424
+2025-07-02,Quality Assurance,11,1,0,1,89
+2025-07-02,Quality Control,15,0,3,2,122
+2025-07-02,Warehouse,11,0,1,4,92
+2025-07-03,Maintenance,17,0,1,4,140
+2025-07-03,Packaging,35,1,0,8,288
+2025-07-03,Production,50,1,3,2,402
+2025-07-03,Quality Assurance,10,0,2,10,90
+2025-07-03,Quality Control,18,0,0,5,149
+2025-07-03,Warehouse,12,0,0,0,96
+2025-07-04,Maintenance,17,0,1,0,136
+2025-07-04,Packaging,31,1,4,6,254
+2025-07-04,Production,50,2,2,2,402
+2025-07-04,Quality Assurance,11,1,0,1,89
+2025-07-04,Quality Control,18,0,0,0,144
+2025-07-04,Warehouse,11,0,1,0,88
+2025-07-05,Maintenance,17,0,1,0,136
+2025-07-05,Packaging,34,0,2,4,276
+2025-07-05,Production,50,1,3,8,408
+2025-07-05,Quality Assurance,12,0,0,1,97
+2025-07-05,Quality Control,17,0,1,0,136
+2025-07-05,Warehouse,12,0,0,0,96
+2025-07-07,Maintenance,18,0,0,0,144
+2025-07-07,Packaging,34,2,0,6,278
+2025-07-07,Production,47,2,5,6,382
+2025-07-07,Quality Assurance,12,0,0,6,102
+2025-07-07,Quality Control,17,0,1,2,138
+2025-07-07,Warehouse,12,0,0,0,96
+2025-07-08,Maintenance,16,0,2,0,128
+2025-07-08,Packaging,34,0,2,3,275
+2025-07-08,Production,51,0,3,2,410
+2025-07-08,Quality Assurance,12,0,0,0,96
+2025-07-08,Quality Control,17,1,0,0,136
+2025-07-08,Warehouse,12,0,0,4,100
+2025-07-09,Maintenance,16,2,0,3,131
+2025-07-09,Packaging,35,1,0,6,286
+2025-07-09,Production,53,1,0,0,424
+2025-07-09,Quality Assurance,12,0,0,0,96
+2025-07-09,Quality Control,17,1,0,0,136
+2025-07-09,Warehouse,10,0,2,0,80
+2025-07-10,Maintenance,18,0,0,8,152
+2025-07-10,Packaging,35,1,0,8,288
+2025-07-10,Production,50,0,4,4,404
+2025-07-10,Quality Assurance,12,0,0,0,96
+2025-07-10,Quality Control,18,0,0,0,144
+2025-07-10,Warehouse,11,0,1,0,88
+2025-07-11,Maintenance,18,0,0,1,145
+2025-07-11,Packaging,35,0,1,2,282
+2025-07-11,Production,52,1,1,13,429
+2025-07-11,Quality Assurance,12,0,0,2,98
+2025-07-11,Quality Control,18,0,0,2,146
+2025-07-11,Warehouse,12,0,0,0,96
+2025-07-12,Maintenance,17,0,1,4,140
+2025-07-12,Packaging,33,1,2,1,265
+2025-07-12,Production,52,2,0,18,434
+2025-07-12,Quality Assurance,12,0,0,0,96
+2025-07-12,Quality Control,17,0,1,2,138
+2025-07-12,Warehouse,11,0,1,2,90
+2025-07-14,Maintenance,18,0,0,0,144
+2025-07-14,Packaging,34,2,0,1,273
+2025-07-14,Production,53,0,1,6,430
+2025-07-14,Quality Assurance,11,0,1,4,92
+2025-07-14,Quality Control,16,2,0,2,130
+2025-07-14,Warehouse,12,0,0,0,96
+2025-07-15,Maintenance,18,0,0,0,144
+2025-07-15,Packaging,34,0,2,8,280
+2025-07-15,Production,50,2,2,4,404
+2025-07-15,Quality Assurance,12,0,0,3,99
+2025-07-15,Quality Control,17,0,1,0,136
+2025-07-15,Warehouse,11,0,1,0,88
+2025-07-16,Maintenance,18,0,0,0,144
+2025-07-16,Packaging,34,1,1,4,276
+2025-07-16,Production,51,0,3,8,416
+2025-07-16,Quality Assurance,11,0,1,3,91
+2025-07-16,Quality Control,18,0,0,0,144
+2025-07-16,Warehouse,12,0,0,4,100
+2025-07-17,Maintenance,17,0,1,2,138
+2025-07-17,Packaging,35,0,1,2,282
+2025-07-17,Production,47,0,7,20,396
+2025-07-17,Quality Assurance,12,0,0,0,96
+2025-07-17,Quality Control,17,1,0,4,140
+2025-07-17,Warehouse,12,0,0,0,96
+2025-07-18,Maintenance,16,0,2,0,128
+2025-07-18,Packaging,32,0,4,2,258
+2025-07-18,Production,53,0,1,13,437
+2025-07-18,Quality Assurance,12,0,0,4,100
+2025-07-18,Quality Control,17,1,0,5,141
+2025-07-18,Warehouse,10,2,0,0,80
+2025-07-19,Maintenance,16,1,1,4,132
+2025-07-19,Packaging,35,0,1,4,284
+2025-07-19,Production,50,1,3,2,402
+2025-07-19,Quality Assurance,11,0,1,0,88
+2025-07-19,Quality Control,17,0,1,9,145
+2025-07-19,Warehouse,12,0,0,0,96
+2025-07-21,Maintenance,16,1,1,6,134
+2025-07-21,Packaging,34,0,2,0,272
+2025-07-21,Production,49,1,4,2,394
+2025-07-21,Quality Assurance,10,1,1,0,80
+2025-07-21,Quality Control,17,0,1,4,140
+2025-07-21,Warehouse,11,0,1,0,88
+2025-07-22,Maintenance,15,1,2,0,120
+2025-07-22,Packaging,34,0,2,0,272
+2025-07-22,Production,50,2,2,12,412
+2025-07-22,Quality Assurance,12,0,0,1,97
+2025-07-22,Quality Control,17,0,1,2,138
+2025-07-22,Warehouse,12,0,0,6,102
+2025-07-23,Maintenance,17,0,1,0,136
+2025-07-23,Packaging,32,2,2,2,258
+2025-07-23,Production,52,0,2,2,418
+2025-07-23,Quality Assurance,11,0,1,0,88
+2025-07-23,Quality Control,16,1,1,3,131
+2025-07-23,Warehouse,12,0,0,0,96
+2025-07-24,Maintenance,17,1,0,2,138
+2025-07-24,Packaging,32,1,3,4,260
+2025-07-24,Production,50,2,2,2,402
+2025-07-24,Quality Assurance,11,0,1,0,88
+2025-07-24,Quality Control,15,1,2,0,120
+2025-07-24,Warehouse,11,0,1,4,92
+2025-07-25,Maintenance,18,0,0,0,144
+2025-07-25,Packaging,35,1,0,5,285
+2025-07-25,Production,47,0,7,3,379
+2025-07-25,Quality Assurance,8,0,4,1,65
+2025-07-25,Quality Control,17,0,1,0,136
+2025-07-25,Warehouse,12,0,0,0,96
+2025-07-26,Maintenance,16,0,2,2,130
+2025-07-26,Packaging,35,0,1,4,284
+2025-07-26,Production,48,1,5,16,400
+2025-07-26,Quality Assurance,10,0,2,0,80
+2025-07-26,Quality Control,18,0,0,0,144
+2025-07-26,Warehouse,12,0,0,0,96
+2025-07-28,Maintenance,16,1,1,0,128
+2025-07-28,Packaging,34,1,1,4,276
+2025-07-28,Production,51,1,2,0,408
+2025-07-28,Quality Assurance,12,0,0,4,100
+2025-07-28,Quality Control,18,0,0,5,149
+2025-07-28,Warehouse,9,0,3,0,72
+2025-07-29,Maintenance,17,1,0,0,136
+2025-07-29,Packaging,34,1,1,5,277
+2025-07-29,Production,50,1,3,8,408
+2025-07-29,Quality Assurance,12,0,0,1,97
+2025-07-29,Quality Control,17,0,1,1,137
+2025-07-29,Warehouse,11,0,1,0,88
+2025-07-30,Maintenance,18,0,0,0,144
+2025-07-30,Packaging,34,1,1,4,276
+2025-07-30,Production,52,0,2,1,417
+2025-07-30,Quality Assurance,9,1,2,0,72
+2025-07-30,Quality Control,18,0,0,5,149
+2025-07-30,Warehouse,12,0,0,3,99
+2025-07-31,Maintenance,16,1,1,8,136
+2025-07-31,Packaging,33,0,3,0,264
+2025-07-31,Production,53,1,0,14,438
+2025-07-31,Quality Assurance,10,2,0,1,81
+2025-07-31,Quality Control,17,1,0,0,136
+2025-07-31,Warehouse,12,0,0,10,106
+2025-08-01,Maintenance,16,0,2,2,130
+2025-08-01,Packaging,32,1,3,2,258
+2025-08-01,Production,52,1,1,4,420
+2025-08-01,Quality Assurance,11,0,1,0,88
+2025-08-01,Quality Control,17,1,0,2,138
+2025-08-01,Warehouse,12,0,0,0,96
+2025-08-02,Maintenance,18,0,0,6,150
+2025-08-02,Packaging,32,2,2,2,258
+2025-08-02,Production,51,0,3,6,414
+2025-08-02,Quality Assurance,11,0,1,0,88
+2025-08-02,Quality Control,17,0,1,3,139
+2025-08-02,Warehouse,10,0,2,5,85
+2025-08-04,Maintenance,16,1,1,0,128
+2025-08-04,Packaging,36,0,0,0,288
+2025-08-04,Production,50,0,4,10,410
+2025-08-04,Quality Assurance,12,0,0,0,96
+2025-08-04,Quality Control,16,1,1,2,130
+2025-08-04,Warehouse,12,0,0,2,98
+2025-08-05,Maintenance,18,0,0,0,144
+2025-08-05,Packaging,33,0,3,5,269
+2025-08-05,Production,52,0,2,15,431
+2025-08-05,Quality Assurance,8,0,4,0,64
+2025-08-05,Quality Control,18,0,0,0,144
+2025-08-05,Warehouse,12,0,0,0,96
+2025-08-06,Maintenance,17,0,1,6,142
+2025-08-06,Packaging,36,0,0,7,295
+2025-08-06,Production,51,1,2,2,410
+2025-08-06,Quality Assurance,11,0,1,2,90
+2025-08-06,Quality Control,17,0,1,0,136
+2025-08-06,Warehouse,12,0,0,0,96
+2025-08-07,Maintenance,16,0,2,0,128
+2025-08-07,Packaging,34,0,2,6,278
+2025-08-07,Production,50,1,3,4,404
+2025-08-07,Quality Assurance,12,0,0,5,101
+2025-08-07,Quality Control,14,0,4,8,120
+2025-08-07,Warehouse,12,0,0,2,98
+2025-08-08,Maintenance,17,0,1,2,138
+2025-08-08,Packaging,34,1,1,8,280
+2025-08-08,Production,48,2,4,4,388
+2025-08-08,Quality Assurance,11,1,0,1,89
+2025-08-08,Quality Control,13,1,4,0,104
+2025-08-08,Warehouse,10,0,2,2,82
+2025-08-11,Maintenance,17,0,1,4,140
+2025-08-11,Packaging,34,0,2,9,281
+2025-08-11,Production,50,1,3,6,406
+2025-08-11,Quality Assurance,11,1,0,0,88
+2025-08-11,Quality Control,17,0,1,0,136
+2025-08-11,Warehouse,12,0,0,0,96
+2025-08-12,Maintenance,17,0,1,5,141
+2025-08-12,Packaging,33,0,3,4,268
+2025-08-12,Production,53,0,1,6,430
+2025-08-12,Quality Assurance,12,0,0,0,96
+2025-08-12,Quality Control,18,0,0,2,146
+2025-08-12,Warehouse,12,0,0,0,96
+2025-08-13,Maintenance,18,0,0,7,151
+2025-08-13,Packaging,34,1,1,2,274
+2025-08-13,Production,50,2,2,5,405
+2025-08-13,Quality Assurance,11,0,1,0,88
+2025-08-13,Quality Control,17,0,1,2,138
+2025-08-13,Warehouse,11,1,0,0,88
+2025-08-14,Maintenance,17,0,1,5,141
+2025-08-14,Packaging,33,1,2,3,267
+2025-08-14,Production,50,0,4,2,402
+2025-08-14,Quality Assurance,12,0,0,0,96
+2025-08-14,Quality Control,16,0,2,0,128
+2025-08-14,Warehouse,11,0,1,0,88
+2025-08-15,Maintenance,0,0,0,5.75,5.75
+2025-08-16,Maintenance,16,1,1,0,128
+2025-08-16,Packaging,33,1,2,12,276
+2025-08-16,Production,52,0,2,14,430
+2025-08-16,Quality Assurance,9,0,3,0,72
+2025-08-16,Quality Control,16,1,1,2,130
+2025-08-16,Warehouse,12,0,0,8,104
+2025-08-18,Maintenance,16,0,2,4,132
+2025-08-18,Packaging,34,0,2,4,276
+2025-08-18,Production,47,2,5,2,378
+2025-08-18,Quality Assurance,12,0,0,0,96
+2025-08-18,Quality Control,16,0,2,0,128
+2025-08-18,Warehouse,11,1,0,0,88
+2025-08-19,Maintenance,17,0,1,4,140
+2025-08-19,Packaging,35,0,1,0,280
+2025-08-19,Production,50,2,2,6,406
+2025-08-19,Quality Assurance,11,0,1,0,88
+2025-08-19,Quality Control,17,0,1,0,136
+2025-08-19,Warehouse,12,0,0,4,100
+2025-08-20,Maintenance,14,0,4,2,114
+2025-08-20,Packaging,36,0,0,0,288
+2025-08-20,Production,49,2,3,5,397
+2025-08-20,Quality Assurance,12,0,0,0,96
+2025-08-20,Quality Control,17,1,0,0,136
+2025-08-20,Warehouse,11,0,1,0,88
+2025-08-21,Maintenance,17,0,1,2,138
+2025-08-21,Packaging,36,0,0,10,298
+2025-08-21,Production,51,0,3,1,409
+2025-08-21,Quality Assurance,12,0,0,4,100
+2025-08-21,Quality Control,15,1,2,0,120
+2025-08-21,Warehouse,11,1,0,0,88
+2025-08-22,Maintenance,17,1,0,0,136
+2025-08-22,Packaging,32,1,3,5,261
+2025-08-22,Production,52,1,1,3,419
+2025-08-22,Quality Assurance,11,0,1,0,88
+2025-08-22,Quality Control,18,0,0,4,148
+2025-08-22,Warehouse,11,0,1,0,88
+2025-08-23,Maintenance,16,0,2,0,128
+2025-08-23,Packaging,36,0,0,2,290
+2025-08-23,Production,52,0,2,10,426
+2025-08-23,Quality Assurance,11,0,1,2,90
+2025-08-23,Quality Control,17,0,1,2,138
+2025-08-23,Warehouse,12,0,0,0,96
+2025-08-25,Maintenance,17,0,1,6,142
+2025-08-25,Packaging,34,1,1,2,274
+2025-08-25,Production,53,1,0,9,433
+2025-08-25,Quality Assurance,10,0,2,2,82
+2025-08-25,Quality Control,18,0,0,2,146
+2025-08-25,Warehouse,11,0,1,0,88
+2025-08-26,Maintenance,16,0,2,6,134
+2025-08-26,Packaging,33,1,2,0,264
+2025-08-26,Production,50,0,4,4,404
+2025-08-26,Quality Assurance,10,0,2,2,82
+2025-08-26,Quality Control,16,1,1,0,128
+2025-08-26,Warehouse,9,1,2,0,72
+2025-08-27,Maintenance,17,1,0,0,136
+2025-08-27,Packaging,33,2,1,6,270
+2025-08-27,Production,49,3,2,6,398
+2025-08-27,Quality Assurance,12,0,0,0,96
+2025-08-27,Quality Control,18,0,0,1,145
+2025-08-27,Warehouse,12,0,0,6,102
+2025-08-28,Maintenance,18,0,0,0,144
+2025-08-28,Packaging,33,0,3,6,270
+2025-08-28,Production,50,2,2,4,404
+2025-08-28,Quality Assurance,12,0,0,1,97
+2025-08-28,Quality Control,15,1,2,4,124
+2025-08-28,Warehouse,10,0,2,0,80
+2025-08-29,Maintenance,18,0,0,0,144
+2025-08-29,Packaging,34,1,1,4,276
+2025-08-29,Production,49,1,4,8,400
+2025-08-29,Quality Assurance,11,0,1,4,92
+2025-08-29,Quality Control,17,0,1,0,136
+2025-08-29,Warehouse,12,0,0,0,96
+2025-08-30,Maintenance,17,1,0,1,137
+2025-08-30,Packaging,32,2,2,4,260
+2025-08-30,Production,50,1,3,6,406
+2025-08-30,Quality Assurance,12,0,0,1,97
+2025-08-30,Quality Control,18,0,0,4,148
+2025-08-30,Warehouse,11,1,0,0,88
+2025-09-01,Maintenance,17,1,0,3,139
+2025-09-01,Packaging,36,0,0,14,302
+2025-09-01,Production,50,1,3,9,409
+2025-09-01,Quality Assurance,11,0,1,0,88
+2025-09-01,Quality Control,16,2,0,4,132
+2025-09-01,Warehouse,12,0,0,8,104
+2025-09-02,Maintenance,16,1,1,0,128
+2025-09-02,Packaging,35,0,1,3,283
+2025-09-02,Production,49,1,4,2,394
+2025-09-02,Quality Assurance,12,0,0,0,96
+2025-09-02,Quality Control,16,2,0,9,137
+2025-09-02,Warehouse,12,0,0,0,96
+2025-09-03,Maintenance,17,0,1,1,137
+2025-09-03,Packaging,33,2,1,3,267
+2025-09-03,Production,53,1,0,13,437
+2025-09-03,Quality Assurance,12,0,0,0,96
+2025-09-03,Quality Control,16,1,1,0,128
+2025-09-03,Warehouse,12,0,0,2,98
+2025-09-04,Maintenance,16,1,1,1,129
+2025-09-04,Packaging,31,1,4,6,254
+2025-09-04,Production,49,1,4,4,396
+2025-09-04,Quality Assurance,11,0,1,3,91
+2025-09-04,Quality Control,17,0,1,0,136
+2025-09-04,Warehouse,12,0,0,7,103
+2025-09-05,Maintenance,17,1,0,3,139
+2025-09-05,Packaging,35,0,1,6,286
+2025-09-05,Production,47,2,5,7,383
+2025-09-05,Quality Assurance,10,2,0,4,84
+2025-09-05,Quality Control,17,0,1,10,146
+2025-09-05,Warehouse,10,1,1,8,88
+2025-09-06,Maintenance,16,0,2,6,134
+2025-09-06,Packaging,34,0,2,6,278
+2025-09-06,Production,51,0,3,25,433
+2025-09-06,Quality Assurance,12,0,0,4,100
+2025-09-06,Quality Control,18,0,0,3,147
+2025-09-06,Warehouse,10,1,1,4,84
+2025-09-08,Maintenance,17,0,1,4,140
+2025-09-08,Packaging,36,0,0,4,292
+2025-09-08,Production,52,2,0,8,424
+2025-09-08,Quality Assurance,11,0,1,0,88
+2025-09-08,Quality Control,17,0,1,4,140
+2025-09-08,Warehouse,12,0,0,2,98
+2025-09-09,Maintenance,14,1,3,2,114
+2025-09-09,Packaging,35,1,0,1,281
+2025-09-09,Production,51,1,2,2,410
+2025-09-09,Quality Assurance,11,0,1,0,88
+2025-09-09,Quality Control,16,1,1,5,133
+2025-09-09,Warehouse,12,0,0,2,98
+2025-09-10,Maintenance,18,0,0,0,144
+2025-09-10,Packaging,34,0,2,0,272
+2025-09-10,Production,49,0,5,5,397
+2025-09-10,Quality Assurance,12,0,0,0,96
+2025-09-10,Quality Control,17,0,1,0,136
+2025-09-10,Warehouse,11,0,1,0,88
+2025-09-11,Maintenance,16,1,1,7,135
+2025-09-11,Packaging,34,1,1,0,272
+2025-09-11,Production,48,1,5,11,395
+2025-09-11,Quality Assurance,12,0,0,0,96
+2025-09-11,Quality Control,17,1,0,0,136
+2025-09-11,Warehouse,12,0,0,0,96
+2025-09-12,Maintenance,17,0,1,6,142
+2025-09-12,Packaging,34,0,2,0,272
+2025-09-12,Production,54,0,0,4,436
+2025-09-12,Quality Assurance,12,0,0,0,96
+2025-09-12,Quality Control,17,0,1,2,138
+2025-09-12,Warehouse,12,0,0,4,100
+2025-09-13,Maintenance,18,0,0,3,147
+2025-09-13,Packaging,35,0,1,16,296
+2025-09-13,Production,52,1,1,2,418
+2025-09-13,Quality Assurance,11,0,1,0,88
+2025-09-13,Quality Control,15,0,3,2,122
+2025-09-13,Warehouse,11,0,1,0,88
+2025-09-15,Maintenance,16,0,2,2,130
+2025-09-15,Packaging,35,0,1,0,280
+2025-09-15,Production,49,2,3,6,398
+2025-09-15,Quality Assurance,12,0,0,0,96
+2025-09-15,Quality Control,17,1,0,4,140
+2025-09-15,Warehouse,11,0,1,6,94
+2025-09-16,Maintenance,17,0,1,1,137
+2025-09-16,Packaging,31,1,4,8,256
+2025-09-16,Production,53,0,1,10,434
+2025-09-16,Quality Assurance,12,0,0,0,96
+2025-09-16,Quality Control,16,0,2,0,128
+2025-09-16,Warehouse,12,0,0,0,96
+2025-09-17,Maintenance,17,0,1,0,136
+2025-09-17,Packaging,34,0,2,1,273
+2025-09-17,Production,52,1,1,4,420
+2025-09-17,Quality Assurance,12,0,0,0,96
+2025-09-17,Quality Control,17,1,0,1,137
+2025-09-17,Warehouse,11,1,0,4,92
+2025-09-18,Maintenance,16,0,2,0,128
+2025-09-18,Packaging,34,1,1,0,272
+2025-09-18,Production,50,1,3,12,412
+2025-09-18,Quality Assurance,11,0,1,5,93
+2025-09-18,Quality Control,17,0,1,7,143
+2025-09-18,Warehouse,12,0,0,2,98
+2025-09-19,Maintenance,17,1,0,0,136
+2025-09-19,Packaging,33,0,3,3,267
+2025-09-19,Production,50,1,3,6,406
+2025-09-19,Quality Assurance,12,0,0,0,96
+2025-09-19,Quality Control,17,0,1,4,140
+2025-09-19,Warehouse,12,0,0,2,98
+2025-09-20,Maintenance,16,2,0,4,132
+2025-09-20,Packaging,34,0,2,2,274
+2025-09-20,Production,52,0,2,16,432
+2025-09-20,Quality Assurance,12,0,0,2,98
+2025-09-20,Quality Control,18,0,0,12,156
+2025-09-20,Warehouse,10,1,1,4,84
+2025-09-21,Maintenance,0,0,0,4.75,4.75
+2025-09-22,Maintenance,17,1,0,2,138
+2025-09-22,Packaging,35,1,0,8,288
+2025-09-22,Production,51,2,1,9,417
+2025-09-22,Quality Assurance,12,0,0,5,101
+2025-09-22,Quality Control,18,0,0,1,145
+2025-09-22,Warehouse,12,0,0,0,96
+2025-09-23,Maintenance,18,0,0,10,154
+2025-09-23,Packaging,32,0,4,5,261
+2025-09-23,Production,53,1,0,3,427
+2025-09-23,Quality Assurance,12,0,0,6,102
+2025-09-23,Quality Control,17,0,1,4,140
+2025-09-23,Warehouse,12,0,0,2,98
+2025-09-24,Maintenance,17,1,0,6,142
+2025-09-24,Packaging,35,0,1,6,286
+2025-09-24,Production,49,2,3,13,405
+2025-09-24,Quality Assurance,12,0,0,2,98
+2025-09-24,Quality Control,18,0,0,0,144
+2025-09-24,Warehouse,12,0,0,0,96
+2025-09-25,Maintenance,17,0,1,2,138
+2025-09-25,Packaging,32,0,4,4,260
+2025-09-25,Production,50,1,3,5,405
+2025-09-25,Quality Assurance,12,0,0,4,100
+2025-09-25,Quality Control,17,0,1,4,140
+2025-09-25,Warehouse,10,0,2,0,80
+2025-09-26,Maintenance,18,0,0,0,144
+2025-09-26,Packaging,34,1,1,2,274
+2025-09-26,Production,50,2,2,3,403
+2025-09-26,Quality Assurance,11,0,1,0,88
+2025-09-26,Quality Control,18,0,0,0,144
+2025-09-26,Warehouse,12,0,0,2,98
+2025-09-27,Maintenance,17,1,0,2,138
+2025-09-27,Packaging,33,0,3,0,264
+2025-09-27,Production,52,1,1,5,421
+2025-09-27,Quality Assurance,10,1,1,1,81
+2025-09-27,Quality Control,17,0,1,4,140
+2025-09-27,Warehouse,12,0,0,6,102
+2025-09-29,Maintenance,18,0,0,0,144
+2025-09-29,Packaging,35,1,0,13,293
+2025-09-29,Production,52,0,2,10,426
+2025-09-29,Quality Assurance,12,0,0,2,98
+2025-09-29,Quality Control,17,0,1,6,142
+2025-09-29,Warehouse,11,0,1,0,88
+2025-09-30,Maintenance,16,1,1,0,128
+2025-09-30,Packaging,34,1,1,2,274
+2025-09-30,Production,51,2,1,10,418
+2025-09-30,Quality Assurance,11,0,1,2,90
+2025-09-30,Quality Control,17,1,0,0,136
+2025-09-30,Warehouse,12,0,0,0,96
+2025-10-01,Maintenance,15,0,3,0,120
+2025-10-01,Packaging,28,0,8,4,228
+2025-10-01,Production,49,0,5,2,394
+2025-10-01,Quality Assurance,12,0,0,0,96
+2025-10-01,Quality Control,15,0,3,2,122
+2025-10-01,Warehouse,10,1,1,5,85
+2025-10-02,Maintenance,0,0,0,1.5,1.5
+2025-10-03,Maintenance,17,1,0,6,142
+2025-10-03,Packaging,33,0,3,7,271
+2025-10-03,Production,51,0,3,4,412
+2025-10-03,Quality Assurance,10,0,2,1,81
+2025-10-03,Quality Control,18,0,0,4,148
+2025-10-03,Warehouse,9,0,3,0,72
+2025-10-04,Maintenance,16,0,2,4,132
+2025-10-04,Packaging,33,1,2,5,269
+2025-10-04,Production,53,0,1,2,426
+2025-10-04,Quality Assurance,11,0,1,4,92
+2025-10-04,Quality Control,16,0,2,4,132
+2025-10-04,Warehouse,11,0,1,0,88
+2025-10-06,Maintenance,16,1,1,0,128
+2025-10-06,Packaging,33,1,2,7,271
+2025-10-06,Production,52,0,2,7,423
+2025-10-06,Quality Assurance,10,1,1,0,80
+2025-10-06,Quality Control,17,0,1,5,141
+2025-10-06,Warehouse,12,0,0,0,96
+2025-10-07,Maintenance,17,0,1,3,139
+2025-10-07,Packaging,34,0,2,3,275
+2025-10-07,Production,49,1,4,8,400
+2025-10-07,Quality Assurance,11,0,1,2,90
+2025-10-07,Quality Control,15,0,3,2,122
+2025-10-07,Warehouse,10,1,1,4,84
+2025-10-08,Maintenance,15,0,3,12,132
+2025-10-08,Packaging,29,0,7,8,240
+2025-10-08,Production,53,0,1,0,424
+2025-10-08,Quality Assurance,10,0,2,0,80
+2025-10-08,Quality Control,16,0,2,2,130
+2025-10-08,Warehouse,12,0,0,0,96
+2025-10-09,Maintenance,16,0,2,5,133
+2025-10-09,Packaging,31,1,4,0,248
+2025-10-09,Production,50,1,3,0,400
+2025-10-09,Quality Assurance,11,0,1,2,90
+2025-10-09,Quality Control,16,1,1,0,128
+2025-10-09,Warehouse,11,0,1,0,88
+2025-10-10,Maintenance,14,1,3,4,116
+2025-10-10,Packaging,33,0,3,3,267
+2025-10-10,Production,48,0,6,10,394
+2025-10-10,Quality Assurance,9,2,1,0,72
+2025-10-10,Quality Control,16,0,2,2,130
+2025-10-10,Warehouse,10,0,2,2,82
+2025-10-11,Maintenance,18,0,0,2,146
+2025-10-11,Packaging,34,1,1,2,274
+2025-10-11,Production,47,1,6,12,388
+2025-10-11,Quality Assurance,11,0,1,0,88
+2025-10-11,Quality Control,17,0,1,3,139
+2025-10-11,Warehouse,10,0,2,0,80
+2025-10-13,Maintenance,16,0,2,4,132
+2025-10-13,Packaging,30,1,5,0,240
+2025-10-13,Production,51,1,2,8,416
+2025-10-13,Quality Assurance,11,0,1,6,94
+2025-10-13,Quality Control,17,0,1,4,140
+2025-10-13,Warehouse,11,0,1,2,90
+2025-10-14,Maintenance,16,0,2,4,132
+2025-10-14,Packaging,33,1,2,6,270
+2025-10-14,Production,49,1,4,4,396
+2025-10-14,Quality Assurance,11,0,1,0,88
+2025-10-14,Quality Control,14,2,2,2,114
+2025-10-14,Warehouse,9,0,3,0,72
+2025-10-15,Maintenance,16,1,1,1,129
+2025-10-15,Packaging,33,0,3,4,268
+2025-10-15,Production,47,2,5,5,381
+2025-10-15,Quality Assurance,11,1,0,1,89
+2025-10-15,Quality Control,15,1,2,0,120
+2025-10-15,Warehouse,10,0,2,0,80
+2025-10-16,Maintenance,17,0,1,3,139
+2025-10-16,Packaging,31,1,4,0,248
+2025-10-16,Production,50,0,4,4,404
+2025-10-16,Quality Assurance,11,0,1,4,92
+2025-10-16,Quality Control,15,0,3,1,121
+2025-10-16,Warehouse,9,0,3,0,72
+2025-10-17,Maintenance,17,0,1,2,138
+2025-10-17,Packaging,33,0,3,4,268
+2025-10-17,Production,49,1,4,1,393
+2025-10-17,Quality Assurance,11,0,1,0,88
+2025-10-17,Quality Control,18,0,0,4,148
+2025-10-17,Warehouse,11,0,1,0,88
+2025-10-18,Maintenance,17,0,1,0,136
+2025-10-18,Packaging,29,0,7,5,237
+2025-10-18,Production,51,0,3,12,420
+2025-10-18,Quality Assurance,10,0,2,0,80
+2025-10-18,Quality Control,17,0,1,2,138
+2025-10-18,Warehouse,9,1,2,2,74
+2025-10-21,Maintenance,0,0,0,4,4
+2025-10-22,Maintenance,16,0,2,3,131
+2025-10-22,Packaging,30,1,5,11,251
+2025-10-22,Production,47,0,7,6,382
+2025-10-22,Quality Assurance,11,0,1,0,88
+2025-10-22,Quality Control,17,0,1,0,136
+2025-10-22,Warehouse,12,0,0,0,96
+2025-10-23,Maintenance,18,0,0,2,146
+2025-10-23,Packaging,28,0,8,4,228
+2025-10-23,Production,48,0,6,16,400
+2025-10-23,Quality Assurance,10,0,2,4,84
+2025-10-23,Quality Control,17,1,0,3,139
+2025-10-23,Warehouse,10,2,0,5,85
+2025-10-24,Maintenance,17,0,1,0,136
+2025-10-24,Packaging,33,0,3,6,270
+2025-10-24,Production,49,0,5,6,398
+2025-10-24,Quality Assurance,11,1,0,0,88
+2025-10-24,Quality Control,18,0,0,0,144
+2025-10-24,Warehouse,12,0,0,3,99
+2025-10-25,Maintenance,16,0,2,6,134
+2025-10-25,Packaging,30,2,4,0,240
+2025-10-25,Production,52,0,2,4,420
+2025-10-25,Quality Assurance,11,0,1,6,94
+2025-10-25,Quality Control,16,0,2,2,130
+2025-10-25,Warehouse,12,0,0,0,96
+2025-10-27,Maintenance,13,0,5,2,106
+2025-10-27,Packaging,32,0,4,13,269
+2025-10-27,Production,47,4,3,17,393
+2025-10-27,Quality Assurance,11,1,0,2,90
+2025-10-27,Quality Control,16,1,1,2,130
+2025-10-27,Warehouse,10,1,1,1,81
+2025-10-28,Maintenance,17,1,0,0,136
+2025-10-28,Packaging,32,0,4,4,260
+2025-10-28,Production,50,0,4,4,404
+2025-10-28,Quality Assurance,12,0,0,0,96
+2025-10-28,Quality Control,18,0,0,2,146
+2025-10-28,Warehouse,11,0,1,0,88
+2025-10-29,Maintenance,18,0,0,2,146
+2025-10-29,Packaging,34,0,2,2,274
+2025-10-29,Production,48,0,6,4,388
+2025-10-29,Quality Assurance,12,0,0,0,96
+2025-10-29,Quality Control,16,1,1,2,130
+2025-10-29,Warehouse,11,0,1,0,88
+2025-10-30,Maintenance,16,1,1,4,132
+2025-10-30,Packaging,34,0,2,2,274
+2025-10-30,Production,49,1,4,4,396
+2025-10-30,Quality Assurance,9,1,2,2,74
+2025-10-30,Quality Control,13,0,5,2,106
+2025-10-30,Warehouse,11,1,0,0,88
+2025-10-31,Maintenance,15,0,3,4,124
+2025-10-31,Packaging,34,1,1,8,280
+2025-10-31,Production,47,3,4,8,384
+2025-10-31,Quality Assurance,11,0,1,3,91
+2025-10-31,Quality Control,14,1,3,4,116
+2025-10-31,Warehouse,10,0,2,0,80
+2025-11-01,Maintenance,16,0,2,6,134
+2025-11-01,Packaging,30,0,6,17,257
+2025-11-01,Production,48,1,5,5,389
+2025-11-01,Quality Assurance,12,0,0,0,96
+2025-11-01,Quality Control,17,0,1,0,136
+2025-11-01,Warehouse,11,0,1,2,90
+2025-11-03,Maintenance,14,1,3,2,114
+2025-11-03,Packaging,32,0,4,2,258
+2025-11-03,Production,47,1,6,7,383
+2025-11-03,Quality Assurance,11,0,1,4,92
+2025-11-03,Quality Control,17,0,1,1,137
+2025-11-03,Warehouse,10,1,1,6,86
+2025-11-04,Maintenance,15,1,2,1,121
+2025-11-04,Packaging,31,1,4,3,251
+2025-11-04,Production,50,2,2,3,403
+2025-11-04,Quality Assurance,11,0,1,0,88
+2025-11-04,Quality Control,18,0,0,2,146
+2025-11-04,Warehouse,10,0,2,0,80
+2025-11-05,Maintenance,17,0,1,0,136
+2025-11-05,Packaging,32,1,3,3,259
+2025-11-05,Production,43,0,11,13,357
+2025-11-05,Quality Assurance,11,0,1,2,90
+2025-11-05,Quality Control,16,0,2,2,130
+2025-11-05,Warehouse,11,0,1,4,92
+2025-11-06,Maintenance,16,0,2,4,132
+2025-11-06,Packaging,30,2,4,3,243
+2025-11-06,Production,46,3,5,7,375
+2025-11-06,Quality Assurance,10,0,2,0,80
+2025-11-06,Quality Control,16,1,1,4,132
+2025-11-06,Warehouse,12,0,0,0,96
+2025-11-07,Maintenance,14,0,4,1,113
+2025-11-07,Packaging,33,1,2,0,264
+2025-11-07,Production,49,0,5,2,394
+2025-11-07,Quality Assurance,10,1,1,1,81
+2025-11-07,Quality Control,16,1,1,0,128
+2025-11-07,Warehouse,11,0,1,6,94
+2025-11-08,Maintenance,16,0,2,0,128
+2025-11-08,Packaging,31,2,3,0,248
+2025-11-08,Production,48,2,4,6,390
+2025-11-08,Quality Assurance,11,0,1,0,88
+2025-11-08,Quality Control,14,0,4,2,114
+2025-11-08,Warehouse,12,0,0,0,96
+2025-11-10,Maintenance,17,0,1,3,139
+2025-11-10,Packaging,35,0,1,7,287
+2025-11-10,Production,51,0,3,2,410
+2025-11-10,Quality Assurance,12,0,0,6,102
+2025-11-10,Quality Control,17,0,1,8,144
+2025-11-10,Warehouse,11,0,1,1,89
+2025-11-11,Maintenance,18,0,0,10,154
+2025-11-11,Packaging,35,1,0,0,280
+2025-11-11,Production,50,1,3,4,404
+2025-11-11,Quality Assurance,12,0,0,2,98
+2025-11-11,Quality Control,18,0,0,1,145
+2025-11-11,Warehouse,12,0,0,0,96
+2025-11-12,Maintenance,17,0,1,6,142
+2025-11-12,Packaging,33,0,3,8,272
+2025-11-12,Production,50,0,4,2,402
+2025-11-12,Quality Assurance,11,1,0,4,92
+2025-11-12,Quality Control,18,0,0,0,144
+2025-11-12,Warehouse,11,0,1,0,88
+2025-11-13,Maintenance,17,0,1,1,137
+2025-11-13,Packaging,32,0,4,11,267
+2025-11-13,Production,48,0,6,10,394
+2025-11-13,Quality Assurance,12,0,0,4,100
+2025-11-13,Quality Control,16,0,2,0,128
+2025-11-13,Warehouse,11,0,1,2,90
+2025-11-14,Maintenance,17,0,1,3,139
+2025-11-14,Packaging,34,0,2,2,274
+2025-11-14,Production,51,1,2,10,418
+2025-11-14,Quality Assurance,11,0,1,0,88
+2025-11-14,Quality Control,16,0,2,0,128
+2025-11-14,Warehouse,11,0,1,2,90
+2025-11-15,Maintenance,16,0,2,2,130
+2025-11-15,Packaging,33,1,2,1,265
+2025-11-15,Production,45,1,8,5,365
+2025-11-15,Quality Assurance,9,0,3,1,73
+2025-11-15,Quality Control,17,0,1,1,137
+2025-11-15,Warehouse,12,0,0,0,96
+2025-11-17,Maintenance,17,1,0,2,138
+2025-11-17,Packaging,29,1,6,2,234
+2025-11-17,Production,52,0,2,12,428
+2025-11-17,Quality Assurance,12,0,0,0,96
+2025-11-17,Quality Control,18,0,0,6,150
+2025-11-17,Warehouse,11,0,1,1,89
+2025-11-18,Maintenance,16,0,2,0,128
+2025-11-18,Packaging,32,1,3,2,258
+2025-11-18,Production,47,1,6,1,377
+2025-11-18,Quality Assurance,11,1,0,1,89
+2025-11-18,Quality Control,17,0,1,5,141
+2025-11-18,Warehouse,9,0,3,0,72
+2025-11-19,Maintenance,17,0,1,0,136
+2025-11-19,Packaging,32,2,2,1,257
+2025-11-19,Production,49,0,5,7,399
+2025-11-19,Quality Assurance,7,2,3,0,56
+2025-11-19,Quality Control,16,0,2,2,130
+2025-11-19,Warehouse,10,0,2,0,80
+2025-11-20,Maintenance,14,0,4,4,116
+2025-11-20,Packaging,31,0,5,10,258
+2025-11-20,Production,50,1,3,4,404
+2025-11-20,Quality Assurance,10,0,2,1,81
+2025-11-20,Quality Control,17,0,1,4,140
+2025-11-20,Warehouse,12,0,0,0,96
+2025-11-21,Maintenance,14,0,4,4,116
+2025-11-21,Packaging,36,0,0,7,295
+2025-11-21,Production,47,2,5,1,377
+2025-11-21,Quality Assurance,12,0,0,1,97
+2025-11-21,Quality Control,18,0,0,6,150
+2025-11-21,Warehouse,10,1,1,0,80
+2025-11-22,Maintenance,14,0,4,5,117
+2025-11-22,Packaging,32,0,4,0,256
+2025-11-22,Production,50,0,4,8,408
+2025-11-22,Quality Assurance,11,0,1,8,96
+2025-11-22,Quality Control,16,1,1,0,128
+2025-11-22,Warehouse,11,0,1,0,88
+2025-11-24,Maintenance,18,0,0,0,144
+2025-11-24,Packaging,33,0,3,3,267
+2025-11-24,Production,50,0,4,6,406
+2025-11-24,Quality Assurance,11,0,1,0,88
+2025-11-24,Quality Control,15,0,3,6,126
+2025-11-24,Warehouse,10,0,2,0,80
+2025-11-25,Maintenance,17,1,0,1,137
+2025-11-25,Packaging,32,0,4,2,258
+2025-11-25,Production,48,2,4,7,391
+2025-11-25,Quality Assurance,10,0,2,2,82
+2025-11-25,Quality Control,16,1,1,0,128
+2025-11-25,Warehouse,12,0,0,0,96
+2025-11-26,Maintenance,17,0,1,0,136
+2025-11-26,Packaging,34,0,2,3,275
+2025-11-26,Production,49,1,4,14,406
+2025-11-26,Quality Assurance,9,1,2,0,72
+2025-11-26,Quality Control,16,0,2,0,128
+2025-11-26,Warehouse,10,0,2,2,82
+2025-11-27,Maintenance,16,1,1,0,128
+2025-11-27,Packaging,34,1,1,7,279
+2025-11-27,Production,49,0,5,1,393
+2025-11-27,Quality Assurance,10,0,2,2,82
+2025-11-27,Quality Control,17,0,1,0,136
+2025-11-27,Warehouse,11,0,1,0,88
+2025-11-28,Maintenance,15,1,2,2,122
+2025-11-28,Packaging,35,0,1,9,289
+2025-11-28,Production,46,1,7,21,389
+2025-11-28,Quality Assurance,10,1,1,0,80
+2025-11-28,Quality Control,13,1,4,0,104
+2025-11-28,Warehouse,11,0,1,2,90
+2025-11-29,Maintenance,16,1,1,0,128
+2025-11-29,Packaging,34,0,2,1,273
+2025-11-29,Production,49,1,4,1,393
+2025-11-29,Quality Assurance,9,0,3,0,72
+2025-11-29,Quality Control,14,0,4,1,113
+2025-11-29,Warehouse,11,1,0,2,90
+2025-12-01,Maintenance,17,0,1,2,138
+2025-12-01,Packaging,36,0,0,4,292
+2025-12-01,Production,52,0,2,18,434
+2025-12-01,Quality Assurance,11,1,0,4,92
+2025-12-01,Quality Control,17,0,1,2,138
+2025-12-01,Warehouse,11,0,1,4,92
+2025-12-02,Maintenance,17,0,1,0,136
+2025-12-02,Packaging,36,0,0,4,292
+2025-12-02,Production,46,2,6,8,376
+2025-12-02,Quality Assurance,12,0,0,4,100
+2025-12-02,Quality Control,18,0,0,2,146
+2025-12-02,Warehouse,11,0,1,1,89
+2025-12-03,Maintenance,18,0,0,1,145
+2025-12-03,Packaging,35,0,1,5,285
+2025-12-03,Production,51,1,2,11,419
+2025-12-03,Quality Assurance,12,0,0,0,96
+2025-12-03,Quality Control,18,0,0,0,144
+2025-12-03,Warehouse,12,0,0,0,96
+2025-12-04,Maintenance,17,1,0,4,140
+2025-12-04,Packaging,33,2,1,5,269
+2025-12-04,Production,48,1,5,2,386
+2025-12-04,Quality Assurance,10,1,1,2,82
+2025-12-04,Quality Control,17,0,1,0,136
+2025-12-04,Warehouse,11,0,1,0,88
+2025-12-05,Maintenance,17,0,1,1,137
+2025-12-05,Packaging,29,0,7,1,233
+2025-12-05,Production,49,2,3,6,398
+2025-12-05,Quality Assurance,11,0,1,2,90
+2025-12-05,Quality Control,18,0,0,0,144
+2025-12-05,Warehouse,10,1,1,4,84
+2025-12-06,Maintenance,16,0,2,0,128
+2025-12-06,Packaging,34,0,2,2,274
+2025-12-06,Production,48,1,5,8,392
+2025-12-06,Quality Assurance,12,0,0,0,96
+2025-12-06,Quality Control,17,1,0,1,137
+2025-12-06,Warehouse,11,0,1,0,88
+2025-12-07,Maintenance,0,0,0,2.5,2.5
+2025-12-08,Maintenance,17,1,0,0,136
+2025-12-08,Packaging,32,1,3,10,266
+2025-12-08,Production,53,0,1,9,433
+2025-12-08,Quality Assurance,12,0,0,5,101
+2025-12-08,Quality Control,17,0,1,5,141
+2025-12-08,Warehouse,12,0,0,0,96
+2025-12-09,Maintenance,17,0,1,0,136
+2025-12-09,Packaging,35,0,1,5,285
+2025-12-09,Production,52,0,2,1,417
+2025-12-09,Quality Assurance,12,0,0,0,96
+2025-12-09,Quality Control,18,0,0,0,144
+2025-12-09,Warehouse,12,0,0,2,98
+2025-12-10,Maintenance,16,0,2,1,129
+2025-12-10,Packaging,34,1,1,2,274
+2025-12-10,Production,48,3,3,0,384
+2025-12-10,Quality Assurance,12,0,0,9,105
+2025-12-10,Quality Control,18,0,0,4,148
+2025-12-10,Warehouse,9,1,2,0,72
+2025-12-11,Maintenance,18,0,0,2,146
+2025-12-11,Packaging,35,0,1,6,286
+2025-12-11,Production,47,3,4,1,377
+2025-12-11,Quality Assurance,11,1,0,0,88
+2025-12-11,Quality Control,17,0,1,3,139
+2025-12-11,Warehouse,10,0,2,0,80
+2025-12-12,Maintenance,16,2,0,0,128
+2025-12-12,Packaging,33,2,1,2,266
+2025-12-12,Production,51,3,0,6,414
+2025-12-12,Quality Assurance,10,1,1,1,81
+2025-12-12,Quality Control,16,1,1,2,130
+2025-12-12,Warehouse,12,0,0,0,96
+2025-12-13,Maintenance,15,1,2,2,122
+2025-12-13,Packaging,34,1,1,8,280
+2025-12-13,Production,51,2,1,8,416
+2025-12-13,Quality Assurance,12,0,0,2,98
+2025-12-13,Quality Control,17,0,1,3,139
+2025-12-13,Warehouse,10,0,2,0,80
+2025-12-15,Maintenance,17,0,1,4,140
+2025-12-15,Packaging,33,1,2,4,268
+2025-12-15,Production,49,2,3,5,397
+2025-12-15,Quality Assurance,11,1,0,6,94
+2025-12-15,Quality Control,16,1,1,9,137
+2025-12-15,Warehouse,8,1,3,5,69
+2025-12-16,Maintenance,15,2,1,2,122
+2025-12-16,Packaging,33,0,3,9,273
+2025-12-16,Production,47,4,3,0,376
+2025-12-16,Quality Assurance,11,0,1,2,90
+2025-12-16,Quality Control,17,0,1,2,138
+2025-12-16,Warehouse,8,1,3,2,66
+2025-12-17,Maintenance,18,0,0,5,149
+2025-12-17,Packaging,34,0,2,16,288
+2025-12-17,Production,51,3,0,3,411
+2025-12-17,Quality Assurance,11,1,0,0,88
+2025-12-17,Quality Control,18,0,0,0,144
+2025-12-17,Warehouse,11,0,1,0,88
+2025-12-18,Maintenance,16,0,2,0,128
+2025-12-18,Packaging,33,1,2,1,265
+2025-12-18,Production,52,1,1,7,423
+2025-12-18,Quality Assurance,11,0,1,4,92
+2025-12-18,Quality Control,17,0,1,2,138
+2025-12-18,Warehouse,12,0,0,1,97
+2025-12-19,Maintenance,15,1,2,1,121
+2025-12-19,Packaging,32,1,3,1,257
+2025-12-19,Production,51,1,2,7,415
+2025-12-19,Quality Assurance,12,0,0,0,96
+2025-12-19,Quality Control,17,0,1,6,142
+2025-12-19,Warehouse,12,0,0,2,98
+2025-12-20,Maintenance,17,0,1,0,136
+2025-12-20,Packaging,33,0,3,3,267
+2025-12-20,Production,51,1,2,1,409
+2025-12-20,Quality Assurance,11,1,0,2,90
+2025-12-20,Quality Control,17,0,1,0,136
+2025-12-20,Warehouse,12,0,0,0,96
+2025-12-21,Maintenance,0,0,0,2.25,2.25
+2025-12-22,Maintenance,17,1,0,2,138
+2025-12-22,Packaging,35,1,0,7,287
+2025-12-22,Production,49,1,4,3,395
+2025-12-22,Quality Assurance,12,0,0,0,96
+2025-12-22,Quality Control,18,0,0,0,144
+2025-12-22,Warehouse,12,0,0,4,100
+2025-12-23,Maintenance,14,1,3,0,112
+2025-12-23,Packaging,34,0,2,4,276
+2025-12-23,Production,47,0,7,4,380
+2025-12-23,Quality Assurance,11,0,1,2,90
+2025-12-23,Quality Control,17,0,1,0,136
+2025-12-23,Warehouse,11,0,1,4,92
+2025-12-24,Maintenance,18,0,0,2,146
+2025-12-24,Packaging,32,0,4,6,262
+2025-12-24,Production,52,0,2,8,424
+2025-12-24,Quality Assurance,11,0,1,1,89
+2025-12-24,Quality Control,16,0,2,0,128
+2025-12-24,Warehouse,10,2,0,0,80
+2025-12-26,Maintenance,16,0,2,0,128
+2025-12-26,Packaging,33,0,3,1,265
+2025-12-26,Production,48,4,2,3,387
+2025-12-26,Quality Assurance,12,0,0,3,99
+2025-12-26,Quality Control,16,1,1,0,128
+2025-12-26,Warehouse,11,1,0,0,88
+2025-12-27,Maintenance,16,1,1,6,134
+2025-12-27,Packaging,34,1,1,10,282
+2025-12-27,Production,49,1,4,10,402
+2025-12-27,Quality Assurance,11,0,1,2,90
+2025-12-27,Quality Control,17,0,1,6,142
+2025-12-27,Warehouse,12,0,0,4,100
+2025-12-28,Maintenance,0,0,0,4.5,4.5
+2025-12-29,Maintenance,17,1,0,3,139
+2025-12-29,Packaging,33,1,2,4,268
+2025-12-29,Production,51,1,2,1,409
+2025-12-29,Quality Assurance,12,0,0,1,97
+2025-12-29,Quality Control,16,1,1,4,132
+2025-12-29,Warehouse,10,0,2,4,84
+2025-12-30,Maintenance,18,0,0,2,146
+2025-12-30,Packaging,34,0,2,0,272
+2025-12-30,Production,48,3,3,6,390
+2025-12-30,Quality Assurance,10,1,1,0,80
+2025-12-30,Quality Control,18,0,0,0,144
+2025-12-30,Warehouse,12,0,0,4,100
+2025-12-31,Maintenance,16,0,2,2,130
+2025-12-31,Packaging,33,1,2,2,266
+2025-12-31,Production,50,0,4,11,411
+2025-12-31,Quality Assurance,12,0,0,0,96
+2025-12-31,Quality Control,16,0,2,6,134
+2025-12-31,Warehouse,11,1,0,2,90
+2026-01-01,Maintenance,17,0,1,4,140
+2026-01-01,Packaging,33,0,3,8,272
+2026-01-01,Production,47,0,7,1,377
+2026-01-01,Quality Assurance,12,0,0,0,96
+2026-01-01,Quality Control,17,0,1,3,139
+2026-01-01,Warehouse,12,0,0,1,97
+2026-01-02,Maintenance,18,0,0,0,144
+2026-01-02,Packaging,36,0,0,4,292
+2026-01-02,Production,53,0,1,10,434
+2026-01-02,Quality Assurance,10,1,1,8,88
+2026-01-02,Quality Control,18,0,0,5,149
+2026-01-02,Warehouse,8,2,2,0,64
+2026-01-03,Maintenance,18,0,0,0,144
+2026-01-03,Packaging,32,2,2,5,261
+2026-01-03,Production,48,2,4,8,392
+2026-01-03,Quality Assurance,10,1,1,0,80
+2026-01-03,Quality Control,15,0,3,2,122
+2026-01-03,Warehouse,11,1,0,0,88
+2026-01-05,Maintenance,16,0,2,4,132
+2026-01-05,Packaging,35,0,1,4,284
+2026-01-05,Production,49,1,4,22,414
+2026-01-05,Quality Assurance,12,0,0,4,100
+2026-01-05,Quality Control,17,0,1,2,138
+2026-01-05,Warehouse,11,0,1,0,88
+2026-01-06,Maintenance,17,0,1,1,137
+2026-01-06,Packaging,33,1,2,4,268
+2026-01-06,Production,51,0,3,7,415
+2026-01-06,Quality Assurance,10,1,1,2,82
+2026-01-06,Quality Control,17,0,1,8,144
+2026-01-06,Warehouse,11,0,1,0,88
+2026-01-07,Maintenance,17,0,1,0,136
+2026-01-07,Packaging,33,0,3,4,268
+2026-01-07,Production,54,0,0,6,438
+2026-01-07,Quality Assurance,11,0,1,0,88
+2026-01-07,Quality Control,15,0,3,3,123
+2026-01-07,Warehouse,11,0,1,2,90
+2026-01-08,Maintenance,17,0,1,4,140
+2026-01-08,Packaging,32,2,2,0,256
+2026-01-08,Production,51,1,2,13,421
+2026-01-08,Quality Assurance,12,0,0,4,100
+2026-01-08,Quality Control,18,0,0,2,146
+2026-01-08,Warehouse,11,0,1,0,88
+2026-01-09,Maintenance,18,0,0,2,146
+2026-01-09,Packaging,34,1,1,8,280
+2026-01-09,Production,49,2,3,1,393
+2026-01-09,Quality Assurance,11,1,0,2,90
+2026-01-09,Quality Control,18,0,0,0,144
+2026-01-09,Warehouse,11,0,1,5,93
+2026-01-10,Maintenance,17,0,1,3,139
+2026-01-10,Packaging,32,1,3,0,256
+2026-01-10,Production,49,1,4,8,400
+2026-01-10,Quality Assurance,11,0,1,1,89
+2026-01-10,Quality Control,17,1,0,0,136
+2026-01-10,Warehouse,11,0,1,2,90
+2026-01-11,Maintenance,0,0,0,11.5,11.5
+2026-01-12,Maintenance,14,2,2,0,112
+2026-01-12,Packaging,36,0,0,5,293
+2026-01-12,Production,53,0,1,5,429
+2026-01-12,Quality Assurance,11,0,1,0,88
+2026-01-12,Quality Control,17,0,1,8,144
+2026-01-12,Warehouse,12,0,0,0,96
+2026-01-13,Maintenance,16,1,1,0,128
+2026-01-13,Packaging,36,0,0,0,288
+2026-01-13,Production,50,3,1,0,400
+2026-01-13,Quality Assurance,9,1,2,1,73
+2026-01-13,Quality Control,17,1,0,0,136
+2026-01-13,Warehouse,11,0,1,0,88
+2026-01-14,Maintenance,18,0,0,4,148
+2026-01-14,Packaging,33,2,1,10,274
+2026-01-14,Production,49,1,4,4,396
+2026-01-14,Quality Assurance,11,1,0,5,93
+2026-01-14,Quality Control,17,0,1,4,140
+2026-01-14,Warehouse,11,0,1,0,88
+2026-01-15,Maintenance,16,0,2,2,130
+2026-01-15,Packaging,32,1,3,4,260
+2026-01-15,Production,52,1,1,2,418
+2026-01-15,Quality Assurance,12,0,0,1,97
+2026-01-15,Quality Control,17,0,1,0,136
+2026-01-15,Warehouse,11,1,0,8,96
+2026-01-16,Maintenance,15,0,3,9,129
+2026-01-16,Packaging,34,0,2,7,279
+2026-01-16,Production,50,3,1,8,408
+2026-01-16,Quality Assurance,11,0,1,1,89
+2026-01-16,Quality Control,17,0,1,0,136
+2026-01-16,Warehouse,12,0,0,0,96
+2026-01-17,Maintenance,14,3,1,0,112
+2026-01-17,Packaging,34,0,2,0,272
+2026-01-17,Production,52,1,1,5,421
+2026-01-17,Quality Assurance,11,0,1,0,88
+2026-01-17,Quality Control,15,0,3,4,124
+2026-01-17,Warehouse,9,2,1,2,74
+2026-01-19,Maintenance,15,1,2,4,124
+2026-01-19,Packaging,36,0,0,8,296
+2026-01-19,Production,48,1,5,7,391
+2026-01-19,Quality Assurance,11,0,1,0,88
+2026-01-19,Quality Control,18,0,0,12,156
+2026-01-19,Warehouse,9,0,3,0,72
+2026-01-20,Maintenance,16,2,0,2,130
+2026-01-20,Packaging,33,2,1,0,264
+2026-01-20,Production,52,0,2,8,424
+2026-01-20,Quality Assurance,10,1,1,0,80
+2026-01-20,Quality Control,16,1,1,1,129
+2026-01-20,Warehouse,12,0,0,1,97
+2026-01-21,Maintenance,16,1,1,0,128
+2026-01-21,Packaging,32,0,4,5,261
+2026-01-21,Production,51,1,2,7,415
+2026-01-21,Quality Assurance,12,0,0,0,96
+2026-01-21,Quality Control,17,0,1,2,138
+2026-01-21,Warehouse,11,0,1,2,90
+2026-01-22,Maintenance,17,0,1,0,136
+2026-01-22,Packaging,34,0,2,2,274
+2026-01-22,Production,51,2,1,2,410
+2026-01-22,Quality Assurance,12,0,0,4,100
+2026-01-22,Quality Control,16,1,1,4,132
+2026-01-22,Warehouse,12,0,0,0,96
+2026-01-23,Maintenance,15,0,3,4,124
+2026-01-23,Packaging,34,0,2,6,278
+2026-01-23,Production,49,2,3,7,399
+2026-01-23,Quality Assurance,12,0,0,0,96
+2026-01-23,Quality Control,18,0,0,0,144
+2026-01-23,Warehouse,10,0,2,8,88
+2026-01-24,Maintenance,17,0,1,2,138
+2026-01-24,Packaging,33,1,2,4,268
+2026-01-24,Production,52,1,1,6,422
+2026-01-24,Quality Assurance,12,0,0,0,96
+2026-01-24,Quality Control,18,0,0,0,144
+2026-01-24,Warehouse,12,0,0,0,96
+2026-01-27,Maintenance,18,0,0,4,148
+2026-01-27,Packaging,34,1,1,1,273
+2026-01-27,Production,49,1,4,4,396
+2026-01-27,Quality Assurance,12,0,0,6,102
+2026-01-27,Quality Control,18,0,0,6,150
+2026-01-27,Warehouse,11,0,1,6,94
+2026-01-28,Maintenance,17,0,1,2,138
+2026-01-28,Packaging,34,2,0,5,277
+2026-01-28,Production,52,0,2,12,428
+2026-01-28,Quality Assurance,11,0,1,1,89
+2026-01-28,Quality Control,17,0,1,2,138
+2026-01-28,Warehouse,11,0,1,0,88
+2026-01-29,Maintenance,17,0,1,1,137
+2026-01-29,Packaging,33,0,3,6,270
+2026-01-29,Production,51,2,1,16,424
+2026-01-29,Quality Assurance,10,0,2,0,80
+2026-01-29,Quality Control,16,0,2,0,128
+2026-01-29,Warehouse,12,0,0,0,96
+2026-01-30,Maintenance,18,0,0,2,146
+2026-01-30,Packaging,34,1,1,13,285
+2026-01-30,Production,53,0,1,6,430
+2026-01-30,Quality Assurance,10,2,0,0,80
+2026-01-30,Quality Control,15,0,3,0,120
+2026-01-30,Warehouse,12,0,0,0,96
+2026-01-31,Maintenance,16,1,1,3,131
+2026-01-31,Packaging,33,0,3,3,267
+2026-01-31,Production,48,0,6,10,394
+2026-01-31,Quality Assurance,11,0,1,0,88
+2026-01-31,Quality Control,18,0,0,1,145
+2026-01-31,Warehouse,11,0,1,4,92
+2026-02-02,Maintenance,17,0,1,1,137
+2026-02-02,Packaging,35,0,1,7,287
+2026-02-02,Production,50,1,3,3,403
+2026-02-02,Quality Assurance,10,0,2,3,83
+2026-02-02,Quality Control,17,1,0,6,142
+2026-02-02,Warehouse,12,0,0,3,99
+2026-02-03,Maintenance,17,0,1,8,144
+2026-02-03,Packaging,35,0,1,4,284
+2026-02-03,Production,51,2,1,14,422
+2026-02-03,Quality Assurance,11,1,0,8,96
+2026-02-03,Quality Control,18,0,0,0,144
+2026-02-03,Warehouse,12,0,0,0,96
+2026-02-04,Maintenance,17,1,0,5,141
+2026-02-04,Packaging,35,0,1,3,283
+2026-02-04,Production,50,0,4,8,408
+2026-02-04,Quality Assurance,12,0,0,0,96
+2026-02-04,Quality Control,16,0,2,0,128
+2026-02-04,Warehouse,12,0,0,0,96
+2026-02-05,Maintenance,18,0,0,1,145
+2026-02-05,Packaging,32,1,3,0,256
+2026-02-05,Production,50,1,3,5,405
+2026-02-05,Quality Assurance,12,0,0,1,97
+2026-02-05,Quality Control,16,0,2,0,128
+2026-02-05,Warehouse,11,0,1,0,88
+2026-02-06,Maintenance,18,0,0,0,144
+2026-02-06,Packaging,32,2,2,1,257
+2026-02-06,Production,50,1,3,6,406
+2026-02-06,Quality Assurance,11,0,1,6,94
+2026-02-06,Quality Control,17,1,0,0,136
+2026-02-06,Warehouse,11,0,1,4,92
+2026-02-07,Maintenance,16,0,2,4,132
+2026-02-07,Packaging,32,1,3,1,257
+2026-02-07,Production,49,1,4,8,400
+2026-02-07,Quality Assurance,12,0,0,4,100
+2026-02-07,Quality Control,17,0,1,5,141
+2026-02-07,Warehouse,12,0,0,0,96
+2026-02-09,Maintenance,16,0,2,0,128
+2026-02-09,Packaging,36,0,0,4,292
+2026-02-09,Production,50,1,3,6,406
+2026-02-09,Quality Assurance,12,0,0,6,102
+2026-02-09,Quality Control,17,0,1,1,137
+2026-02-09,Warehouse,12,0,0,1,97
+2026-02-10,Maintenance,13,2,3,2,106
+2026-02-10,Packaging,34,1,1,4,276
+2026-02-10,Production,52,2,0,12,428
+2026-02-10,Quality Assurance,12,0,0,0,96
+2026-02-10,Quality Control,17,1,0,3,139
+2026-02-10,Warehouse,12,0,0,2,98
+2026-02-11,Maintenance,18,0,0,0,144
+2026-02-11,Packaging,34,0,2,2,274
+2026-02-11,Production,51,0,3,6,414
+2026-02-11,Quality Assurance,12,0,0,0,96
+2026-02-11,Quality Control,16,2,0,1,129
+2026-02-11,Warehouse,10,1,1,1,81
+2026-02-12,Maintenance,17,0,1,0,136
+2026-02-12,Packaging,33,1,2,1,265
+2026-02-12,Production,53,0,1,1,425
+2026-02-12,Quality Assurance,11,0,1,0,88
+2026-02-12,Quality Control,16,1,1,8,136
+2026-02-12,Warehouse,12,0,0,0,96
+2026-02-13,Maintenance,16,1,1,6,134
+2026-02-13,Packaging,28,0,8,6,230
+2026-02-13,Production,48,2,4,9,393
+2026-02-13,Quality Assurance,12,0,0,0,96
+2026-02-13,Quality Control,18,0,0,2,146
+2026-02-13,Warehouse,12,0,0,0,96
+2026-02-14,Maintenance,14,0,4,0,112
+2026-02-14,Packaging,34,0,2,2,274
+2026-02-14,Production,51,1,2,4,412
+2026-02-14,Quality Assurance,12,0,0,2,98
+2026-02-14,Quality Control,16,0,2,2,130
+2026-02-14,Warehouse,12,0,0,4,100
+2026-02-16,Maintenance,17,0,1,6,142
+2026-02-16,Packaging,34,0,2,3,275
+2026-02-16,Production,49,1,4,10,402
+2026-02-16,Quality Assurance,12,0,0,8,104
+2026-02-16,Quality Control,17,0,1,6,142
+2026-02-16,Warehouse,12,0,0,0,96
+2026-02-17,Maintenance,17,1,0,1,137
+2026-02-17,Packaging,35,1,0,4,284
+2026-02-17,Production,49,1,4,8,400
+2026-02-17,Quality Assurance,9,0,3,0,72
+2026-02-17,Quality Control,16,0,2,1,129
+2026-02-17,Warehouse,11,0,1,0,88
+2026-02-18,Maintenance,17,1,0,0,136
+2026-02-18,Packaging,33,0,3,0,264
+2026-02-18,Production,51,1,2,12,420
+2026-02-18,Quality Assurance,11,1,0,0,88
+2026-02-18,Quality Control,17,0,1,1,137
+2026-02-18,Warehouse,11,0,1,0,88
+2026-02-19,Maintenance,17,0,1,0,136
+2026-02-19,Packaging,34,1,1,3,275
+2026-02-19,Production,48,1,5,14,398
+2026-02-19,Quality Assurance,11,0,1,6,94
+2026-02-19,Quality Control,17,0,1,2,138
+2026-02-19,Warehouse,12,0,0,0,96
+2026-02-20,Maintenance,18,0,0,5,149
+2026-02-20,Packaging,34,0,2,1,273
+2026-02-20,Production,51,0,3,5,413
+2026-02-20,Quality Assurance,11,1,0,2,90
+2026-02-20,Quality Control,17,0,1,3,139
+2026-02-20,Warehouse,9,1,2,0,72
+2026-02-21,Maintenance,17,1,0,5,141
+2026-02-21,Packaging,35,0,1,6,286
+2026-02-21,Production,51,0,3,7,415
+2026-02-21,Quality Assurance,11,0,1,4,92
+2026-02-21,Quality Control,17,0,1,0,136
+2026-02-21,Warehouse,11,0,1,0,88
+2026-02-23,Maintenance,18,0,0,2,146
+2026-02-23,Packaging,35,0,1,4,284
+2026-02-23,Production,48,2,4,10,394
+2026-02-23,Quality Assurance,11,1,0,0,88
+2026-02-23,Quality Control,18,0,0,0,144
+2026-02-23,Warehouse,11,1,0,0,88
+2026-02-24,Maintenance,17,0,1,0,136
+2026-02-24,Packaging,34,1,1,7,279
+2026-02-24,Production,50,2,2,4,404
+2026-02-24,Quality Assurance,12,0,0,4,100
+2026-02-24,Quality Control,18,0,0,0,144
+2026-02-24,Warehouse,12,0,0,0,96
+2026-02-25,Maintenance,17,1,0,0,136
+2026-02-25,Packaging,34,1,1,10,282
+2026-02-25,Production,52,0,2,4,420
+2026-02-25,Quality Assurance,12,0,0,2,98
+2026-02-25,Quality Control,17,0,1,4,140
+2026-02-25,Warehouse,11,0,1,0,88
+2026-02-26,Maintenance,18,0,0,0,144
+2026-02-26,Packaging,33,1,2,10,274
+2026-02-26,Production,52,1,1,5,421
+2026-02-26,Quality Assurance,12,0,0,4,100
+2026-02-26,Quality Control,16,1,1,2,130
+2026-02-26,Warehouse,12,0,0,6,102
+2026-02-27,Maintenance,16,1,1,1,129
+2026-02-27,Packaging,35,0,1,2,282
+2026-02-27,Production,52,1,1,8,424
+2026-02-27,Quality Assurance,10,0,2,0,80
+2026-02-27,Quality Control,17,1,0,0,136
+2026-02-27,Warehouse,11,1,0,0,88
+2026-02-28,Maintenance,14,0,4,0,112
+2026-02-28,Packaging,30,1,5,0,240
+2026-02-28,Production,53,0,1,13,437
+2026-02-28,Quality Assurance,11,0,1,5,93
+2026-02-28,Quality Control,18,0,0,2,146
+2026-02-28,Warehouse,11,0,1,0,88
+2026-03-02,Maintenance,18,0,0,0,144
+2026-03-02,Packaging,33,0,3,1,265
+2026-03-02,Production,53,0,1,11,435
+2026-03-02,Quality Assurance,12,0,0,1,97
+2026-03-02,Quality Control,17,1,0,7,143
+2026-03-02,Warehouse,11,1,0,0,88
+2026-03-03,Maintenance,17,0,1,0,136
+2026-03-03,Packaging,34,0,2,5,277
+2026-03-03,Production,47,3,4,4,380
+2026-03-03,Quality Assurance,12,0,0,0,96
+2026-03-03,Quality Control,17,0,1,8,144
+2026-03-03,Warehouse,11,0,1,0,88
+2026-03-05,Maintenance,17,0,1,2,138
+2026-03-05,Packaging,35,1,0,8,288
+2026-03-05,Production,53,1,0,6,430
+2026-03-05,Quality Assurance,12,0,0,0,96
+2026-03-05,Quality Control,17,1,0,2,138
+2026-03-05,Warehouse,10,0,2,0,80
+2026-03-06,Maintenance,17,0,1,3,139
+2026-03-06,Packaging,34,0,2,2,274
+2026-03-06,Production,49,2,3,11,403
+2026-03-06,Quality Assurance,12,0,0,4,100
+2026-03-06,Quality Control,17,0,1,0,136
+2026-03-06,Warehouse,12,0,0,0,96
+2026-03-07,Maintenance,18,0,0,1,145
+2026-03-07,Packaging,33,1,2,3,267
+2026-03-07,Production,48,3,3,5,389
+2026-03-07,Quality Assurance,10,1,1,2,82
+2026-03-07,Quality Control,16,0,2,4,132
+2026-03-07,Warehouse,12,0,0,6,102
+2026-03-09,Maintenance,18,0,0,2,146
+2026-03-09,Packaging,32,0,4,4,260
+2026-03-09,Production,49,0,5,9,401
+2026-03-09,Quality Assurance,12,0,0,0,96
+2026-03-09,Quality Control,17,0,1,0,136
+2026-03-09,Warehouse,12,0,0,2,98
+2026-03-10,Maintenance,18,0,0,6,150
+2026-03-10,Packaging,33,2,1,6,270
+2026-03-10,Production,52,0,2,11,427
+2026-03-10,Quality Assurance,9,0,3,0,72
+2026-03-10,Quality Control,18,0,0,4,148
+2026-03-10,Warehouse,11,0,1,0,88
+2026-03-11,Maintenance,17,0,1,0,136
+2026-03-11,Packaging,35,1,0,1,281
+2026-03-11,Production,51,1,2,7,415
+2026-03-11,Quality Assurance,11,0,1,2,90
+2026-03-11,Quality Control,17,0,1,2,138
+2026-03-11,Warehouse,12,0,0,0,96
+2026-03-12,Maintenance,17,0,1,6,142
+2026-03-12,Packaging,36,0,0,4,292
+2026-03-12,Production,47,4,3,8,384
+2026-03-12,Quality Assurance,12,0,0,6,102
+2026-03-12,Quality Control,16,0,2,0,128
+2026-03-12,Warehouse,10,0,2,2,82
+2026-03-13,Maintenance,17,0,1,0,136
+2026-03-13,Packaging,33,1,2,6,270
+2026-03-13,Production,52,0,2,6,422
+2026-03-13,Quality Assurance,12,0,0,5,101
+2026-03-13,Quality Control,16,1,1,0,128
+2026-03-13,Warehouse,10,1,1,0,80
+2026-03-14,Maintenance,16,1,1,0,128
+2026-03-14,Packaging,35,0,1,0,280
+2026-03-14,Production,52,1,1,9,425
+2026-03-14,Quality Assurance,12,0,0,2,98
+2026-03-14,Quality Control,15,0,3,9,129
+2026-03-14,Warehouse,12,0,0,0,96
+2026-03-16,Maintenance,18,0,0,0,144
+2026-03-16,Packaging,35,0,1,1,281
+2026-03-16,Production,51,1,2,12,420
+2026-03-16,Quality Assurance,12,0,0,0,96
+2026-03-16,Quality Control,17,0,1,0,136
+2026-03-16,Warehouse,11,0,1,2,90
+2026-03-17,Maintenance,18,0,0,2,146
+2026-03-17,Packaging,35,1,0,4,284
+2026-03-17,Production,52,0,2,14,430
+2026-03-17,Quality Assurance,10,1,1,0,80
+2026-03-17,Quality Control,17,0,1,6,142
+2026-03-17,Warehouse,12,0,0,0,96
+2026-03-18,Maintenance,17,1,0,4,140
+2026-03-18,Packaging,34,0,2,2,274
+2026-03-18,Production,52,0,2,8,424
+2026-03-18,Quality Assurance,12,0,0,5,101
+2026-03-18,Quality Control,17,0,1,2,138
+2026-03-18,Warehouse,12,0,0,5,101
+2026-03-19,Maintenance,17,0,1,0,136
+2026-03-19,Packaging,33,1,2,2,266
+2026-03-19,Production,52,2,0,8,424
+2026-03-19,Quality Assurance,11,1,0,4,92
+2026-03-19,Quality Control,18,0,0,10,154
+2026-03-19,Warehouse,11,0,1,2,90
+2026-03-20,Maintenance,16,0,2,0,128
+2026-03-20,Packaging,32,2,2,8,264
+2026-03-20,Production,52,0,2,2,418
+2026-03-20,Quality Assurance,11,0,1,0,88
+2026-03-20,Quality Control,17,0,1,5,141
+2026-03-20,Warehouse,11,0,1,4,92
+2026-03-21,Maintenance,18,0,0,1,145
+2026-03-21,Packaging,31,3,2,14,262
+2026-03-21,Production,50,1,3,6,406
+2026-03-21,Quality Assurance,11,0,1,0,88
+2026-03-21,Quality Control,16,0,2,4,132
+2026-03-21,Warehouse,10,0,2,8,88
+2026-03-22,Maintenance,0,0,0,8.25,8.25
+2026-03-23,Maintenance,18,0,0,2,146
+2026-03-23,Packaging,34,1,1,4,276
+2026-03-23,Production,48,3,3,6,390
+2026-03-23,Quality Assurance,11,0,1,0,88
+2026-03-23,Quality Control,18,0,0,0,144
+2026-03-23,Warehouse,11,0,1,0,88
+2026-03-24,Maintenance,15,1,2,0,120
+2026-03-24,Packaging,32,2,2,0,256
+2026-03-24,Production,51,2,1,3,411
+2026-03-24,Quality Assurance,11,0,1,0,88
+2026-03-24,Quality Control,18,0,0,0,144
+2026-03-24,Warehouse,9,2,1,0,72
+2026-03-28,Maintenance,0,0,0,6.25,6.25
+2026-03-29,Maintenance,0,0,0,10.75,10.75
+2026-04-01,Maintenance,17,0,1,2,138
+2026-04-01,Packaging,32,1,3,0,256
+2026-04-01,Production,52,1,1,0,416
+2026-04-01,Quality Assurance,12,0,0,0,96
+2026-04-01,Quality Control,16,1,1,0,128
+2026-04-01,Warehouse,11,0,1,4,92
+2026-04-02,Maintenance,17,0,1,3,139
+2026-04-02,Packaging,33,1,2,1,265
+2026-04-02,Production,51,1,2,10,418
+2026-04-02,Quality Assurance,11,0,1,2,90
+2026-04-02,Quality Control,18,0,0,2,146
+2026-04-02,Warehouse,12,0,0,4,100
+2026-04-03,Maintenance,17,0,1,0,136
+2026-04-03,Packaging,33,1,2,4,268
+2026-04-03,Production,49,2,3,5,397
+2026-04-03,Quality Assurance,8,3,1,0,64
+2026-04-03,Quality Control,15,1,2,5,125
+2026-04-03,Warehouse,10,1,1,0,80
+2026-04-04,Maintenance,17,1,0,4,140
+2026-04-04,Packaging,36,0,0,3,291
+2026-04-04,Production,54,0,0,0,432
+2026-04-04,Quality Assurance,12,0,0,2,98
+2026-04-04,Quality Control,17,1,0,1,137
+2026-04-04,Warehouse,11,1,0,1,89
+2026-04-06,Maintenance,18,0,0,4,148
+2026-04-06,Packaging,34,0,2,4,276
+2026-04-06,Production,51,0,3,2,410
+2026-04-06,Quality Assurance,12,0,0,2,98
+2026-04-06,Quality Control,17,0,1,2,138
+2026-04-06,Warehouse,12,0,0,6,102
+2026-04-07,Maintenance,17,0,1,4,140
+2026-04-07,Packaging,34,1,1,6,278
+2026-04-07,Production,53,0,1,9,433
+2026-04-07,Quality Assurance,11,1,0,0,88
+2026-04-07,Quality Control,17,0,1,0,136
+2026-04-07,Warehouse,11,1,0,0,88
+2026-04-08,Maintenance,15,1,2,0,120
+2026-04-08,Packaging,33,3,0,7,271
+2026-04-08,Production,50,4,0,6,406
+2026-04-08,Quality Assurance,11,0,1,0,88
+2026-04-08,Quality Control,17,0,1,3,139
+2026-04-08,Warehouse,10,0,2,0,80
+2026-04-09,Maintenance,17,0,1,0,136
+2026-04-09,Packaging,34,0,2,1,273
+2026-04-09,Production,48,0,6,0,384
+2026-04-09,Quality Assurance,10,1,1,0,80
+2026-04-09,Quality Control,18,0,0,0,144
+2026-04-09,Warehouse,11,0,1,3,91
+2026-04-10,Maintenance,17,0,1,8,144
+2026-04-10,Packaging,34,2,0,2,274
+2026-04-10,Production,52,0,2,4,420
+2026-04-10,Quality Assurance,11,1,0,1,89
+2026-04-10,Quality Control,18,0,0,0,144
+2026-04-10,Warehouse,12,0,0,0,96
+2026-04-11,Maintenance,16,2,0,2,130
+2026-04-11,Packaging,35,0,1,6,286
+2026-04-11,Production,52,0,2,3,419
+2026-04-11,Quality Assurance,11,1,0,0,88
+2026-04-11,Quality Control,16,0,2,0,128
+2026-04-11,Warehouse,11,1,0,0,88
+2026-04-13,Maintenance,17,1,0,4,140
+2026-04-13,Packaging,32,2,2,2,258
+2026-04-13,Production,50,1,3,7,407
+2026-04-13,Quality Assurance,10,0,2,0,80
+2026-04-13,Quality Control,17,0,1,0,136
+2026-04-13,Warehouse,11,0,1,4,92
+2026-04-14,Maintenance,17,0,1,0,136
+2026-04-14,Packaging,35,0,1,3,283
+2026-04-14,Production,50,1,3,6,406
+2026-04-14,Quality Assurance,10,2,0,0,80
+2026-04-14,Quality Control,17,0,1,6,142
+2026-04-14,Warehouse,12,0,0,4,100
+2026-04-15,Maintenance,14,4,0,1,113
+2026-04-15,Packaging,33,0,3,5,269
+2026-04-15,Production,52,2,0,10,426
+2026-04-15,Quality Assurance,11,1,0,0,88
+2026-04-15,Quality Control,17,0,1,4,140
+2026-04-15,Warehouse,10,0,2,1,81
+2026-04-16,Maintenance,15,1,2,4,124
+2026-04-16,Packaging,34,1,1,10,282
+2026-04-16,Production,51,1,2,5,413
+2026-04-16,Quality Assurance,12,0,0,0,96
+2026-04-16,Quality Control,18,0,0,0,144
+2026-04-16,Warehouse,12,0,0,0,96
+2026-04-17,Maintenance,17,0,1,0,136
+2026-04-17,Packaging,34,0,2,8,280
+2026-04-17,Production,50,2,2,7,407
+2026-04-17,Quality Assurance,10,1,1,0,80
+2026-04-17,Quality Control,17,0,1,2,138
+2026-04-17,Warehouse,11,1,0,0,88
+2026-04-18,Maintenance,18,0,0,0,144
+2026-04-18,Packaging,33,1,2,5,269
+2026-04-18,Production,51,0,3,10,418
+2026-04-18,Quality Assurance,10,1,1,0,80
+2026-04-18,Quality Control,17,1,0,0,136
+2026-04-18,Warehouse,10,0,2,7,87
+2026-04-19,Maintenance,0,0,0,5.25,5.25
+2026-04-20,Maintenance,18,0,0,0,144
+2026-04-20,Packaging,33,1,2,6,270
+2026-04-20,Production,51,0,3,4,412
+2026-04-20,Quality Assurance,9,0,3,2,74
+2026-04-20,Quality Control,17,0,1,2,138
+2026-04-20,Warehouse,10,0,2,0,80
+2026-04-21,Maintenance,14,0,4,0,112
+2026-04-21,Packaging,32,0,4,9,265
+2026-04-21,Production,53,0,1,13,437
+2026-04-21,Quality Assurance,12,0,0,0,96
+2026-04-21,Quality Control,18,0,0,0,144
+2026-04-21,Warehouse,12,0,0,0,96
+2026-04-22,Maintenance,18,0,0,4,148
+2026-04-22,Packaging,35,0,1,1,281
+2026-04-22,Production,49,0,5,6,398
+2026-04-22,Quality Assurance,12,0,0,2,98
+2026-04-22,Quality Control,18,0,0,8,152
+2026-04-22,Warehouse,10,2,0,2,82
+2026-04-23,Maintenance,17,0,1,0,136
+2026-04-23,Packaging,32,1,3,2,258
+2026-04-23,Production,51,2,1,4,412
+2026-04-23,Quality Assurance,10,0,2,0,80
+2026-04-23,Quality Control,18,0,0,1,145
+2026-04-23,Warehouse,12,0,0,0,96
+2026-04-24,Maintenance,16,0,2,6,134
+2026-04-24,Packaging,35,1,0,1,281
+2026-04-24,Production,45,3,6,3,363
+2026-04-24,Quality Assurance,12,0,0,0,96
+2026-04-24,Quality Control,18,0,0,8,152
+2026-04-24,Warehouse,11,0,1,2,90
+2026-04-25,Maintenance,18,0,0,4,148
+2026-04-25,Packaging,33,2,1,0,264
+2026-04-25,Production,52,0,2,1,417
+2026-04-25,Quality Assurance,11,0,1,0,88
+2026-04-25,Quality Control,17,0,1,0,136
+2026-04-25,Warehouse,12,0,0,2,98
+2026-04-27,Maintenance,18,0,0,0,144
+2026-04-27,Packaging,34,1,1,8,280
+2026-04-27,Production,53,0,1,7,431
+2026-04-27,Quality Assurance,11,1,0,0,88
+2026-04-27,Quality Control,18,0,0,1,145
+2026-04-27,Warehouse,11,0,1,0,88
+2026-04-28,Maintenance,17,0,1,2,138
+2026-04-28,Packaging,33,2,1,4,268
+2026-04-28,Production,52,0,2,8,424
+2026-04-28,Quality Assurance,11,0,1,5,93
+2026-04-28,Quality Control,15,0,3,0,120
+2026-04-28,Warehouse,12,0,0,10,106
+2026-04-29,Maintenance,17,0,1,2,138
+2026-04-29,Packaging,33,1,2,5,269
+2026-04-29,Production,51,1,2,6,414
+2026-04-29,Quality Assurance,10,1,1,4,84
+2026-04-29,Quality Control,17,0,1,6,142
+2026-04-29,Warehouse,12,0,0,5,101
+2026-04-30,Maintenance,17,0,1,4,140
+2026-04-30,Packaging,31,2,3,6,254
+2026-04-30,Production,50,3,1,4,404
+2026-04-30,Quality Assurance,12,0,0,4,100
+2026-04-30,Quality Control,18,0,0,0,144
+2026-04-30,Warehouse,9,1,2,2,74
+2026-05-01,Maintenance,0,0,0,2.75,2.75
+2026-05-02,Maintenance,17,0,1,5,141
+2026-05-02,Packaging,32,2,2,0,256
+2026-05-02,Production,51,0,3,4,412
+2026-05-02,Quality Assurance,11,0,1,1,89
+2026-05-02,Quality Control,15,1,2,2,122
+2026-05-02,Warehouse,10,0,2,0,80
+2026-05-04,Maintenance,18,0,0,2,146
+2026-05-04,Packaging,33,0,3,6,270
+2026-05-04,Production,53,1,0,6,430
+2026-05-04,Quality Assurance,12,0,0,2,98
+2026-05-04,Quality Control,16,0,2,0,128
+2026-05-04,Warehouse,11,1,0,4,92
+2026-05-05,Maintenance,16,0,2,0,128
+2026-05-05,Packaging,32,0,4,7,263
+2026-05-05,Production,51,0,3,8,416
+2026-05-05,Quality Assurance,11,0,1,0,88
+2026-05-05,Quality Control,17,0,1,2,138
+2026-05-05,Warehouse,9,1,2,0,72
+2026-05-06,Maintenance,16,0,2,0,128
+2026-05-06,Packaging,33,0,3,8,272
+2026-05-06,Production,51,1,2,17,425
+2026-05-06,Quality Assurance,11,0,1,1,89
+2026-05-06,Quality Control,16,1,1,2,130
+2026-05-06,Warehouse,11,0,1,2,90
+2026-05-07,Maintenance,14,0,4,4,116
+2026-05-07,Packaging,31,0,5,9,257
+2026-05-07,Production,49,2,3,6,398
+2026-05-07,Quality Assurance,10,2,0,0,80
+2026-05-07,Quality Control,17,0,1,0,136
+2026-05-07,Warehouse,12,0,0,0,96
+2026-05-08,Maintenance,18,0,0,0,144
+2026-05-08,Packaging,33,1,2,13,277
+2026-05-08,Production,49,0,5,16,408
+2026-05-08,Quality Assurance,12,0,0,2,98
+2026-05-08,Quality Control,18,0,0,6,150
+2026-05-08,Warehouse,10,1,1,4,84
+2026-05-09,Maintenance,17,0,1,6,142
+2026-05-09,Packaging,34,0,2,3,275
+2026-05-09,Production,45,0,9,8,368
+2026-05-09,Quality Assurance,10,0,2,2,82
+2026-05-09,Quality Control,17,1,0,0,136
+2026-05-09,Warehouse,12,0,0,2,98
+2026-05-11,Maintenance,15,1,2,1,121
+2026-05-11,Packaging,33,0,3,4,268
+2026-05-11,Production,45,0,9,10,370
+2026-05-11,Quality Assurance,11,0,1,4,92
+2026-05-11,Quality Control,15,1,2,6,126
+2026-05-11,Warehouse,9,1,2,4,76
+2026-05-12,Maintenance,17,0,1,2,138
+2026-05-12,Packaging,33,1,2,8,272
+2026-05-12,Production,49,1,4,3,395
+2026-05-12,Quality Assurance,11,1,0,0,88
+2026-05-12,Quality Control,18,0,0,6,150
+2026-05-12,Warehouse,9,1,2,2,74
+2026-05-13,Maintenance,18,0,0,0,144
+2026-05-13,Packaging,33,0,3,6,270
+2026-05-13,Production,47,2,5,6,382
+2026-05-13,Quality Assurance,11,0,1,1,89
+2026-05-13,Quality Control,18,0,0,4,148
+2026-05-13,Warehouse,11,0,1,0,88
+2026-05-14,Maintenance,18,0,0,3,147
+2026-05-14,Packaging,31,1,4,6,254
+2026-05-14,Production,48,1,5,11,395
+2026-05-14,Quality Assurance,11,0,1,0,88
+2026-05-14,Quality Control,17,0,1,0,136
+2026-05-14,Warehouse,11,0,1,0,88
+2026-05-15,Maintenance,17,0,1,4,140
+2026-05-15,Packaging,35,0,1,0,280
+2026-05-15,Production,52,0,2,6,422
+2026-05-15,Quality Assurance,11,0,1,0,88
+2026-05-15,Quality Control,15,1,2,4,124
+2026-05-15,Warehouse,10,1,1,4,84
+2026-05-16,Maintenance,18,0,0,2,146
+2026-05-16,Packaging,31,0,5,1,249
+2026-05-16,Production,53,0,1,8,432
+2026-05-16,Quality Assurance,12,0,0,1,97
+2026-05-16,Quality Control,17,0,1,6,142
+2026-05-16,Warehouse,12,0,0,2,98
+2026-05-17,Maintenance,0,0,0,7.75,7.75
+2026-05-18,Maintenance,17,0,1,4,140
+2026-05-18,Packaging,31,1,4,2,250
+2026-05-18,Production,49,1,4,2,394
+2026-05-18,Quality Assurance,9,0,3,0,72
+2026-05-18,Quality Control,17,0,1,0,136
+2026-05-18,Warehouse,12,0,0,0,96
+2026-05-19,Maintenance,16,1,1,8,136
+2026-05-19,Packaging,36,0,0,1,289
+2026-05-19,Production,48,0,6,5,389
+2026-05-19,Quality Assurance,12,0,0,1,97
+2026-05-19,Quality Control,18,0,0,2,146
+2026-05-19,Warehouse,11,0,1,0,88
+2026-05-20,Maintenance,16,0,2,2,130
+2026-05-20,Packaging,32,1,3,0,256
+2026-05-20,Production,45,3,6,10,370
+2026-05-20,Quality Assurance,12,0,0,0,96
+2026-05-20,Quality Control,16,1,1,2,130
+2026-05-20,Warehouse,11,1,0,0,88
+2026-05-21,Maintenance,14,0,4,4,116
+2026-05-21,Packaging,32,2,2,4,260
+2026-05-21,Production,51,1,2,10,418
+2026-05-21,Quality Assurance,11,1,0,4,92
+2026-05-21,Quality Control,15,1,2,2,122
+2026-05-21,Warehouse,12,0,0,5,101
+2026-05-22,Maintenance,16,2,0,0,128
+2026-05-22,Packaging,33,1,2,1,265
+2026-05-22,Production,50,1,3,14,414
+2026-05-22,Quality Assurance,11,0,1,0,88
+2026-05-22,Quality Control,16,0,2,5,133
+2026-05-22,Warehouse,11,0,1,0,88
+2026-05-23,Maintenance,18,0,0,7,151
+2026-05-23,Packaging,30,2,4,3,243
+2026-05-23,Production,52,0,2,1,417
+2026-05-23,Quality Assurance,11,0,1,0,88
+2026-05-23,Quality Control,16,1,1,1,129
+2026-05-23,Warehouse,11,0,1,4,92
+2026-05-25,Maintenance,16,1,1,4,132
+2026-05-25,Packaging,34,0,2,0,272
+2026-05-25,Production,49,0,5,11,403
+2026-05-25,Quality Assurance,11,0,1,0,88
+2026-05-25,Quality Control,16,0,2,0,128
+2026-05-25,Warehouse,12,0,0,4,100
+2026-05-26,Maintenance,17,0,1,2,138
+2026-05-26,Packaging,31,1,4,0,248
+2026-05-26,Production,49,1,4,22,414
+2026-05-26,Quality Assurance,11,0,1,0,88
+2026-05-26,Quality Control,17,1,0,4,140
+2026-05-26,Warehouse,10,1,1,0,80
+2026-05-27,Maintenance,18,0,0,10,154
+2026-05-27,Packaging,33,0,3,8,272
+2026-05-27,Production,50,1,3,4,404
+2026-05-27,Quality Assurance,11,0,1,0,88
+2026-05-27,Quality Control,18,0,0,4,148
+2026-05-27,Warehouse,12,0,0,0,96
+2026-05-28,Maintenance,17,0,1,2,138
+2026-05-28,Packaging,34,1,1,8,280
+2026-05-28,Production,49,1,4,10,402
+2026-05-28,Quality Assurance,12,0,0,0,96
+2026-05-28,Quality Control,16,0,2,2,130
+2026-05-28,Warehouse,11,0,1,0,88
+2026-05-29,Maintenance,18,0,0,3,147
+2026-05-29,Packaging,31,0,5,5,253
+2026-05-29,Production,46,1,7,2,370
+2026-05-29,Quality Assurance,12,0,0,2,98
+2026-05-29,Quality Control,16,0,2,0,128
+2026-05-29,Warehouse,11,0,1,0,88
+2026-05-30,Maintenance,17,1,0,0,136
+2026-05-30,Packaging,34,1,1,10,282
+2026-05-30,Production,49,0,5,2,394
+2026-05-30,Quality Assurance,11,0,1,0,88
+2026-05-30,Quality Control,17,0,1,1,137
+2026-05-30,Warehouse,10,0,2,0,80
+2026-05-31,Maintenance,0,0,0,5.75,5.75
+2026-06-01,Maintenance,16,0,2,4,132
+2026-06-01,Packaging,33,1,2,1,265
+2026-06-01,Production,52,2,0,15,431
+2026-06-01,Quality Assurance,12,0,0,5,101
+2026-06-01,Quality Control,16,0,2,4,132
+2026-06-01,Warehouse,12,0,0,5,101
+2026-06-02,Maintenance,17,0,1,0,136
+2026-06-02,Packaging,35,0,1,6,286
+2026-06-02,Production,49,2,3,2,394
+2026-06-02,Quality Assurance,12,0,0,4,100
+2026-06-02,Quality Control,17,0,1,6,142
+2026-06-02,Warehouse,9,0,3,0,72
+2026-06-03,Maintenance,17,0,1,3,139
+2026-06-03,Packaging,34,1,1,8,280
+2026-06-03,Production,47,1,6,11,387
+2026-06-03,Quality Assurance,12,0,0,0,96
+2026-06-03,Quality Control,17,0,1,1,137
+2026-06-03,Warehouse,10,0,2,4,84
+2026-06-04,Maintenance,16,1,1,0,128
+2026-06-04,Packaging,33,1,2,1,265
+2026-06-04,Production,52,1,1,0,416
+2026-06-04,Quality Assurance,10,1,1,0,80
+2026-06-04,Quality Control,17,1,0,4,140
+2026-06-04,Warehouse,10,1,1,4,84
+2026-06-05,Maintenance,18,0,0,0,144
+2026-06-05,Packaging,34,0,2,6,278
+2026-06-05,Production,48,3,3,8,392
+2026-06-05,Quality Assurance,12,0,0,2,98
+2026-06-05,Quality Control,17,0,1,2,138
+2026-06-05,Warehouse,12,0,0,4,100
+2026-06-06,Maintenance,17,0,1,4,140
+2026-06-06,Packaging,34,0,2,1,273
+2026-06-06,Production,48,1,5,5,389
+2026-06-06,Quality Assurance,11,0,1,2,90
+2026-06-06,Quality Control,15,1,2,4,124
+2026-06-06,Warehouse,11,0,1,0,88
+2026-06-08,Maintenance,17,0,1,3,139
+2026-06-08,Packaging,34,1,1,8,280
+2026-06-08,Production,47,2,5,6,382
+2026-06-08,Quality Assurance,11,0,1,0,88
+2026-06-08,Quality Control,18,0,0,0,144
+2026-06-08,Warehouse,11,0,1,6,94
+2026-06-09,Maintenance,18,0,0,0,144
+2026-06-09,Packaging,33,1,2,7,271
+2026-06-09,Production,50,0,4,4,404
+2026-06-09,Quality Assurance,11,1,0,0,88
+2026-06-09,Quality Control,17,1,0,0,136
+2026-06-09,Warehouse,10,1,1,4,84
+2026-06-10,Maintenance,18,0,0,0,144
+2026-06-10,Packaging,32,0,4,0,256
+2026-06-10,Production,49,1,4,11,403
+2026-06-10,Quality Assurance,11,1,0,0,88
+2026-06-10,Quality Control,17,0,1,0,136
+2026-06-10,Warehouse,11,0,1,4,92
+2026-06-11,Maintenance,17,1,0,0,136
+2026-06-11,Packaging,35,0,1,10,290
+2026-06-11,Production,52,1,1,8,424
+2026-06-11,Quality Assurance,12,0,0,0,96
+2026-06-11,Quality Control,18,0,0,6,150
+2026-06-11,Warehouse,9,0,3,4,76
+2026-06-12,Maintenance,18,0,0,0,144
+2026-06-12,Packaging,35,0,1,2,282
+2026-06-12,Production,48,2,4,4,388
+2026-06-12,Quality Assurance,12,0,0,0,96
+2026-06-12,Quality Control,15,0,3,2,122
+2026-06-12,Warehouse,11,0,1,0,88
+2026-06-13,Maintenance,17,1,0,1,137
+2026-06-13,Packaging,34,0,2,1,273
+2026-06-13,Production,50,1,3,6,406
+2026-06-13,Quality Assurance,12,0,0,0,96
+2026-06-13,Quality Control,18,0,0,2,146
+2026-06-13,Warehouse,11,0,1,0,88
+2026-06-14,Maintenance,0,0,0,9.5,9.5
+2026-06-15,Maintenance,17,1,0,0,136
+2026-06-15,Packaging,36,0,0,8,296
+2026-06-15,Production,52,0,2,11,427
+2026-06-15,Quality Assurance,11,1,0,7,95
+2026-06-15,Quality Control,18,0,0,2,146
+2026-06-15,Warehouse,10,0,2,4,84
+2026-06-16,Maintenance,17,0,1,2,138
+2026-06-16,Packaging,35,0,1,0,280
+2026-06-16,Production,53,1,0,2,426
+2026-06-16,Quality Assurance,12,0,0,0,96
+2026-06-16,Quality Control,17,0,1,6,142
+2026-06-16,Warehouse,12,0,0,0,96
+2026-06-17,Maintenance,18,0,0,5,149
+2026-06-17,Packaging,31,1,4,14,262
+2026-06-17,Production,52,0,2,9,425
+2026-06-17,Quality Assurance,11,0,1,0,88
+2026-06-17,Quality Control,16,0,2,0,128
+2026-06-17,Warehouse,10,0,2,2,82
+2026-06-18,Maintenance,17,0,1,0,136
+2026-06-18,Packaging,36,0,0,6,294
+2026-06-18,Production,51,0,3,11,419
+2026-06-18,Quality Assurance,12,0,0,2,98
+2026-06-18,Quality Control,15,0,3,0,120
+2026-06-18,Warehouse,11,1,0,0,88
+2026-06-19,Maintenance,17,0,1,2,138
+2026-06-19,Packaging,34,1,1,1,273
+2026-06-19,Production,52,1,1,4,420
+2026-06-19,Quality Assurance,11,0,1,0,88
+2026-06-19,Quality Control,17,0,1,0,136
+2026-06-19,Warehouse,10,1,1,2,82
+2026-06-20,Maintenance,18,0,0,1,145
+2026-06-20,Packaging,35,1,0,3,283
+2026-06-20,Production,53,0,1,0,424
+2026-06-20,Quality Assurance,12,0,0,0,96
+2026-06-20,Quality Control,14,1,3,4,116
+2026-06-20,Warehouse,11,1,0,2,90
+2026-06-21,Maintenance,0,0,0,2.25,2.25
+2026-06-22,Maintenance,18,0,0,0,144
+2026-06-22,Packaging,33,1,2,6,270
+2026-06-22,Production,51,0,3,6,414
+2026-06-22,Quality Assurance,12,0,0,2,98
+2026-06-22,Quality Control,18,0,0,6,150
+2026-06-22,Warehouse,10,1,1,0,80
+2026-06-23,Maintenance,17,1,0,8,144
+2026-06-23,Packaging,35,0,1,6,286
+2026-06-23,Production,52,1,1,4,420
+2026-06-23,Quality Assurance,11,1,0,0,88
+2026-06-23,Quality Control,17,0,1,0,136
+2026-06-23,Warehouse,12,0,0,0,96
+2026-06-24,Maintenance,17,0,1,6,142
+2026-06-24,Packaging,35,0,1,10,290
+2026-06-24,Production,48,1,5,3,387
+2026-06-24,Quality Assurance,12,0,0,4,100
+2026-06-24,Quality Control,16,1,1,3,131
+2026-06-24,Warehouse,11,0,1,2,90
+2026-06-25,Maintenance,18,0,0,0,144
+2026-06-25,Packaging,34,0,2,5,277
+2026-06-25,Production,50,2,2,4,404
+2026-06-25,Quality Assurance,10,0,2,2,82
+2026-06-25,Quality Control,17,0,1,4,140
+2026-06-25,Warehouse,11,0,1,0,88
+2026-06-26,Maintenance,16,1,1,2,130
+2026-06-26,Packaging,35,0,1,2,282
+2026-06-26,Production,51,1,2,1,409
+2026-06-26,Quality Assurance,11,0,1,2,90
+2026-06-26,Quality Control,18,0,0,6,150
+2026-06-26,Warehouse,12,0,0,0,96
+2026-06-27,Maintenance,18,0,0,2,146
+2026-06-27,Packaging,32,0,4,5,261
+2026-06-27,Production,51,1,2,10,418
+2026-06-27,Quality Assurance,12,0,0,0,96
+2026-06-27,Quality Control,17,0,1,8,144
+2026-06-27,Warehouse,11,0,1,3,91
+2026-06-28,Maintenance,0,0,0,3.25,3.25
+2026-06-29,Maintenance,16,2,0,4,132
+2026-06-29,Packaging,32,1,3,5,261
+2026-06-29,Production,52,0,2,10,426
+2026-06-29,Quality Assurance,12,0,0,2,98
+2026-06-29,Quality Control,15,1,2,0,120
+2026-06-29,Warehouse,11,0,1,0,88
+2026-06-30,Maintenance,16,0,2,4,132
+2026-06-30,Packaging,33,1,2,0,264
+2026-06-30,Production,52,0,2,9,425
+2026-06-30,Quality Assurance,12,0,0,4,100
+2026-06-30,Quality Control,18,0,0,9,153
+2026-06-30,Warehouse,12,0,0,2,98
+2026-07-01,Maintenance,16,1,1,0,128
+2026-07-01,Packaging,36,0,0,0,288
+2026-07-01,Production,51,0,3,6,414
+2026-07-01,Quality Assurance,12,0,0,2,98
+2026-07-01,Quality Control,16,2,0,0,128
+2026-07-01,Warehouse,11,0,1,2,90
+2026-07-02,Maintenance,17,0,1,1,137
+2026-07-02,Packaging,32,0,4,6,262
+2026-07-02,Production,51,2,1,12,420
+2026-07-02,Quality Assurance,11,0,1,0,88
+2026-07-02,Quality Control,16,1,1,1,129
+2026-07-02,Warehouse,11,0,1,6,94
+2026-07-03,Maintenance,15,0,3,4,124
+2026-07-03,Packaging,35,1,0,3,283
+2026-07-03,Production,49,1,4,4,396
+2026-07-03,Quality Assurance,10,1,1,0,80
+2026-07-03,Quality Control,15,1,2,5,125
+2026-07-03,Warehouse,10,0,2,0,80
+2026-07-04,Maintenance,17,1,0,2,138
+2026-07-04,Packaging,34,0,2,5,277
+2026-07-04,Production,52,1,1,13,429
+2026-07-04,Quality Assurance,10,1,1,0,80
+2026-07-04,Quality Control,17,1,0,6,142
+2026-07-04,Warehouse,12,0,0,0,96
+2026-07-06,Maintenance,17,0,1,0,136
+2026-07-06,Packaging,34,0,2,8,280
+2026-07-06,Production,51,1,2,12,420
+2026-07-06,Quality Assurance,11,1,0,0,88
+2026-07-06,Quality Control,15,1,2,2,122
+2026-07-06,Warehouse,12,0,0,2,98
+2026-07-07,Maintenance,16,0,2,0,128
+2026-07-07,Packaging,34,1,1,8,280
+2026-07-07,Production,52,0,2,10,426
+2026-07-07,Quality Assurance,11,1,0,0,88
+2026-07-07,Quality Control,18,0,0,0,144
+2026-07-07,Warehouse,11,1,0,0,88
+2026-07-08,Maintenance,18,0,0,0,144
+2026-07-08,Packaging,32,1,3,3,259
+2026-07-08,Production,54,0,0,11,443
+2026-07-08,Quality Assurance,11,0,1,4,92
+2026-07-08,Quality Control,18,0,0,0,144
+2026-07-08,Warehouse,11,0,1,2,90
+2026-07-09,Maintenance,15,2,1,0,120
+2026-07-09,Packaging,34,1,1,7,279
+2026-07-09,Production,51,3,0,14,422
+2026-07-09,Quality Assurance,11,0,1,0,88
+2026-07-09,Quality Control,17,0,1,2,138
+2026-07-09,Warehouse,11,0,1,0,88
+2026-07-10,Maintenance,17,1,0,0,136
+2026-07-10,Packaging,32,0,4,6,262
+2026-07-10,Production,49,0,5,0,392
+2026-07-10,Quality Assurance,12,0,0,0,96
+2026-07-10,Quality Control,16,1,1,0,128
+2026-07-10,Warehouse,11,0,1,4,92
+2026-07-11,Maintenance,17,0,1,0,136
+2026-07-11,Packaging,32,1,3,8,264
+2026-07-11,Production,49,1,4,8,400
+2026-07-11,Quality Assurance,12,0,0,3,99
+2026-07-11,Quality Control,16,1,1,1,129
+2026-07-11,Warehouse,11,1,0,0,88
+2026-07-13,Maintenance,15,2,1,2,122
+2026-07-13,Packaging,34,1,1,9,281
+2026-07-13,Production,50,2,2,0,400
+2026-07-13,Quality Assurance,10,0,2,0,80
+2026-07-13,Quality Control,17,0,1,8,144
+2026-07-13,Warehouse,11,0,1,2,90
+2026-07-14,Maintenance,17,1,0,5,141
+2026-07-14,Packaging,33,1,2,1,265
+2026-07-14,Production,52,2,0,14,430
+2026-07-14,Quality Assurance,12,0,0,0,96
+2026-07-14,Quality Control,18,0,0,0,144
+2026-07-14,Warehouse,12,0,0,0,96
+2026-07-15,Maintenance,17,0,1,0,136
+2026-07-15,Packaging,30,5,1,1,241
+2026-07-15,Production,52,0,2,6,422
+2026-07-15,Quality Assurance,11,0,1,2,90
+2026-07-15,Quality Control,16,1,1,0,128
+2026-07-15,Warehouse,11,0,1,0,88
+2026-07-16,Maintenance,16,1,1,1,129
+2026-07-16,Packaging,33,0,3,12,276
+2026-07-16,Production,53,0,1,8,432
+2026-07-16,Quality Assurance,12,0,0,0,96
+2026-07-16,Quality Control,16,1,1,0,128
+2026-07-16,Warehouse,9,0,3,5,77
+2026-07-17,Maintenance,18,0,0,0,144
+2026-07-17,Packaging,33,2,1,0,264
+2026-07-17,Production,51,0,3,10,418
+2026-07-17,Quality Assurance,12,0,0,0,96
+2026-07-17,Quality Control,16,1,1,0,128
+2026-07-17,Warehouse,9,1,2,0,72
+2026-07-18,Maintenance,18,0,0,4,148
+2026-07-18,Packaging,34,0,2,2,274
+2026-07-18,Production,49,2,3,0,392
+2026-07-18,Quality Assurance,11,0,1,4,92
+2026-07-18,Quality Control,16,1,1,2,130
+2026-07-18,Warehouse,11,0,1,4,92
+2026-07-20,Maintenance,18,0,0,0,144
+2026-07-20,Packaging,32,1,3,4,260
+2026-07-20,Production,49,0,5,3,395
+2026-07-20,Quality Assurance,11,1,0,0,88
+2026-07-20,Quality Control,18,0,0,0,144
+2026-07-20,Warehouse,10,0,2,6,86
+2026-07-21,Maintenance,18,0,0,2,146
+2026-07-21,Packaging,35,0,1,8,288
+2026-07-21,Production,49,2,3,1,393
+2026-07-21,Quality Assurance,9,1,2,0,72
+2026-07-21,Quality Control,16,0,2,0,128
+2026-07-21,Warehouse,12,0,0,0,96
+2026-07-22,Maintenance,18,0,0,0,144
+2026-07-22,Packaging,34,0,2,3,275
+2026-07-22,Production,46,2,6,5,373
+2026-07-22,Quality Assurance,11,1,0,1,89
+2026-07-22,Quality Control,16,0,2,1,129
+2026-07-22,Warehouse,11,1,0,0,88
+2026-07-23,Maintenance,16,0,2,2,130
+2026-07-23,Packaging,32,0,4,1,257
+2026-07-23,Production,50,1,3,2,402
+2026-07-23,Quality Assurance,12,0,0,0,96
+2026-07-23,Quality Control,16,1,1,0,128
+2026-07-23,Warehouse,12,0,0,4,100
+2026-07-24,Maintenance,17,0,1,0,136
+2026-07-24,Packaging,34,1,1,11,283
+2026-07-24,Production,47,2,5,1,377
+2026-07-24,Quality Assurance,11,0,1,2,90
+2026-07-24,Quality Control,17,0,1,0,136
+2026-07-24,Warehouse,12,0,0,0,96
+2026-07-25,Maintenance,17,1,0,2,138
+2026-07-25,Packaging,32,1,3,4,260
+2026-07-25,Production,53,0,1,9,433
+2026-07-25,Quality Assurance,12,0,0,2,98
+2026-07-25,Quality Control,18,0,0,2,146
+2026-07-25,Warehouse,11,1,0,3,91
+2026-07-26,Maintenance,0,0,0,9.25,9.25
+2026-07-27,Maintenance,18,0,0,5,149
+2026-07-27,Packaging,33,1,2,6,270
+2026-07-27,Production,48,2,4,2,386
+2026-07-27,Quality Assurance,12,0,0,0,96
+2026-07-27,Quality Control,16,0,2,6,134
+2026-07-27,Warehouse,12,0,0,0,96
+2026-07-28,Maintenance,17,0,1,2,138
+2026-07-28,Packaging,34,1,1,0,272
+2026-07-28,Production,52,1,1,9,425
+2026-07-28,Quality Assurance,10,1,1,0,80
+2026-07-28,Quality Control,14,1,3,0,112
+2026-07-28,Warehouse,11,0,1,3,91
+2026-07-29,Maintenance,15,0,3,0,120
+2026-07-29,Packaging,35,1,0,5,285
+2026-07-29,Production,51,2,1,19,427
+2026-07-29,Quality Assurance,11,1,0,0,88
+2026-07-29,Quality Control,15,2,1,4,124
+2026-07-29,Warehouse,12,0,0,2,98
+2026-07-30,Maintenance,15,0,3,1,121
+2026-07-30,Packaging,35,0,1,2,282
+2026-07-30,Production,50,3,1,9,409
+2026-07-30,Quality Assurance,11,0,1,1,89
+2026-07-30,Quality Control,16,1,1,4,132
+2026-07-30,Warehouse,11,0,1,0,88
+2026-07-31,Maintenance,17,1,0,4,140
+2026-07-31,Packaging,33,1,2,14,278
+2026-07-31,Production,51,0,3,4,412
+2026-07-31,Quality Assurance,11,0,1,0,88
+2026-07-31,Quality Control,16,1,1,1,129
+2026-07-31,Warehouse,11,0,1,2,90
+2026-08-01,Maintenance,16,0,2,4,132
+2026-08-01,Packaging,34,1,1,0,272
+2026-08-01,Production,51,1,2,0,408
+2026-08-01,Quality Assurance,11,0,1,0,88
+2026-08-01,Quality Control,15,0,3,0,120
+2026-08-01,Warehouse,12,0,0,0,96
+2026-08-03,Maintenance,17,0,1,0,136
+2026-08-03,Packaging,33,0,3,4,268
+2026-08-03,Production,52,1,1,9,425
+2026-08-03,Quality Assurance,12,0,0,2,98
+2026-08-03,Quality Control,17,0,1,0,136
+2026-08-03,Warehouse,12,0,0,0,96
+2026-08-04,Maintenance,18,0,0,1,145
+2026-08-04,Packaging,33,1,2,5,269
+2026-08-04,Production,50,1,3,3,403
+2026-08-04,Quality Assurance,11,1,0,4,92
+2026-08-04,Quality Control,16,1,1,0,128
+2026-08-04,Warehouse,12,0,0,0,96
+2026-08-05,Maintenance,17,0,1,2,138
+2026-08-05,Packaging,31,1,4,3,251
+2026-08-05,Production,51,1,2,7,415
+2026-08-05,Quality Assurance,12,0,0,1,97
+2026-08-05,Quality Control,18,0,0,0,144
+2026-08-05,Warehouse,12,0,0,1,97
+2026-08-06,Maintenance,15,0,3,3,123
+2026-08-06,Packaging,34,0,2,5,277
+2026-08-06,Production,51,0,3,3,411
+2026-08-06,Quality Assurance,11,0,1,4,92
+2026-08-06,Quality Control,18,0,0,4,148
+2026-08-06,Warehouse,11,0,1,0,88
+2026-08-07,Maintenance,18,0,0,0,144
+2026-08-07,Packaging,36,0,0,5,293
+2026-08-07,Production,53,0,1,2,426
+2026-08-07,Quality Assurance,9,2,1,4,76
+2026-08-07,Quality Control,17,0,1,0,136
+2026-08-07,Warehouse,11,1,0,0,88
+2026-08-08,Maintenance,18,0,0,5,149
+2026-08-08,Packaging,32,1,3,11,267
+2026-08-08,Production,48,2,4,10,394
+2026-08-08,Quality Assurance,12,0,0,0,96
+2026-08-08,Quality Control,18,0,0,0,144
+2026-08-08,Warehouse,12,0,0,0,96
+2026-08-10,Maintenance,16,0,2,0,128
+2026-08-10,Packaging,36,0,0,8,296
+2026-08-10,Production,52,1,1,15,431
+2026-08-10,Quality Assurance,11,0,1,2,90
+2026-08-10,Quality Control,17,0,1,0,136
+2026-08-10,Warehouse,11,0,1,5,93
+2026-08-11,Maintenance,17,0,1,4,140
+2026-08-11,Packaging,34,0,2,6,278
+2026-08-11,Production,52,0,2,0,416
+2026-08-11,Quality Assurance,10,0,2,0,80
+2026-08-11,Quality Control,18,0,0,3,147
+2026-08-11,Warehouse,11,1,0,0,88
+2026-08-12,Maintenance,16,0,2,0,128
+2026-08-12,Packaging,34,0,2,0,272
+2026-08-12,Production,53,1,0,5,429
+2026-08-12,Quality Assurance,12,0,0,0,96
+2026-08-12,Quality Control,17,0,1,0,136
+2026-08-12,Warehouse,11,0,1,4,92
+2026-08-13,Maintenance,18,0,0,7,151
+2026-08-13,Packaging,34,0,2,3,275
+2026-08-13,Production,50,1,3,5,405
+2026-08-13,Quality Assurance,12,0,0,0,96
+2026-08-13,Quality Control,16,0,2,2,130
+2026-08-13,Warehouse,12,0,0,0,96
+2026-08-14,Maintenance,17,0,1,4,140
+2026-08-14,Packaging,36,0,0,2,290
+2026-08-14,Production,49,4,1,9,401
+2026-08-14,Quality Assurance,12,0,0,0,96
+2026-08-14,Quality Control,17,0,1,2,138
+2026-08-14,Warehouse,10,0,2,0,80
+2026-08-16,Maintenance,0,0,0,1.25,1.25
+2026-08-17,Maintenance,18,0,0,4,148
+2026-08-17,Packaging,34,0,2,5,277
+2026-08-17,Production,50,1,3,9,409
+2026-08-17,Quality Assurance,11,0,1,2,90
+2026-08-17,Quality Control,18,0,0,2,146
+2026-08-17,Warehouse,10,2,0,2,82
+2026-08-18,Maintenance,16,0,2,4,132
+2026-08-18,Packaging,35,0,1,6,286
+2026-08-18,Production,51,1,2,6,414
+2026-08-18,Quality Assurance,11,0,1,6,94
+2026-08-18,Quality Control,15,0,3,2,122
+2026-08-18,Warehouse,10,1,1,0,80
+2026-08-19,Maintenance,17,0,1,1,137
+2026-08-19,Packaging,36,0,0,4,292
+2026-08-19,Production,49,0,5,10,402
+2026-08-19,Quality Assurance,12,0,0,2,98
+2026-08-19,Quality Control,16,1,1,0,128
+2026-08-19,Warehouse,10,0,2,0,80
+2026-08-20,Maintenance,17,0,1,0,136
+2026-08-20,Packaging,35,0,1,8,288
+2026-08-20,Production,51,1,2,8,416
+2026-08-20,Quality Assurance,12,0,0,4,100
+2026-08-20,Quality Control,16,1,1,4,132
+2026-08-20,Warehouse,11,0,1,0,88
+2026-08-21,Maintenance,18,0,0,1,145
+2026-08-21,Packaging,34,2,0,1,273
+2026-08-21,Production,52,0,2,4,420
+2026-08-21,Quality Assurance,11,0,1,8,96
+2026-08-21,Quality Control,15,1,2,0,120
+2026-08-21,Warehouse,8,0,4,0,64
+2026-08-22,Maintenance,16,1,1,0,128
+2026-08-22,Packaging,35,0,1,3,283
+2026-08-22,Production,52,0,2,12,428
+2026-08-22,Quality Assurance,11,1,0,4,92
+2026-08-22,Quality Control,17,0,1,2,138
+2026-08-22,Warehouse,11,0,1,0,88
+2026-08-24,Maintenance,18,0,0,0,144
+2026-08-24,Packaging,34,1,1,10,282
+2026-08-24,Production,52,1,1,10,426
+2026-08-24,Quality Assurance,10,0,2,2,82
+2026-08-24,Quality Control,18,0,0,0,144
+2026-08-24,Warehouse,10,1,1,5,85
+2026-08-25,Maintenance,18,0,0,3,147
+2026-08-25,Packaging,36,0,0,1,289
+2026-08-25,Production,47,2,5,4,380
+2026-08-25,Quality Assurance,12,0,0,0,96
+2026-08-25,Quality Control,18,0,0,5,149
+2026-08-25,Warehouse,10,1,1,0,80
+2026-08-26,Maintenance,18,0,0,3,147
+2026-08-26,Packaging,33,0,3,1,265
+2026-08-26,Production,52,0,2,1,417
+2026-08-26,Quality Assurance,10,1,1,0,80
+2026-08-26,Quality Control,18,0,0,2,146
+2026-08-26,Warehouse,12,0,0,2,98
+2026-08-27,Maintenance,16,2,0,2,130
+2026-08-27,Packaging,33,1,2,9,273
+2026-08-27,Production,51,1,2,1,409
+2026-08-27,Quality Assurance,11,0,1,1,89
+2026-08-27,Quality Control,18,0,0,0,144
+2026-08-27,Warehouse,11,0,1,2,90
+2026-08-28,Maintenance,0,0,0,4.75,4.75
+2026-08-29,Maintenance,18,0,0,8,152
+2026-08-29,Packaging,35,1,0,0,280
+2026-08-29,Production,52,0,2,9,425
+2026-08-29,Quality Assurance,11,1,0,0,88
+2026-08-29,Quality Control,17,1,0,4,140
+2026-08-29,Warehouse,12,0,0,4,100
+2026-08-31,Maintenance,16,0,2,10,138
+2026-08-31,Packaging,34,1,1,4,276
+2026-08-31,Production,49,2,3,2,394
+2026-08-31,Quality Assurance,12,0,0,1,97
+2026-08-31,Quality Control,16,0,2,3,131
+2026-08-31,Warehouse,11,0,1,0,88
+2026-09-01,Maintenance,18,0,0,0,144
+2026-09-01,Packaging,32,1,3,8,264
+2026-09-01,Production,52,1,1,2,418
+2026-09-01,Quality Assurance,11,1,0,4,92
+2026-09-01,Quality Control,18,0,0,0,144
+2026-09-01,Warehouse,11,1,0,0,88
+2026-09-02,Maintenance,17,0,1,3,139
+2026-09-02,Packaging,32,2,2,1,257
+2026-09-02,Production,51,0,3,1,409
+2026-09-02,Quality Assurance,12,0,0,4,100
+2026-09-02,Quality Control,16,0,2,2,130
+2026-09-02,Warehouse,11,0,1,0,88
+2026-09-03,Maintenance,18,0,0,0,144
+2026-09-03,Packaging,34,0,2,8,280
+2026-09-03,Production,50,0,4,5,405
+2026-09-03,Quality Assurance,9,0,3,3,75
+2026-09-03,Quality Control,18,0,0,4,148
+2026-09-03,Warehouse,9,1,2,4,76
+2026-09-04,Maintenance,17,0,1,0,136
+2026-09-04,Packaging,32,2,2,1,257
+2026-09-04,Production,47,1,6,6,382
+2026-09-04,Quality Assurance,10,1,1,0,80
+2026-09-04,Quality Control,17,0,1,2,138
+2026-09-04,Warehouse,10,2,0,0,80
+2026-09-05,Maintenance,18,0,0,6,150
+2026-09-05,Packaging,33,0,3,2,266
+2026-09-05,Production,53,0,1,9,433
+2026-09-05,Quality Assurance,12,0,0,2,98
+2026-09-05,Quality Control,18,0,0,6,150
+2026-09-05,Warehouse,8,2,2,0,64
+2026-09-06,Maintenance,0,0,0,1,1
+2026-09-07,Maintenance,18,0,0,2,146
+2026-09-07,Packaging,34,1,1,0,272
+2026-09-07,Production,51,0,3,5,413
+2026-09-07,Quality Assurance,11,0,1,0,88
+2026-09-07,Quality Control,18,0,0,0,144
+2026-09-07,Warehouse,11,0,1,2,90
+2026-09-08,Maintenance,17,0,1,4,140
+2026-09-08,Packaging,34,0,2,5,277
+2026-09-08,Production,52,0,2,9,425
+2026-09-08,Quality Assurance,11,0,1,2,90
+2026-09-08,Quality Control,18,0,0,4,148
+2026-09-08,Warehouse,12,0,0,0,96
+2026-09-09,Maintenance,17,0,1,0,136
+2026-09-09,Packaging,34,2,0,0,272
+2026-09-09,Production,51,2,1,16,424
+2026-09-09,Quality Assurance,11,1,0,0,88
+2026-09-09,Quality Control,17,1,0,2,138
+2026-09-09,Warehouse,12,0,0,0,96
+2026-09-10,Maintenance,14,0,4,0,112
+2026-09-10,Packaging,33,2,1,8,272
+2026-09-10,Production,52,2,0,6,422
+2026-09-10,Quality Assurance,11,0,1,0,88
+2026-09-10,Quality Control,17,1,0,0,136
+2026-09-10,Warehouse,11,1,0,0,88
+2026-09-11,Maintenance,16,1,1,2,130
+2026-09-11,Packaging,35,0,1,10,290
+2026-09-11,Production,50,2,2,13,413
+2026-09-11,Quality Assurance,11,1,0,0,88
+2026-09-11,Quality Control,16,0,2,1,129
+2026-09-11,Warehouse,12,0,0,0,96
+2026-09-12,Maintenance,15,0,3,4,124
+2026-09-12,Packaging,31,1,4,4,252
+2026-09-12,Production,51,1,2,0,408
+2026-09-12,Quality Assurance,11,0,1,0,88
+2026-09-12,Quality Control,18,0,0,6,150
+2026-09-12,Warehouse,11,0,1,0,88
+2026-09-13,Maintenance,0,0,0,2.75,2.75
+2026-09-14,Maintenance,18,0,0,2,146
+2026-09-14,Packaging,31,0,5,2,250
+2026-09-14,Production,48,2,4,3,387
+2026-09-14,Quality Assurance,12,0,0,2,98
+2026-09-14,Quality Control,17,0,1,2,138
+2026-09-14,Warehouse,12,0,0,6,102
+2026-09-15,Maintenance,18,0,0,6,150
+2026-09-15,Packaging,35,0,1,8,288
+2026-09-15,Production,49,1,4,2,394
+2026-09-15,Quality Assurance,12,0,0,1,97
+2026-09-15,Quality Control,17,0,1,0,136
+2026-09-15,Warehouse,12,0,0,2,98
+2026-09-16,Maintenance,18,0,0,6,150
+2026-09-16,Packaging,34,2,0,8,280
+2026-09-16,Production,50,1,3,3,403
+2026-09-16,Quality Assurance,12,0,0,1,97
+2026-09-16,Quality Control,17,0,1,1,137
+2026-09-16,Warehouse,12,0,0,0,96
+2026-09-17,Maintenance,18,0,0,0,144
+2026-09-17,Packaging,34,0,2,3,275
+2026-09-17,Production,50,1,3,16,416
+2026-09-17,Quality Assurance,11,0,1,0,88
+2026-09-17,Quality Control,15,1,2,0,120
+2026-09-17,Warehouse,10,1,1,0,80
+2026-09-18,Maintenance,18,0,0,0,144
+2026-09-18,Packaging,32,2,2,7,263
+2026-09-18,Production,50,4,0,3,403
+2026-09-18,Quality Assurance,12,0,0,0,96
+2026-09-18,Quality Control,16,1,1,3,131
+2026-09-18,Warehouse,11,0,1,0,88
+2026-09-19,Maintenance,18,0,0,2,146
+2026-09-19,Packaging,35,0,1,5,285
+2026-09-19,Production,53,1,0,5,429
+2026-09-19,Quality Assurance,10,2,0,0,80
+2026-09-19,Quality Control,18,0,0,4,148
+2026-09-19,Warehouse,10,1,1,6,86
+2026-09-21,Maintenance,17,0,1,2,138
+2026-09-21,Packaging,34,0,2,10,282
+2026-09-21,Production,49,1,4,13,405
+2026-09-21,Quality Assurance,12,0,0,0,96
+2026-09-21,Quality Control,17,1,0,0,136
+2026-09-21,Warehouse,12,0,0,0,96
+2026-09-22,Maintenance,17,0,1,6,142
+2026-09-22,Packaging,35,0,1,8,288
+2026-09-22,Production,53,0,1,8,432
+2026-09-22,Quality Assurance,12,0,0,0,96
+2026-09-22,Quality Control,17,1,0,1,137
+2026-09-22,Warehouse,12,0,0,0,96
+2026-09-23,Maintenance,15,2,1,1,121
+2026-09-23,Packaging,33,0,3,1,265
+2026-09-23,Production,48,2,4,5,389
+2026-09-23,Quality Assurance,12,0,0,2,98
+2026-09-23,Quality Control,16,0,2,0,128
+2026-09-23,Warehouse,11,0,1,0,88
+2026-09-24,Maintenance,18,0,0,4,148
+2026-09-24,Packaging,30,2,4,2,242
+2026-09-24,Production,50,3,1,3,403
+2026-09-24,Quality Assurance,9,0,3,0,72
+2026-09-24,Quality Control,18,0,0,5,149
+2026-09-24,Warehouse,12,0,0,0,96
+2026-09-25,Maintenance,18,0,0,2,146
+2026-09-25,Packaging,34,1,1,10,282
+2026-09-25,Production,54,0,0,9,441
+2026-09-25,Quality Assurance,11,0,1,4,92
+2026-09-25,Quality Control,17,1,0,10,146
+2026-09-25,Warehouse,12,0,0,3,99
+2026-09-26,Maintenance,17,0,1,2,138
+2026-09-26,Packaging,36,0,0,4,292
+2026-09-26,Production,52,0,2,11,427
+2026-09-26,Quality Assurance,12,0,0,2,98
+2026-09-26,Quality Control,18,0,0,0,144
+2026-09-26,Warehouse,10,1,1,0,80
+2026-09-28,Maintenance,18,0,0,0,144
+2026-09-28,Packaging,33,1,2,4,268
+2026-09-28,Production,51,0,3,2,410
+2026-09-28,Quality Assurance,12,0,0,2,98
+2026-09-28,Quality Control,17,1,0,2,138
+2026-09-28,Warehouse,7,1,4,0,56
+2026-09-29,Maintenance,16,0,2,8,136
+2026-09-29,Packaging,35,0,1,7,287
+2026-09-29,Production,51,1,2,7,415
+2026-09-29,Quality Assurance,10,1,1,5,85
+2026-09-29,Quality Control,16,1,1,8,136
+2026-09-29,Warehouse,12,0,0,2,98
+2026-09-30,Maintenance,17,1,0,16,152
+2026-09-30,Packaging,31,3,2,6,254
+2026-09-30,Production,52,0,2,6,422
+2026-09-30,Quality Assurance,11,0,1,0,88
+2026-09-30,Quality Control,17,0,1,0,136
+2026-09-30,Warehouse,12,0,0,0,96
+2026-10-01,Maintenance,15,0,3,0,120
+2026-10-01,Packaging,33,0,3,0,264
+2026-10-01,Production,47,3,4,10,386
+2026-10-01,Quality Assurance,9,0,3,0,72
+2026-10-01,Quality Control,16,1,1,2,130
+2026-10-01,Warehouse,11,0,1,0,88
+2026-10-03,Maintenance,16,0,2,2,130
+2026-10-03,Packaging,33,2,1,4,268
+2026-10-03,Production,47,0,7,3,379
+2026-10-03,Quality Assurance,11,0,1,0,88
+2026-10-03,Quality Control,17,1,0,4,140
+2026-10-03,Warehouse,11,0,1,5,93
+2026-10-05,Maintenance,16,0,2,0,128
+2026-10-05,Packaging,33,0,3,4,268
+2026-10-05,Production,49,1,4,3,395
+2026-10-05,Quality Assurance,11,0,1,0,88
+2026-10-05,Quality Control,17,0,1,0,136
+2026-10-05,Warehouse,10,1,1,0,80
+2026-10-06,Maintenance,16,0,2,0,128
+2026-10-06,Packaging,33,0,3,9,273
+2026-10-06,Production,48,2,4,9,393
+2026-10-06,Quality Assurance,11,0,1,0,88
+2026-10-06,Quality Control,16,0,2,0,128
+2026-10-06,Warehouse,12,0,0,4,100
+2026-10-07,Maintenance,17,0,1,2,138
+2026-10-07,Packaging,34,0,2,4,276
+2026-10-07,Production,51,0,3,10,418
+2026-10-07,Quality Assurance,10,1,1,0,80
+2026-10-07,Quality Control,16,0,2,3,131
+2026-10-07,Warehouse,9,0,3,4,76
+2026-10-08,Maintenance,18,0,0,1,145
+2026-10-08,Packaging,34,0,2,4,276
+2026-10-08,Production,46,2,6,12,380
+2026-10-08,Quality Assurance,10,0,2,0,80
+2026-10-08,Quality Control,18,0,0,1,145
+2026-10-08,Warehouse,11,0,1,1,89
+2026-10-09,Maintenance,17,0,1,0,136
+2026-10-09,Packaging,35,0,1,0,280
+2026-10-09,Production,43,2,9,2,346
+2026-10-09,Quality Assurance,11,1,0,0,88
+2026-10-09,Quality Control,16,0,2,5,133
+2026-10-09,Warehouse,11,0,1,0,88
+2026-10-10,Maintenance,16,1,1,1,129
+2026-10-10,Packaging,30,1,5,2,242
+2026-10-10,Production,50,1,3,15,415
+2026-10-10,Quality Assurance,12,0,0,2,98
+2026-10-10,Quality Control,18,0,0,0,144
+2026-10-10,Warehouse,11,1,0,0,88
+2026-10-11,Maintenance,0,0,0,4.25,4.25
+2026-10-12,Maintenance,14,1,3,0,112
+2026-10-12,Packaging,34,0,2,0,272
+2026-10-12,Production,48,2,4,8,392
+2026-10-12,Quality Assurance,9,0,3,4,76
+2026-10-12,Quality Control,17,0,1,2,138
+2026-10-12,Warehouse,8,0,4,0,64
+2026-10-13,Maintenance,17,1,0,8,144
+2026-10-13,Packaging,33,1,2,11,275
+2026-10-13,Production,48,2,4,13,397
+2026-10-13,Quality Assurance,11,1,0,2,90
+2026-10-13,Quality Control,18,0,0,0,144
+2026-10-13,Warehouse,11,0,1,0,88
+2026-10-14,Maintenance,15,1,2,2,122
+2026-10-14,Packaging,32,0,4,4,260
+2026-10-14,Production,50,0,4,16,416
+2026-10-14,Quality Assurance,11,0,1,0,88
+2026-10-14,Quality Control,16,1,1,1,129
+2026-10-14,Warehouse,8,0,4,0,64
+2026-10-15,Maintenance,15,0,3,4,124
+2026-10-15,Packaging,32,1,3,2,258
+2026-10-15,Production,49,1,4,6,398
+2026-10-15,Quality Assurance,11,1,0,2,90
+2026-10-15,Quality Control,13,0,5,4,108
+2026-10-15,Warehouse,11,0,1,0,88
+2026-10-16,Maintenance,16,0,2,0,128
+2026-10-16,Packaging,33,0,3,8,272
+2026-10-16,Production,52,1,1,8,424
+2026-10-16,Quality Assurance,12,0,0,1,97
+2026-10-16,Quality Control,16,0,2,0,128
+2026-10-16,Warehouse,10,0,2,2,82
+2026-10-17,Maintenance,17,0,1,5,141
+2026-10-17,Packaging,31,2,3,2,250
+2026-10-17,Production,49,1,4,10,402
+2026-10-17,Quality Assurance,10,0,2,1,81
+2026-10-17,Quality Control,17,0,1,1,137
+2026-10-17,Warehouse,11,0,1,1,89
+2026-10-18,Maintenance,0,0,0,2.25,2.25
+2026-10-19,Maintenance,17,0,1,2,138
+2026-10-19,Packaging,33,0,3,11,275
+2026-10-19,Production,50,1,3,1,401
+2026-10-19,Quality Assurance,12,0,0,0,96
+2026-10-19,Quality Control,17,1,0,2,138
+2026-10-19,Warehouse,11,1,0,1,89
+2026-10-20,Maintenance,16,1,1,0,128
+2026-10-20,Packaging,32,3,1,6,262
+2026-10-20,Production,50,2,2,2,402
+2026-10-20,Quality Assurance,12,0,0,2,98
+2026-10-20,Quality Control,16,0,2,0,128
+2026-10-20,Warehouse,12,0,0,0,96
+2026-10-21,Maintenance,14,0,4,4,116
+2026-10-21,Packaging,31,2,3,5,253
+2026-10-21,Production,48,0,6,4,388
+2026-10-21,Quality Assurance,11,0,1,2,90
+2026-10-21,Quality Control,16,0,2,2,130
+2026-10-21,Warehouse,11,0,1,0,88
+2026-10-22,Maintenance,14,1,3,6,118
+2026-10-22,Packaging,35,1,0,2,282
+2026-10-22,Production,49,1,4,2,394
+2026-10-22,Quality Assurance,12,0,0,0,96
+2026-10-22,Quality Control,17,0,1,0,136
+2026-10-22,Warehouse,12,0,0,2,98
+2026-10-23,Maintenance,15,2,1,2,122
+2026-10-23,Packaging,35,1,0,4,284
+2026-10-23,Production,49,1,4,3,395
+2026-10-23,Quality Assurance,12,0,0,0,96
+2026-10-23,Quality Control,18,0,0,0,144
+2026-10-23,Warehouse,11,0,1,6,94
+2026-10-24,Maintenance,18,0,0,0,144
+2026-10-24,Packaging,33,0,3,6,270
+2026-10-24,Production,49,1,4,11,403
+2026-10-24,Quality Assurance,10,1,1,0,80
+2026-10-24,Quality Control,16,0,2,2,130
+2026-10-24,Warehouse,11,1,0,0,88
+2026-10-25,Maintenance,0,0,0,3,3
+2026-10-26,Maintenance,12,2,4,4,100
+2026-10-26,Packaging,34,0,2,3,275
+2026-10-26,Production,47,3,4,5,381
+2026-10-26,Quality Assurance,10,0,2,1,81
+2026-10-26,Quality Control,16,0,2,5,133
+2026-10-26,Warehouse,12,0,0,2,98
+2026-10-27,Maintenance,16,1,1,0,128
+2026-10-27,Packaging,34,0,2,4,276
+2026-10-27,Production,52,0,2,3,419
+2026-10-27,Quality Assurance,12,0,0,0,96
+2026-10-27,Quality Control,14,0,4,2,114
+2026-10-27,Warehouse,12,0,0,3,99
+2026-10-28,Maintenance,17,0,1,8,144
+2026-10-28,Packaging,32,1,3,12,268
+2026-10-28,Production,49,0,5,9,401
+2026-10-28,Quality Assurance,12,0,0,2,98
+2026-10-28,Quality Control,17,0,1,1,137
+2026-10-28,Warehouse,11,0,1,0,88
+2026-10-29,Maintenance,15,0,3,2,122
+2026-10-29,Packaging,33,0,3,3,267
+2026-10-29,Production,44,0,10,9,361
+2026-10-29,Quality Assurance,10,1,1,0,80
+2026-10-29,Quality Control,18,0,0,4,148
+2026-10-29,Warehouse,10,0,2,3,83
+2026-10-30,Maintenance,17,0,1,0,136
+2026-10-30,Packaging,31,1,4,10,258
+2026-10-30,Production,49,1,4,7,399
+2026-10-30,Quality Assurance,11,0,1,0,88
+2026-10-30,Quality Control,16,0,2,2,130
+2026-10-30,Warehouse,12,0,0,0,96
+2026-10-31,Maintenance,14,0,4,2,114
+2026-10-31,Packaging,35,0,1,4,284
+2026-10-31,Production,48,0,6,15,399
+2026-10-31,Quality Assurance,12,0,0,4,100
+2026-10-31,Quality Control,18,0,0,7,151
+2026-10-31,Warehouse,11,0,1,0,88
+2026-11-02,Maintenance,16,0,2,7,135
+2026-11-02,Packaging,32,1,3,2,258
+2026-11-02,Production,51,0,3,8,416
+2026-11-02,Quality Assurance,11,0,1,8,96
+2026-11-02,Quality Control,17,0,1,2,138
+2026-11-02,Warehouse,12,0,0,0,96
+2026-11-03,Maintenance,17,1,0,2,138
+2026-11-03,Packaging,33,0,3,4,268
+2026-11-03,Production,48,1,5,12,396
+2026-11-03,Quality Assurance,10,0,2,0,80
+2026-11-03,Quality Control,17,0,1,2,138
+2026-11-03,Warehouse,10,1,1,1,81
+2026-11-04,Maintenance,17,0,1,0,136
+2026-11-04,Packaging,31,0,5,4,252
+2026-11-04,Production,50,1,3,8,408
+2026-11-04,Quality Assurance,12,0,0,2,98
+2026-11-04,Quality Control,17,0,1,2,138
+2026-11-04,Warehouse,12,0,0,0,96
+2026-11-05,Maintenance,16,0,2,0,128
+2026-11-05,Packaging,30,1,5,1,241
+2026-11-05,Production,52,0,2,15,431
+2026-11-05,Quality Assurance,12,0,0,0,96
+2026-11-05,Quality Control,16,1,1,2,130
+2026-11-05,Warehouse,11,0,1,0,88
+2026-11-06,Maintenance,15,0,3,0,120
+2026-11-06,Packaging,32,1,3,8,264
+2026-11-06,Production,46,0,8,7,375
+2026-11-06,Quality Assurance,9,2,1,3,75
+2026-11-06,Quality Control,17,0,1,0,136
+2026-11-06,Warehouse,10,1,1,1,81
+2026-11-07,Maintenance,14,0,4,4,116
+2026-11-07,Packaging,33,0,3,4,268
+2026-11-07,Production,50,1,3,6,406
+2026-11-07,Quality Assurance,10,0,2,0,80
+2026-11-07,Quality Control,17,1,0,2,138
+2026-11-07,Warehouse,11,0,1,6,94
+2026-11-10,Maintenance,16,0,2,0,128
+2026-11-10,Packaging,33,1,2,11,275
+2026-11-10,Production,49,1,4,4,396
+2026-11-10,Quality Assurance,12,0,0,0,96
+2026-11-10,Quality Control,17,0,1,1,137
+2026-11-10,Warehouse,12,0,0,0,96
+2026-11-11,Maintenance,17,1,0,10,146
+2026-11-11,Packaging,34,1,1,2,274
+2026-11-11,Production,46,1,7,8,376
+2026-11-11,Quality Assurance,12,0,0,2,98
+2026-11-11,Quality Control,18,0,0,3,147
+2026-11-11,Warehouse,11,0,1,2,90
+2026-11-12,Maintenance,17,0,1,11,147
+2026-11-12,Packaging,33,0,3,6,270
+2026-11-12,Production,52,0,2,2,418
+2026-11-12,Quality Assurance,10,2,0,0,80
+2026-11-12,Quality Control,17,0,1,8,144
+2026-11-12,Warehouse,11,0,1,4,92
+2026-11-13,Maintenance,18,0,0,2,146
+2026-11-13,Packaging,32,1,3,2,258
+2026-11-13,Production,47,1,6,14,390
+2026-11-13,Quality Assurance,11,0,1,0,88
+2026-11-13,Quality Control,15,1,2,0,120
+2026-11-13,Warehouse,11,0,1,0,88
+2026-11-14,Maintenance,17,1,0,2,138
+2026-11-14,Packaging,33,3,0,4,268
+2026-11-14,Production,45,2,7,6,366
+2026-11-14,Quality Assurance,11,1,0,0,88
+2026-11-14,Quality Control,17,0,1,4,140
+2026-11-14,Warehouse,11,0,1,4,92
+2026-11-16,Maintenance,15,0,3,0,120
+2026-11-16,Packaging,29,1,6,4,236
+2026-11-16,Production,48,0,6,13,397
+2026-11-16,Quality Assurance,12,0,0,2,98
+2026-11-16,Quality Control,15,0,3,8,128
+2026-11-16,Warehouse,12,0,0,2,98
+2026-11-17,Maintenance,15,0,3,4,124
+2026-11-17,Packaging,32,0,4,21,277
+2026-11-17,Production,51,0,3,8,416
+2026-11-17,Quality Assurance,10,0,2,0,80
+2026-11-17,Quality Control,17,0,1,0,136
+2026-11-17,Warehouse,10,0,2,0,80
+2026-11-18,Maintenance,18,0,0,0,144
+2026-11-18,Packaging,35,1,0,7,287
+2026-11-18,Production,49,1,4,0,392
+2026-11-18,Quality Assurance,12,0,0,2,98
+2026-11-18,Quality Control,18,0,0,5,149
+2026-11-18,Warehouse,12,0,0,0,96
+2026-11-19,Maintenance,16,1,1,0,128
+2026-11-19,Packaging,31,0,5,3,251
+2026-11-19,Production,51,0,3,9,417
+2026-11-19,Quality Assurance,10,1,1,0,80
+2026-11-19,Quality Control,17,0,1,4,140
+2026-11-19,Warehouse,11,0,1,6,94
+2026-11-20,Maintenance,18,0,0,2,146
+2026-11-20,Packaging,34,1,1,8,280
+2026-11-20,Production,46,2,6,12,380
+2026-11-20,Quality Assurance,12,0,0,0,96
+2026-11-20,Quality Control,17,0,1,0,136
+2026-11-20,Warehouse,10,0,2,0,80
+2026-11-21,Maintenance,15,1,2,2,122
+2026-11-21,Packaging,29,1,6,1,233
+2026-11-21,Production,46,3,5,4,372
+2026-11-21,Quality Assurance,11,1,0,2,90
+2026-11-21,Quality Control,17,0,1,1,137
+2026-11-21,Warehouse,12,0,0,0,96
+2026-11-22,Maintenance,0,0,0,2.75,2.75
+2026-11-23,Maintenance,17,0,1,2,138
+2026-11-23,Packaging,35,0,1,6,286
+2026-11-23,Production,46,3,5,2,370
+2026-11-23,Quality Assurance,9,1,2,4,76
+2026-11-23,Quality Control,14,0,4,4,116
+2026-11-23,Warehouse,12,0,0,1,97
+2026-11-24,Maintenance,15,0,3,2,122
+2026-11-24,Packaging,30,1,5,6,246
+2026-11-24,Production,48,2,4,19,403
+2026-11-24,Quality Assurance,12,0,0,4,100
+2026-11-24,Quality Control,17,0,1,4,140
+2026-11-24,Warehouse,11,0,1,0,88
+2026-11-25,Maintenance,18,0,0,2,146
+2026-11-25,Packaging,32,1,3,1,257
+2026-11-25,Production,45,1,8,8,368
+2026-11-25,Quality Assurance,11,0,1,2,90
+2026-11-25,Quality Control,17,0,1,4,140
+2026-11-25,Warehouse,10,0,2,0,80
+2026-11-26,Maintenance,18,0,0,0,144
+2026-11-26,Packaging,35,0,1,6,286
+2026-11-26,Production,51,1,2,5,413
+2026-11-26,Quality Assurance,11,0,1,2,90
+2026-11-26,Quality Control,16,0,2,2,130
+2026-11-26,Warehouse,12,0,0,4,100
+2026-11-27,Maintenance,17,0,1,0,136
+2026-11-27,Packaging,32,0,4,12,268
+2026-11-27,Production,51,0,3,2,410
+2026-11-27,Quality Assurance,12,0,0,0,96
+2026-11-27,Quality Control,17,0,1,0,136
+2026-11-27,Warehouse,11,0,1,6,94
+2026-11-28,Maintenance,18,0,0,0,144
+2026-11-28,Packaging,35,0,1,2,282
+2026-11-28,Production,50,2,2,2,402
+2026-11-28,Quality Assurance,11,0,1,6,94
+2026-11-28,Quality Control,18,0,0,0,144
+2026-11-28,Warehouse,12,0,0,4,100
+2026-11-30,Maintenance,17,1,0,0,136
+2026-11-30,Packaging,30,0,6,0,240
+2026-11-30,Production,42,3,9,9,345
+2026-11-30,Quality Assurance,8,0,4,0,64
+2026-11-30,Quality Control,15,0,3,0,120
+2026-11-30,Warehouse,11,0,1,0,88
+2026-12-01,Maintenance,15,1,2,2,122
+2026-12-01,Packaging,35,1,0,0,280
+2026-12-01,Production,50,1,3,4,404
+2026-12-01,Quality Assurance,12,0,0,6,102
+2026-12-01,Quality Control,17,0,1,2,138
+2026-12-01,Warehouse,12,0,0,0,96
+2026-12-02,Maintenance,16,0,2,0,128
+2026-12-02,Packaging,35,1,0,10,290
+2026-12-02,Production,51,0,3,9,417
+2026-12-02,Quality Assurance,11,0,1,0,88
+2026-12-02,Quality Control,16,0,2,4,132
+2026-12-02,Warehouse,11,1,0,4,92
+2026-12-03,Maintenance,15,0,3,0,120
+2026-12-03,Packaging,35,0,1,4,284
+2026-12-03,Production,52,0,2,7,423
+2026-12-03,Quality Assurance,12,0,0,0,96
+2026-12-03,Quality Control,18,0,0,0,144
+2026-12-03,Warehouse,11,0,1,0,88
+2026-12-04,Maintenance,18,0,0,0,144
+2026-12-04,Packaging,35,0,1,3,283
+2026-12-04,Production,51,1,2,2,410
+2026-12-04,Quality Assurance,12,0,0,1,97
+2026-12-04,Quality Control,16,0,2,0,128
+2026-12-04,Warehouse,12,0,0,6,102
+2026-12-05,Maintenance,16,0,2,0,128
+2026-12-05,Packaging,31,1,4,2,250
+2026-12-05,Production,49,0,5,4,396
+2026-12-05,Quality Assurance,12,0,0,0,96
+2026-12-05,Quality Control,18,0,0,0,144
+2026-12-05,Warehouse,12,0,0,0,96
+2026-12-07,Maintenance,17,0,1,4,140
+2026-12-07,Packaging,35,0,1,9,289
+2026-12-07,Production,53,0,1,4,428
+2026-12-07,Quality Assurance,12,0,0,3,99
+2026-12-07,Quality Control,18,0,0,3,147
+2026-12-07,Warehouse,12,0,0,0,96
+2026-12-08,Maintenance,17,0,1,0,136
+2026-12-08,Packaging,33,1,2,15,279
+2026-12-08,Production,53,0,1,10,434
+2026-12-08,Quality Assurance,11,0,1,0,88
+2026-12-08,Quality Control,18,0,0,2,146
+2026-12-08,Warehouse,12,0,0,0,96
+2026-12-09,Maintenance,17,0,1,2,138
+2026-12-09,Packaging,34,1,1,6,278
+2026-12-09,Production,48,4,2,8,392
+2026-12-09,Quality Assurance,12,0,0,4,100
+2026-12-09,Quality Control,17,1,0,0,136
+2026-12-09,Warehouse,10,0,2,0,80
+2026-12-10,Maintenance,17,0,1,7,143
+2026-12-10,Packaging,34,1,1,2,274
+2026-12-10,Production,50,2,2,5,405
+2026-12-10,Quality Assurance,12,0,0,4,100
+2026-12-10,Quality Control,17,0,1,2,138
+2026-12-10,Warehouse,12,0,0,2,98
+2026-12-11,Maintenance,16,1,1,4,132
+2026-12-11,Packaging,34,0,2,2,274
+2026-12-11,Production,53,1,0,10,434
+2026-12-11,Quality Assurance,11,0,1,0,88
+2026-12-11,Quality Control,17,0,1,0,136
+2026-12-11,Warehouse,11,1,0,0,88
+2026-12-12,Maintenance,18,0,0,2,146
+2026-12-12,Packaging,34,0,2,11,283
+2026-12-12,Production,48,1,5,8,392
+2026-12-12,Quality Assurance,10,0,2,0,80
+2026-12-12,Quality Control,18,0,0,0,144
+2026-12-12,Warehouse,11,0,1,0,88
+2026-12-13,Maintenance,0,0,0,5.75,5.75
+2026-12-14,Maintenance,18,0,0,4,148
+2026-12-14,Packaging,33,0,3,2,266
+2026-12-14,Production,51,0,3,4,412
+2026-12-14,Quality Assurance,11,0,1,1,89
+2026-12-14,Quality Control,16,1,1,4,132
+2026-12-14,Warehouse,12,0,0,0,96
+2026-12-15,Maintenance,16,1,1,4,132
+2026-12-15,Packaging,34,1,1,4,276
+2026-12-15,Production,51,1,2,10,418
+2026-12-15,Quality Assurance,11,0,1,0,88
+2026-12-15,Quality Control,17,0,1,0,136
+2026-12-15,Warehouse,12,0,0,4,100
+2026-12-16,Maintenance,18,0,0,2,146
+2026-12-16,Packaging,34,1,1,6,278
+2026-12-16,Production,51,1,2,9,417
+2026-12-16,Quality Assurance,11,0,1,4,92
+2026-12-16,Quality Control,16,0,2,0,128
+2026-12-16,Warehouse,11,1,0,2,90
+2026-12-17,Maintenance,18,0,0,4,148
+2026-12-17,Packaging,34,2,0,2,274
+2026-12-17,Production,52,0,2,4,420
+2026-12-17,Quality Assurance,12,0,0,0,96
+2026-12-17,Quality Control,18,0,0,0,144
+2026-12-17,Warehouse,11,0,1,0,88
+2026-12-18,Maintenance,18,0,0,0,144
+2026-12-18,Packaging,31,1,4,0,248
+2026-12-18,Production,51,0,3,8,416
+2026-12-18,Quality Assurance,10,0,2,5,85
+2026-12-18,Quality Control,15,2,1,4,124
+2026-12-18,Warehouse,11,1,0,0,88
+2026-12-19,Maintenance,18,0,0,0,144
+2026-12-19,Packaging,33,1,2,8,272
+2026-12-19,Production,51,1,2,10,418
+2026-12-19,Quality Assurance,12,0,0,0,96
+2026-12-19,Quality Control,16,0,2,0,128
+2026-12-19,Warehouse,9,0,3,0,72
+2026-12-21,Maintenance,17,0,1,0,136
+2026-12-21,Packaging,34,0,2,8,280
+2026-12-21,Production,52,1,1,7,423
+2026-12-21,Quality Assurance,12,0,0,0,96
+2026-12-21,Quality Control,17,0,1,0,136
+2026-12-21,Warehouse,11,0,1,5,93
+2026-12-22,Maintenance,17,0,1,0,136
+2026-12-22,Packaging,34,1,1,2,274
+2026-12-22,Production,51,0,3,8,416
+2026-12-22,Quality Assurance,10,1,1,2,82
+2026-12-22,Quality Control,17,0,1,0,136
+2026-12-22,Warehouse,11,0,1,0,88
+2026-12-23,Maintenance,17,1,0,0,136
+2026-12-23,Packaging,31,2,3,0,248
+2026-12-23,Production,51,1,2,1,409
+2026-12-23,Quality Assurance,12,0,0,1,97
+2026-12-23,Quality Control,16,0,2,4,132
+2026-12-23,Warehouse,11,0,1,0,88
+2026-12-24,Maintenance,16,0,2,0,128
+2026-12-24,Packaging,36,0,0,5,293
+2026-12-24,Production,50,1,3,0,400
+2026-12-24,Quality Assurance,12,0,0,0,96
+2026-12-24,Quality Control,17,1,0,5,141
+2026-12-24,Warehouse,12,0,0,2,98
+2026-12-25,Maintenance,0,0,0,4.75,4.75
+2026-12-26,Maintenance,16,1,1,0,128
+2026-12-26,Packaging,36,0,0,4,292
+2026-12-26,Production,52,1,1,8,424
+2026-12-26,Quality Assurance,10,1,1,0,80
+2026-12-26,Quality Control,16,1,1,0,128
+2026-12-26,Warehouse,10,0,2,4,84
+2026-12-27,Maintenance,0,0,0,3,3
+2026-12-28,Maintenance,17,0,1,0,136
+2026-12-28,Packaging,31,2,3,7,255
+2026-12-28,Production,51,0,3,2,410
+2026-12-28,Quality Assurance,11,0,1,1,89
+2026-12-28,Quality Control,18,0,0,8,152
+2026-12-28,Warehouse,11,0,1,0,88

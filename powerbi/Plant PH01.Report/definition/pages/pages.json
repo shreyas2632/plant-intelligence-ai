@@ -1,12 +1,22 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
   "pageOrder": [
+    "home",
     "executive",
+    "stakeholders",
     "finance",
+    "cash",
+    "sales",
+    "orders",
     "operations",
     "machines",
+    "quality",
+    "people",
     "supply",
-    "suppliers"
+    "suppliers",
+    "safety",
+    "energy",
+    "forecasts"
   ],
-  "activePageName": "executive"
+  "activePageName": "home"
 }

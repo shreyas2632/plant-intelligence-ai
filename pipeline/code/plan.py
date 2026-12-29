@@ -15,7 +15,8 @@ Yellow cells are for typing. What was typed there is read from the old file and 
 """
 import argparse, datetime as dt, json, math, os, shutil, sys, time, zipfile
 from pathlib import Path
-import mis as M, plan_data as D
+import mis as M, plan_data as D, warnings
+warnings.filterwarnings('ignore', module='openpyxl')                                                   # only typed cells are read; colours that openpyxl does not know do not matter
 from mis import L, LAKH, PRODUCT, month_end, back, fy_start, day, excel, serial, xlsxwriter
 from plan_data import P, NAME, STEPS, months
 PURPLE, BLACK, HEAD, PALE, EDGE, YELLOW, INK = '#5B2C83', '#262626', '#E4DAEF', '#F6F2FA', '#C9C1D3', '#FFF2CC', '#3B1B58'

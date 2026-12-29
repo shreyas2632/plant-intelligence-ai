@@ -23,11 +23,11 @@
                       "Entity": "Key Measures"
                     }
                   },
-                  "Property": "Supply Headline"
+                  "Property": "Supplier Headline"
                 }
               },
-              "queryRef": "Key Measures.Supply Headline",
-              "nativeQueryRef": "Supply Headline"
+              "queryRef": "Key Measures.Supplier Headline",
+              "nativeQueryRef": "Supplier Headline"
             }
           ]
         }

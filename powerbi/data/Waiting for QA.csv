@@ -1,0 +1,28 @@
+Batch,Product ID,State,Since,Days Waiting,Laboratory,Open Deviations
+B2600935,FG-104,Packed,2026-12-16,12,Pending,1
+B2600958,FG-105,Packed,2026-12-21,7,Approved,0
+B2600957,FG-105,Packed,2026-12-21,7,Pending,0
+B2600964,FG-102,Stopped before packing,2026-12-21,7,Not sampled,1
+B2600959,FG-105,Packed,2026-12-21,7,Approved,0
+B2600961,FG-102,Packed,2026-12-22,6,Approved,0
+B2600962,FG-102,Packed,2026-12-22,6,Pending,1
+B2600960,FG-105,Packed,2026-12-22,6,Approved,0
+B2600963,FG-102,Packed,2026-12-22,6,Pending,0
+B2600965,FG-104,Packed,2026-12-23,5,Pending,2
+B2600966,FG-104,Packed,2026-12-23,5,Approved,0
+B2600967,FG-104,Packed,2026-12-23,5,Approved,0
+B2600968,FG-104,Packed,2026-12-23,5,Pending,0
+B2600969,FG-104,Packed,2026-12-23,5,Approved,0
+B2600970,FG-103,Packed,2026-12-24,4,Pending,0
+B2600971,FG-103,Packed,2026-12-24,4,Pending,0
+B2600972,FG-103,Packed,2026-12-24,4,Pending,1
+B2600973,FG-103,Packed,2026-12-24,4,Pending,0
+B2600974,FG-103,Packed,2026-12-25,3,Pending,0
+B2600976,FG-102,Packed,2026-12-26,2,Pending,0
+B2600975,FG-103,Packed,2026-12-26,2,Pending,0
+B2600977,FG-102,Packed,2026-12-26,2,Pending,1
+B2600978,FG-102,Packed,2026-12-26,2,Pending,0
+B2600979,FG-104,Packed,2026-12-27,1,Pending,0
+B2600980,FG-104,Packed,2026-12-28,0,Pending,0
+B2600981,FG-104,Packed,2026-12-28,0,Pending,1
+B2600982,FG-104,Packed,2026-12-28,0,Pending,0

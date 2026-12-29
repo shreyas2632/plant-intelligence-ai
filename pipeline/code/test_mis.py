@@ -3,7 +3,7 @@
 import datetime as dt, json, os, re, shutil, sqlite3, subprocess, sys, tempfile, time, unittest, warnings
 from pathlib import Path
 warnings.filterwarnings('ignore'); HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); import mis, openpyxl
-DB = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / '5_master' / 'master.db'; D = dt.date; SHEETS = ['Summary', 'Operations', 'Quality', 'Engineering', 'Utilities', 'Manpower', 'Procurement', 'Stock', 'Sales', 'Sales & Cash', 'Finance']
+DB = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE.parent / '5_master' / 'master.db'; D = dt.date; SHEETS = ['Summary', 'Operations', 'Quality', 'Engineering', 'Utilities', 'Manpower', 'Procurement', 'Stock', 'Sales', 'Sales & Cash', 'Safety', 'Environment', 'Finance']
 def again(src, day=None):
     """The workbook with every stored value removed, another date typed in, and worked out again by LibreOffice."""
     d = Path(tempfile.mkdtemp()); w = openpyxl.load_workbook(src)
@@ -27,7 +27,7 @@ class Base(unittest.TestCase):
             elif on and w.cell(r, 2).value == name: return w.cell(r, c).value
         raise KeyError((sheet, section, name))
 class Numbers(Base):
-    def test_all_checks_pass(s): s.assertEqual([c[0] for c in s.m.check if not c[4]], []); s.assertEqual(len(s.m.check), 26 if BUSINESS else 20)
+    def test_all_checks_pass(s): s.assertEqual([c[0] for c in s.m.check if not c[4]], []); s.assertEqual(len(s.m.check), 31 if BUSINESS else 25)
     def test_batch_packed_twice_counts_once(s):
         q = sqlite3.connect(DB).execute("SELECT substr(f,1,7), SUM(b.packed_tablets)/1e5, COUNT(*) FROM (SELECT batch_id, MAX(finished_at) f, SUM(finished_at IS NULL) n FROM packaging_operations GROUP BY 1) JOIN batches b USING(batch_id) WHERE n=0 GROUP BY 1").fetchall(); s.assertGreater(s.one('SELECT COUNT(*)-COUNT(DISTINCT batch_id) FROM packaging_operations'), 5); s.assertGreater(len(q), 30)
         for m, tablets, batches in q: a = dt.date.fromisoformat(m + '-01'); e = min(mis.month_end(a), s.m.asof); s.assertAlmostEqual(s.m.value('packed', a, e), tablets, 4, m); s.assertEqual(s.m.value('bpk', a, e), batches, m)
@@ -48,10 +48,10 @@ class Numbers(Base):
         for d in (D(2025, 3, 31), D(2025, 11, 14), D(2026, 8, 31)):
             for k, lo, hi in (('jl1', 1, 30), ('jl2', 31, 60), ('jl3', 61, 9999)): s.assertAlmostEqual(s.m.value(k, d, d), s.one('SELECT SUM(i.gross_inr-COALESCE((SELECT SUM(credit_gross_inr) FROM customer_returns JOIN invoice_lines l USING(invoice_line_id) WHERE l.invoice_id=i.invoice_id),0)) FROM customer_invoices i WHERE (paid_on IS NULL OR date(paid_on)>?1) AND julianday(?1)-julianday(date(due_date)) BETWEEN ?2 AND ?3', d.isoformat(), lo, hi) / 1e5, 4, (d, k))
     def test_a_plant_without_these_files_still_works(s):
-        h = s.make(copy=True); c = sqlite3.connect(h / '5_master/master.db'); c.execute('PRAGMA foreign_keys=OFF'); [c.execute(f'DROP {k} IF EXISTS {n}') for k, n in [('VIEW', v) for v in ('v_order_book', 'v_receivables', 'v_ledger_balance', 'v_campaign_results')] + [('TABLE', t) for t in ('customer_returns', 'customer_receipts', 'supplier_payments', 'journal_entries', 'invoice_lines', 'customer_invoices', 'sales_enquiries', 'sales_orders', 'marketing_spend')]]; c.commit(); c.close(); s.assertIn('20 of 20 checks passed', mis.Mis(h).run())
+        h = s.make(copy=True); c = sqlite3.connect(h / '5_master/master.db'); c.execute('PRAGMA foreign_keys=OFF'); [c.execute(f'DROP {k} IF EXISTS {n}') for k, n in [('VIEW', v) for v in ('v_order_book', 'v_receivables', 'v_ledger_balance', 'v_campaign_results')] + [('TABLE', t) for t in ('customer_returns', 'customer_receipts', 'supplier_payments', 'journal_entries', 'invoice_lines', 'customer_invoices', 'sales_enquiries', 'sales_orders', 'marketing_spend')]]; c.commit(); c.close(); s.assertIn('25 of 25 checks passed', mis.Mis(h).run())
     def test_a_file_that_is_late_is_not_a_wrong_total(s):
         if not BUSINESS: s.skipTest('no sales and cash files')
-        h = s.make(copy=True); c = sqlite3.connect(h / '5_master/master.db'); c.execute('PRAGMA foreign_keys=OFF'); a = s.m.asof; q = (a - dt.timedelta(days=1)).isoformat(); c.execute("DELETE FROM data_quality_daily WHERE source='sap_ledger'"); c.execute("INSERT INTO data_quality_daily(source,data_day) VALUES('sap_ledger',?)", (q,)); c.execute('DELETE FROM journal_entries WHERE date(posted_on)>?', (q,)); c.commit(); c.close(); s.assertIn('26 of 26 checks passed', mis.Mis(h).run())
+        h = s.make(copy=True); c = sqlite3.connect(h / '5_master/master.db'); c.execute('PRAGMA foreign_keys=OFF'); a = s.m.asof; q = (a - dt.timedelta(days=1)).isoformat(); c.execute("DELETE FROM data_quality_daily WHERE source='sap_ledger'"); c.execute("INSERT INTO data_quality_daily(source,data_day) VALUES('sap_ledger',?)", (q,)); c.execute('DELETE FROM journal_entries WHERE date(posted_on)>?', (q,)); c.commit(); c.close(); s.assertIn('31 of 31 checks passed', mis.Mis(h).run())
     def test_daily_and_monthly_agree(s):
         for sh, sec in mis.S:
             for t, lines in sec:

@@ -1,0 +1,60 @@
+table Campaigns
+	lineageTag: fb7ed8e0-100d-5506-9e47-4e367edb4ad7
+
+	column Campaign
+		dataType: string
+		lineageTag: 414b40dd-fd0f-5cd2-b91f-45d2558fc89e
+		summarizeBy: none
+		sourceColumn: Campaign
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: ebcb348f-1339-5dec-a079-ef930fd4d946
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column Starts
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 009baa5e-93f8-5e9b-a44b-964eae7fa049
+		summarizeBy: none
+		sourceColumn: Starts
+
+	column 'Budget INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 88c44bf5-f569-5a96-8dc6-9d1706c7e12a
+		summarizeBy: none
+		sourceColumn: Budget INR
+
+	column 'Spent INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: cbe68537-3cf3-5e79-aae0-39bcf1accbbb
+		summarizeBy: none
+		sourceColumn: Spent INR
+
+	column Enquiries
+		dataType: int64
+		formatString: 0
+		lineageTag: 166ecc27-fbe3-5872-bf24-e418ba0d8649
+		summarizeBy: none
+		sourceColumn: Enquiries
+
+	column 'Orders Won INR'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: f2eb5d64-bf09-59cd-a400-03043809d12d
+		summarizeBy: none
+		sourceColumn: Orders Won INR
+
+	partition Campaigns = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Campaigns.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Campaign", type text}, {"Product ID", type text}, {"Starts", type date}, {"Budget INR", type number}, {"Spent INR", type number}, {"Enquiries", Int64.Type}, {"Orders Won INR", type number}}, "en-US")
+				in
+				    Typed

@@ -3,6 +3,30 @@
  "problems": [
   {
    "match": {
+    "check": "DOES NOT MATCH THE METER"
+   },
+   "cause": "The environment record was typed by hand, or the meter was corrected later",
+   "prevent": "Take the quantity from the meter file, not by hand",
+   "owner": "Maintenance"
+  },
+  {
+   "match": {
+    "check": "SEVERITY DOES NOT FIT|LOST DAYS WITHOUT A LOST TIME INJURY"
+   },
+   "cause": "The injury was classed wrongly, or the class was changed and the days were not",
+   "prevent": "The safety officer confirms the class within one day",
+   "owner": "Production"
+  },
+  {
+   "match": {
+    "check": "NO MANIFEST|WRONG WAY OUT"
+   },
+   "cause": "Hazardous waste left without its paper, or by a way that is not allowed for it",
+   "prevent": "No vehicle leaves before the manifest number is in the system",
+   "owner": "Maintenance"
+  },
+  {
+   "match": {
     "check": "DOCUMENT DOES NOT BALANCE",
     "table": "journal_entries"
    },

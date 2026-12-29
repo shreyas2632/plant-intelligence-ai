@@ -1,0 +1,48 @@
+table 'Customer Deliveries'
+	lineageTag: 855c5037-1444-5836-aae4-1d8339a7416b
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: ec724afa-bc41-5991-8dea-5cb967aa7896
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Customer ID'
+		dataType: string
+		isHidden
+		lineageTag: 136ce940-a921-5ead-87f4-9a108eb0c2cc
+		summarizeBy: none
+		sourceColumn: Customer ID
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 70cdd4fa-8d33-54c3-9a29-4fb4cc604b77
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column Orders
+		dataType: int64
+		formatString: 0
+		lineageTag: fb8bc535-bbb2-588e-8296-e0b36a8bb09e
+		summarizeBy: none
+		sourceColumn: Orders
+
+	column 'On Time'
+		dataType: int64
+		formatString: 0
+		lineageTag: 55a1607d-1de7-51b9-9b35-9c7f1e8f1b38
+		summarizeBy: none
+		sourceColumn: On Time
+
+	partition 'Customer Deliveries' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Customer Deliveries.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Customer ID", type text}, {"Product ID", type text}, {"Orders", Int64.Type}, {"On Time", Int64.Type}}, "en-US")
+				in
+				    Typed

@@ -5,9 +5,11 @@
 Python does the checking and every calculation. AI suggests the cause when a problem is new, and it explains the figures when you ask. A new fix is used only after a person approves it.
 
 > **All data is synthetic.** I made up the plant, its suppliers, customers and employees. Nothing here shows that any rule or certificate is met.
+>
+> Synthetic plant in India, figures in INR lakh (1 lakh = 100,000).
 
 ![Executive dashboard preview](docs/images/dashboard_executive.png)
-*This is a preview drawn from the project's data and measures, not a screenshot of Power BI.*
+*From the web version of the dashboards, drawn from the same data and measures as the Power BI project. It is not a screenshot of Power BI. Download [Dashboards.html](docs/sample_outputs/Dashboards.html) to click through all 16 pages in a browser or on a phone.*
 
 ## The problem
 
@@ -24,11 +26,11 @@ flowchart LR
   D --> P[A person decides]
   P -->|approved| E
   P -.->|becomes a rule, no AI next time| C
-  E --> F[MIS, finance and<br/>planning Excel, year plan]
+  E --> F[MIS, finance, planning,<br/>department and ESG Excel]
   E --> G[Forecasts and analysis]
   E --> H[Daily slides, review packs]
   E --> I[Audit files]
-  E --> J[Power BI model]
+  E --> J[15 dashboards<br/>Power BI and web page]
   E --> M[Data monitor<br/>late files, failed jobs]
   E --> K[(Safe copy<br/>without people)]
   G --> K
@@ -37,27 +39,63 @@ flowchart LR
 
 | Stage | What it does |
 |---|---|
-| Intake | Takes in 19 raw files, 16 of them on most mornings. It can tell when a file was not replaced since yesterday, and it keeps a dated copy that is never edited |
+| Intake | Takes in 22 raw files, 19 of them on most mornings. It can tell when a file was not replaced since yesterday, and it keeps a dated copy that is never edited |
 | Checks | Learns the normal range of each value from history. A doubtful row is held for someone to look at. It is never deleted |
 | Fixes | Saves an approved fix as a rule, so the same problem needs no AI the next time |
-| Master database | Holds 57 tables. Each changed value is logged with the old value, the new one and the file it came from |
+| Master database | Holds 68 tables. Each changed value is logged with the old value, the new one and the file it came from |
 | Data monitor | One page that shows which files came, what failed and what is still open |
 | Outputs | Works out each figure once, in one place. If the totals don't agree, the old file stays |
 | Plant Intelligence | Claude picks a read-only tool, Python works out the figure. The copy it reads is used only when 60 of 60 test questions are right |
 
-![Raw file flow](docs/images/raw_file_flow.png)
+![From raw files to reports](docs/images/reports_flow.png)
 
-The seven newest files are SAP-style exports for operations, procurement, sales orders, billing, payments, the ledger and marketing. They are not loose tables: an invoice must equal its dispatch, a receipt must point to an invoice, and debit must equal credit, or the row is held.
-
-They feed a new Sales & Cash page in the MIS: open orders, billing, money in and out, who owes money and how late they are.
+Ten of the files are SAP-style exports I added later: operations, procurement, sales orders, billing, payments, the ledger, marketing, safety, environment and ESG. They are not loose tables. An invoice must equal its dispatch, debit must equal credit, and the carbon must follow from the meter readings, or the row is held.
 
 ![Sales and cash page of the daily MIS](docs/images/mis_sales_cash.png)
+
+## One dashboard for each reader
+
+A home page shows one figure of each dashboard and opens it. The set is rebuilt after every run.
+
+| For | Dashboards |
+|---|---|
+| Upper management | Executive |
+| Stakeholders | Stakeholders, against last year |
+| Finance | Profit, Cash |
+| Sales | Sales, Order Book |
+| Procurement | Procurement, Suppliers |
+| Plant | Operations, Machines, Quality, People |
+| Safety and environment | Safety, Energy & Carbon |
+| Data | Forecasts & Data |
+
+![Home page](docs/images/dashboard_home.png)
+
+| Quality: one supplier stands out | Procurement: who is late and what runs out |
+|---|---|
+| ![Quality dashboard](docs/images/dashboard_quality.png) | ![Procurement dashboard](docs/images/dashboard_procurement.png) |
+
+| Cash: who owes money and how late | Energy, carbon and waste |
+|---|---|
+| ![Cash dashboard](docs/images/dashboard_cash.png) | ![Energy dashboard](docs/images/dashboard_energy.png) |
+
+I opened the first version, with six pages, in Power BI Desktop and it worked. The version here has 16 pages. Its files pass Microsoft's published format rules, but I have not opened it in Power BI Desktop yet.
+
+Department heads also get their own Excel file, and there is a safety report and an ESG report:
+
+| File | What it answers |
+|---|---|
+| Operations Report | Which batches are behind, what stopped the machines, who was missing |
+| Procurement Report | What to buy and by which day, which orders are late, which bills are due |
+| Sales Report | Which orders can ship, who bought less, whom to call for money |
+| Safety Report | Injuries, near misses, late actions, open permits |
+| ESG Report | Carbon, water, waste, compliance dates, supplier reviews, and what is still missing for BRSR Core |
 
 ## What it found in the synthetic plant
 
 1. **One supplier sits behind many of the rejected batches.** SUP-02's raw material is too coarse. That explains 17 of the 38 rejected batches, and it lowers tablet dissolution by 8.3 points.
-2. **You can see a press wearing out before it stops.** TCP-02 has a 66% chance of a wear breakdown in the next 7 days. Its usual level is 51%.
+2. **You can see a machine wearing out before it stops.** On 23 December the press TCP-02 had a 66% chance of a wear breakdown in the next 7 days. Its usual level is 51%.
 3. **Sales, not cost, sank the November profit.** EBITDA was INR 88.0 lakh, 69.9 below budget. Lower sales took away 80.0, and costs gave 10.1 back.
+4. **More sales, less profit.** From April to November sales are 4.3% above last year, but EBITDA fell from INR 829 to 810 lakh. Eight of 13 figures on the stakeholder page are worse than last year.
 
 A fair warning: the supplier and machine problems were planted in the data on purpose, and the same project then went looking for them. That proves the method works. It says nothing about a real plant.
 
@@ -124,7 +162,7 @@ Why EBITDA of November 2026 differs from budget
   ...
 ```
 
-- **The model never does the maths.** 145 figures come from one list that the MIS, the finance workbook and Power BI use too.
+- **The model never does the maths.** 187 figures come from one list that the MIS, the finance workbook and Power BI use too.
 - **It can only read.** Nine tools, no write access, no employee numbers in the copy. Text inside the records is never treated as an instruction.
 - **It says no.** Net profit after tax, bank balance or proof of GMP are not in the data, so it says so.
 - **Building it found a real mistake.** Its cross-check showed that batches packed a second time were counted twice: 15 batches, 0.7% to 2.2% too much output in 11 of 33 months. The 297 older tests had missed it, because they repeated the same assumption.
@@ -133,9 +171,9 @@ Why EBITDA of November 2026 differs from budget
 
 | Question | Result |
 |---|---|
-| Do the reports agree? | 176 dashboard figures compared with the MIS and finance engine, 0 different |
+| Do the reports agree? | 304 dashboard figures compared with the MIS and finance engine, 0 different |
 | Does the assistant answer right? | Its tools give 60 of 60. A small Claude model that had never seen the plant gave 58, 56, 59 and 60 of 60 in four rounds. I used the misses to improve the tools and I wrote the questions, so expect a little less on your own |
-| Does the code hold? | 451 tests of the pipeline and 71 checks of the forecasts and trials pass |
+| Does the code hold? | 500 tests of the pipeline and 71 checks of the forecasts and trials pass |
 | Do the forecasts work? | 18 of 25 clearly beat a simple rule on data they had not seen. 3 are weak, and 4 are no better than the simple rule. I left all 25 in |
 | Can the ranges be trusted? | A 90% range should be right 90% of the time. Cost, late deliveries and demand managed 81% to 84%. Now they hold 90% to 92%. Raw material use is still at 86% |
 | Does the money add up? | What customers owe is the same in the MIS, the ledger and a plain list of invoices. Money received matches the ledger too |
@@ -151,7 +189,7 @@ pip install -r requirements.txt
 python3 demo.py
 ```
 
-This takes about 3 minutes. It plays 15 mornings of plant files, some of them faulty, adds the seven business files on the last day, and builds the master database, both MIS files, the finance workbook, slides, review packs, audit files, Power BI tables, data monitor and the assistant in a new folder called `demo_run/`. To ask questions, double-click `demo_run/11_ask/Plant_Intelligence.mcpb` with the Claude desktop app installed and choose the folder `demo_run`. Nothing is sent anywhere and no AI is used. Run `python3 test.py` afterwards for the tests, or `python3 demo.py --ml` if you also want to train the forecasts.
+This takes about 3 minutes. It plays 15 mornings of plant files, some of them faulty, adds the ten business, safety and ESG files on the last day, and builds the master database, all Excel reports, slides, review packs, audit files, the Power BI project, the web dashboards, data monitor and the assistant in a new folder called `demo_run/`. Open `demo_run/10_powerbi/Dashboards.html` first; its forecast page stays empty until you train the forecasts. To ask questions, double-click `demo_run/11_ask/Plant_Intelligence.mcpb` with the Claude desktop app installed and choose the folder `demo_run`. Nothing is sent anywhere and no AI is used. Run `python3 test.py` afterwards for the tests, or `python3 demo.py --ml` if you also want to train the forecasts.
 
 To hide your own faults and see if it finds them (about 2 minutes, after the demo):
 
@@ -172,20 +210,14 @@ If you don't want to run anything, open [`docs/sample_outputs`](docs/sample_outp
 |---|---|
 | ![Profit statement](docs/images/finance_mis.png) | ![Review slides](docs/images/review_slides.png) |
 
-| Operations and quality | Supply chain |
-|---|---|
-| ![Operations dashboard preview](docs/images/dashboard_operations.png) | ![Supply chain dashboard preview](docs/images/dashboard_supply_chain.png) |
-
-I opened the Power BI project in Power BI Desktop and all six pages work.
-
 ![Forecast report](docs/images/forecast_report.png)
 
 | Folder | What is in it |
 |---|---|
 | `pipeline/` | The program: intake, checks, fixes, database, reports, forecasts, alarms (n8n or Google), tests |
-| `powerbi/` | Power BI project: one data model, six pages. Opens in Power BI Desktop on Windows |
+| `powerbi/` | Power BI project: one data model with 50 tables and 245 measures, home page and 15 dashboards. Opens in Power BI Desktop on Windows |
 | `data/` | The synthetic plant: 45 linked tables, 1.36 million rows, April 2024 to December 2026 |
-| `generator/` | The Python model that made the plant, and the script that makes the 16 business tables |
+| `generator/` | The Python model that made the plant, and the scripts that make the business, safety and ESG tables |
 | `docs/` | [How it works](docs/HOW_IT_WORKS.md), [plant scenario](docs/PLANT_SCENARIO.md), data dictionary, data model |
 
 ## Limits
@@ -194,7 +226,9 @@ I opened the Power BI project in Power BI Desktop and all six pages work.
 - It is one plant, and it runs on files. There is no live SAP or SCADA connection yet.
 - The new files are SAP-style. I made them up, they are not a real S/4HANA export. `pipeline/settings/connectors.json` lists 15 links to real systems and all of them are switched off.
 - The ledger covers sales, stock, buying and payments. Wages and overhead are not posted yet, so it cannot give a full balance sheet.
-- Of the seven new files the forecasts use only the open sales orders, and I made those orders from the dispatches. Real orders would help the demand forecast less. The Power BI pages do not use the new files yet.
+- Of the ten added files the forecasts use only the open sales orders, and I made those orders from the dispatches. Real orders would help the demand forecast less.
+- Injury records carry no name and no employee number. Scope 3, cooling gas and contractor hours are not in the ESG data.
+- The web dashboards are a picture of the Power BI pages with four periods to choose from. Filtering by a click works only in Power BI.
 - SQLite is fine for one plant and a few readers. For several plants I would move to PostgreSQL.
 - The targets and test limits are my assumptions. You can change them in `pipeline/settings/`.
 - When someone approves a fix, they type their name. No login proves it was them.

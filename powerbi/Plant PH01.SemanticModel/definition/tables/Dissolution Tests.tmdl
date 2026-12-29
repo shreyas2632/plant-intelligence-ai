@@ -1,0 +1,47 @@
+table 'Dissolution Tests'
+	lineageTag: 52fb72e7-56d4-5a99-81e3-2ee314748798
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 82b9252a-5780-5247-8d9d-d1dbf9eb48ee
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 2537c755-b226-53fb-84b0-67d9fd143476
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column 'Supplier ID'
+		dataType: string
+		isHidden
+		lineageTag: 1c2ec193-fbc2-54e7-a51b-d5ffc13f136b
+		summarizeBy: none
+		sourceColumn: Supplier ID
+
+	column Batch
+		dataType: string
+		lineageTag: 8bb6f142-e4ef-5606-954e-dafa834ee864
+		summarizeBy: none
+		sourceColumn: Batch
+
+	column Dissolution
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: afead16e-111b-5b62-863c-5883f2334708
+		summarizeBy: none
+		sourceColumn: Dissolution
+
+	partition 'Dissolution Tests' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Dissolution Tests.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Product ID", type text}, {"Supplier ID", type text}, {"Batch", type text}, {"Dissolution", type number}}, "en-US")
+				in
+				    Typed

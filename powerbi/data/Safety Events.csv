@@ -1,0 +1,716 @@
+Date,Place,Event,Event No,Severity,Cause,Events,Days Lost
+2024-04-02,Granulation,Unsafe Condition,3,No Injury,Not Trained,1,0
+2024-04-05,Utility block,Near Miss,2,No Injury,No Isolation,1,0
+2024-04-06,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2024-04-08,Granulation,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2024-04-08,Utility block,Unsafe Condition,3,No Injury,No Isolation,1,0
+2024-04-08,Utility block,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2024-04-16,Packaging,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2024-04-16,QC laboratory,Injury,1,First Aid,Wrong Tool,1,0
+2024-04-17,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-04-17,Granulation,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2024-04-17,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-04-18,Dispensing,Near Miss,2,No Injury,Extraction Weak,1,0
+2024-04-18,QC laboratory,Injury,1,First Aid,Work Place Not Tidy,1,0
+2024-04-21,Utility block,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2024-04-27,Compression,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2024-05-04,Packaging,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2024-05-08,Dispensing,Injury,1,First Aid,Not Trained,1,0
+2024-05-09,Utility block,Unsafe Condition,3,No Injury,No Isolation,1,0
+2024-05-14,Utility block,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2024-05-14,Warehouse,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2024-05-15,Compression,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-05-17,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-05-18,Granulation,Near Miss,2,No Injury,Extraction Weak,2,0
+2024-05-20,Packaging,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2024-05-22,Compression,Injury,1,First Aid,Extraction Weak,1,0
+2024-05-24,Dispensing,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2024-05-24,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2024-05-28,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2024-05-29,Warehouse,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2024-06-02,Coating,Injury,1,First Aid,No Insulation or Sign,1,0
+2024-06-04,Dispensing,Injury,1,First Aid,Work Place Not Tidy,1,0
+2024-06-05,Dispensing,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2024-06-06,QC laboratory,Unsafe Condition,3,No Injury,No Isolation,1,0
+2024-06-07,Compression,Near Miss,2,No Injury,Extraction Weak,1,0
+2024-06-07,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-06-07,Granulation,Spill,4,No Injury,Work Place Not Tidy,1,0
+2024-06-08,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2024-06-11,Coating,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2024-06-13,Dispensing,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2024-06-13,Granulation,Near Miss,2,No Injury,Extraction Weak,1,0
+2024-06-14,Granulation,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-06-15,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-06-15,Warehouse,Unsafe Condition,3,No Injury,No Marked Walkway,1,0
+2024-06-16,Coating,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-06-20,Packaging,Injury,1,First Aid,Guard Open or Missing,1,0
+2024-06-20,Packaging,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2024-06-25,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2024-06-29,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2024-07-01,Packaging,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2024-07-01,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2024-07-03,Utility block,Near Miss,2,No Injury,Wrong Tool,1,0
+2024-07-06,Coating,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2024-07-06,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2024-07-08,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2024-07-09,Compression,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-07-09,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2024-07-10,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2024-07-10,Packaging,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2024-07-11,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-07-16,Utility block,Unsafe Condition,3,No Injury,Not Trained,1,0
+2024-07-17,Compression,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2024-07-17,Granulation,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2024-07-18,Compression,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2024-07-18,Granulation,Near Miss,2,No Injury,Mask Not Worn,1,0
+2024-07-20,Packaging,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2024-07-20,Warehouse,Injury,1,First Aid,Work Place Not Tidy,1,0
+2024-07-22,Granulation,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-07-23,Compression,Spill,4,No Injury,Work Place Not Tidy,1,0
+2024-07-23,Warehouse,Near Miss,2,No Injury,No Marked Walkway,1,0
+2024-07-24,QC laboratory,Unsafe Condition,3,No Injury,Not Trained,1,0
+2024-08-02,Dispensing,Injury,1,First Aid,Extraction Weak,1,0
+2024-08-03,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-08-06,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2024-08-08,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2024-08-09,Compression,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2024-08-09,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2024-08-10,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-08-11,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2024-08-16,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-08-17,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-08-20,Coating,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2024-08-20,Warehouse,Unsafe Condition,3,No Injury,No Marked Walkway,1,0
+2024-08-20,Warehouse,Unsafe Condition,3,No Injury,Not Trained,1,0
+2024-08-21,Granulation,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2024-08-22,Compression,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2024-08-28,Coating,Spill,4,No Injury,Work Place Not Tidy,1,0
+2024-08-28,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2024-08-29,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2024-08-29,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2024-08-30,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2024-08-31,Dispensing,Spill,4,No Injury,Wrong Tool,1,0
+2024-09-06,Packaging,Near Miss,2,No Injury,Wrong Tool,1,0
+2024-09-08,Coating,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2024-09-12,QC laboratory,Spill,4,No Injury,Wrong Tool,1,0
+2024-09-13,Utility block,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2024-09-14,Dispensing,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2024-09-16,Compression,Near Miss,2,No Injury,Mask Not Worn,1,0
+2024-09-17,Compression,Unsafe Condition,3,No Injury,Not Trained,1,0
+2024-09-19,Packaging,Spill,4,No Injury,Work Place Not Tidy,1,0
+2024-09-19,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2024-09-19,Warehouse,Unsafe Condition,3,No Injury,Not Trained,1,0
+2024-09-21,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2024-09-25,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2024-09-25,Packaging,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2024-09-30,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2024-10-08,Coating,Injury,1,First Aid,Gloves Not Worn,1,0
+2024-10-08,Compression,Unsafe Condition,3,No Injury,Mask Not Worn,1,0
+2024-10-09,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-10-10,Compression,Injury,1,First Aid,Extraction Weak,1,0
+2024-10-10,Dispensing,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2024-10-10,Granulation,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2024-10-12,Compression,Near Miss,2,No Injury,Not Trained,1,0
+2024-10-14,Compression,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2024-10-14,Compression,Unsafe Condition,3,No Injury,Not Trained,1,0
+2024-10-17,Coating,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2024-10-18,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-10-22,Warehouse,Near Miss,2,No Injury,Wrong Tool,1,0
+2024-10-24,Coating,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2024-10-25,Dispensing,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2024-10-25,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2024-10-26,Granulation,Near Miss,2,No Injury,Not Trained,1,0
+2024-11-02,Utility block,Injury,1,Lost Time,Not Trained,1,4
+2024-11-04,Granulation,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2024-11-06,Granulation,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2024-11-07,Coating,Injury,1,Medical Treatment,No Insulation or Sign,1,0
+2024-11-07,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2024-11-11,Packaging,Injury,1,First Aid,Short Cut Taken,1,0
+2024-11-11,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2024-11-12,Compression,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2024-11-13,Utility block,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2024-11-16,Coating,Injury,1,First Aid,Work Place Not Tidy,1,0
+2024-11-16,Packaging,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2024-11-17,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2024-11-19,Compression,Unsafe Condition,3,No Injury,Not Trained,1,0
+2024-11-21,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2024-11-22,Coating,Near Miss,2,No Injury,Wrong Tool,1,0
+2024-11-22,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2024-11-24,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2024-11-28,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2024-11-30,Warehouse,Unsafe Condition,3,No Injury,No Marked Walkway,1,0
+2024-12-02,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2024-12-04,Warehouse,Injury,1,First Aid,Speed,1,0
+2024-12-05,Compression,Spill,4,No Injury,Work Place Not Tidy,1,0
+2024-12-09,Coating,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2024-12-10,Compression,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2024-12-12,Compression,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2024-12-18,Packaging,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2024-12-20,Packaging,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2024-12-22,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2024-12-23,Utility block,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2024-12-28,Granulation,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2024-12-30,Granulation,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2024-12-30,Warehouse,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2024-12-31,Utility block,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2025-01-01,Dispensing,Spill,4,No Injury,Work Place Not Tidy,1,0
+2025-01-03,Compression,Near Miss,2,No Injury,Short Cut Taken,1,0
+2025-01-03,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-01-03,Warehouse,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-01-07,Coating,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-01-08,Packaging,Spill,4,No Injury,Work Place Not Tidy,1,0
+2025-01-10,Warehouse,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-01-15,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-01-15,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2025-01-16,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2025-01-17,Compression,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-01-17,Packaging,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2025-01-17,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-01-23,Compression,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-01-24,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2025-01-24,Warehouse,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-01-25,Compression,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-01-28,Compression,Spill,4,No Injury,Work Place Not Tidy,1,0
+2025-01-28,Dispensing,Unsafe Condition,3,No Injury,Mask Not Worn,1,0
+2025-01-29,Granulation,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-01-30,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-01-31,Coating,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-01-31,Compression,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-02-03,Compression,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-02-03,QC laboratory,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-02-05,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-02-06,Packaging,Injury,1,Lost Time,Short Cut Taken,1,10
+2025-02-09,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-02-11,Dispensing,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-02-11,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2025-02-12,Utility block,Unsafe Condition,3,No Injury,No Isolation,1,0
+2025-02-12,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2025-02-13,Dispensing,Spill,4,No Injury,Wrong Tool,1,0
+2025-02-14,Dispensing,Injury,1,Medical Treatment,Extraction Weak,1,0
+2025-02-14,Warehouse,Injury,1,First Aid,Speed,1,0
+2025-02-18,Compression,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-02-18,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2025-02-21,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-02-21,Warehouse,Unsafe Condition,3,No Injury,Speed,1,0
+2025-02-23,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-02-24,Packaging,Spill,4,No Injury,Wrong Tool,1,0
+2025-02-28,Compression,Unsafe Condition,3,No Injury,Mask Not Worn,1,0
+2025-03-01,Utility block,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-03-03,Utility block,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2025-03-04,Compression,Injury,1,Medical Treatment,Extraction Weak,1,0
+2025-03-07,Utility block,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2025-03-07,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2025-03-08,QC laboratory,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-03-08,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2025-03-08,Utility block,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-03-08,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2025-03-10,Compression,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-03-10,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-03-11,Coating,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2025-03-11,Coating,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-03-11,Packaging,Injury,1,First Aid,Guard Open or Missing,1,0
+2025-03-12,Warehouse,Unsafe Condition,3,No Injury,No Marked Walkway,1,0
+2025-03-18,Dispensing,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-03-19,Coating,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-03-20,Granulation,Unsafe Condition,3,No Injury,Mask Not Worn,1,0
+2025-03-21,Dispensing,Near Miss,2,No Injury,Not Trained,1,0
+2025-03-21,Utility block,Near Miss,2,No Injury,Not Trained,1,0
+2025-03-23,Granulation,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-03-25,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-04-03,Packaging,Spill,4,No Injury,Work Place Not Tidy,1,0
+2025-04-04,Compression,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-04-04,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-04-04,Warehouse,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-04-05,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-04-08,Compression,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-04-08,Granulation,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2025-04-10,Coating,Near Miss,2,No Injury,Not Trained,1,0
+2025-04-11,Granulation,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2025-04-11,Granulation,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-04-15,Dispensing,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-04-16,Warehouse,Near Miss,2,No Injury,Not Trained,1,0
+2025-04-17,Granulation,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-04-17,Warehouse,Near Miss,2,No Injury,Wrong Tool,1,0
+2025-04-19,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-04-23,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-04-23,Packaging,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-04-29,QC laboratory,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-04-30,Dispensing,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-05-05,Granulation,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-05-05,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2025-05-06,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-05-07,Warehouse,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-05-08,Dispensing,Injury,1,First Aid,Work Place Not Tidy,1,0
+2025-05-09,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2025-05-10,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-05-12,Warehouse,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-05-16,Utility block,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-05-19,Compression,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-05-27,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2025-05-28,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2025-05-29,Warehouse,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-06-02,Compression,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-06-03,Coating,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-06-04,Dispensing,Near Miss,2,No Injury,Mask Not Worn,1,0
+2025-06-04,QC laboratory,Unsafe Condition,3,No Injury,No Isolation,1,0
+2025-06-06,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2025-06-06,Packaging,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-06-07,Packaging,Unsafe Condition,3,No Injury,Not Trained,2,0
+2025-06-08,Packaging,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-06-11,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-06-11,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-06-11,Warehouse,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-06-12,Coating,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-06-12,Dispensing,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-06-12,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-06-12,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-06-17,Coating,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2025-06-17,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-06-17,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-06-18,Coating,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-06-18,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2025-06-18,Packaging,Spill,4,No Injury,Work Place Not Tidy,1,0
+2025-06-19,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-06-19,Warehouse,Unsafe Condition,3,No Injury,No Marked Walkway,1,0
+2025-06-20,Compression,Unsafe Condition,3,No Injury,Mask Not Worn,1,0
+2025-06-20,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-06-22,Coating,Injury,1,First Aid,No Insulation or Sign,1,0
+2025-06-23,Granulation,Near Miss,2,No Injury,Extraction Weak,1,0
+2025-06-24,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-06-24,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-06-25,Warehouse,Near Miss,2,No Injury,Wrong Tool,1,0
+2025-06-26,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-06-26,Compression,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-06-27,Warehouse,Unsafe Condition,3,No Injury,Speed,1,0
+2025-06-28,Dispensing,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-06-29,Compression,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-07-02,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-07-04,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2025-07-05,Dispensing,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-07-07,Compression,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-07-08,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-07-10,Utility block,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-07-11,Compression,Unsafe Condition,3,No Injury,Mask Not Worn,1,0
+2025-07-11,Warehouse,Near Miss,2,No Injury,No Marked Walkway,1,0
+2025-07-12,Compression,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-07-12,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2025-07-14,Compression,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-07-15,Granulation,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-07-16,Dispensing,Near Miss,2,No Injury,Wrong Tool,1,0
+2025-07-17,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-07-17,Packaging,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-07-17,Packaging,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-07-23,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-07-23,Dispensing,Near Miss,2,No Injury,Extraction Weak,1,0
+2025-07-23,QC laboratory,Near Miss,2,No Injury,Wrong Tool,1,0
+2025-07-25,Dispensing,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-07-25,Packaging,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2025-07-29,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2025-08-06,Compression,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2025-08-08,Packaging,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-08-08,Warehouse,Unsafe Condition,3,No Injury,Speed,1,0
+2025-08-12,Packaging,Injury,1,First Aid,No Insulation or Sign,1,0
+2025-08-12,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2025-08-12,Utility block,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-08-13,Granulation,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2025-08-13,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-08-14,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2025-08-15,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-08-16,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-08-16,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-08-16,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2025-08-19,Coating,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-08-21,Dispensing,Unsafe Condition,3,No Injury,Mask Not Worn,1,0
+2025-08-21,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-08-23,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-08-23,Warehouse,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-08-24,Dispensing,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-08-25,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2025-08-26,Compression,Injury,1,First Aid,Extraction Weak,1,0
+2025-08-27,Compression,Near Miss,2,No Injury,Not Trained,1,0
+2025-08-30,Compression,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-08-30,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-08-31,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-09-01,Compression,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-09-01,Dispensing,Near Miss,2,No Injury,Mask Not Worn,1,0
+2025-09-04,Coating,Injury,1,First Aid,Work Place Not Tidy,1,0
+2025-09-04,Compression,Injury,1,First Aid,Guard Open or Missing,1,0
+2025-09-04,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-09-06,QC laboratory,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-09-10,Utility block,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-09-11,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-09-11,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-09-13,Granulation,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2025-09-15,Dispensing,Near Miss,2,No Injury,Extraction Weak,1,0
+2025-09-15,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-09-16,Warehouse,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-09-17,Granulation,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-09-20,Coating,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-09-20,Warehouse,Unsafe Condition,3,No Injury,Speed,1,0
+2025-09-22,Coating,Near Miss,2,No Injury,Not Trained,1,0
+2025-09-22,Dispensing,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-09-23,Utility block,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-09-24,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-09-25,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-09-25,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2025-09-29,Compression,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-09-29,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,2,0
+2025-09-30,Compression,Unsafe Condition,3,No Injury,Mask Not Worn,1,0
+2025-09-30,Packaging,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-10-04,Compression,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-10-05,Packaging,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2025-10-05,Warehouse,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-10-06,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-10-06,Granulation,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2025-10-06,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-10-07,Compression,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-10-07,Packaging,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2025-10-07,QC laboratory,Near Miss,2,No Injury,Not Trained,1,0
+2025-10-10,Dispensing,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-10-13,Dispensing,Unsafe Condition,3,No Injury,Mask Not Worn,1,0
+2025-10-15,Granulation,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2025-10-18,Dispensing,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-10-19,Dispensing,Near Miss,2,No Injury,Extraction Weak,1,0
+2025-10-19,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-10-23,Dispensing,Spill,4,No Injury,Work Place Not Tidy,1,0
+2025-10-24,Packaging,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2025-10-26,Utility block,Injury,1,First Aid,Work Place Not Tidy,1,0
+2025-10-27,Coating,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-10-28,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-11-01,Compression,Near Miss,2,No Injury,Not Trained,1,0
+2025-11-01,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2025-11-01,Packaging,Near Miss,2,No Injury,Wrong Tool,1,0
+2025-11-01,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-11-01,Utility block,Unsafe Condition,3,No Injury,No Isolation,1,0
+2025-11-03,Coating,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2025-11-05,Coating,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-11-06,Coating,Injury,1,First Aid,Gloves Not Worn,1,0
+2025-11-06,Warehouse,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-11-08,Compression,Injury,1,First Aid,Guard Open or Missing,1,0
+2025-11-12,Compression,Spill,4,No Injury,Work Place Not Tidy,1,0
+2025-11-12,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2025-11-13,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-11-14,Packaging,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2025-11-15,Compression,Near Miss,2,No Injury,Not Trained,1,0
+2025-11-15,Compression,Near Miss,2,No Injury,Short Cut Taken,1,0
+2025-11-15,Compression,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-11-15,Packaging,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-11-15,Utility block,Near Miss,2,No Injury,Not Trained,1,0
+2025-11-19,Packaging,Spill,4,No Injury,Not Trained,1,0
+2025-11-21,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2025-11-24,QC laboratory,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-11-24,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2025-11-24,Utility block,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-11-28,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,3,0
+2025-11-29,Granulation,Injury,1,Medical Treatment,Extraction Weak,1,0
+2025-12-01,Packaging,Injury,1,First Aid,No Insulation or Sign,1,0
+2025-12-01,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-12-01,Utility block,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-12-03,QC laboratory,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2025-12-09,Compression,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2025-12-09,Compression,Near Miss,2,No Injury,Mask Not Worn,1,0
+2025-12-09,Granulation,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2025-12-10,Packaging,Injury,1,First Aid,Not Trained,1,0
+2025-12-11,Compression,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2025-12-13,Dispensing,Near Miss,2,No Injury,Wrong Tool,1,0
+2025-12-13,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-12-13,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2025-12-16,Compression,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2025-12-16,Dispensing,Near Miss,2,No Injury,Wrong Tool,1,0
+2025-12-17,Compression,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2025-12-18,Dispensing,Near Miss,2,No Injury,Mask Not Worn,1,0
+2025-12-19,Coating,Injury,1,First Aid,No Insulation or Sign,1,0
+2025-12-20,Coating,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2025-12-20,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2025-12-22,QC laboratory,Near Miss,2,No Injury,No Isolation,1,0
+2025-12-23,Granulation,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2025-12-25,Packaging,Near Miss,2,No Injury,Wrong Tool,1,0
+2025-12-25,Utility block,Unsafe Condition,3,No Injury,No Isolation,1,0
+2025-12-28,Granulation,Near Miss,2,No Injury,Extraction Weak,1,0
+2025-12-29,Warehouse,Unsafe Condition,3,No Injury,Not Trained,1,0
+2025-12-30,Granulation,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2026-01-02,Coating,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-01-05,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2026-01-07,Coating,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-01-07,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-01-09,Compression,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-01-10,Packaging,Spill,4,No Injury,Wrong Tool,1,0
+2026-01-13,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-01-13,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-01-14,QC laboratory,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-01-15,Coating,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2026-01-19,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-01-21,Compression,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2026-01-22,Packaging,Spill,4,No Injury,Work Place Not Tidy,1,0
+2026-01-23,Coating,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2026-01-23,Granulation,Near Miss,2,No Injury,Extraction Weak,1,0
+2026-01-24,Dispensing,Near Miss,2,No Injury,Extraction Weak,1,0
+2026-01-25,Coating,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-01-27,Compression,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-01-28,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2026-01-28,Warehouse,Near Miss,2,No Injury,No Marked Walkway,1,0
+2026-01-30,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-02-03,Granulation,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2026-02-03,Packaging,Injury,1,Medical Treatment,Not Trained,1,0
+2026-02-04,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-02-05,Compression,Near Miss,2,No Injury,Not Trained,1,0
+2026-02-05,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-02-06,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-02-07,Warehouse,Near Miss,2,No Injury,Wrong Tool,1,0
+2026-02-09,Compression,Injury,1,First Aid,Short Cut Taken,1,0
+2026-02-09,Granulation,Injury,1,First Aid,Guard Open or Missing,1,0
+2026-02-11,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-02-11,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-02-12,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,2,0
+2026-02-13,Granulation,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-02-16,Coating,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-02-18,Dispensing,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-02-19,Granulation,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-02-19,Packaging,Fire,5,No Injury,No Isolation,1,0
+2026-02-19,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-02-19,Warehouse,Unsafe Condition,3,No Injury,Speed,1,0
+2026-02-20,Packaging,Injury,1,First Aid,Short Cut Taken,1,0
+2026-02-22,Warehouse,Unsafe Condition,3,No Injury,Speed,1,0
+2026-02-23,Warehouse,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-02-25,Packaging,Near Miss,2,No Injury,Work Place Not Tidy,2,0
+2026-02-26,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2026-02-27,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-03-01,Granulation,Near Miss,2,No Injury,Wrong Tool,1,0
+2026-03-02,Compression,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-03-04,Utility block,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-03-05,Compression,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-03-06,Granulation,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-03-06,QC laboratory,Near Miss,2,No Injury,Not Trained,1,0
+2026-03-06,Utility block,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-03-07,Coating,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-03-11,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2026-03-11,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-03-12,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-03-13,Warehouse,Unsafe Condition,3,No Injury,Speed,1,0
+2026-03-14,Warehouse,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-03-15,Granulation,Spill,4,No Injury,Not Trained,1,0
+2026-03-17,Coating,Near Miss,2,No Injury,Not Trained,1,0
+2026-03-17,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-03-17,QC laboratory,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-03-17,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2026-03-18,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2026-03-21,Compression,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-03-21,Utility block,Near Miss,2,No Injury,No Isolation,1,0
+2026-03-22,Coating,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2026-03-23,Packaging,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-03-23,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-03-24,Packaging,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2026-03-24,Warehouse,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-04-04,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-04-04,Granulation,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2026-04-07,Compression,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-04-08,Granulation,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-04-08,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-04-13,Granulation,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-04-13,Warehouse,Unsafe Condition,3,No Injury,Speed,1,0
+2026-04-14,Warehouse,Injury,1,First Aid,Speed,1,0
+2026-04-14,Warehouse,Near Miss,2,No Injury,Speed,1,0
+2026-04-14,Warehouse,Unsafe Condition,3,No Injury,Speed,1,0
+2026-04-15,Utility block,Unsafe Condition,3,No Injury,No Isolation,1,0
+2026-04-17,Coating,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-04-17,Compression,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-04-17,Dispensing,Near Miss,2,No Injury,Extraction Weak,1,0
+2026-04-18,Compression,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-04-21,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-04-23,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-04-24,Compression,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2026-04-27,Packaging,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-04-27,Warehouse,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-04-29,Dispensing,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-04-29,Packaging,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2026-05-05,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-05-05,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-05-05,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-05-06,Granulation,Near Miss,2,No Injury,Mask Not Worn,1,0
+2026-05-06,Warehouse,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-05-07,Packaging,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-05-07,Utility block,Injury,1,First Aid,Wrong Tool,1,0
+2026-05-07,Utility block,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2026-05-08,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-05-09,Utility block,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2026-05-11,Packaging,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2026-05-11,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-05-14,Warehouse,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-05-18,Utility block,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-05-21,Compression,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-05-21,Compression,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2026-05-22,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-05-23,Warehouse,Near Miss,2,No Injury,No Marked Walkway,1,0
+2026-05-26,Utility block,Injury,1,First Aid,Poor Maintenance,1,0
+2026-05-27,Utility block,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-05-28,Utility block,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-05-29,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-05-29,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-06-02,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-06-03,Dispensing,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-06-05,Dispensing,Near Miss,2,No Injury,Not Trained,1,0
+2026-06-06,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2026-06-06,QC laboratory,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-06-08,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-06-10,Packaging,Near Miss,2,No Injury,Wrong Tool,1,0
+2026-06-11,Coating,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-06-11,Coating,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2026-06-15,QC laboratory,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-06-15,Utility block,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2026-06-15,Utility block,Spill,4,No Injury,Wrong Tool,1,0
+2026-06-15,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2026-06-16,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-06-17,Dispensing,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-06-19,Warehouse,Near Miss,2,No Injury,Not Trained,1,0
+2026-06-20,QC laboratory,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-06-22,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2026-06-24,Compression,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-06-24,Dispensing,Unsafe Condition,3,No Injury,Mask Not Worn,1,0
+2026-06-24,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-06-24,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-06-27,Warehouse,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-06-29,Compression,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-06-30,Packaging,Injury,1,First Aid,Guard Open or Missing,1,0
+2026-07-02,QC laboratory,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-07-03,Utility block,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-07-06,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2026-07-08,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-07-09,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2026-07-09,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-07-10,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-07-11,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-07-14,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-07-14,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2026-07-17,Packaging,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-07-20,Granulation,Near Miss,2,No Injury,Not Trained,1,0
+2026-07-21,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-07-27,Packaging,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2026-07-28,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-07-29,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-07-31,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-08-01,Granulation,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2026-08-01,Packaging,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-08-04,Granulation,Near Miss,2,No Injury,Not Trained,1,0
+2026-08-05,Granulation,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2026-08-05,Utility block,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-08-06,Compression,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-08-06,QC laboratory,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-08-07,Compression,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-08-07,Dispensing,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-08-10,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-08-13,Packaging,Near Miss,2,No Injury,Wrong Tool,1,0
+2026-08-14,Coating,Near Miss,2,No Injury,Wrong Tool,1,0
+2026-08-14,Dispensing,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-08-15,Warehouse,Unsafe Condition,3,No Injury,No Marked Walkway,1,0
+2026-08-18,Utility block,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-08-20,Packaging,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2026-08-21,Coating,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2026-08-22,Packaging,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-08-22,Utility block,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-08-25,Granulation,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2026-08-25,Packaging,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2026-08-27,Compression,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-08-27,Granulation,Near Miss,2,No Injury,Mask Not Worn,1,0
+2026-08-29,Compression,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2026-08-31,Compression,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2026-08-31,Utility block,Near Miss,2,No Injury,Poor Maintenance,1,0
+2026-09-02,Coating,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-09-02,Compression,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-09-03,Granulation,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-09-03,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-09-03,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2026-09-07,Compression,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-09-10,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-09-10,Granulation,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-09-11,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-09-15,Utility block,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-09-16,Compression,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-09-16,Compression,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-09-16,Granulation,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-09-18,Granulation,Near Miss,2,No Injury,Extraction Weak,1,0
+2026-09-18,Utility block,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2026-09-24,Granulation,Near Miss,2,No Injury,Extraction Weak,1,0
+2026-09-24,Packaging,Injury,1,First Aid,Work Place Not Tidy,1,0
+2026-09-24,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2026-09-25,Dispensing,Near Miss,2,No Injury,Extraction Weak,1,0
+2026-09-29,Warehouse,Unsafe Condition,3,No Injury,No Marked Walkway,1,0
+2026-10-01,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2026-10-01,Utility block,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-10-06,Packaging,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-10-07,Coating,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2026-10-07,Granulation,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2026-10-07,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-10-08,Utility block,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-10-09,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-10-10,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-10-14,Dispensing,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-10-14,Packaging,Near Miss,2,No Injury,Wrong Tool,1,0
+2026-10-15,Compression,Near Miss,2,No Injury,Extraction Weak,1,0
+2026-10-15,Utility block,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-10-17,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2026-10-17,Packaging,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2026-10-18,Packaging,Near Miss,2,No Injury,Guard Open or Missing,1,0
+2026-10-18,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-10-19,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-10-21,Packaging,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2026-10-21,Utility block,Near Miss,2,No Injury,No Isolation,1,0
+2026-10-23,Granulation,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2026-10-24,Coating,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2026-10-27,Granulation,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-10-28,Coating,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-10-28,Utility block,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-10-29,Utility block,Near Miss,2,No Injury,Under Investigation,1,0
+2026-11-03,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-11-06,Coating,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-11-06,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-11-07,Granulation,Near Miss,2,No Injury,Wrong Tool,1,0
+2026-11-08,Granulation,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-11-11,Compression,Near Miss,2,No Injury,Short Cut Taken,1,0
+2026-11-11,Granulation,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-11-11,QC laboratory,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-11-11,Warehouse,Unsafe Condition,3,No Injury,No Marked Walkway,1,0
+2026-11-12,Granulation,Unsafe Condition,3,No Injury,Extraction Weak,1,0
+2026-11-12,Utility block,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-11-13,Granulation,Unsafe Condition,3,No Injury,Under Investigation,1,0
+2026-11-14,Packaging,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2026-11-16,Packaging,Near Miss,2,No Injury,Not Trained,1,0
+2026-11-17,Granulation,Unsafe Condition,3,No Injury,No Insulation or Sign,1,0
+2026-11-17,Packaging,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2026-11-17,Utility block,Injury,1,First Aid,Poor Maintenance,1,0
+2026-11-17,Utility block,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-11-17,Warehouse,Near Miss,2,No Injury,Not Trained,1,0
+2026-11-18,Granulation,Near Miss,2,No Injury,Not Trained,1,0
+2026-11-19,Dispensing,Near Miss,2,No Injury,Under Investigation,1,0
+2026-11-19,Packaging,Near Miss,2,No Injury,No Insulation or Sign,1,0
+2026-11-19,Packaging,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-11-20,Dispensing,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-11-24,Packaging,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-11-27,Granulation,Near Miss,2,No Injury,Wrong Tool,1,0
+2026-11-28,QC laboratory,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-11-29,Packaging,Unsafe Condition,3,No Injury,Wrong Tool,1,0
+2026-12-02,Coating,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2026-12-03,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-12-04,Compression,Unsafe Condition,3,No Injury,Short Cut Taken,1,0
+2026-12-04,QC laboratory,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-12-04,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-12-04,Utility block,Unsafe Condition,3,No Injury,Poor Maintenance,1,0
+2026-12-06,Dispensing,Near Miss,2,No Injury,Extraction Weak,1,0
+2026-12-08,Granulation,Unsafe Condition,3,No Injury,Gloves Not Worn,1,0
+2026-12-10,Utility block,Unsafe Condition,3,No Injury,Under Investigation,1,0
+2026-12-11,Packaging,Injury,1,First Aid,Under Investigation,1,0
+2026-12-11,Packaging,Unsafe Condition,3,No Injury,Under Investigation,1,0
+2026-12-11,QC laboratory,Unsafe Condition,3,No Injury,Work Place Not Tidy,1,0
+2026-12-12,Packaging,Unsafe Condition,3,No Injury,Under Investigation,1,0
+2026-12-15,Granulation,Unsafe Condition,3,No Injury,Under Investigation,1,0
+2026-12-15,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-12-16,Packaging,Unsafe Condition,3,No Injury,Under Investigation,1,0
+2026-12-17,Packaging,Near Miss,2,No Injury,Gloves Not Worn,1,0
+2026-12-17,Packaging,Unsafe Condition,3,No Injury,Under Investigation,1,0
+2026-12-17,QC laboratory,Unsafe Condition,3,No Injury,Not Trained,1,0
+2026-12-18,Coating,Unsafe Condition,3,No Injury,Under Investigation,1,0
+2026-12-18,Packaging,Near Miss,2,No Injury,Work Place Not Tidy,1,0
+2026-12-18,Packaging,Unsafe Condition,3,No Injury,Guard Open or Missing,1,0
+2026-12-19,Granulation,Unsafe Condition,3,No Injury,Under Investigation,1,0
+2026-12-19,Utility block,Near Miss,2,No Injury,No Isolation,1,0
+2026-12-28,Compression,Near Miss,2,No Injury,Under Investigation,1,0
+2026-12-28,Granulation,Unsafe Condition,3,No Injury,Under Investigation,1,0

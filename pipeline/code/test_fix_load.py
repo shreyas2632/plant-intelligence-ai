@@ -89,6 +89,6 @@ class Master(Base2):
         s.with_master(); s.new(); k = L.Loader(s.dir, at(D2, '09:50')); k.backup = lambda: 1 / 0; a = s.m('SELECT COUNT(*) FROM batch_steps')
         with s.assertRaises(I.Problem): k.run()
         s.assertEqual(s.m('SELECT COUNT(*) FROM batch_steps'), a); s.assertEqual(s.m('SELECT result FROM _load_log ORDER BY load_id DESC LIMIT 1'), [('FAILED',)])
-    def test_views_work(s): s.with_master(); s.new(); s.load(); later = {'v_order_book', 'v_receivables', 'v_ledger_balance', 'v_campaign_results'}; [s.assertTrue(s.m(f'SELECT * FROM {v} LIMIT 1') or v in later, v) for v in L.VIEWS]      # the later ones have their own tests in test_business.py
+    def test_views_work(s): s.with_master(); s.new(); s.load(); later = {'v_safety_open', 'v_waste_in_store', 'v_carbon_monthly', 'v_order_book', 'v_receivables', 'v_ledger_balance', 'v_campaign_results'}; [s.assertTrue(s.m(f'SELECT * FROM {v} LIMIT 1') or v in later, v) for v in L.VIEWS]      # the later ones have their own tests in test_business.py
 if __name__ == '__main__':
     q = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(k) for k in (Rules, People, Master)); sys.exit(not unittest.TextTestRunner(verbosity=1).run(q).wasSuccessful())

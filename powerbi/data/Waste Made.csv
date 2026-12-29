@@ -1,0 +1,1755 @@
+Date,Waste,Class,Kg
+2024-04-02,Tablet Rejects,Hazardous,8.4
+2024-04-03,Tablet Rejects,Hazardous,30.8
+2024-04-04,Tablet Rejects,Hazardous,24.3
+2024-04-05,Tablet Rejects,Hazardous,35.4
+2024-04-06,Film & Foil Scrap,Non-hazardous,240
+2024-04-06,General Waste,Non-hazardous,90.2
+2024-04-06,Laboratory Chemicals,Hazardous,15.9
+2024-04-06,Paper & Cartons,Non-hazardous,202.1
+2024-04-06,Tablet Rejects,Hazardous,29.9
+2024-04-07,Tablet Rejects,Hazardous,7.9
+2024-04-08,Tablet Rejects,Hazardous,16.8
+2024-04-09,Tablet Rejects,Hazardous,34
+2024-04-10,Tablet Rejects,Hazardous,28.2
+2024-04-11,Tablet Rejects,Hazardous,15.9
+2024-04-12,Tablet Rejects,Hazardous,25.9
+2024-04-13,Film & Foil Scrap,Non-hazardous,303.5
+2024-04-13,General Waste,Non-hazardous,101.4
+2024-04-13,Laboratory Chemicals,Hazardous,10.4
+2024-04-13,Paper & Cartons,Non-hazardous,165.6
+2024-04-13,Tablet Rejects,Hazardous,29.4
+2024-04-14,Tablet Rejects,Hazardous,13.5
+2024-04-15,Tablet Rejects,Hazardous,37.6
+2024-04-16,Tablet Rejects,Hazardous,46.6
+2024-04-17,Tablet Rejects,Hazardous,27.1
+2024-04-18,Tablet Rejects,Hazardous,17.1
+2024-04-19,Tablet Rejects,Hazardous,13.2
+2024-04-20,Film & Foil Scrap,Non-hazardous,351.1
+2024-04-20,General Waste,Non-hazardous,88.3
+2024-04-20,Laboratory Chemicals,Hazardous,15.6
+2024-04-20,Paper & Cartons,Non-hazardous,214.7
+2024-04-20,Tablet Rejects,Hazardous,19.3
+2024-04-21,Tablet Rejects,Hazardous,3.3
+2024-04-22,Tablet Rejects,Hazardous,12.5
+2024-04-22,Used Oil,Hazardous,4.9
+2024-04-23,Tablet Rejects,Hazardous,16.6
+2024-04-23,Used Oil,Hazardous,10.6
+2024-04-24,Tablet Rejects,Hazardous,37.9
+2024-04-24,Used Oil,Hazardous,5.9
+2024-04-25,Tablet Rejects,Hazardous,36.6
+2024-04-26,Tablet Rejects,Hazardous,24.4
+2024-04-27,Effluent Plant Sludge,Hazardous,230.4
+2024-04-27,Film & Foil Scrap,Non-hazardous,347.7
+2024-04-27,General Waste,Non-hazardous,106
+2024-04-27,Laboratory Chemicals,Hazardous,7.7
+2024-04-27,Paper & Cartons,Non-hazardous,213.4
+2024-04-27,Tablet Rejects,Hazardous,29.7
+2024-04-28,Tablet Rejects,Hazardous,1.8
+2024-04-29,Tablet Rejects,Hazardous,11.4
+2024-04-29,Used Oil,Hazardous,12.6
+2024-04-30,Tablet Rejects,Hazardous,19.9
+2024-04-30,Used Oil,Hazardous,10.2
+2024-05-01,Tablet Rejects,Hazardous,6.6
+2024-05-02,Tablet Rejects,Hazardous,20.6
+2024-05-03,Tablet Rejects,Hazardous,19.9
+2024-05-04,Film & Foil Scrap,Non-hazardous,342.3
+2024-05-04,General Waste,Non-hazardous,71
+2024-05-04,Laboratory Chemicals,Hazardous,11.5
+2024-05-04,Paper & Cartons,Non-hazardous,205.7
+2024-05-04,Tablet Rejects,Hazardous,35.5
+2024-05-05,Tablet Rejects,Hazardous,5.2
+2024-05-06,Tablet Rejects,Hazardous,20.9
+2024-05-07,Tablet Rejects,Hazardous,32.7
+2024-05-08,Tablet Rejects,Hazardous,16.3
+2024-05-09,Tablet Rejects,Hazardous,20.2
+2024-05-10,Tablet Rejects,Hazardous,51.6
+2024-05-11,Film & Foil Scrap,Non-hazardous,363.6
+2024-05-11,General Waste,Non-hazardous,115.6
+2024-05-11,Laboratory Chemicals,Hazardous,7.4
+2024-05-11,Paper & Cartons,Non-hazardous,207.7
+2024-05-11,Tablet Rejects,Hazardous,40.6
+2024-05-12,Tablet Rejects,Hazardous,6.6
+2024-05-13,Tablet Rejects,Hazardous,18.7
+2024-05-14,Tablet Rejects,Hazardous,19.5
+2024-05-15,Tablet Rejects,Hazardous,12.3
+2024-05-16,Tablet Rejects,Hazardous,23.7
+2024-05-17,Tablet Rejects,Hazardous,28.7
+2024-05-18,Film & Foil Scrap,Non-hazardous,326.9
+2024-05-18,General Waste,Non-hazardous,123.6
+2024-05-18,Laboratory Chemicals,Hazardous,11.2
+2024-05-18,Paper & Cartons,Non-hazardous,219
+2024-05-18,Tablet Rejects,Hazardous,19.3
+2024-05-19,Rejected Batch,Hazardous,398.7
+2024-05-19,Tablet Rejects,Hazardous,10.7
+2024-05-20,Tablet Rejects,Hazardous,22.6
+2024-05-21,Tablet Rejects,Hazardous,55.5
+2024-05-22,Tablet Rejects,Hazardous,33.5
+2024-05-23,Tablet Rejects,Hazardous,20.4
+2024-05-24,Tablet Rejects,Hazardous,31.6
+2024-05-24,Used Oil,Hazardous,6.8
+2024-05-25,Film & Foil Scrap,Non-hazardous,323.2
+2024-05-25,General Waste,Non-hazardous,107.3
+2024-05-25,Laboratory Chemicals,Hazardous,14.2
+2024-05-25,Paper & Cartons,Non-hazardous,213.3
+2024-05-25,Tablet Rejects,Hazardous,39.5
+2024-05-26,Tablet Rejects,Hazardous,8.2
+2024-05-27,Effluent Plant Sludge,Hazardous,235.5
+2024-05-27,Tablet Rejects,Hazardous,23.2
+2024-05-28,Tablet Rejects,Hazardous,20.9
+2024-05-28,Used Oil,Hazardous,4.6
+2024-05-29,Tablet Rejects,Hazardous,17.9
+2024-05-29,Used Oil,Hazardous,12.5
+2024-05-30,Tablet Rejects,Hazardous,26.3
+2024-05-30,Used Oil,Hazardous,9
+2024-05-31,Tablet Rejects,Hazardous,42.7
+2024-05-31,Used Oil,Hazardous,11.9
+2024-06-01,Film & Foil Scrap,Non-hazardous,362.3
+2024-06-01,General Waste,Non-hazardous,118.9
+2024-06-01,Laboratory Chemicals,Hazardous,15.6
+2024-06-01,Paper & Cartons,Non-hazardous,220.7
+2024-06-01,Tablet Rejects,Hazardous,49
+2024-06-02,Tablet Rejects,Hazardous,4.1
+2024-06-03,Tablet Rejects,Hazardous,18.2
+2024-06-04,Tablet Rejects,Hazardous,8.6
+2024-06-05,Tablet Rejects,Hazardous,52.8
+2024-06-06,Tablet Rejects,Hazardous,32.7
+2024-06-07,Tablet Rejects,Hazardous,43.2
+2024-06-08,Film & Foil Scrap,Non-hazardous,267.3
+2024-06-08,General Waste,Non-hazardous,102.8
+2024-06-08,Laboratory Chemicals,Hazardous,14.8
+2024-06-08,Paper & Cartons,Non-hazardous,219
+2024-06-08,Tablet Rejects,Hazardous,37.1
+2024-06-09,Tablet Rejects,Hazardous,2.2
+2024-06-10,Tablet Rejects,Hazardous,12.6
+2024-06-11,Tablet Rejects,Hazardous,35.5
+2024-06-12,Tablet Rejects,Hazardous,32.7
+2024-06-13,Tablet Rejects,Hazardous,10
+2024-06-14,Tablet Rejects,Hazardous,24.8
+2024-06-15,Film & Foil Scrap,Non-hazardous,385.9
+2024-06-15,General Waste,Non-hazardous,129.2
+2024-06-15,Laboratory Chemicals,Hazardous,9
+2024-06-15,Paper & Cartons,Non-hazardous,199.5
+2024-06-15,Tablet Rejects,Hazardous,32.4
+2024-06-16,Tablet Rejects,Hazardous,4.7
+2024-06-17,Tablet Rejects,Hazardous,41.4
+2024-06-18,Tablet Rejects,Hazardous,28.9
+2024-06-19,Tablet Rejects,Hazardous,46.1
+2024-06-20,Tablet Rejects,Hazardous,43.8
+2024-06-20,Used Oil,Hazardous,9.4
+2024-06-21,Tablet Rejects,Hazardous,34.3
+2024-06-22,Film & Foil Scrap,Non-hazardous,295.1
+2024-06-22,General Waste,Non-hazardous,80.8
+2024-06-22,Laboratory Chemicals,Hazardous,13.2
+2024-06-22,Paper & Cartons,Non-hazardous,201.6
+2024-06-22,Tablet Rejects,Hazardous,23.5
+2024-06-22,Used Oil,Hazardous,17.8
+2024-06-24,Tablet Rejects,Hazardous,20.7
+2024-06-25,Tablet Rejects,Hazardous,26.8
+2024-06-26,Tablet Rejects,Hazardous,31.4
+2024-06-27,Effluent Plant Sludge,Hazardous,298.2
+2024-06-27,Tablet Rejects,Hazardous,22.4
+2024-06-28,Tablet Rejects,Hazardous,37.8
+2024-06-28,Used Oil,Hazardous,7.3
+2024-06-29,Film & Foil Scrap,Non-hazardous,469.8
+2024-06-29,General Waste,Non-hazardous,86.7
+2024-06-29,Laboratory Chemicals,Hazardous,9.4
+2024-06-29,Paper & Cartons,Non-hazardous,233.8
+2024-06-29,Tablet Rejects,Hazardous,21.6
+2024-06-30,Tablet Rejects,Hazardous,5.5
+2024-07-01,Tablet Rejects,Hazardous,22.7
+2024-07-02,Tablet Rejects,Hazardous,21.6
+2024-07-03,Tablet Rejects,Hazardous,36.9
+2024-07-04,Tablet Rejects,Hazardous,24.5
+2024-07-05,Tablet Rejects,Hazardous,55.2
+2024-07-06,Film & Foil Scrap,Non-hazardous,519.5
+2024-07-06,General Waste,Non-hazardous,83.1
+2024-07-06,Laboratory Chemicals,Hazardous,12.2
+2024-07-06,Paper & Cartons,Non-hazardous,226.8
+2024-07-06,Tablet Rejects,Hazardous,30.9
+2024-07-07,Tablet Rejects,Hazardous,13.3
+2024-07-08,Tablet Rejects,Hazardous,15.6
+2024-07-09,Tablet Rejects,Hazardous,26.5
+2024-07-10,Tablet Rejects,Hazardous,26.8
+2024-07-11,Tablet Rejects,Hazardous,15.6
+2024-07-12,Tablet Rejects,Hazardous,9.6
+2024-07-13,Film & Foil Scrap,Non-hazardous,455.8
+2024-07-13,General Waste,Non-hazardous,97
+2024-07-13,Laboratory Chemicals,Hazardous,12.1
+2024-07-13,Paper & Cartons,Non-hazardous,164.1
+2024-07-13,Tablet Rejects,Hazardous,45.7
+2024-07-14,Tablet Rejects,Hazardous,13.1
+2024-07-15,Tablet Rejects,Hazardous,16.7
+2024-07-16,Tablet Rejects,Hazardous,40
+2024-07-17,Tablet Rejects,Hazardous,37.1
+2024-07-18,Tablet Rejects,Hazardous,38.1
+2024-07-19,Tablet Rejects,Hazardous,25.7
+2024-07-20,Film & Foil Scrap,Non-hazardous,356.8
+2024-07-20,General Waste,Non-hazardous,105.4
+2024-07-20,Laboratory Chemicals,Hazardous,13.6
+2024-07-20,Paper & Cartons,Non-hazardous,238.6
+2024-07-20,Tablet Rejects,Hazardous,42.5
+2024-07-20,Used Oil,Hazardous,13.2
+2024-07-21,Tablet Rejects,Hazardous,11.1
+2024-07-22,Tablet Rejects,Hazardous,25.3
+2024-07-23,Tablet Rejects,Hazardous,32.7
+2024-07-24,Tablet Rejects,Hazardous,39.3
+2024-07-25,Tablet Rejects,Hazardous,56.6
+2024-07-26,Tablet Rejects,Hazardous,45.6
+2024-07-27,Effluent Plant Sludge,Hazardous,285
+2024-07-27,Film & Foil Scrap,Non-hazardous,371.6
+2024-07-27,General Waste,Non-hazardous,91.9
+2024-07-27,Laboratory Chemicals,Hazardous,15
+2024-07-27,Paper & Cartons,Non-hazardous,233.3
+2024-07-27,Tablet Rejects,Hazardous,34.1
+2024-07-27,Used Oil,Hazardous,8.6
+2024-07-28,Rejected Batch,Hazardous,155.2
+2024-07-28,Tablet Rejects,Hazardous,11.1
+2024-07-29,Tablet Rejects,Hazardous,18.4
+2024-07-29,Used Oil,Hazardous,6.4
+2024-07-30,Tablet Rejects,Hazardous,29.2
+2024-07-31,Rejected Batch,Hazardous,155.8
+2024-07-31,Tablet Rejects,Hazardous,43.7
+2024-08-01,Tablet Rejects,Hazardous,20.4
+2024-08-02,Tablet Rejects,Hazardous,26.2
+2024-08-03,Film & Foil Scrap,Non-hazardous,323.1
+2024-08-03,General Waste,Non-hazardous,109.2
+2024-08-03,Laboratory Chemicals,Hazardous,11.6
+2024-08-03,Paper & Cartons,Non-hazardous,191.1
+2024-08-03,Tablet Rejects,Hazardous,42
+2024-08-03,Used Oil,Hazardous,5.7
+2024-08-04,Tablet Rejects,Hazardous,6.4
+2024-08-05,Tablet Rejects,Hazardous,40.2
+2024-08-06,Tablet Rejects,Hazardous,47
+2024-08-07,Tablet Rejects,Hazardous,36.8
+2024-08-08,Tablet Rejects,Hazardous,50.7
+2024-08-09,Tablet Rejects,Hazardous,45.2
+2024-08-10,Film & Foil Scrap,Non-hazardous,343.4
+2024-08-10,General Waste,Non-hazardous,121.6
+2024-08-10,Laboratory Chemicals,Hazardous,10.9
+2024-08-10,Paper & Cartons,Non-hazardous,153.6
+2024-08-10,Tablet Rejects,Hazardous,33.9
+2024-08-11,Tablet Rejects,Hazardous,10.5
+2024-08-12,Tablet Rejects,Hazardous,29.7
+2024-08-13,Tablet Rejects,Hazardous,19.8
+2024-08-14,Tablet Rejects,Hazardous,24.7
+2024-08-15,Tablet Rejects,Hazardous,14.9
+2024-08-16,Tablet Rejects,Hazardous,31.1
+2024-08-17,Film & Foil Scrap,Non-hazardous,354.4
+2024-08-17,General Waste,Non-hazardous,109
+2024-08-17,Laboratory Chemicals,Hazardous,10.3
+2024-08-17,Paper & Cartons,Non-hazardous,215.2
+2024-08-17,Tablet Rejects,Hazardous,35
+2024-08-18,Tablet Rejects,Hazardous,23.7
+2024-08-20,Tablet Rejects,Hazardous,21.3
+2024-08-21,Tablet Rejects,Hazardous,12.4
+2024-08-21,Used Oil,Hazardous,20.5
+2024-08-22,Tablet Rejects,Hazardous,11.4
+2024-08-22,Used Oil,Hazardous,4.7
+2024-08-23,Tablet Rejects,Hazardous,16.3
+2024-08-24,Film & Foil Scrap,Non-hazardous,403.1
+2024-08-24,General Waste,Non-hazardous,70.9
+2024-08-24,Laboratory Chemicals,Hazardous,10.4
+2024-08-24,Paper & Cartons,Non-hazardous,198.9
+2024-08-24,Tablet Rejects,Hazardous,24.2
+2024-08-25,Tablet Rejects,Hazardous,7.1
+2024-08-26,Tablet Rejects,Hazardous,22.9
+2024-08-27,Effluent Plant Sludge,Hazardous,238.7
+2024-08-27,Tablet Rejects,Hazardous,27.5
+2024-08-28,Tablet Rejects,Hazardous,20.1
+2024-08-29,Tablet Rejects,Hazardous,35.6
+2024-08-30,Tablet Rejects,Hazardous,29.1
+2024-08-31,Film & Foil Scrap,Non-hazardous,459.9
+2024-08-31,General Waste,Non-hazardous,126.4
+2024-08-31,Laboratory Chemicals,Hazardous,8.2
+2024-08-31,Paper & Cartons,Non-hazardous,202.1
+2024-08-31,Tablet Rejects,Hazardous,25.8
+2024-09-01,Tablet Rejects,Hazardous,7
+2024-09-02,Tablet Rejects,Hazardous,44.1
+2024-09-02,Used Oil,Hazardous,7.1
+2024-09-03,Tablet Rejects,Hazardous,43.3
+2024-09-03,Used Oil,Hazardous,11.6
+2024-09-04,Tablet Rejects,Hazardous,15.1
+2024-09-05,Tablet Rejects,Hazardous,21.6
+2024-09-06,Tablet Rejects,Hazardous,44.9
+2024-09-07,Film & Foil Scrap,Non-hazardous,409
+2024-09-07,General Waste,Non-hazardous,125.3
+2024-09-07,Laboratory Chemicals,Hazardous,13.3
+2024-09-07,Paper & Cartons,Non-hazardous,221.8
+2024-09-07,Tablet Rejects,Hazardous,22.5
+2024-09-08,Tablet Rejects,Hazardous,17.3
+2024-09-09,Tablet Rejects,Hazardous,18.5
+2024-09-10,Tablet Rejects,Hazardous,20.9
+2024-09-11,Tablet Rejects,Hazardous,46.2
+2024-09-12,Tablet Rejects,Hazardous,36.9
+2024-09-13,Tablet Rejects,Hazardous,38.3
+2024-09-14,Film & Foil Scrap,Non-hazardous,335.8
+2024-09-14,General Waste,Non-hazardous,92.4
+2024-09-14,Laboratory Chemicals,Hazardous,8.2
+2024-09-14,Paper & Cartons,Non-hazardous,222.6
+2024-09-14,Tablet Rejects,Hazardous,24.2
+2024-09-15,Tablet Rejects,Hazardous,7.6
+2024-09-16,Tablet Rejects,Hazardous,11.2
+2024-09-17,Tablet Rejects,Hazardous,62.2
+2024-09-18,Tablet Rejects,Hazardous,39.2
+2024-09-19,Tablet Rejects,Hazardous,30.5
+2024-09-19,Used Oil,Hazardous,12.3
+2024-09-20,Tablet Rejects,Hazardous,42.7
+2024-09-20,Used Oil,Hazardous,6.4
+2024-09-21,Film & Foil Scrap,Non-hazardous,305.7
+2024-09-21,General Waste,Non-hazardous,126.4
+2024-09-21,Laboratory Chemicals,Hazardous,10
+2024-09-21,Paper & Cartons,Non-hazardous,187.8
+2024-09-21,Tablet Rejects,Hazardous,30.5
+2024-09-22,Tablet Rejects,Hazardous,20.4
+2024-09-23,Tablet Rejects,Hazardous,23.8
+2024-09-24,Tablet Rejects,Hazardous,29.5
+2024-09-25,Tablet Rejects,Hazardous,20.6
+2024-09-25,Used Oil,Hazardous,13.4
+2024-09-26,Tablet Rejects,Hazardous,41.6
+2024-09-26,Used Oil,Hazardous,6.1
+2024-09-27,Effluent Plant Sludge,Hazardous,237
+2024-09-27,Tablet Rejects,Hazardous,39.4
+2024-09-27,Used Oil,Hazardous,18.7
+2024-09-28,Film & Foil Scrap,Non-hazardous,435.3
+2024-09-28,General Waste,Non-hazardous,106
+2024-09-28,Laboratory Chemicals,Hazardous,15.7
+2024-09-28,Paper & Cartons,Non-hazardous,216
+2024-09-28,Tablet Rejects,Hazardous,34.4
+2024-09-29,Tablet Rejects,Hazardous,5.7
+2024-09-30,Tablet Rejects,Hazardous,20.7
+2024-10-01,Tablet Rejects,Hazardous,19.1
+2024-10-02,Tablet Rejects,Hazardous,14.2
+2024-10-03,Tablet Rejects,Hazardous,33.5
+2024-10-04,Rejected Batch,Hazardous,199.8
+2024-10-04,Tablet Rejects,Hazardous,44.4
+2024-10-05,Film & Foil Scrap,Non-hazardous,293.2
+2024-10-05,General Waste,Non-hazardous,107.6
+2024-10-05,Laboratory Chemicals,Hazardous,7.2
+2024-10-05,Paper & Cartons,Non-hazardous,194
+2024-10-05,Tablet Rejects,Hazardous,31.8
+2024-10-06,Tablet Rejects,Hazardous,2.1
+2024-10-07,Tablet Rejects,Hazardous,2.1
+2024-10-09,Tablet Rejects,Hazardous,4.5
+2024-10-10,Tablet Rejects,Hazardous,9.1
+2024-10-11,Tablet Rejects,Hazardous,10.4
+2024-10-12,Film & Foil Scrap,Non-hazardous,128.8
+2024-10-12,General Waste,Non-hazardous,71.6
+2024-10-12,Laboratory Chemicals,Hazardous,8.9
+2024-10-12,Paper & Cartons,Non-hazardous,199.6
+2024-10-12,Tablet Rejects,Hazardous,14.3
+2024-10-13,Tablet Rejects,Hazardous,1.4
+2024-10-14,Tablet Rejects,Hazardous,12.6
+2024-10-15,Tablet Rejects,Hazardous,26.7
+2024-10-16,Tablet Rejects,Hazardous,33.8
+2024-10-17,Tablet Rejects,Hazardous,30.1
+2024-10-18,Tablet Rejects,Hazardous,34.8
+2024-10-18,Used Oil,Hazardous,11.8
+2024-10-19,Film & Foil Scrap,Non-hazardous,460.2
+2024-10-19,General Waste,Non-hazardous,102.2
+2024-10-19,Laboratory Chemicals,Hazardous,14.3
+2024-10-19,Paper & Cartons,Non-hazardous,219.1
+2024-10-19,Tablet Rejects,Hazardous,40.4
+2024-10-20,Tablet Rejects,Hazardous,8.6
+2024-10-20,Used Oil,Hazardous,11.3
+2024-10-21,Tablet Rejects,Hazardous,22.6
+2024-10-22,Tablet Rejects,Hazardous,50.2
+2024-10-23,Tablet Rejects,Hazardous,36.1
+2024-10-24,Tablet Rejects,Hazardous,16.3
+2024-10-25,Tablet Rejects,Hazardous,33.3
+2024-10-26,Film & Foil Scrap,Non-hazardous,500.6
+2024-10-26,General Waste,Non-hazardous,117
+2024-10-26,Laboratory Chemicals,Hazardous,11.5
+2024-10-26,Paper & Cartons,Non-hazardous,219.2
+2024-10-26,Tablet Rejects,Hazardous,24.2
+2024-10-26,Used Oil,Hazardous,15.9
+2024-10-27,Effluent Plant Sludge,Hazardous,227.9
+2024-10-27,Tablet Rejects,Hazardous,6.9
+2024-10-28,Tablet Rejects,Hazardous,26.3
+2024-10-29,Tablet Rejects,Hazardous,28.7
+2024-10-30,Tablet Rejects,Hazardous,37
+2024-10-31,Tablet Rejects,Hazardous,17.2
+2024-11-02,Film & Foil Scrap,Non-hazardous,255.5
+2024-11-02,General Waste,Non-hazardous,91.7
+2024-11-02,Laboratory Chemicals,Hazardous,15.6
+2024-11-02,Paper & Cartons,Non-hazardous,214.4
+2024-11-02,Tablet Rejects,Hazardous,13.3
+2024-11-04,Tablet Rejects,Hazardous,43.4
+2024-11-05,Tablet Rejects,Hazardous,78.9
+2024-11-06,Tablet Rejects,Hazardous,55.6
+2024-11-07,Tablet Rejects,Hazardous,70.7
+2024-11-08,Tablet Rejects,Hazardous,48.4
+2024-11-09,Film & Foil Scrap,Non-hazardous,446
+2024-11-09,General Waste,Non-hazardous,127.5
+2024-11-09,Laboratory Chemicals,Hazardous,10.9
+2024-11-09,Paper & Cartons,Non-hazardous,214.7
+2024-11-09,Tablet Rejects,Hazardous,29.3
+2024-11-10,Tablet Rejects,Hazardous,7.8
+2024-11-11,Tablet Rejects,Hazardous,26.4
+2024-11-12,Tablet Rejects,Hazardous,35.5
+2024-11-13,Tablet Rejects,Hazardous,16.6
+2024-11-14,Tablet Rejects,Hazardous,23.2
+2024-11-15,Tablet Rejects,Hazardous,26.2
+2024-11-16,Film & Foil Scrap,Non-hazardous,463.7
+2024-11-16,General Waste,Non-hazardous,108.5
+2024-11-16,Laboratory Chemicals,Hazardous,7.8
+2024-11-16,Paper & Cartons,Non-hazardous,181.9
+2024-11-16,Tablet Rejects,Hazardous,26.2
+2024-11-17,Tablet Rejects,Hazardous,12.3
+2024-11-18,Tablet Rejects,Hazardous,23.4
+2024-11-18,Used Oil,Hazardous,11.1
+2024-11-19,Tablet Rejects,Hazardous,45.7
+2024-11-20,Tablet Rejects,Hazardous,39.9
+2024-11-21,Tablet Rejects,Hazardous,29
+2024-11-22,Tablet Rejects,Hazardous,34.7
+2024-11-23,Film & Foil Scrap,Non-hazardous,409.5
+2024-11-23,General Waste,Non-hazardous,85.2
+2024-11-23,Laboratory Chemicals,Hazardous,12.6
+2024-11-23,Paper & Cartons,Non-hazardous,242.7
+2024-11-23,Tablet Rejects,Hazardous,30.3
+2024-11-24,Used Oil,Hazardous,13.3
+2024-11-26,Tablet Rejects,Hazardous,17.3
+2024-11-26,Used Oil,Hazardous,3.9
+2024-11-27,Effluent Plant Sludge,Hazardous,226.1
+2024-11-27,Tablet Rejects,Hazardous,25.1
+2024-11-27,Used Oil,Hazardous,12.2
+2024-11-28,Tablet Rejects,Hazardous,31.1
+2024-11-29,Tablet Rejects,Hazardous,58.4
+2024-11-30,Film & Foil Scrap,Non-hazardous,278.8
+2024-11-30,General Waste,Non-hazardous,104.1
+2024-11-30,Laboratory Chemicals,Hazardous,11.4
+2024-11-30,Paper & Cartons,Non-hazardous,244
+2024-11-30,Tablet Rejects,Hazardous,28.8
+2024-11-30,Used Oil,Hazardous,4.5
+2024-12-01,Tablet Rejects,Hazardous,20
+2024-12-02,Tablet Rejects,Hazardous,39.3
+2024-12-03,Tablet Rejects,Hazardous,46.4
+2024-12-04,Tablet Rejects,Hazardous,44.3
+2024-12-05,Tablet Rejects,Hazardous,38.9
+2024-12-06,Tablet Rejects,Hazardous,26.8
+2024-12-06,Used Oil,Hazardous,7.1
+2024-12-07,Film & Foil Scrap,Non-hazardous,496.6
+2024-12-07,General Waste,Non-hazardous,118.2
+2024-12-07,Laboratory Chemicals,Hazardous,15.4
+2024-12-07,Paper & Cartons,Non-hazardous,242.2
+2024-12-07,Tablet Rejects,Hazardous,51.3
+2024-12-08,Tablet Rejects,Hazardous,1.3
+2024-12-09,Tablet Rejects,Hazardous,37.3
+2024-12-10,Tablet Rejects,Hazardous,29.1
+2024-12-11,Tablet Rejects,Hazardous,30.5
+2024-12-12,Tablet Rejects,Hazardous,16.8
+2024-12-13,Tablet Rejects,Hazardous,25.2
+2024-12-14,Film & Foil Scrap,Non-hazardous,397.4
+2024-12-14,General Waste,Non-hazardous,82
+2024-12-14,Laboratory Chemicals,Hazardous,11.9
+2024-12-14,Paper & Cartons,Non-hazardous,152
+2024-12-14,Tablet Rejects,Hazardous,18.3
+2024-12-15,Tablet Rejects,Hazardous,3.3
+2024-12-16,Tablet Rejects,Hazardous,16
+2024-12-17,Tablet Rejects,Hazardous,19.8
+2024-12-17,Used Oil,Hazardous,12.9
+2024-12-18,Tablet Rejects,Hazardous,34.8
+2024-12-19,Tablet Rejects,Hazardous,49.9
+2024-12-19,Used Oil,Hazardous,7
+2024-12-20,Tablet Rejects,Hazardous,54.4
+2024-12-21,Film & Foil Scrap,Non-hazardous,336
+2024-12-21,General Waste,Non-hazardous,85.4
+2024-12-21,Laboratory Chemicals,Hazardous,14
+2024-12-21,Paper & Cartons,Non-hazardous,160.3
+2024-12-21,Tablet Rejects,Hazardous,34
+2024-12-22,Tablet Rejects,Hazardous,4.7
+2024-12-23,Tablet Rejects,Hazardous,29.6
+2024-12-24,Tablet Rejects,Hazardous,14.3
+2024-12-25,Used Oil,Hazardous,7.9
+2024-12-26,Tablet Rejects,Hazardous,27.7
+2024-12-26,Used Oil,Hazardous,7.9
+2024-12-27,Effluent Plant Sludge,Hazardous,285.4
+2024-12-27,Tablet Rejects,Hazardous,30
+2024-12-28,Film & Foil Scrap,Non-hazardous,158.6
+2024-12-28,General Waste,Non-hazardous,75.1
+2024-12-28,Laboratory Chemicals,Hazardous,13.5
+2024-12-28,Paper & Cartons,Non-hazardous,227.6
+2024-12-28,Tablet Rejects,Hazardous,31.9
+2024-12-30,Tablet Rejects,Hazardous,21.2
+2024-12-30,Used Oil,Hazardous,13.3
+2024-12-31,Tablet Rejects,Hazardous,33
+2025-01-01,Tablet Rejects,Hazardous,32.8
+2025-01-02,Tablet Rejects,Hazardous,38.6
+2025-01-03,Tablet Rejects,Hazardous,43.7
+2025-01-04,Film & Foil Scrap,Non-hazardous,382.9
+2025-01-04,General Waste,Non-hazardous,115.6
+2025-01-04,Laboratory Chemicals,Hazardous,8.8
+2025-01-04,Paper & Cartons,Non-hazardous,231.2
+2025-01-04,Tablet Rejects,Hazardous,52.4
+2025-01-05,Tablet Rejects,Hazardous,13.8
+2025-01-06,Tablet Rejects,Hazardous,42.4
+2025-01-07,Tablet Rejects,Hazardous,40.7
+2025-01-08,Tablet Rejects,Hazardous,29.5
+2025-01-09,Tablet Rejects,Hazardous,33.8
+2025-01-10,Tablet Rejects,Hazardous,31.2
+2025-01-11,Film & Foil Scrap,Non-hazardous,313.2
+2025-01-11,General Waste,Non-hazardous,105.2
+2025-01-11,Laboratory Chemicals,Hazardous,13.3
+2025-01-11,Paper & Cartons,Non-hazardous,157.6
+2025-01-11,Tablet Rejects,Hazardous,37.2
+2025-01-12,Tablet Rejects,Hazardous,4.1
+2025-01-13,Tablet Rejects,Hazardous,32
+2025-01-14,Tablet Rejects,Hazardous,32.1
+2025-01-15,Tablet Rejects,Hazardous,30.9
+2025-01-16,Tablet Rejects,Hazardous,16.7
+2025-01-16,Used Oil,Hazardous,13.6
+2025-01-17,Tablet Rejects,Hazardous,17.2
+2025-01-18,Film & Foil Scrap,Non-hazardous,436.5
+2025-01-18,General Waste,Non-hazardous,92.3
+2025-01-18,Laboratory Chemicals,Hazardous,12.9
+2025-01-18,Paper & Cartons,Non-hazardous,238.8
+2025-01-18,Tablet Rejects,Hazardous,15.1
+2025-01-18,Used Oil,Hazardous,4.4
+2025-01-19,Tablet Rejects,Hazardous,2.8
+2025-01-20,Tablet Rejects,Hazardous,3.5
+2025-01-21,Tablet Rejects,Hazardous,3.3
+2025-01-23,Tablet Rejects,Hazardous,26.5
+2025-01-23,Used Oil,Hazardous,7.8
+2025-01-24,Tablet Rejects,Hazardous,34.1
+2025-01-24,Used Oil,Hazardous,3.9
+2025-01-25,Film & Foil Scrap,Non-hazardous,257.9
+2025-01-25,General Waste,Non-hazardous,126.2
+2025-01-25,Laboratory Chemicals,Hazardous,8.8
+2025-01-25,Paper & Cartons,Non-hazardous,232.8
+2025-01-25,Tablet Rejects,Hazardous,31.9
+2025-01-25,Used Oil,Hazardous,6.5
+2025-01-26,Tablet Rejects,Hazardous,19.7
+2025-01-27,Effluent Plant Sludge,Hazardous,293.4
+2025-01-27,Tablet Rejects,Hazardous,26.3
+2025-01-28,Tablet Rejects,Hazardous,34
+2025-01-29,Tablet Rejects,Hazardous,68.3
+2025-01-30,Tablet Rejects,Hazardous,68.4
+2025-01-31,Tablet Rejects,Hazardous,45.5
+2025-02-01,Film & Foil Scrap,Non-hazardous,422.1
+2025-02-01,General Waste,Non-hazardous,101.4
+2025-02-01,Laboratory Chemicals,Hazardous,8.1
+2025-02-01,Paper & Cartons,Non-hazardous,241.2
+2025-02-01,Tablet Rejects,Hazardous,48.8
+2025-02-02,Tablet Rejects,Hazardous,6
+2025-02-03,Tablet Rejects,Hazardous,26.7
+2025-02-04,Tablet Rejects,Hazardous,30.2
+2025-02-05,Tablet Rejects,Hazardous,17
+2025-02-06,Tablet Rejects,Hazardous,33
+2025-02-07,Tablet Rejects,Hazardous,40.6
+2025-02-08,Film & Foil Scrap,Non-hazardous,523.1
+2025-02-08,General Waste,Non-hazardous,118.3
+2025-02-08,Laboratory Chemicals,Hazardous,15.2
+2025-02-08,Paper & Cartons,Non-hazardous,154.7
+2025-02-08,Tablet Rejects,Hazardous,40.4
+2025-02-09,Tablet Rejects,Hazardous,1.1
+2025-02-10,Tablet Rejects,Hazardous,21.7
+2025-02-11,Tablet Rejects,Hazardous,18.3
+2025-02-12,Tablet Rejects,Hazardous,8.3
+2025-02-13,Tablet Rejects,Hazardous,9.2
+2025-02-14,Tablet Rejects,Hazardous,31.3
+2025-02-15,Film & Foil Scrap,Non-hazardous,304.3
+2025-02-15,General Waste,Non-hazardous,122.9
+2025-02-15,Laboratory Chemicals,Hazardous,8.5
+2025-02-15,Paper & Cartons,Non-hazardous,228.3
+2025-02-15,Tablet Rejects,Hazardous,44.7
+2025-02-15,Used Oil,Hazardous,9.4
+2025-02-16,Tablet Rejects,Hazardous,6.3
+2025-02-17,Tablet Rejects,Hazardous,36.3
+2025-02-17,Used Oil,Hazardous,18.9
+2025-02-18,Tablet Rejects,Hazardous,40.1
+2025-02-19,Tablet Rejects,Hazardous,59.8
+2025-02-20,Tablet Rejects,Hazardous,39
+2025-02-21,Tablet Rejects,Hazardous,35.9
+2025-02-22,Film & Foil Scrap,Non-hazardous,390.5
+2025-02-22,General Waste,Non-hazardous,126.2
+2025-02-22,Laboratory Chemicals,Hazardous,13
+2025-02-22,Paper & Cartons,Non-hazardous,245.2
+2025-02-22,Tablet Rejects,Hazardous,40.3
+2025-02-23,Tablet Rejects,Hazardous,4.3
+2025-02-24,Tablet Rejects,Hazardous,17.5
+2025-02-24,Used Oil,Hazardous,7.6
+2025-02-25,Rejected Batch,Hazardous,155.2
+2025-02-25,Tablet Rejects,Hazardous,24.5
+2025-02-25,Used Oil,Hazardous,7
+2025-02-26,Tablet Rejects,Hazardous,41.8
+2025-02-27,Effluent Plant Sludge,Hazardous,271.5
+2025-02-27,Tablet Rejects,Hazardous,42.6
+2025-02-28,Tablet Rejects,Hazardous,40.1
+2025-03-01,Film & Foil Scrap,Non-hazardous,388.8
+2025-03-01,General Waste,Non-hazardous,96
+2025-03-01,Laboratory Chemicals,Hazardous,9.6
+2025-03-01,Paper & Cartons,Non-hazardous,212.4
+2025-03-01,Tablet Rejects,Hazardous,36.8
+2025-03-02,Tablet Rejects,Hazardous,3.9
+2025-03-03,Tablet Rejects,Hazardous,25.4
+2025-03-04,Tablet Rejects,Hazardous,12.1
+2025-03-05,Tablet Rejects,Hazardous,32.8
+2025-03-06,Tablet Rejects,Hazardous,35.3
+2025-03-07,Tablet Rejects,Hazardous,23.3
+2025-03-08,Film & Foil Scrap,Non-hazardous,389.9
+2025-03-08,General Waste,Non-hazardous,109.5
+2025-03-08,Laboratory Chemicals,Hazardous,7.3
+2025-03-08,Paper & Cartons,Non-hazardous,205.3
+2025-03-08,Tablet Rejects,Hazardous,18
+2025-03-10,Tablet Rejects,Hazardous,25
+2025-03-11,Tablet Rejects,Hazardous,32.5
+2025-03-12,Tablet Rejects,Hazardous,28.8
+2025-03-13,Tablet Rejects,Hazardous,18.8
+2025-03-14,Tablet Rejects,Hazardous,2.6
+2025-03-15,Film & Foil Scrap,Non-hazardous,245.1
+2025-03-15,General Waste,Non-hazardous,110.3
+2025-03-15,Laboratory Chemicals,Hazardous,13.8
+2025-03-15,Paper & Cartons,Non-hazardous,250.6
+2025-03-15,Tablet Rejects,Hazardous,11.3
+2025-03-16,Tablet Rejects,Hazardous,1.2
+2025-03-17,Tablet Rejects,Hazardous,9.6
+2025-03-18,Tablet Rejects,Hazardous,15
+2025-03-18,Used Oil,Hazardous,9.3
+2025-03-19,Tablet Rejects,Hazardous,35.9
+2025-03-19,Used Oil,Hazardous,6.5
+2025-03-20,Tablet Rejects,Hazardous,35.8
+2025-03-21,Tablet Rejects,Hazardous,35.7
+2025-03-22,Film & Foil Scrap,Non-hazardous,307.5
+2025-03-22,General Waste,Non-hazardous,110
+2025-03-22,Laboratory Chemicals,Hazardous,8.5
+2025-03-22,Paper & Cartons,Non-hazardous,248.6
+2025-03-22,Tablet Rejects,Hazardous,30.8
+2025-03-23,Tablet Rejects,Hazardous,9.7
+2025-03-24,Tablet Rejects,Hazardous,31.9
+2025-03-25,Tablet Rejects,Hazardous,8.1
+2025-03-27,Effluent Plant Sludge,Hazardous,226.6
+2025-03-29,Film & Foil Scrap,Non-hazardous,65.3
+2025-03-29,General Waste,Non-hazardous,116.5
+2025-03-29,Laboratory Chemicals,Hazardous,9.1
+2025-03-29,Paper & Cartons,Non-hazardous,181.6
+2025-04-01,Tablet Rejects,Hazardous,13.5
+2025-04-01,Used Oil,Hazardous,3.7
+2025-04-02,Tablet Rejects,Hazardous,22.9
+2025-04-02,Used Oil,Hazardous,13.3
+2025-04-03,Tablet Rejects,Hazardous,53.6
+2025-04-04,Tablet Rejects,Hazardous,24.6
+2025-04-05,Film & Foil Scrap,Non-hazardous,180.1
+2025-04-05,General Waste,Non-hazardous,76.1
+2025-04-05,Laboratory Chemicals,Hazardous,10.8
+2025-04-05,Paper & Cartons,Non-hazardous,197.8
+2025-04-05,Tablet Rejects,Hazardous,29.9
+2025-04-06,Tablet Rejects,Hazardous,1.4
+2025-04-07,Tablet Rejects,Hazardous,8.2
+2025-04-08,Tablet Rejects,Hazardous,6.8
+2025-04-09,Tablet Rejects,Hazardous,21.4
+2025-04-10,Tablet Rejects,Hazardous,43.9
+2025-04-11,Tablet Rejects,Hazardous,39.1
+2025-04-12,Film & Foil Scrap,Non-hazardous,302
+2025-04-12,General Waste,Non-hazardous,103.5
+2025-04-12,Laboratory Chemicals,Hazardous,9.2
+2025-04-12,Paper & Cartons,Non-hazardous,237.3
+2025-04-12,Tablet Rejects,Hazardous,25.9
+2025-04-13,Tablet Rejects,Hazardous,19.5
+2025-04-14,Tablet Rejects,Hazardous,36.9
+2025-04-15,Tablet Rejects,Hazardous,32.1
+2025-04-16,Tablet Rejects,Hazardous,25
+2025-04-16,Used Oil,Hazardous,9.1
+2025-04-17,Tablet Rejects,Hazardous,26.1
+2025-04-18,Tablet Rejects,Hazardous,32.7
+2025-04-18,Used Oil,Hazardous,13.8
+2025-04-19,Film & Foil Scrap,Non-hazardous,444.9
+2025-04-19,General Waste,Non-hazardous,81.8
+2025-04-19,Laboratory Chemicals,Hazardous,9.9
+2025-04-19,Paper & Cartons,Non-hazardous,251.8
+2025-04-19,Tablet Rejects,Hazardous,30.3
+2025-04-20,Tablet Rejects,Hazardous,3.9
+2025-04-21,Tablet Rejects,Hazardous,19.1
+2025-04-22,Tablet Rejects,Hazardous,30.8
+2025-04-23,Tablet Rejects,Hazardous,18.5
+2025-04-24,Tablet Rejects,Hazardous,14.9
+2025-04-24,Used Oil,Hazardous,20.1
+2025-04-25,Tablet Rejects,Hazardous,11.6
+2025-04-26,Film & Foil Scrap,Non-hazardous,414.3
+2025-04-26,General Waste,Non-hazardous,87.2
+2025-04-26,Laboratory Chemicals,Hazardous,9
+2025-04-26,Paper & Cartons,Non-hazardous,183.8
+2025-04-26,Tablet Rejects,Hazardous,44.7
+2025-04-27,Effluent Plant Sludge,Hazardous,259.2
+2025-04-27,Tablet Rejects,Hazardous,11.4
+2025-04-28,Tablet Rejects,Hazardous,37.2
+2025-04-29,Tablet Rejects,Hazardous,46
+2025-04-30,Tablet Rejects,Hazardous,31.5
+2025-05-01,Tablet Rejects,Hazardous,10.5
+2025-05-02,Tablet Rejects,Hazardous,26.1
+2025-05-03,Film & Foil Scrap,Non-hazardous,219.8
+2025-05-03,General Waste,Non-hazardous,107.8
+2025-05-03,Laboratory Chemicals,Hazardous,12.9
+2025-05-03,Paper & Cartons,Non-hazardous,210
+2025-05-03,Tablet Rejects,Hazardous,27.7
+2025-05-06,Tablet Rejects,Hazardous,8.3
+2025-05-07,Tablet Rejects,Hazardous,30.8
+2025-05-08,Tablet Rejects,Hazardous,65.3
+2025-05-09,Tablet Rejects,Hazardous,39.6
+2025-05-10,Film & Foil Scrap,Non-hazardous,360.7
+2025-05-10,General Waste,Non-hazardous,106.3
+2025-05-10,Laboratory Chemicals,Hazardous,15.4
+2025-05-10,Paper & Cartons,Non-hazardous,224.6
+2025-05-10,Tablet Rejects,Hazardous,51.1
+2025-05-11,Tablet Rejects,Hazardous,7.4
+2025-05-12,Tablet Rejects,Hazardous,38.4
+2025-05-13,Tablet Rejects,Hazardous,54.3
+2025-05-14,Tablet Rejects,Hazardous,56.9
+2025-05-15,Tablet Rejects,Hazardous,54.1
+2025-05-16,Tablet Rejects,Hazardous,38
+2025-05-16,Used Oil,Hazardous,10.9
+2025-05-17,Film & Foil Scrap,Non-hazardous,416.2
+2025-05-17,General Waste,Non-hazardous,115
+2025-05-17,Laboratory Chemicals,Hazardous,14.5
+2025-05-17,Paper & Cartons,Non-hazardous,253
+2025-05-17,Tablet Rejects,Hazardous,32.4
+2025-05-18,Tablet Rejects,Hazardous,5.9
+2025-05-19,Tablet Rejects,Hazardous,15.5
+2025-05-20,Tablet Rejects,Hazardous,20.2
+2025-05-20,Used Oil,Hazardous,5
+2025-05-21,Tablet Rejects,Hazardous,21.5
+2025-05-22,Tablet Rejects,Hazardous,20.8
+2025-05-23,Tablet Rejects,Hazardous,12.4
+2025-05-23,Used Oil,Hazardous,6.8
+2025-05-24,Film & Foil Scrap,Non-hazardous,388.8
+2025-05-24,General Waste,Non-hazardous,129.3
+2025-05-24,Laboratory Chemicals,Hazardous,7.7
+2025-05-24,Paper & Cartons,Non-hazardous,247.8
+2025-05-24,Tablet Rejects,Hazardous,14.7
+2025-05-25,Tablet Rejects,Hazardous,3.9
+2025-05-25,Used Oil,Hazardous,8.9
+2025-05-26,Tablet Rejects,Hazardous,30.4
+2025-05-26,Used Oil,Hazardous,6.2
+2025-05-27,Effluent Plant Sludge,Hazardous,221
+2025-05-27,Tablet Rejects,Hazardous,31.7
+2025-05-28,Tablet Rejects,Hazardous,30.9
+2025-05-28,Used Oil,Hazardous,10.2
+2025-05-29,Tablet Rejects,Hazardous,19.2
+2025-05-30,Tablet Rejects,Hazardous,30
+2025-05-31,Film & Foil Scrap,Non-hazardous,391.4
+2025-05-31,General Waste,Non-hazardous,84.8
+2025-05-31,Laboratory Chemicals,Hazardous,13.6
+2025-05-31,Paper & Cartons,Non-hazardous,220
+2025-05-31,Tablet Rejects,Hazardous,29.8
+2025-06-01,Tablet Rejects,Hazardous,6
+2025-06-02,Tablet Rejects,Hazardous,33.6
+2025-06-03,Tablet Rejects,Hazardous,28.9
+2025-06-04,Tablet Rejects,Hazardous,38
+2025-06-05,Tablet Rejects,Hazardous,21.1
+2025-06-06,Tablet Rejects,Hazardous,20.2
+2025-06-07,Film & Foil Scrap,Non-hazardous,376.5
+2025-06-07,General Waste,Non-hazardous,80.3
+2025-06-07,Laboratory Chemicals,Hazardous,15
+2025-06-07,Paper & Cartons,Non-hazardous,239.9
+2025-06-07,Tablet Rejects,Hazardous,18.8
+2025-06-08,Tablet Rejects,Hazardous,6.7
+2025-06-09,Tablet Rejects,Hazardous,17.6
+2025-06-10,Tablet Rejects,Hazardous,16.8
+2025-06-11,Tablet Rejects,Hazardous,32.9
+2025-06-12,Tablet Rejects,Hazardous,27
+2025-06-13,Tablet Rejects,Hazardous,54.3
+2025-06-14,Film & Foil Scrap,Non-hazardous,339.2
+2025-06-14,General Waste,Non-hazardous,125.6
+2025-06-14,Laboratory Chemicals,Hazardous,13.9
+2025-06-14,Paper & Cartons,Non-hazardous,252.9
+2025-06-14,Tablet Rejects,Hazardous,35.6
+2025-06-15,Tablet Rejects,Hazardous,10.8
+2025-06-15,Used Oil,Hazardous,5.5
+2025-06-16,Tablet Rejects,Hazardous,28.6
+2025-06-17,Rejected Batch,Hazardous,399.5
+2025-06-17,Tablet Rejects,Hazardous,49.8
+2025-06-17,Used Oil,Hazardous,19.4
+2025-06-18,Tablet Rejects,Hazardous,31.1
+2025-06-19,Tablet Rejects,Hazardous,23.2
+2025-06-20,Tablet Rejects,Hazardous,17.9
+2025-06-21,Film & Foil Scrap,Non-hazardous,349.4
+2025-06-21,General Waste,Non-hazardous,72
+2025-06-21,Laboratory Chemicals,Hazardous,15.2
+2025-06-21,Paper & Cartons,Non-hazardous,227.6
+2025-06-21,Tablet Rejects,Hazardous,45.1
+2025-06-22,Tablet Rejects,Hazardous,4.9
+2025-06-23,Tablet Rejects,Hazardous,51.3
+2025-06-23,Used Oil,Hazardous,5.7
+2025-06-24,Tablet Rejects,Hazardous,40.8
+2025-06-25,Rejected Batch,Hazardous,396.2
+2025-06-25,Tablet Rejects,Hazardous,23.9
+2025-06-25,Used Oil,Hazardous,6.2
+2025-06-26,Rejected Batch,Hazardous,399.5
+2025-06-26,Tablet Rejects,Hazardous,31.3
+2025-06-27,Effluent Plant Sludge,Hazardous,268.7
+2025-06-27,Tablet Rejects,Hazardous,33.7
+2025-06-28,Film & Foil Scrap,Non-hazardous,357.5
+2025-06-28,General Waste,Non-hazardous,109.6
+2025-06-28,Laboratory Chemicals,Hazardous,12.5
+2025-06-28,Paper & Cartons,Non-hazardous,247
+2025-06-28,Tablet Rejects,Hazardous,17.8
+2025-06-29,Tablet Rejects,Hazardous,7.6
+2025-06-30,Tablet Rejects,Hazardous,20.6
+2025-07-01,Tablet Rejects,Hazardous,24.6
+2025-07-02,Tablet Rejects,Hazardous,49
+2025-07-03,Tablet Rejects,Hazardous,46.3
+2025-07-04,Tablet Rejects,Hazardous,28.4
+2025-07-05,Film & Foil Scrap,Non-hazardous,365.4
+2025-07-05,General Waste,Non-hazardous,106.5
+2025-07-05,Laboratory Chemicals,Hazardous,11.2
+2025-07-05,Paper & Cartons,Non-hazardous,173.8
+2025-07-05,Tablet Rejects,Hazardous,36.8
+2025-07-06,Tablet Rejects,Hazardous,11.1
+2025-07-07,Tablet Rejects,Hazardous,27.6
+2025-07-08,Tablet Rejects,Hazardous,22.3
+2025-07-09,Tablet Rejects,Hazardous,18.4
+2025-07-10,Tablet Rejects,Hazardous,8.1
+2025-07-11,Tablet Rejects,Hazardous,6.2
+2025-07-12,Film & Foil Scrap,Non-hazardous,332.1
+2025-07-12,General Waste,Non-hazardous,99.4
+2025-07-12,Laboratory Chemicals,Hazardous,11
+2025-07-12,Paper & Cartons,Non-hazardous,256.3
+2025-07-12,Tablet Rejects,Hazardous,18.8
+2025-07-13,Tablet Rejects,Hazardous,6.3
+2025-07-14,Tablet Rejects,Hazardous,23.6
+2025-07-15,Tablet Rejects,Hazardous,30.2
+2025-07-15,Used Oil,Hazardous,5.1
+2025-07-16,Tablet Rejects,Hazardous,49.1
+2025-07-17,Tablet Rejects,Hazardous,25.5
+2025-07-18,Tablet Rejects,Hazardous,33.7
+2025-07-19,Film & Foil Scrap,Non-hazardous,447.4
+2025-07-19,General Waste,Non-hazardous,93.8
+2025-07-19,Laboratory Chemicals,Hazardous,10.1
+2025-07-19,Paper & Cartons,Non-hazardous,236.2
+2025-07-19,Tablet Rejects,Hazardous,39.4
+2025-07-20,Tablet Rejects,Hazardous,9.6
+2025-07-21,Tablet Rejects,Hazardous,18.9
+2025-07-22,Tablet Rejects,Hazardous,11.4
+2025-07-22,Used Oil,Hazardous,13.2
+2025-07-23,Tablet Rejects,Hazardous,24
+2025-07-24,Tablet Rejects,Hazardous,44.4
+2025-07-25,Tablet Rejects,Hazardous,35.7
+2025-07-26,Film & Foil Scrap,Non-hazardous,398.3
+2025-07-26,General Waste,Non-hazardous,96.9
+2025-07-26,Laboratory Chemicals,Hazardous,11
+2025-07-26,Paper & Cartons,Non-hazardous,200.8
+2025-07-26,Tablet Rejects,Hazardous,29
+2025-07-27,Effluent Plant Sludge,Hazardous,298.5
+2025-07-27,Tablet Rejects,Hazardous,12.9
+2025-07-28,Tablet Rejects,Hazardous,37.7
+2025-07-28,Used Oil,Hazardous,6
+2025-07-29,Tablet Rejects,Hazardous,74
+2025-07-30,Tablet Rejects,Hazardous,52
+2025-07-31,Tablet Rejects,Hazardous,45.6
+2025-07-31,Used Oil,Hazardous,6.1
+2025-08-01,Tablet Rejects,Hazardous,46.3
+2025-08-02,Film & Foil Scrap,Non-hazardous,366.1
+2025-08-02,General Waste,Non-hazardous,91.7
+2025-08-02,Laboratory Chemicals,Hazardous,11.7
+2025-08-02,Paper & Cartons,Non-hazardous,203.9
+2025-08-02,Tablet Rejects,Hazardous,81.1
+2025-08-03,Tablet Rejects,Hazardous,5.4
+2025-08-04,Tablet Rejects,Hazardous,43.7
+2025-08-05,Tablet Rejects,Hazardous,52.9
+2025-08-06,Tablet Rejects,Hazardous,49.9
+2025-08-06,Used Oil,Hazardous,7.3
+2025-08-07,Tablet Rejects,Hazardous,73.8
+2025-08-08,Tablet Rejects,Hazardous,38.4
+2025-08-09,Film & Foil Scrap,Non-hazardous,329.9
+2025-08-09,General Waste,Non-hazardous,102.9
+2025-08-09,Laboratory Chemicals,Hazardous,9.6
+2025-08-09,Paper & Cartons,Non-hazardous,180.4
+2025-08-09,Tablet Rejects,Hazardous,17.3
+2025-08-11,Tablet Rejects,Hazardous,25.5
+2025-08-12,Tablet Rejects,Hazardous,39.2
+2025-08-13,Tablet Rejects,Hazardous,31.8
+2025-08-14,Tablet Rejects,Hazardous,29.1
+2025-08-14,Used Oil,Hazardous,10.5
+2025-08-15,Tablet Rejects,Hazardous,10.5
+2025-08-16,Film & Foil Scrap,Non-hazardous,312.9
+2025-08-16,General Waste,Non-hazardous,102.6
+2025-08-16,Laboratory Chemicals,Hazardous,9.7
+2025-08-16,Paper & Cartons,Non-hazardous,186.3
+2025-08-16,Tablet Rejects,Hazardous,22.4
+2025-08-16,Used Oil,Hazardous,15
+2025-08-17,Tablet Rejects,Hazardous,5.7
+2025-08-18,Tablet Rejects,Hazardous,22.6
+2025-08-19,Tablet Rejects,Hazardous,31.6
+2025-08-20,Tablet Rejects,Hazardous,30.4
+2025-08-21,Tablet Rejects,Hazardous,30.9
+2025-08-22,Tablet Rejects,Hazardous,48.6
+2025-08-22,Used Oil,Hazardous,3.1
+2025-08-23,Film & Foil Scrap,Non-hazardous,441.8
+2025-08-23,General Waste,Non-hazardous,123.1
+2025-08-23,Laboratory Chemicals,Hazardous,15.2
+2025-08-23,Paper & Cartons,Non-hazardous,215.9
+2025-08-23,Tablet Rejects,Hazardous,26.2
+2025-08-24,Tablet Rejects,Hazardous,5.6
+2025-08-25,Tablet Rejects,Hazardous,31.1
+2025-08-26,Tablet Rejects,Hazardous,23.2
+2025-08-26,Used Oil,Hazardous,8.9
+2025-08-27,Effluent Plant Sludge,Hazardous,231.9
+2025-08-27,Tablet Rejects,Hazardous,34.9
+2025-08-28,Tablet Rejects,Hazardous,31.7
+2025-08-29,Tablet Rejects,Hazardous,35
+2025-08-30,Film & Foil Scrap,Non-hazardous,343.3
+2025-08-30,General Waste,Non-hazardous,110.1
+2025-08-30,Laboratory Chemicals,Hazardous,12.1
+2025-08-30,Paper & Cartons,Non-hazardous,151.2
+2025-08-30,Tablet Rejects,Hazardous,34.8
+2025-08-31,Tablet Rejects,Hazardous,4.3
+2025-09-01,Tablet Rejects,Hazardous,22.3
+2025-09-02,Tablet Rejects,Hazardous,18.8
+2025-09-02,Used Oil,Hazardous,6.3
+2025-09-03,Tablet Rejects,Hazardous,20.9
+2025-09-04,Tablet Rejects,Hazardous,36.9
+2025-09-05,Tablet Rejects,Hazardous,23.2
+2025-09-06,Film & Foil Scrap,Non-hazardous,359.2
+2025-09-06,General Waste,Non-hazardous,107.5
+2025-09-06,Laboratory Chemicals,Hazardous,12.9
+2025-09-06,Paper & Cartons,Non-hazardous,212.7
+2025-09-06,Tablet Rejects,Hazardous,24.4
+2025-09-07,Tablet Rejects,Hazardous,18
+2025-09-08,Tablet Rejects,Hazardous,32.4
+2025-09-09,Tablet Rejects,Hazardous,44.4
+2025-09-10,Tablet Rejects,Hazardous,44.3
+2025-09-11,Rejected Batch,Hazardous,155.2
+2025-09-11,Tablet Rejects,Hazardous,28.5
+2025-09-12,Tablet Rejects,Hazardous,23.7
+2025-09-13,Film & Foil Scrap,Non-hazardous,437.8
+2025-09-13,General Waste,Non-hazardous,129.4
+2025-09-13,Laboratory Chemicals,Hazardous,14.6
+2025-09-13,Paper & Cartons,Non-hazardous,200.9
+2025-09-13,Tablet Rejects,Hazardous,18.9
+2025-09-13,Used Oil,Hazardous,3.4
+2025-09-14,Tablet Rejects,Hazardous,15.1
+2025-09-15,Tablet Rejects,Hazardous,41.5
+2025-09-15,Used Oil,Hazardous,6.7
+2025-09-16,Rejected Batch,Hazardous,392.9
+2025-09-16,Tablet Rejects,Hazardous,51.4
+2025-09-17,Tablet Rejects,Hazardous,53.7
+2025-09-18,Tablet Rejects,Hazardous,33
+2025-09-19,Tablet Rejects,Hazardous,11.6
+2025-09-20,Film & Foil Scrap,Non-hazardous,367.4
+2025-09-20,General Waste,Non-hazardous,107
+2025-09-20,Laboratory Chemicals,Hazardous,8.7
+2025-09-20,Paper & Cartons,Non-hazardous,184.3
+2025-09-20,Tablet Rejects,Hazardous,39.4
+2025-09-20,Used Oil,Hazardous,3.3
+2025-09-22,Tablet Rejects,Hazardous,21.7
+2025-09-22,Used Oil,Hazardous,5.9
+2025-09-23,Tablet Rejects,Hazardous,23.6
+2025-09-23,Used Oil,Hazardous,12.8
+2025-09-24,Tablet Rejects,Hazardous,14.3
+2025-09-25,Tablet Rejects,Hazardous,17.4
+2025-09-26,Tablet Rejects,Hazardous,17.8
+2025-09-27,Effluent Plant Sludge,Hazardous,292.8
+2025-09-27,Film & Foil Scrap,Non-hazardous,373.2
+2025-09-27,General Waste,Non-hazardous,84.7
+2025-09-27,Laboratory Chemicals,Hazardous,10
+2025-09-27,Paper & Cartons,Non-hazardous,161.7
+2025-09-27,Tablet Rejects,Hazardous,23.8
+2025-09-28,Tablet Rejects,Hazardous,9.5
+2025-09-29,Tablet Rejects,Hazardous,23.4
+2025-09-30,Tablet Rejects,Hazardous,21.5
+2025-10-01,Tablet Rejects,Hazardous,18.8
+2025-10-02,Tablet Rejects,Hazardous,3.5
+2025-10-03,Tablet Rejects,Hazardous,8.3
+2025-10-04,Film & Foil Scrap,Non-hazardous,184.1
+2025-10-04,General Waste,Non-hazardous,119.8
+2025-10-04,Laboratory Chemicals,Hazardous,9.3
+2025-10-04,Paper & Cartons,Non-hazardous,231.8
+2025-10-04,Tablet Rejects,Hazardous,26.3
+2025-10-05,Tablet Rejects,Hazardous,4.4
+2025-10-06,Tablet Rejects,Hazardous,20.1
+2025-10-07,Tablet Rejects,Hazardous,34.1
+2025-10-08,Tablet Rejects,Hazardous,70.1
+2025-10-09,Tablet Rejects,Hazardous,32.5
+2025-10-10,Tablet Rejects,Hazardous,56.6
+2025-10-11,Film & Foil Scrap,Non-hazardous,490.7
+2025-10-11,General Waste,Non-hazardous,75.7
+2025-10-11,Laboratory Chemicals,Hazardous,10
+2025-10-11,Paper & Cartons,Non-hazardous,192.2
+2025-10-11,Tablet Rejects,Hazardous,60.9
+2025-10-12,Tablet Rejects,Hazardous,12.8
+2025-10-13,Tablet Rejects,Hazardous,25.7
+2025-10-14,Tablet Rejects,Hazardous,39.2
+2025-10-14,Used Oil,Hazardous,9.4
+2025-10-15,Tablet Rejects,Hazardous,40.1
+2025-10-15,Used Oil,Hazardous,11.2
+2025-10-16,Tablet Rejects,Hazardous,20.2
+2025-10-17,Tablet Rejects,Hazardous,8.4
+2025-10-18,Film & Foil Scrap,Non-hazardous,444.8
+2025-10-18,General Waste,Non-hazardous,81.1
+2025-10-18,Laboratory Chemicals,Hazardous,13.3
+2025-10-18,Paper & Cartons,Non-hazardous,170
+2025-10-18,Tablet Rejects,Hazardous,7.5
+2025-10-19,Tablet Rejects,Hazardous,2.9
+2025-10-22,Tablet Rejects,Hazardous,21.6
+2025-10-22,Used Oil,Hazardous,6.6
+2025-10-23,Tablet Rejects,Hazardous,29.2
+2025-10-23,Used Oil,Hazardous,5.7
+2025-10-24,Tablet Rejects,Hazardous,40.2
+2025-10-25,Film & Foil Scrap,Non-hazardous,193.9
+2025-10-25,General Waste,Non-hazardous,72.3
+2025-10-25,Laboratory Chemicals,Hazardous,14.7
+2025-10-25,Paper & Cartons,Non-hazardous,255.7
+2025-10-25,Tablet Rejects,Hazardous,55.6
+2025-10-26,Tablet Rejects,Hazardous,2.1
+2025-10-27,Effluent Plant Sludge,Hazardous,270.5
+2025-10-27,Tablet Rejects,Hazardous,44.8
+2025-10-28,Tablet Rejects,Hazardous,40.9
+2025-10-29,Tablet Rejects,Hazardous,35.4
+2025-10-30,Tablet Rejects,Hazardous,34.8
+2025-10-31,Tablet Rejects,Hazardous,39.2
+2025-11-01,Film & Foil Scrap,Non-hazardous,513.4
+2025-11-01,General Waste,Non-hazardous,121.1
+2025-11-01,Laboratory Chemicals,Hazardous,10.2
+2025-11-01,Paper & Cartons,Non-hazardous,206.2
+2025-11-01,Tablet Rejects,Hazardous,24.8
+2025-11-02,Tablet Rejects,Hazardous,9.6
+2025-11-03,Tablet Rejects,Hazardous,52.2
+2025-11-04,Tablet Rejects,Hazardous,34.6
+2025-11-05,Tablet Rejects,Hazardous,27.3
+2025-11-06,Tablet Rejects,Hazardous,42.1
+2025-11-07,Tablet Rejects,Hazardous,16.1
+2025-11-08,Film & Foil Scrap,Non-hazardous,530.5
+2025-11-08,General Waste,Non-hazardous,110.7
+2025-11-08,Laboratory Chemicals,Hazardous,12
+2025-11-08,Paper & Cartons,Non-hazardous,229.6
+2025-11-08,Tablet Rejects,Hazardous,26.6
+2025-11-09,Tablet Rejects,Hazardous,16.2
+2025-11-10,Tablet Rejects,Hazardous,33.1
+2025-11-11,Tablet Rejects,Hazardous,41.5
+2025-11-12,Tablet Rejects,Hazardous,38.7
+2025-11-13,Tablet Rejects,Hazardous,36.7
+2025-11-14,Tablet Rejects,Hazardous,20.6
+2025-11-15,Film & Foil Scrap,Non-hazardous,442.4
+2025-11-15,General Waste,Non-hazardous,93.1
+2025-11-15,Laboratory Chemicals,Hazardous,14.2
+2025-11-15,Paper & Cartons,Non-hazardous,194.6
+2025-11-15,Tablet Rejects,Hazardous,26.4
+2025-11-15,Used Oil,Hazardous,12.9
+2025-11-16,Tablet Rejects,Hazardous,11.3
+2025-11-17,Tablet Rejects,Hazardous,30.5
+2025-11-18,Tablet Rejects,Hazardous,27.2
+2025-11-19,Tablet Rejects,Hazardous,22.8
+2025-11-19,Used Oil,Hazardous,5.3
+2025-11-20,Tablet Rejects,Hazardous,18.4
+2025-11-20,Used Oil,Hazardous,13.3
+2025-11-21,Rejected Batch,Hazardous,395.3
+2025-11-21,Tablet Rejects,Hazardous,32.9
+2025-11-21,Used Oil,Hazardous,5.1
+2025-11-22,Film & Foil Scrap,Non-hazardous,417.3
+2025-11-22,General Waste,Non-hazardous,128.1
+2025-11-22,Laboratory Chemicals,Hazardous,10.5
+2025-11-22,Paper & Cartons,Non-hazardous,222.5
+2025-11-22,Tablet Rejects,Hazardous,37.3
+2025-11-22,Used Oil,Hazardous,7.7
+2025-11-23,Tablet Rejects,Hazardous,17.8
+2025-11-24,Tablet Rejects,Hazardous,34.3
+2025-11-25,Tablet Rejects,Hazardous,34.3
+2025-11-26,Tablet Rejects,Hazardous,14.2
+2025-11-27,Effluent Plant Sludge,Hazardous,320.1
+2025-11-27,Tablet Rejects,Hazardous,20.9
+2025-11-28,Tablet Rejects,Hazardous,21.8
+2025-11-29,Film & Foil Scrap,Non-hazardous,332.6
+2025-11-29,General Waste,Non-hazardous,122.7
+2025-11-29,Laboratory Chemicals,Hazardous,15.1
+2025-11-29,Paper & Cartons,Non-hazardous,151.5
+2025-11-29,Tablet Rejects,Hazardous,23.2
+2025-11-30,Tablet Rejects,Hazardous,25.3
+2025-12-01,Tablet Rejects,Hazardous,39.6
+2025-12-02,Tablet Rejects,Hazardous,39.3
+2025-12-03,Tablet Rejects,Hazardous,37.5
+2025-12-04,Tablet Rejects,Hazardous,30
+2025-12-05,Tablet Rejects,Hazardous,36.7
+2025-12-06,Film & Foil Scrap,Non-hazardous,438.9
+2025-12-06,General Waste,Non-hazardous,108.1
+2025-12-06,Laboratory Chemicals,Hazardous,8.7
+2025-12-06,Paper & Cartons,Non-hazardous,167.9
+2025-12-06,Tablet Rejects,Hazardous,30.6
+2025-12-07,Tablet Rejects,Hazardous,10.1
+2025-12-08,Tablet Rejects,Hazardous,22.7
+2025-12-09,Tablet Rejects,Hazardous,39.2
+2025-12-10,Tablet Rejects,Hazardous,46.1
+2025-12-11,Tablet Rejects,Hazardous,42.9
+2025-12-12,Tablet Rejects,Hazardous,32.4
+2025-12-12,Used Oil,Hazardous,6.2
+2025-12-13,Film & Foil Scrap,Non-hazardous,352
+2025-12-13,General Waste,Non-hazardous,112
+2025-12-13,Laboratory Chemicals,Hazardous,15.5
+2025-12-13,Paper & Cartons,Non-hazardous,198
+2025-12-13,Tablet Rejects,Hazardous,28.7
+2025-12-14,Tablet Rejects,Hazardous,1
+2025-12-14,Used Oil,Hazardous,21.5
+2025-12-15,Tablet Rejects,Hazardous,16.6
+2025-12-16,Tablet Rejects,Hazardous,14.1
+2025-12-17,Tablet Rejects,Hazardous,40.6
+2025-12-18,Tablet Rejects,Hazardous,27.1
+2025-12-19,Tablet Rejects,Hazardous,12
+2025-12-20,Film & Foil Scrap,Non-hazardous,407.4
+2025-12-20,General Waste,Non-hazardous,108.2
+2025-12-20,Laboratory Chemicals,Hazardous,13.9
+2025-12-20,Paper & Cartons,Non-hazardous,180.2
+2025-12-20,Tablet Rejects,Hazardous,9.2
+2025-12-21,Tablet Rejects,Hazardous,1.4
+2025-12-22,Tablet Rejects,Hazardous,1.9
+2025-12-22,Used Oil,Hazardous,4.8
+2025-12-23,Tablet Rejects,Hazardous,17.7
+2025-12-23,Used Oil,Hazardous,7.6
+2025-12-24,Tablet Rejects,Hazardous,56.8
+2025-12-25,Tablet Rejects,Hazardous,28.5
+2025-12-26,Tablet Rejects,Hazardous,30.7
+2025-12-27,Effluent Plant Sludge,Hazardous,265.6
+2025-12-27,Film & Foil Scrap,Non-hazardous,197.2
+2025-12-27,General Waste,Non-hazardous,96
+2025-12-27,Laboratory Chemicals,Hazardous,7.6
+2025-12-27,Paper & Cartons,Non-hazardous,250.2
+2025-12-27,Tablet Rejects,Hazardous,52.6
+2025-12-28,Tablet Rejects,Hazardous,16.1
+2025-12-29,Tablet Rejects,Hazardous,45
+2025-12-30,Tablet Rejects,Hazardous,42.4
+2025-12-31,Tablet Rejects,Hazardous,42.4
+2026-01-01,Tablet Rejects,Hazardous,27.7
+2026-01-02,Tablet Rejects,Hazardous,35.2
+2026-01-03,Film & Foil Scrap,Non-hazardous,426.7
+2026-01-03,General Waste,Non-hazardous,79
+2026-01-03,Laboratory Chemicals,Hazardous,9.1
+2026-01-03,Paper & Cartons,Non-hazardous,169.1
+2026-01-03,Tablet Rejects,Hazardous,31.6
+2026-01-04,Tablet Rejects,Hazardous,10.7
+2026-01-05,Tablet Rejects,Hazardous,25.4
+2026-01-06,Tablet Rejects,Hazardous,39.5
+2026-01-07,Tablet Rejects,Hazardous,19.8
+2026-01-08,Tablet Rejects,Hazardous,33
+2026-01-09,Tablet Rejects,Hazardous,60.9
+2026-01-10,Film & Foil Scrap,Non-hazardous,317.9
+2026-01-10,General Waste,Non-hazardous,89.4
+2026-01-10,Laboratory Chemicals,Hazardous,7.9
+2026-01-10,Paper & Cartons,Non-hazardous,230.1
+2026-01-10,Tablet Rejects,Hazardous,33.9
+2026-01-11,Tablet Rejects,Hazardous,6.2
+2026-01-11,Used Oil,Hazardous,6.9
+2026-01-12,Tablet Rejects,Hazardous,22.1
+2026-01-13,Tablet Rejects,Hazardous,27.8
+2026-01-14,Tablet Rejects,Hazardous,26.6
+2026-01-15,Tablet Rejects,Hazardous,22.5
+2026-01-16,Tablet Rejects,Hazardous,15.5
+2026-01-17,Film & Foil Scrap,Non-hazardous,411
+2026-01-17,General Waste,Non-hazardous,92.8
+2026-01-17,Laboratory Chemicals,Hazardous,12.1
+2026-01-17,Paper & Cartons,Non-hazardous,226.3
+2026-01-17,Tablet Rejects,Hazardous,53.6
+2026-01-18,Tablet Rejects,Hazardous,4.5
+2026-01-19,Tablet Rejects,Hazardous,30.2
+2026-01-19,Used Oil,Hazardous,8.9
+2026-01-20,Rejected Batch,Hazardous,391.3
+2026-01-20,Tablet Rejects,Hazardous,35.5
+2026-01-21,Tablet Rejects,Hazardous,56.5
+2026-01-21,Used Oil,Hazardous,8.1
+2026-01-22,Tablet Rejects,Hazardous,58
+2026-01-23,Tablet Rejects,Hazardous,42
+2026-01-24,Film & Foil Scrap,Non-hazardous,387.4
+2026-01-24,General Waste,Non-hazardous,119.7
+2026-01-24,Laboratory Chemicals,Hazardous,7.7
+2026-01-24,Paper & Cartons,Non-hazardous,206.8
+2026-01-24,Tablet Rejects,Hazardous,12.4
+2026-01-25,Tablet Rejects,Hazardous,6.2
+2026-01-27,Effluent Plant Sludge,Hazardous,281.1
+2026-01-27,Tablet Rejects,Hazardous,14.5
+2026-01-27,Used Oil,Hazardous,13.1
+2026-01-28,Tablet Rejects,Hazardous,36.7
+2026-01-29,Tablet Rejects,Hazardous,50.4
+2026-01-30,Tablet Rejects,Hazardous,42.1
+2026-01-31,Film & Foil Scrap,Non-hazardous,265.3
+2026-01-31,General Waste,Non-hazardous,86.6
+2026-01-31,Laboratory Chemicals,Hazardous,12.2
+2026-01-31,Paper & Cartons,Non-hazardous,251.3
+2026-01-31,Tablet Rejects,Hazardous,29.9
+2026-02-01,Tablet Rejects,Hazardous,8.5
+2026-02-02,Tablet Rejects,Hazardous,46.6
+2026-02-03,Tablet Rejects,Hazardous,30.9
+2026-02-04,Tablet Rejects,Hazardous,48.6
+2026-02-05,Tablet Rejects,Hazardous,36.2
+2026-02-06,Tablet Rejects,Hazardous,22.1
+2026-02-07,Film & Foil Scrap,Non-hazardous,339.6
+2026-02-07,General Waste,Non-hazardous,105.9
+2026-02-07,Laboratory Chemicals,Hazardous,11.3
+2026-02-07,Paper & Cartons,Non-hazardous,168.7
+2026-02-07,Tablet Rejects,Hazardous,22.4
+2026-02-08,Tablet Rejects,Hazardous,21.3
+2026-02-09,Tablet Rejects,Hazardous,20.9
+2026-02-10,Tablet Rejects,Hazardous,50
+2026-02-10,Used Oil,Hazardous,12.9
+2026-02-11,Tablet Rejects,Hazardous,48.8
+2026-02-12,Tablet Rejects,Hazardous,31.5
+2026-02-13,Tablet Rejects,Hazardous,32.5
+2026-02-14,Film & Foil Scrap,Non-hazardous,427.4
+2026-02-14,General Waste,Non-hazardous,106.2
+2026-02-14,Laboratory Chemicals,Hazardous,12
+2026-02-14,Paper & Cartons,Non-hazardous,173.5
+2026-02-14,Tablet Rejects,Hazardous,40.4
+2026-02-15,Tablet Rejects,Hazardous,4.3
+2026-02-16,Tablet Rejects,Hazardous,15.9
+2026-02-17,Tablet Rejects,Hazardous,10.7
+2026-02-18,Tablet Rejects,Hazardous,46.4
+2026-02-18,Used Oil,Hazardous,9.9
+2026-02-19,Tablet Rejects,Hazardous,40.9
+2026-02-20,Tablet Rejects,Hazardous,20.3
+2026-02-20,Used Oil,Hazardous,25.3
+2026-02-21,Film & Foil Scrap,Non-hazardous,418.9
+2026-02-21,General Waste,Non-hazardous,96.3
+2026-02-21,Laboratory Chemicals,Hazardous,13.1
+2026-02-21,Paper & Cartons,Non-hazardous,173.9
+2026-02-21,Tablet Rejects,Hazardous,16
+2026-02-21,Used Oil,Hazardous,6.2
+2026-02-22,Tablet Rejects,Hazardous,4.6
+2026-02-23,Tablet Rejects,Hazardous,34.2
+2026-02-24,Tablet Rejects,Hazardous,17.9
+2026-02-25,Tablet Rejects,Hazardous,51.4
+2026-02-26,Tablet Rejects,Hazardous,38.2
+2026-02-27,Effluent Plant Sludge,Hazardous,249.9
+2026-02-27,Rejected Batch,Hazardous,196.4
+2026-02-27,Tablet Rejects,Hazardous,42.4
+2026-02-28,Film & Foil Scrap,Non-hazardous,447.2
+2026-02-28,General Waste,Non-hazardous,84.1
+2026-02-28,Laboratory Chemicals,Hazardous,7.4
+2026-02-28,Paper & Cartons,Non-hazardous,192.3
+2026-02-28,Tablet Rejects,Hazardous,34.2
+2026-02-28,Used Oil,Hazardous,12.6
+2026-03-01,Tablet Rejects,Hazardous,0.9
+2026-03-02,Tablet Rejects,Hazardous,35
+2026-03-03,Rejected Batch,Hazardous,395.8
+2026-03-03,Tablet Rejects,Hazardous,24.4
+2026-03-04,Tablet Rejects,Hazardous,25.8
+2026-03-05,Tablet Rejects,Hazardous,19.4
+2026-03-06,Tablet Rejects,Hazardous,16.6
+2026-03-07,Film & Foil Scrap,Non-hazardous,274.4
+2026-03-07,General Waste,Non-hazardous,112.8
+2026-03-07,Laboratory Chemicals,Hazardous,8.6
+2026-03-07,Paper & Cartons,Non-hazardous,175.4
+2026-03-07,Tablet Rejects,Hazardous,31.9
+2026-03-08,Tablet Rejects,Hazardous,10.8
+2026-03-09,Tablet Rejects,Hazardous,17.2
+2026-03-10,Rejected Batch,Hazardous,394.5
+2026-03-10,Tablet Rejects,Hazardous,24.3
+2026-03-11,Tablet Rejects,Hazardous,11.5
+2026-03-12,Tablet Rejects,Hazardous,23
+2026-03-12,Used Oil,Hazardous,3.1
+2026-03-13,Tablet Rejects,Hazardous,22.1
+2026-03-14,Film & Foil Scrap,Non-hazardous,415.7
+2026-03-14,General Waste,Non-hazardous,119.9
+2026-03-14,Laboratory Chemicals,Hazardous,11.7
+2026-03-14,Paper & Cartons,Non-hazardous,207.3
+2026-03-14,Tablet Rejects,Hazardous,34.3
+2026-03-14,Used Oil,Hazardous,8.6
+2026-03-15,Tablet Rejects,Hazardous,9.5
+2026-03-16,Tablet Rejects,Hazardous,17.9
+2026-03-17,Tablet Rejects,Hazardous,30.9
+2026-03-18,Tablet Rejects,Hazardous,37.4
+2026-03-19,Tablet Rejects,Hazardous,30.4
+2026-03-19,Used Oil,Hazardous,8.9
+2026-03-20,Tablet Rejects,Hazardous,26.5
+2026-03-20,Used Oil,Hazardous,10
+2026-03-21,Film & Foil Scrap,Non-hazardous,320.8
+2026-03-21,General Waste,Non-hazardous,80
+2026-03-21,Laboratory Chemicals,Hazardous,8
+2026-03-21,Paper & Cartons,Non-hazardous,176.1
+2026-03-21,Tablet Rejects,Hazardous,51.5
+2026-03-21,Used Oil,Hazardous,3.8
+2026-03-22,Tablet Rejects,Hazardous,1.4
+2026-03-23,Tablet Rejects,Hazardous,29.5
+2026-03-24,Tablet Rejects,Hazardous,23
+2026-03-25,Tablet Rejects,Hazardous,6.5
+2026-03-27,Effluent Plant Sludge,Hazardous,291.6
+2026-03-28,Film & Foil Scrap,Non-hazardous,91.6
+2026-03-28,General Waste,Non-hazardous,124.5
+2026-03-28,Laboratory Chemicals,Hazardous,14
+2026-03-28,Paper & Cartons,Non-hazardous,256.7
+2026-04-01,Tablet Rejects,Hazardous,8.6
+2026-04-02,Rejected Batch,Hazardous,592.2
+2026-04-02,Tablet Rejects,Hazardous,42.3
+2026-04-03,Tablet Rejects,Hazardous,44.5
+2026-04-04,Film & Foil Scrap,Non-hazardous,234.8
+2026-04-04,General Waste,Non-hazardous,73
+2026-04-04,Laboratory Chemicals,Hazardous,11.7
+2026-04-04,Paper & Cartons,Non-hazardous,194.1
+2026-04-04,Tablet Rejects,Hazardous,58.2
+2026-04-05,Tablet Rejects,Hazardous,14.5
+2026-04-06,Tablet Rejects,Hazardous,10.8
+2026-04-07,Tablet Rejects,Hazardous,37.8
+2026-04-08,Tablet Rejects,Hazardous,25.2
+2026-04-09,Tablet Rejects,Hazardous,30.8
+2026-04-10,Tablet Rejects,Hazardous,15
+2026-04-11,Film & Foil Scrap,Non-hazardous,421
+2026-04-11,General Waste,Non-hazardous,109.9
+2026-04-11,Laboratory Chemicals,Hazardous,9.6
+2026-04-11,Paper & Cartons,Non-hazardous,215.1
+2026-04-11,Tablet Rejects,Hazardous,28.7
+2026-04-11,Used Oil,Hazardous,9.2
+2026-04-12,Tablet Rejects,Hazardous,6.7
+2026-04-13,Tablet Rejects,Hazardous,18.5
+2026-04-14,Tablet Rejects,Hazardous,22
+2026-04-15,Tablet Rejects,Hazardous,15.5
+2026-04-16,Tablet Rejects,Hazardous,6.5
+2026-04-17,Tablet Rejects,Hazardous,26.5
+2026-04-18,Film & Foil Scrap,Non-hazardous,379.9
+2026-04-18,General Waste,Non-hazardous,127
+2026-04-18,Laboratory Chemicals,Hazardous,12.8
+2026-04-18,Paper & Cartons,Non-hazardous,206.1
+2026-04-18,Tablet Rejects,Hazardous,53.9
+2026-04-19,Tablet Rejects,Hazardous,6.2
+2026-04-19,Used Oil,Hazardous,4.8
+2026-04-20,Tablet Rejects,Hazardous,26.7
+2026-04-20,Used Oil,Hazardous,4.2
+2026-04-21,Tablet Rejects,Hazardous,38.3
+2026-04-22,Tablet Rejects,Hazardous,50.5
+2026-04-23,Tablet Rejects,Hazardous,38.3
+2026-04-24,Rejected Batch,Hazardous,394.9
+2026-04-24,Tablet Rejects,Hazardous,30.4
+2026-04-25,Film & Foil Scrap,Non-hazardous,466.1
+2026-04-25,General Waste,Non-hazardous,114.7
+2026-04-25,Laboratory Chemicals,Hazardous,15.4
+2026-04-25,Paper & Cartons,Non-hazardous,167.7
+2026-04-25,Tablet Rejects,Hazardous,30.2
+2026-04-26,Tablet Rejects,Hazardous,13.8
+2026-04-27,Effluent Plant Sludge,Hazardous,331.1
+2026-04-27,Tablet Rejects,Hazardous,29
+2026-04-28,Tablet Rejects,Hazardous,41.6
+2026-04-29,Rejected Batch,Hazardous,392.4
+2026-04-29,Tablet Rejects,Hazardous,36.2
+2026-04-30,Rejected Batch,Hazardous,195.1
+2026-04-30,Tablet Rejects,Hazardous,37.4
+2026-05-01,Tablet Rejects,Hazardous,14
+2026-05-01,Used Oil,Hazardous,11.8
+2026-05-02,Film & Foil Scrap,Non-hazardous,294.9
+2026-05-02,General Waste,Non-hazardous,98.8
+2026-05-02,Laboratory Chemicals,Hazardous,8.4
+2026-05-02,Paper & Cartons,Non-hazardous,150.1
+2026-05-02,Tablet Rejects,Hazardous,22
+2026-05-03,Tablet Rejects,Hazardous,9.6
+2026-05-04,Tablet Rejects,Hazardous,21.5
+2026-05-05,Tablet Rejects,Hazardous,28.6
+2026-05-05,Used Oil,Hazardous,11.5
+2026-05-06,Tablet Rejects,Hazardous,32.4
+2026-05-07,Tablet Rejects,Hazardous,26.8
+2026-05-08,Tablet Rejects,Hazardous,31.5
+2026-05-09,Film & Foil Scrap,Non-hazardous,413.9
+2026-05-09,General Waste,Non-hazardous,123.8
+2026-05-09,Laboratory Chemicals,Hazardous,12.4
+2026-05-09,Paper & Cartons,Non-hazardous,236.5
+2026-05-09,Rejected Batch,Hazardous,392.7
+2026-05-09,Tablet Rejects,Hazardous,17.9
+2026-05-10,Tablet Rejects,Hazardous,2
+2026-05-11,Tablet Rejects,Hazardous,25.1
+2026-05-11,Used Oil,Hazardous,7.6
+2026-05-12,Tablet Rejects,Hazardous,28.7
+2026-05-13,Tablet Rejects,Hazardous,18.7
+2026-05-13,Used Oil,Hazardous,5.4
+2026-05-14,Tablet Rejects,Hazardous,25.8
+2026-05-15,Tablet Rejects,Hazardous,32.6
+2026-05-16,Film & Foil Scrap,Non-hazardous,406.7
+2026-05-16,General Waste,Non-hazardous,102
+2026-05-16,Laboratory Chemicals,Hazardous,11.8
+2026-05-16,Paper & Cartons,Non-hazardous,246
+2026-05-16,Tablet Rejects,Hazardous,22.9
+2026-05-17,Tablet Rejects,Hazardous,12.4
+2026-05-18,Tablet Rejects,Hazardous,29.6
+2026-05-18,Used Oil,Hazardous,5.5
+2026-05-19,Tablet Rejects,Hazardous,30.7
+2026-05-19,Used Oil,Hazardous,11.8
+2026-05-20,Tablet Rejects,Hazardous,25.2
+2026-05-21,Tablet Rejects,Hazardous,36
+2026-05-21,Used Oil,Hazardous,8.6
+2026-05-22,Tablet Rejects,Hazardous,41
+2026-05-23,Film & Foil Scrap,Non-hazardous,372.3
+2026-05-23,General Waste,Non-hazardous,114.8
+2026-05-23,Laboratory Chemicals,Hazardous,7.9
+2026-05-23,Paper & Cartons,Non-hazardous,241
+2026-05-23,Tablet Rejects,Hazardous,22.2
+2026-05-23,Used Oil,Hazardous,9
+2026-05-24,Tablet Rejects,Hazardous,10.3
+2026-05-25,Tablet Rejects,Hazardous,19.9
+2026-05-26,Tablet Rejects,Hazardous,33
+2026-05-27,Effluent Plant Sludge,Hazardous,264.7
+2026-05-27,Tablet Rejects,Hazardous,31.7
+2026-05-28,Tablet Rejects,Hazardous,46.1
+2026-05-29,Tablet Rejects,Hazardous,54.6
+2026-05-30,Film & Foil Scrap,Non-hazardous,351.1
+2026-05-30,General Waste,Non-hazardous,100.3
+2026-05-30,Laboratory Chemicals,Hazardous,8.7
+2026-05-30,Paper & Cartons,Non-hazardous,157.2
+2026-05-30,Tablet Rejects,Hazardous,47.5
+2026-05-31,Rejected Batch,Hazardous,396.5
+2026-05-31,Tablet Rejects,Hazardous,15.5
+2026-06-01,Tablet Rejects,Hazardous,23
+2026-06-02,Tablet Rejects,Hazardous,13.3
+2026-06-03,Tablet Rejects,Hazardous,63.8
+2026-06-04,Tablet Rejects,Hazardous,28
+2026-06-05,Tablet Rejects,Hazardous,28.9
+2026-06-06,Film & Foil Scrap,Non-hazardous,374.8
+2026-06-06,General Waste,Non-hazardous,71.7
+2026-06-06,Laboratory Chemicals,Hazardous,13.6
+2026-06-06,Paper & Cartons,Non-hazardous,257.4
+2026-06-06,Tablet Rejects,Hazardous,23.8
+2026-06-07,Tablet Rejects,Hazardous,16.2
+2026-06-08,Tablet Rejects,Hazardous,16.1
+2026-06-09,Tablet Rejects,Hazardous,43
+2026-06-10,Tablet Rejects,Hazardous,36.1
+2026-06-11,Tablet Rejects,Hazardous,47.7
+2026-06-12,Tablet Rejects,Hazardous,55.6
+2026-06-12,Used Oil,Hazardous,20.5
+2026-06-13,Film & Foil Scrap,Non-hazardous,366.2
+2026-06-13,General Waste,Non-hazardous,102.2
+2026-06-13,Laboratory Chemicals,Hazardous,10.8
+2026-06-13,Paper & Cartons,Non-hazardous,152
+2026-06-13,Tablet Rejects,Hazardous,49.6
+2026-06-14,Rejected Batch,Hazardous,797.1
+2026-06-14,Tablet Rejects,Hazardous,9
+2026-06-15,Tablet Rejects,Hazardous,30.4
+2026-06-16,Tablet Rejects,Hazardous,21.6
+2026-06-16,Used Oil,Hazardous,4.5
+2026-06-17,Tablet Rejects,Hazardous,44.7
+2026-06-18,Tablet Rejects,Hazardous,48.6
+2026-06-18,Used Oil,Hazardous,11.8
+2026-06-19,Tablet Rejects,Hazardous,42.4
+2026-06-20,Film & Foil Scrap,Non-hazardous,338.5
+2026-06-20,General Waste,Non-hazardous,124.8
+2026-06-20,Laboratory Chemicals,Hazardous,13.5
+2026-06-20,Paper & Cartons,Non-hazardous,220.2
+2026-06-20,Tablet Rejects,Hazardous,11.7
+2026-06-20,Used Oil,Hazardous,11.1
+2026-06-21,Tablet Rejects,Hazardous,3.8
+2026-06-22,Tablet Rejects,Hazardous,24.9
+2026-06-23,Tablet Rejects,Hazardous,14.5
+2026-06-24,Tablet Rejects,Hazardous,18.2
+2026-06-25,Tablet Rejects,Hazardous,46.4
+2026-06-26,Tablet Rejects,Hazardous,42.2
+2026-06-27,Effluent Plant Sludge,Hazardous,243.7
+2026-06-27,Film & Foil Scrap,Non-hazardous,449.8
+2026-06-27,General Waste,Non-hazardous,107.4
+2026-06-27,Laboratory Chemicals,Hazardous,9.2
+2026-06-27,Paper & Cartons,Non-hazardous,218.4
+2026-06-27,Tablet Rejects,Hazardous,31.2
+2026-06-28,Tablet Rejects,Hazardous,4.1
+2026-06-29,Tablet Rejects,Hazardous,34.1
+2026-06-30,Tablet Rejects,Hazardous,32
+2026-07-01,Tablet Rejects,Hazardous,21.1
+2026-07-02,Tablet Rejects,Hazardous,47.3
+2026-07-03,Tablet Rejects,Hazardous,31.1
+2026-07-04,Film & Foil Scrap,Non-hazardous,459.1
+2026-07-04,General Waste,Non-hazardous,112.7
+2026-07-04,Laboratory Chemicals,Hazardous,12
+2026-07-04,Paper & Cartons,Non-hazardous,178.9
+2026-07-04,Rejected Batch,Hazardous,392.4
+2026-07-04,Tablet Rejects,Hazardous,19.8
+2026-07-05,Tablet Rejects,Hazardous,10.9
+2026-07-06,Tablet Rejects,Hazardous,28
+2026-07-07,Tablet Rejects,Hazardous,43.3
+2026-07-08,Tablet Rejects,Hazardous,37.3
+2026-07-09,Tablet Rejects,Hazardous,66.9
+2026-07-10,Tablet Rejects,Hazardous,43.3
+2026-07-11,Film & Foil Scrap,Non-hazardous,397.5
+2026-07-11,General Waste,Non-hazardous,80.1
+2026-07-11,Laboratory Chemicals,Hazardous,8.6
+2026-07-11,Paper & Cartons,Non-hazardous,246.6
+2026-07-11,Tablet Rejects,Hazardous,36.5
+2026-07-12,Tablet Rejects,Hazardous,3.6
+2026-07-13,Tablet Rejects,Hazardous,14
+2026-07-14,Tablet Rejects,Hazardous,31.7
+2026-07-15,Tablet Rejects,Hazardous,38.6
+2026-07-15,Used Oil,Hazardous,11.4
+2026-07-16,Tablet Rejects,Hazardous,33.3
+2026-07-17,Tablet Rejects,Hazardous,27
+2026-07-17,Used Oil,Hazardous,4.5
+2026-07-18,Film & Foil Scrap,Non-hazardous,357.8
+2026-07-18,General Waste,Non-hazardous,90.2
+2026-07-18,Laboratory Chemicals,Hazardous,12.4
+2026-07-18,Paper & Cartons,Non-hazardous,213.5
+2026-07-18,Tablet Rejects,Hazardous,27.4
+2026-07-18,Used Oil,Hazardous,5.5
+2026-07-19,Tablet Rejects,Hazardous,2
+2026-07-20,Tablet Rejects,Hazardous,60.9
+2026-07-21,Tablet Rejects,Hazardous,36.1
+2026-07-22,Tablet Rejects,Hazardous,29.1
+2026-07-23,Tablet Rejects,Hazardous,35.8
+2026-07-24,Rejected Batch,Hazardous,400.6
+2026-07-24,Tablet Rejects,Hazardous,48.7
+2026-07-25,Film & Foil Scrap,Non-hazardous,493.5
+2026-07-25,General Waste,Non-hazardous,84.8
+2026-07-25,Laboratory Chemicals,Hazardous,11.6
+2026-07-25,Paper & Cartons,Non-hazardous,156.7
+2026-07-25,Tablet Rejects,Hazardous,29.9
+2026-07-26,Tablet Rejects,Hazardous,13.3
+2026-07-27,Effluent Plant Sludge,Hazardous,329.7
+2026-07-27,Tablet Rejects,Hazardous,23.8
+2026-07-28,Tablet Rejects,Hazardous,36.6
+2026-07-29,Tablet Rejects,Hazardous,30.1
+2026-07-30,Tablet Rejects,Hazardous,47
+2026-07-31,Tablet Rejects,Hazardous,44.1
+2026-08-01,Film & Foil Scrap,Non-hazardous,404.7
+2026-08-01,General Waste,Non-hazardous,108.6
+2026-08-01,Laboratory Chemicals,Hazardous,10.5
+2026-08-01,Paper & Cartons,Non-hazardous,251.4
+2026-08-01,Tablet Rejects,Hazardous,22.6
+2026-08-01,Used Oil,Hazardous,5
+2026-08-02,Tablet Rejects,Hazardous,9.4
+2026-08-03,Tablet Rejects,Hazardous,25.4
+2026-08-04,Tablet Rejects,Hazardous,29.2
+2026-08-04,Used Oil,Hazardous,13.3
+2026-08-05,Tablet Rejects,Hazardous,38.2
+2026-08-06,Tablet Rejects,Hazardous,33.7
+2026-08-07,Tablet Rejects,Hazardous,31.3
+2026-08-08,Film & Foil Scrap,Non-hazardous,551.7
+2026-08-08,General Waste,Non-hazardous,87.8
+2026-08-08,Laboratory Chemicals,Hazardous,12
+2026-08-08,Paper & Cartons,Non-hazardous,256
+2026-08-08,Tablet Rejects,Hazardous,22.7
+2026-08-09,Tablet Rejects,Hazardous,8.6
+2026-08-10,Tablet Rejects,Hazardous,19.9
+2026-08-11,Tablet Rejects,Hazardous,44.8
+2026-08-11,Used Oil,Hazardous,8.1
+2026-08-12,Rejected Batch,Hazardous,791.8
+2026-08-12,Tablet Rejects,Hazardous,62.1
+2026-08-12,Used Oil,Hazardous,7.3
+2026-08-13,Tablet Rejects,Hazardous,56.1
+2026-08-14,Tablet Rejects,Hazardous,64.5
+2026-08-15,Film & Foil Scrap,Non-hazardous,368.5
+2026-08-15,General Waste,Non-hazardous,126.7
+2026-08-15,Laboratory Chemicals,Hazardous,11.1
+2026-08-15,Paper & Cartons,Non-hazardous,170.6
+2026-08-15,Tablet Rejects,Hazardous,5.8
+2026-08-17,Tablet Rejects,Hazardous,25.3
+2026-08-17,Used Oil,Hazardous,8.1
+2026-08-18,Tablet Rejects,Hazardous,14.9
+2026-08-18,Used Oil,Hazardous,8.4
+2026-08-19,Tablet Rejects,Hazardous,48.5
+2026-08-20,Tablet Rejects,Hazardous,32.4
+2026-08-21,Tablet Rejects,Hazardous,28.5
+2026-08-22,Film & Foil Scrap,Non-hazardous,347.3
+2026-08-22,General Waste,Non-hazardous,88.5
+2026-08-22,Laboratory Chemicals,Hazardous,8.6
+2026-08-22,Paper & Cartons,Non-hazardous,228.5
+2026-08-22,Tablet Rejects,Hazardous,42.9
+2026-08-22,Used Oil,Hazardous,6.8
+2026-08-23,Tablet Rejects,Hazardous,11.9
+2026-08-24,Tablet Rejects,Hazardous,23.6
+2026-08-25,Tablet Rejects,Hazardous,67.5
+2026-08-26,Tablet Rejects,Hazardous,32.3
+2026-08-27,Effluent Plant Sludge,Hazardous,270
+2026-08-27,Tablet Rejects,Hazardous,40.4
+2026-08-28,Tablet Rejects,Hazardous,7.9
+2026-08-29,Film & Foil Scrap,Non-hazardous,377.7
+2026-08-29,General Waste,Non-hazardous,71.6
+2026-08-29,Laboratory Chemicals,Hazardous,13.5
+2026-08-29,Paper & Cartons,Non-hazardous,187.5
+2026-08-29,Tablet Rejects,Hazardous,23.4
+2026-08-30,Tablet Rejects,Hazardous,3.3
+2026-08-31,Tablet Rejects,Hazardous,15.1
+2026-08-31,Used Oil,Hazardous,7.2
+2026-09-01,Tablet Rejects,Hazardous,29.5
+2026-09-02,Tablet Rejects,Hazardous,30.4
+2026-09-03,Tablet Rejects,Hazardous,35.2
+2026-09-04,Tablet Rejects,Hazardous,8.5
+2026-09-05,Film & Foil Scrap,Non-hazardous,338.1
+2026-09-05,General Waste,Non-hazardous,112.3
+2026-09-05,Laboratory Chemicals,Hazardous,7.4
+2026-09-05,Paper & Cartons,Non-hazardous,248.1
+2026-09-05,Tablet Rejects,Hazardous,34.1
+2026-09-06,Tablet Rejects,Hazardous,1.9
+2026-09-07,Tablet Rejects,Hazardous,22.5
+2026-09-08,Tablet Rejects,Hazardous,19.4
+2026-09-08,Used Oil,Hazardous,11.6
+2026-09-09,Tablet Rejects,Hazardous,11.8
+2026-09-10,Tablet Rejects,Hazardous,41.8
+2026-09-11,Tablet Rejects,Hazardous,35.3
+2026-09-12,Film & Foil Scrap,Non-hazardous,455
+2026-09-12,General Waste,Non-hazardous,88
+2026-09-12,Laboratory Chemicals,Hazardous,14.4
+2026-09-12,Paper & Cartons,Non-hazardous,247.9
+2026-09-12,Tablet Rejects,Hazardous,55
+2026-09-13,Tablet Rejects,Hazardous,5.8
+2026-09-14,Tablet Rejects,Hazardous,38.9
+2026-09-15,Tablet Rejects,Hazardous,38.9
+2026-09-15,Used Oil,Hazardous,13.6
+2026-09-16,Tablet Rejects,Hazardous,32.8
+2026-09-17,Tablet Rejects,Hazardous,35.5
+2026-09-17,Used Oil,Hazardous,10.5
+2026-09-18,Tablet Rejects,Hazardous,42.7
+2026-09-18,Used Oil,Hazardous,10.3
+2026-09-19,Film & Foil Scrap,Non-hazardous,401.6
+2026-09-19,General Waste,Non-hazardous,97.3
+2026-09-19,Laboratory Chemicals,Hazardous,9.6
+2026-09-19,Paper & Cartons,Non-hazardous,180.2
+2026-09-19,Tablet Rejects,Hazardous,50.9
+2026-09-20,Tablet Rejects,Hazardous,15.1
+2026-09-21,Tablet Rejects,Hazardous,47.1
+2026-09-22,Tablet Rejects,Hazardous,48.1
+2026-09-23,Tablet Rejects,Hazardous,35.5
+2026-09-24,Tablet Rejects,Hazardous,32.1
+2026-09-25,Tablet Rejects,Hazardous,42.5
+2026-09-26,Film & Foil Scrap,Non-hazardous,474.6
+2026-09-26,General Waste,Non-hazardous,107.9
+2026-09-26,Laboratory Chemicals,Hazardous,14.8
+2026-09-26,Paper & Cartons,Non-hazardous,227.1
+2026-09-26,Tablet Rejects,Hazardous,50.9
+2026-09-27,Effluent Plant Sludge,Hazardous,283.8
+2026-09-28,Tablet Rejects,Hazardous,9.3
+2026-09-29,Tablet Rejects,Hazardous,37.4
+2026-09-30,Tablet Rejects,Hazardous,43.2
+2026-10-01,Tablet Rejects,Hazardous,62.3
+2026-10-02,Tablet Rejects,Hazardous,4.8
+2026-10-03,Film & Foil Scrap,Non-hazardous,339.6
+2026-10-03,General Waste,Non-hazardous,129
+2026-10-03,Laboratory Chemicals,Hazardous,11.5
+2026-10-03,Paper & Cartons,Non-hazardous,168.4
+2026-10-03,Tablet Rejects,Hazardous,30
+2026-10-04,Tablet Rejects,Hazardous,14.2
+2026-10-05,Tablet Rejects,Hazardous,19.2
+2026-10-06,Tablet Rejects,Hazardous,20.2
+2026-10-07,Rejected Batch,Hazardous,399.5
+2026-10-07,Tablet Rejects,Hazardous,25.5
+2026-10-08,Rejected Batch,Hazardous,155.2
+2026-10-08,Tablet Rejects,Hazardous,37.1
+2026-10-08,Used Oil,Hazardous,13.5
+2026-10-09,Tablet Rejects,Hazardous,22.5
+2026-10-10,Film & Foil Scrap,Non-hazardous,303.4
+2026-10-10,General Waste,Non-hazardous,85.3
+2026-10-10,Laboratory Chemicals,Hazardous,11.5
+2026-10-10,Paper & Cartons,Non-hazardous,164
+2026-10-10,Tablet Rejects,Hazardous,17.6
+2026-10-10,Used Oil,Hazardous,3.7
+2026-10-11,Rejected Batch,Hazardous,393.5
+2026-10-11,Tablet Rejects,Hazardous,5.6
+2026-10-12,Tablet Rejects,Hazardous,13.8
+2026-10-13,Tablet Rejects,Hazardous,13.6
+2026-10-14,Tablet Rejects,Hazardous,14.1
+2026-10-15,Tablet Rejects,Hazardous,55
+2026-10-16,Rejected Batch,Hazardous,395.4
+2026-10-16,Tablet Rejects,Hazardous,53.6
+2026-10-16,Used Oil,Hazardous,21.2
+2026-10-17,Film & Foil Scrap,Non-hazardous,330.5
+2026-10-17,General Waste,Non-hazardous,93.9
+2026-10-17,Laboratory Chemicals,Hazardous,14.1
+2026-10-17,Paper & Cartons,Non-hazardous,235.9
+2026-10-17,Tablet Rejects,Hazardous,60.2
+2026-10-18,Tablet Rejects,Hazardous,9.6
+2026-10-19,Tablet Rejects,Hazardous,44.2
+2026-10-20,Tablet Rejects,Hazardous,52.7
+2026-10-21,Tablet Rejects,Hazardous,29.7
+2026-10-22,Tablet Rejects,Hazardous,56.3
+2026-10-22,Used Oil,Hazardous,12.2
+2026-10-23,Tablet Rejects,Hazardous,75.5
+2026-10-24,Film & Foil Scrap,Non-hazardous,365.5
+2026-10-24,General Waste,Non-hazardous,94.5
+2026-10-24,Laboratory Chemicals,Hazardous,12.4
+2026-10-24,Paper & Cartons,Non-hazardous,230.1
+2026-10-24,Tablet Rejects,Hazardous,65
+2026-10-25,Tablet Rejects,Hazardous,40.8
+2026-10-26,Tablet Rejects,Hazardous,28
+2026-10-27,Effluent Plant Sludge,Hazardous,313.2
+2026-10-27,Tablet Rejects,Hazardous,36.7
+2026-10-28,Tablet Rejects,Hazardous,32.7
+2026-10-29,Tablet Rejects,Hazardous,33
+2026-10-30,Tablet Rejects,Hazardous,34.6
+2026-10-31,Film & Foil Scrap,Non-hazardous,583
+2026-10-31,General Waste,Non-hazardous,76.2
+2026-10-31,Laboratory Chemicals,Hazardous,9.4
+2026-10-31,Paper & Cartons,Non-hazardous,177.1
+2026-10-31,Rejected Batch,Hazardous,154.2
+2026-10-31,Tablet Rejects,Hazardous,22.6
+2026-11-01,Tablet Rejects,Hazardous,6.7
+2026-11-02,Tablet Rejects,Hazardous,21
+2026-11-03,Tablet Rejects,Hazardous,33.7
+2026-11-04,Tablet Rejects,Hazardous,55.8
+2026-11-05,Tablet Rejects,Hazardous,38.5
+2026-11-06,Tablet Rejects,Hazardous,36.1
+2026-11-07,Film & Foil Scrap,Non-hazardous,403.8
+2026-11-07,General Waste,Non-hazardous,111.9
+2026-11-07,Laboratory Chemicals,Hazardous,13.5
+2026-11-07,Paper & Cartons,Non-hazardous,162.7
+2026-11-07,Tablet Rejects,Hazardous,63.1
+2026-11-07,Used Oil,Hazardous,13.9
+2026-11-08,Rejected Batch,Hazardous,395.4
+2026-11-08,Tablet Rejects,Hazardous,11.6
+2026-11-10,Tablet Rejects,Hazardous,24
+2026-11-11,Rejected Batch,Hazardous,400.6
+2026-11-11,Tablet Rejects,Hazardous,40
+2026-11-11,Used Oil,Hazardous,11.1
+2026-11-12,Tablet Rejects,Hazardous,13
+2026-11-13,Tablet Rejects,Hazardous,25.3
+2026-11-14,Film & Foil Scrap,Non-hazardous,275.6
+2026-11-14,General Waste,Non-hazardous,102.4
+2026-11-14,Laboratory Chemicals,Hazardous,8.6
+2026-11-14,Paper & Cartons,Non-hazardous,169
+2026-11-14,Tablet Rejects,Hazardous,12.5
+2026-11-15,Tablet Rejects,Hazardous,4.6
+2026-11-16,Tablet Rejects,Hazardous,3.2
+2026-11-16,Used Oil,Hazardous,18.1
+2026-11-17,Used Oil,Hazardous,10.8
+2026-11-18,Tablet Rejects,Hazardous,55.7
+2026-11-19,Tablet Rejects,Hazardous,74.1
+2026-11-20,Tablet Rejects,Hazardous,47.1
+2026-11-21,Film & Foil Scrap,Non-hazardous,229.8
+2026-11-21,General Waste,Non-hazardous,109
+2026-11-21,Laboratory Chemicals,Hazardous,15.8
+2026-11-21,Paper & Cartons,Non-hazardous,249.9
+2026-11-21,Tablet Rejects,Hazardous,48.5
+2026-11-23,Tablet Rejects,Hazardous,32.6
+2026-11-24,Tablet Rejects,Hazardous,30.6
+2026-11-25,Tablet Rejects,Hazardous,41.3
+2026-11-26,Tablet Rejects,Hazardous,27.5
+2026-11-27,Effluent Plant Sludge,Hazardous,234.6
+2026-11-27,Tablet Rejects,Hazardous,20.8
+2026-11-28,Film & Foil Scrap,Non-hazardous,475.9
+2026-11-28,General Waste,Non-hazardous,87.4
+2026-11-28,Laboratory Chemicals,Hazardous,8.7
+2026-11-28,Paper & Cartons,Non-hazardous,257.9
+2026-11-28,Tablet Rejects,Hazardous,40.1
+2026-11-29,Tablet Rejects,Hazardous,10.1
+2026-11-30,Tablet Rejects,Hazardous,24.1
+2026-12-01,Tablet Rejects,Hazardous,31.8
+2026-12-02,Tablet Rejects,Hazardous,45
+2026-12-03,Tablet Rejects,Hazardous,54.5
+2026-12-04,Tablet Rejects,Hazardous,43.5
+2026-12-05,Film & Foil Scrap,Non-hazardous,444.4
+2026-12-05,General Waste,Non-hazardous,118.5
+2026-12-05,Laboratory Chemicals,Hazardous,14.4
+2026-12-05,Paper & Cartons,Non-hazardous,169.8
+2026-12-05,Tablet Rejects,Hazardous,45.2
+2026-12-05,Used Oil,Hazardous,5.8
+2026-12-06,Tablet Rejects,Hazardous,5.3
+2026-12-07,Tablet Rejects,Hazardous,18.2
+2026-12-08,Rejected Batch,Hazardous,398.7
+2026-12-08,Tablet Rejects,Hazardous,43.1
+2026-12-09,Tablet Rejects,Hazardous,31
+2026-12-09,Used Oil,Hazardous,10
+2026-12-10,Tablet Rejects,Hazardous,26.4
+2026-12-11,Rejected Batch,Hazardous,197.2
+2026-12-11,Tablet Rejects,Hazardous,40
+2026-12-12,Film & Foil Scrap,Non-hazardous,362.4
+2026-12-12,General Waste,Non-hazardous,110.6
+2026-12-12,Laboratory Chemicals,Hazardous,10.3
+2026-12-12,Paper & Cartons,Non-hazardous,162
+2026-12-12,Tablet Rejects,Hazardous,55.1
+2026-12-13,Tablet Rejects,Hazardous,14
+2026-12-14,Tablet Rejects,Hazardous,35.6
+2026-12-15,Tablet Rejects,Hazardous,32.2
+2026-12-15,Used Oil,Hazardous,13.6
+2026-12-16,Tablet Rejects,Hazardous,39.7
+2026-12-17,Tablet Rejects,Hazardous,48
+2026-12-18,Tablet Rejects,Hazardous,26.9
+2026-12-19,Film & Foil Scrap,Non-hazardous,442.8
+2026-12-19,General Waste,Non-hazardous,87.5
+2026-12-19,Laboratory Chemicals,Hazardous,10.2
+2026-12-19,Paper & Cartons,Non-hazardous,249.3
+2026-12-19,Tablet Rejects,Hazardous,47.9
+2026-12-20,Tablet Rejects,Hazardous,5.2
+2026-12-21,Tablet Rejects,Hazardous,15.6
+2026-12-22,Tablet Rejects,Hazardous,32.1
+2026-12-23,Tablet Rejects,Hazardous,13.5
+2026-12-24,Tablet Rejects,Hazardous,28.6
+2026-12-25,Tablet Rejects,Hazardous,3.1
+2026-12-26,Film & Foil Scrap,Non-hazardous,418.2
+2026-12-26,General Waste,Non-hazardous,97.5
+2026-12-26,Laboratory Chemicals,Hazardous,7.5
+2026-12-26,Paper & Cartons,Non-hazardous,183.3
+2026-12-26,Tablet Rejects,Hazardous,29.3
+2026-12-27,Effluent Plant Sludge,Hazardous,335.6
+2026-12-27,Tablet Rejects,Hazardous,19.4
+2026-12-28,Tablet Rejects,Hazardous,23

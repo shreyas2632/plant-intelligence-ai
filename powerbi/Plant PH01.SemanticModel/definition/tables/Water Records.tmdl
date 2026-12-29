@@ -1,0 +1,48 @@
+table 'Water Records'
+	lineageTag: ec93126f-88f2-5c64-a4de-0e01784ac336
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: f3039096-9e92-53b7-bf62-1eb0cb319fbf
+		summarizeBy: none
+		sourceColumn: Date
+
+	column 'Taken In'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 159a4cd6-afb7-5649-8344-bdcd597a5da5
+		summarizeBy: none
+		sourceColumn: Taken In
+
+	column Reused
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 299f8060-1885-59a6-b4dd-42ad0dc2aecb
+		summarizeBy: none
+		sourceColumn: Reused
+
+	column Discharged
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: c1531e64-72ea-54bf-8546-8f820dbc7761
+		summarizeBy: none
+		sourceColumn: Discharged
+
+	column 'Out of Limit'
+		dataType: int64
+		formatString: 0
+		lineageTag: d20c0531-e01d-521f-9375-a828efacbaf0
+		summarizeBy: none
+		sourceColumn: Out of Limit
+
+	partition 'Water Records' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Water Records.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Date", type date}, {"Taken In", type number}, {"Reused", type number}, {"Discharged", type number}, {"Out of Limit", Int64.Type}}, "en-US")
+				in
+				    Typed

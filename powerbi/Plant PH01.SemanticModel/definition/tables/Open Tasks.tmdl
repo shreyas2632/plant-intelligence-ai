@@ -1,0 +1,44 @@
+table 'Open Tasks'
+	lineageTag: 43263733-bcc9-5869-9bfe-97b770d211c7
+
+	column Task
+		dataType: string
+		lineageTag: 60c2fc5a-9166-5114-b567-20c27caaee07
+		summarizeBy: none
+		sourceColumn: Task
+
+	column Area
+		dataType: string
+		lineageTag: 77c306c6-af9c-5498-8941-0298df171e3a
+		summarizeBy: none
+		sourceColumn: Area
+
+	column Owner
+		dataType: string
+		lineageTag: 0a74e972-9168-5ab8-9304-b6213d01d559
+		summarizeBy: none
+		sourceColumn: Owner
+
+	column Due
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: e8827148-4bf4-5831-845c-1f2f2f9fd49c
+		summarizeBy: none
+		sourceColumn: Due
+
+	column 'Days Left'
+		dataType: double
+		formatString: #,##0.00
+		lineageTag: 2d816e0c-e1a9-5684-b711-9f64d8e92822
+		summarizeBy: none
+		sourceColumn: Days Left
+
+	partition 'Open Tasks' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\Open Tasks.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headings = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headings, {{"Task", type text}, {"Area", type text}, {"Owner", type text}, {"Due", type date}, {"Days Left", type number}}, "en-US")
+				in
+				    Typed
