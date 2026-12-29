@@ -179,12 +179,12 @@ python3 code/load.py status     last loads and health
 - A load is all or nothing. Links, row counts and totals must agree with the checked data, or nothing changes and the n8n alarm is told.
 - `_change_log` keeps every changed value. A backup is made before each load.
 - `data_quality_daily` and `data_problems` are ready for a data quality page. Ready views: `v_batches`, `v_stock_now`, `v_downtime_daily`, `v_sensor_hourly`, `v_data_quality`.
-- `monthly_costs`, `cost_budget` and `sales_budget` come from the two finance files. `production_plan` holds history only.
+- `monthly_costs`, `cost_budget` and `sales_budget` come from the two finance files. An approved AOP fills their budget columns. `production_plan` holds history only.
 
 Proof: history plus 15 daily deliveries gave all 675,603 records the plant has for these 34 tables, apart from 151 duplicate sensor rows dropped on purpose. The only other differences are sensor values blanked because they could not be trusted.
 Two faults in the daily files were found this way and fixed: HR sent nothing for Sunday call-outs, and SAP did not send old lots again when they were rejected later. Ask for the same in a real plant: exports must follow the date of change, not the date of creation.
 
-Tests: `test_intake.py` (46), `test_check.py` (65), `test_fix_load.py` (32), `test_ai.py` (31), `test_mis.py` (24), `test_finance.py` (13), `test_month_end.py` (13), `test_summary.py` (31), `test_review.py` (15), `test_feed.py` (12), `test_audit.py` (16), `test_powerbi.py` (10), `test_ask.py` (42), `test_quality.py` (24), `test_business.py` (21), `ml/test_ml.py` (65), `ml/lab/test_lab.py` (6).
+Tests: `test_intake.py` (46), `test_check.py` (65), `test_fix_load.py` (32), `test_ai.py` (31), `test_mis.py` (24), `test_finance.py` (13), `test_month_end.py` (13), `test_summary.py` (31), `test_review.py` (15), `test_feed.py` (12), `test_audit.py` (16), `test_powerbi.py` (10), `test_ask.py` (42), `test_quality.py` (24), `test_business.py` (21), `test_plan.py` (23), `test_aop.py` (15), `ml/test_ml.py` (65), `ml/lab/test_lab.py` (6).
 
 ## Data monitor
 
@@ -221,6 +221,55 @@ python3 code/test_mis.py       the tests
 - Finished goods and work in progress are valued at material cost. The P&L ends at EBIT: interest and tax are not in the plant data. Marketing spend and customer receipts are on the Sales & Cash page of the MIS. The sales budget exists for FY2026-27 only.
 - Budget vs Actual splits the revenue variance: volume at the budget price, and the rest is price. Reconciliation puts the ledger next to the plant's own records.
 - Tests: `python3 code/test_finance.py` and `python3 code/test_month_end.py`. Result of the last run: `7_mis/finance_status.json`.
+
+### Planning workbooks
+
+`code/plan.py` makes six more Excel files in `7_mis` after the forecasts, in about 2 seconds. The sums are in `code/plan_data.py`, the assumptions in `settings/plan.json`.
+
+| File | What it answers |
+|---|---|
+| `Action_List.xlsx` | What needs a person today, who does it and by when. Usual Range shows 25 figures against their own past |
+| `Profit_Analysis.xlsx` | Why EBIT moved against budget, last month or last year. Margin per packing hour, the year end, and late entries |
+| `Money_Lost.xlsx` | Nine kinds of loss in INR lakh, ranked, by month, batch and machine |
+| `Cash_Forecast.xlsx` | Money in and out for 13 weeks, every open invoice and bill, and how far past forecasts were off |
+| `What_If.xlsx` | Three cases side by side: volume, price, cost, yield, days to pay |
+| `Decision_Log.xlsx` | What was decided, and what the figure did after it |
+
+- Type only in yellow cells. The next run reads them and puts them into the new file. A file that is open in Excel waits for the next run. A file that cannot be read is never replaced. `archive/<file>_before.xlsx` is the version before the last run.
+- Cash Forecast needs the bank balance once, in the yellow cell. The plant data holds none. Until then the line is called Running Total.
+- A closed month is written into `7_mis/locked_months.json` once. Profit Analysis uses those figures for good, and a later change shows up on the sheet Late Entries. Finance_MIS still shows the live figures. To close a month again, delete its lines in that file.
+- The cash range held 8 to 9 of 10 past weeks. It covers customers and suppliers only. Wages, bills and GST are put on fixed days from `settings/plan.json`, and there is no record to test them against.
+- Worth so far in the Decision Log is the change of the figure times its value. It does not prove that the decision caused it.
+- EBIT does not include marketing cost (about 8 lakh a month). The cash forecast does.
+- Tests: `python3 code/test_plan.py` (23). Result of the last run: `7_mis/plan_status.json`.
+
+### Annual Operating Plan (AOP)
+
+`code/aop.py` makes `7_mis/AOP_<year>.xlsx` from October to March, for the financial year that comes next. It starts from the last 12 closed months and the speed at which prices, wages and volumes moved.
+
+| Sheet | What it holds |
+|---|---|
+| Summary | The year at a glance, what moves EBIT from this year's outlook to the plan, and what to check before approval |
+| Assumptions | One yellow cell for each assumption. Empty means: use the trend |
+| Initiatives | What each action would change, how much of it is counted, and from which month |
+| Key Matrix | Every figure by month and quarter, next to last year and this year's outlook |
+| Sales, Production, Material Plan | Quantity, price, revenue; batches, stock and machine load; every material with price and first order day |
+| Manpower, Cost Plan, P&L, Cash Flow, Capex | People by department, energy, repairs, profit, working capital and cash |
+| Targets, Risks | Targets by quarter with weights; what EBIT loses if something goes wrong |
+
+How it is approved:
+
+1. While Status is Draft, every morning run renews the base and keeps what was typed.
+2. Set Status to Approved and type a name. The next run writes the plan to `7_mis/aop_<year>.json` and leaves the Excel file alone.
+3. From April the budget file of the new year carries these numbers, so Finance MIS, Monthly MIS, Profit Analysis, the review packs and Power BI all compare with the plan. In a real plant the finance team would send the same file.
+4. Setting Status back to Draft works until the year starts. 45 days before, the Action List asks for the approval.
+
+- EBIT leaves out marketing, as in the other reports. The plan shows EBIT after Marketing on its own line.
+- The savings of the initiatives are counted as material saved, less any higher price. The digital twin shows more, because it values each lost tablet at its selling price. With 27% of the packing hours free, a failed batch can be made again, so the plan does not count that.
+- There is no capex and no bank balance in the plant data. Both wait for a number in a yellow cell. Interest and tax are not planned.
+- Working days: Sundays are exact; holidays and the March shutdown are taken from the last full calendar year.
+- Rehearsed on the plant model: approved in December, played on to May 2027. The April budget in Finance MIS was the plan, line by line. The outlook for 2026-27 made in December was INR 883 lakh, the year closed at 900.
+- Tests: `python3 code/test_aop.py` (15). Result of the last run: `7_mis/aop_status.json`.
 
 ## Stage 6: Analysis and forecasts
 

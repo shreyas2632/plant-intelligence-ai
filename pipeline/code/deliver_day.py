@@ -79,12 +79,20 @@ class Source:
         """The files the finance team would send. A month that the dataset holds only in part is never sent as closed; its budget is brought back to the full month."""
         m = day.replace(day=1); end = (m + dt.timedelta(days=32)).replace(day=1) - dt.timedelta(days=1); c = s.table('monthly_costs'); c = c[c.month_start.str[:7] == f'{m:%Y-%m}']; fy = lambda q: (lambda y: f'FY{y}-{(y + 1) % 100:02d}')(q.year - (q.month < 4))
         if not len(c): return None
-        if name == 'finance_close': return {'monthly_costs': c[s.sheet(name, 'monthly_costs')].copy()} if end <= s.last_day() else None
+        import mis; plan = mis.approved_plan(s.home)                                                       # an approved Annual Operating Plan is the budget
+        if name == 'finance_close':
+            if end > s.last_day(): return None
+            if m in plan: b = [plan[m]['cost'][e] for e in c.cost_element]; c = c.assign(budget_inr=[str(x) for x in b], variance_inr=[str(round(float(a) - x, 2)) for a, x in zip(c.actual_inr, b)])
+            return {'monthly_costs': c[s.sheet(name, 'monthly_costs')].copy()}
         part = end.day / s.last_day().day if m <= s.last_day() < end else 1.0; y = m.year - (m.month < 4); cost = pd.DataFrame(dict(budget_id=[f'CBG-{m:%Y%m}-{i:02d}' for i in range(1, len(c) + 1)], month_start=m.isoformat(), cost_element=c.cost_element.values, cost_group=c.cost_group.values, budget_inr=[str(round(float(v) * part, 2 if part == 1 else 0)) for v in c.budget_inr], financial_year=fy(m)))
+        if m in plan: cost['budget_inr'] = [str(plan[m]['cost'][e]) for e in cost.cost_element]
         d = s.table('dispatches'); d = d[(d.dispatch_date >= f'{y - 1}-04-01') & (d.dispatch_date < f'{y}-04-01')].assign(t=lambda x: x.tablets.astype(float), r=lambda x: x.revenue_inr.astype(float), k=lambda x: (x.dispatch_date.str[5:7].astype(int) - 4) % 12); rows = []
         for p in sorted(d.product_id.unique()):                                                         # last year's volume, evened out over three months, plus 5%; price of its last quarter plus 2%
             q = d[d.product_id == p]; v = q.groupby('k').t.sum().reindex(range(12), fill_value=0.0); z = q[q.k >= 9]; price = round(z.r.sum() / z.t.sum() * 1000 * 1.02, 2)
             for k in range(12): a = dt.date(y + (k > 8), (k + 3) % 12 + 1, 1); n = round((v[(k - 1) % 12] + v[k] + v[(k + 1) % 12]) / 3 * 1.05, -4); rows.append(dict(budget_id=f'SBG-{a:%Y%m}-{p[-3:]}', month_start=a.isoformat(), product_id=p, budget_tablets=str(int(n)), budget_price_inr_per_1000=str(price), budget_revenue_inr=str(round(n / 1000 * price, 2)), financial_year=fy(a)))
+        for r in rows:
+            a = dt.date.fromisoformat(r['month_start'])
+            if a in plan: x = plan[a]['sales'][r['product_id']]; r.update(budget_tablets=str(x['tablets']), budget_price_inr_per_1000=str(x['price']), budget_revenue_inr=str(round(x['tablets'] / 1000 * x['price'], 2)))
         return {'cost_budget': cost, 'sales_budget': pd.DataFrame(rows).sort_values('budget_id')}
     def sheet(s, name, sh): return next(f for f in s.cfg['sources'] if f['name'] == name)['sheets'][sh]['columns']
     def since_last(s, f, day):

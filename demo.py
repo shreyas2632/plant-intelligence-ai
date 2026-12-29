@@ -26,7 +26,7 @@ def main():
     step('Seven business files join: make their history', str(ROOT / 'generator' / 'business_tables.py'), 'dataset', 'dataset/02 Data CSV/Business'); step('Take in their history', 'code/load.py', *later, 'extend', '--dataset', 'dataset'); step('Their first daily files arrive', 'code/deliver_day.py', '--day', FIRST, '--dataset', 'dataset', *[x for n in new for x in ('--only', n)])
     step('File checks', 'code/intake.py', *later, 'run', ok=(0, 1)); step('Check the values', 'code/check.py', *later, 'run', ok=(0, 1)); step('Load the first day', 'code/load.py', *later, 'run')
     if '--ml' in sys.argv: step('Forecasts: keep the sensor history', 'ml/run.py', 'setup', '--dataset', 'dataset'); step('Forecasts: train and test', 'ml/run.py', 'full')
-    for what, f in (('Daily and Monthly MIS', 'mis'), ('Finance workbook', 'finance'), ('Daily summary slides', 'summary'), ('Review packs: Excel, PowerPoint, Word', 'review'), ('Audit files', 'audit'), ('Power BI tables', 'powerbi')): step(what, f'code/{f}.py', *now, 'run')
+    for what, f in (('Daily and Monthly MIS', 'mis'), ('Finance workbook', 'finance'), ('Planning workbooks', 'plan'), ('Annual Operating Plan', 'aop'), ('Daily summary slides', 'summary'), ('Review packs: Excel, PowerPoint, Word', 'review'), ('Audit files', 'audit'), ('Power BI tables', 'powerbi')): step(what, f'code/{f}.py', *now, 'run')
     step('Clean data and master data as tables for Excel', 'code/tables.py', 'run')
     step('Register of all datasets and links', 'code/register.py', 'run'); step('Data monitor', 'code/monitor.py', 'run', ok=(0, 1))
     step('Power BI project', 'code/powerbi_build.py'); step('Power BI measures against the MIS', 'code/powerbi_check.py')

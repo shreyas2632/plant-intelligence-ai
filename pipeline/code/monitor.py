@@ -8,7 +8,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); HOME = HERE.parent
 import intake as I, connect as K, mis as M
 X = M.xlsxwriter
-JOBS = [('MIS workbooks', '7_mis/status.json'), ('Finance workbook', '7_mis/finance_status.json'), ('Daily summary', '7_mis/summary_status.json'), ('Review packs', '8_reviews/review_status.json'), ('Audit files', '9_audit/audit_status.json'), ('Power BI data', '10_powerbi/powerbi_status.json'), ('Plant Intelligence assistant', '11_ask/ask_status.json')]
+JOBS = [('MIS workbooks', '7_mis/status.json'), ('Finance workbook', '7_mis/finance_status.json'), ('Planning workbooks', '7_mis/plan_status.json'), ('Annual plan', '7_mis/aop_status.json'), ('Daily summary', '7_mis/summary_status.json'), ('Review packs', '8_reviews/review_status.json'), ('Audit files', '9_audit/audit_status.json'), ('Power BI data', '10_powerbi/powerbi_status.json'), ('Plant Intelligence assistant', '11_ask/ask_status.json')]
 def ro(p):
     c = sqlite3.connect(f'{Path(p).resolve().as_uri()}?mode=ro', uri=True); c.row_factory = sqlite3.Row; return c
 SLOW, MODEL_DAYS = 40, 9                                                                             # minutes; the weekly learning takes about 10

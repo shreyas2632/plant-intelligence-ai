@@ -1,0 +1,9 @@
+{
+ "about": "Assumptions of the planning workbooks. Change a number and the next run uses it.",
+ "interest_pct_a_year": 12,
+ "salary_day": "last day of the month",
+ "bills_day": 15,
+ "gst_day": 20,
+ "packing_load_limit_pct": 85,
+ "actions_on_the_page": 10
+}

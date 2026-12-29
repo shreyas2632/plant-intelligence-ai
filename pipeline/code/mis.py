@@ -127,6 +127,14 @@ def fy_start(d): return dt.date(d.year - (d.month < 4), 4, 1)
 def day(v): return dt.date.fromisoformat(str(v)[:10]) if v else None
 def excel(d): return dt.datetime(d.year, d.month, d.day)
 def quoted(sheet): return sheet if sheet.isalnum() else f"'{sheet}'"
+def approved_plan(home):
+    """The approved Annual Operating Plan, by month. Empty as long as nobody approved one."""
+    out = {}
+    for p in sorted((Path(home) / '7_mis').glob('aop_2*.json')):
+        try: j = json.loads(p.read_text(encoding='utf-8'))
+        except (OSError, ValueError): continue
+        if j.get('status') == 'Approved': out.update({day(m + '-01'): x for m, x in j['months'].items()})
+    return out
 def serial(d): return (d - dt.date(1899, 12, 30)).days
 def number(dec): x = '#,##0' + ('.' + '0' * dec if dec else ''); return f'{x};-{x};"-"'
 NAVY, BLUE, PALE, SOFT, EDGE = '#1F3864', '#2F5597', '#D9E2F3', '#F2F6FC', '#BFC9D9'

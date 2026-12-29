@@ -24,7 +24,7 @@ flowchart LR
   D --> P[A person decides]
   P -->|approved| E
   P -.->|becomes a rule, no AI next time| C
-  E --> F[MIS and finance Excel]
+  E --> F[MIS, finance and<br/>planning Excel, year plan]
   E --> G[Forecasts and analysis]
   E --> H[Daily slides, review packs]
   E --> I[Audit files]
@@ -79,7 +79,9 @@ I planted the problems and I wrote the program that found them, so I built two t
 
 The last line surprised me. My report used to recommend a tighter limit at the gate. The twin showed that batches then wait for material and money is lost, so I changed the advice.
 
-The twin runs on the same equations that made the data. A real plant would gain less.
+**A correction to the first line.** The +137 is too high. The twin values each lost tablet at its selling price, but about 27% of the packing hours are free, so a failed batch can be made again. What is really saved is the material, less the higher price of the other supplier. That is about INR 15 lakh a year, or up to 34 by the forecast model. I left the change out of the annual plan. The granulator and lot-mixing lines are valued the same way, so they are too high too: the plan counts 18 and 16 for a full year.
+
+The twin also runs on the same equations that made the data. A real plant would gain less.
 
 Other things that changed in the forecasts:
 
@@ -89,6 +91,26 @@ Other things that changed in the forecasts:
 - I also tried capacity and quotation data. They gave no sure gain, so I left them out.
 
 ![How the forecasts work](docs/images/ml_flow.png)
+
+## Planning, not only reporting
+
+The MIS says what happened. Seven more Excel files help to decide what to do next. They are renewed after every run, and whatever you type in a yellow cell stays.
+
+| File | What it answers |
+|---|---|
+| Action List | What needs a person today, who does it and by when |
+| Profit Analysis | Why EBIT moved, margin per packing hour, where the year will end |
+| Money Lost | Nine kinds of loss, ranked in INR lakh |
+| Cash Forecast | Money in and out for 13 weeks |
+| What If | Three cases side by side: price, volume, cost, yield, days to pay |
+| Decision Log | What was decided, and what the figure did after it |
+| Annual Operating Plan | Next year by month: sales, production, material, people, cost, profit, cash, targets and risks |
+
+![Annual Operating Plan, summary page](docs/images/aop_summary.png)
+
+The plan for 2027-28 shows revenue of INR 6,863 lakh and EBIT of 919, against an outlook of 883 for this year. Almost all of that comes from higher prices. Without them EBIT would fall. The plan says so on its first page, next to the fact that this year is heading for 5% less volume than planned.
+
+Once someone approves the plan, it becomes the monthly budget for every report. I rehearsed that on the plant model up to May 2027, and the April budget matched the plan.
 
 ## The Plant Intelligence assistant
 
@@ -113,7 +135,7 @@ Why EBITDA of November 2026 differs from budget
 |---|---|
 | Do the reports agree? | 176 dashboard figures compared with the MIS and finance engine, 0 different |
 | Does the assistant answer right? | Its tools give 60 of 60. A small Claude model that had never seen the plant gave 58, 56, 59 and 60 of 60 in four rounds. I used the misses to improve the tools and I wrote the questions, so expect a little less on your own |
-| Does the code hold? | 401 tests of the pipeline and 71 checks of the forecasts and trials pass |
+| Does the code hold? | 451 tests of the pipeline and 71 checks of the forecasts and trials pass |
 | Do the forecasts work? | 18 of 25 clearly beat a simple rule on data they had not seen. 3 are weak, and 4 are no better than the simple rule. I left all 25 in |
 | Can the ranges be trusted? | A 90% range should be right 90% of the time. Cost, late deliveries and demand managed 81% to 84%. Now they hold 90% to 92%. Raw material use is still at 86% |
 | Does the money add up? | What customers owe is the same in the MIS, the ledger and a plain list of invoices. Money received matches the ledger too |
@@ -168,6 +190,7 @@ I opened the Power BI project in Power BI Desktop and all six pages work.
 
 ## Limits
 
+- The plan has no capex, bank balance, interest or tax, because the plant data holds none. EBIT leaves out marketing, about INR 5 to 8 lakh a month.
 - It is one plant, and it runs on files. There is no live SAP or SCADA connection yet.
 - The new files are SAP-style. I made them up, they are not a real S/4HANA export. `pipeline/settings/connectors.json` lists 15 links to real systems and all of them are switched off.
 - The ledger covers sales, stock, buying and payments. Wages and overhead are not posted yet, so it cannot give a full balance sheet.

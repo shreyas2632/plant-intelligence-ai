@@ -16,6 +16,8 @@ export PLANT_RUN="$$-$(date +%s)"; echo "START $PLANT_RUN $(date '+%Y-%m-%d %H:%
   python3 code/decide.py form                                        # a fresh form with what is still open
   if [ "$B" -ne 0 ] || [ "$C" -ne 0 ]; then python3 code/intake.py run; fi     # tell n8n that something failed
   if [ "$C" -eq 0 ] && [ -f ml/run.py ]; then python3 ml/run.py daily; fi          # forecasts, analysis and report; a fault here never touches the master database
+  if [ "$C" -eq 0 ]; then python3 code/plan.py run; fi               # action list, profit, money lost, cash, what if and decisions
+  if [ "$C" -eq 0 ]; then python3 code/aop.py run; fi                # the Annual Operating Plan of the next year, until it is approved
   if [ "$C" -eq 0 ]; then python3 code/summary.py run; fi            # one page for the morning, once for each new data day
   if [ "$C" -eq 0 ]; then python3 code/review.py run; fi             # weekly, monthly, quarterly and yearly review packs, once for each finished period
   if [ "$C" -eq 0 ]; then python3 code/audit.py run; fi              # the files for the auditor, once for each closed month

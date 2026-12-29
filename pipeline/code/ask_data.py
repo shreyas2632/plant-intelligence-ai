@@ -15,7 +15,7 @@ PEOPLE = {'audit_trail': ['user_id'], 'batch_steps': ['operator_id', 'verified_b
 ONLY_PEOPLE = ['employees', 'batch_step_operators']                             # these tables stay out; headcount replaces employees
 PERSON = re.compile(r'\b(EMP|USR)-\d')
 DEFAULT = dict(hide_people=True, max_rows=100, max_seconds=8, log=True)
-REPORTS = [('Daily MIS', '7_mis/Daily_MIS.xlsx'), ('Monthly MIS', '7_mis/Monthly_MIS.xlsx'), ('Finance workbook', '7_mis/Finance_MIS.xlsx'), ('Daily summary slides', '7_mis/Daily_Summary.pptx'), ('Review packs', '8_reviews'), ('Audit files', '9_audit'), ('Forecast report', '6_analysis/report.html'), ('Action list', '6_analysis/actions_today.xlsx'), ('Power BI project', '10_powerbi/Plant PH01.pbip'), ('Form to approve a fix', '4_decisions/problems_to_decide.xlsx')]
+REPORTS = [('Daily MIS', '7_mis/Daily_MIS.xlsx'), ('Monthly MIS', '7_mis/Monthly_MIS.xlsx'), ('Finance workbook', '7_mis/Finance_MIS.xlsx'), ('Action list', '7_mis/Action_List.xlsx'), ('Profit analysis', '7_mis/Profit_Analysis.xlsx'), ('Money lost', '7_mis/Money_Lost.xlsx'), ('Cash forecast', '7_mis/Cash_Forecast.xlsx'), ('What if', '7_mis/What_If.xlsx'), ('Decision log', '7_mis/Decision_Log.xlsx'), ('Annual Operating Plan', '7_mis/AOP_*.xlsx'), ('Daily summary slides', '7_mis/Daily_Summary.pptx'), ('Review packs', '8_reviews'), ('Audit files', '9_audit'), ('Forecast report', '6_analysis/report.html'), ('Forecast actions', '6_analysis/actions_today.xlsx'), ('Power BI project', '10_powerbi/Plant PH01.pbip'), ('Form to approve a fix', '4_decisions/problems_to_decide.xlsx')]
 
 HOURLY = 'sensor_hourly_history'                                                   # the older sensor readings; in the master or next to the forecasts
 class Copy(R.Review):
@@ -42,11 +42,11 @@ class Copy(R.Review):
             c.execute(sql)
         for t, k in (('dispatches', 'dispatch_date'), ('equipment_downtime', 'started_at'), ('inventory_movements', 'posted_at'), ('material_consumption', 'issued_at'), ('batch_steps', 'finished_at'), ('batches', 'batch_id'), ('material_lots', 'material_lot_id'), ('shift_attendance', 'work_date'), ('purchase_orders', 'purchase_order_id')): c.execute(f'CREATE INDEX a_{t}_{k} ON {t}({k})')
         cols = 'hour, equipment_id, running_minutes, vibration_mm_s, temperature_c, motor_current_a, power_kw'; c.execute('CREATE TABLE machine_readings_hourly AS ' + (f'SELECT {cols} FROM {hour}.{HOURLY} WHERE hour<(SELECT COALESCE(MIN(reading_at), \'9999\') FROM m.sensor_readings_15min) UNION ALL ' if hour else '') + f'SELECT {cols} FROM m.v_sensor_hourly'); c.execute('CREATE INDEX a_readings ON machine_readings_hourly(equipment_id, hour)')
-        s.forecasts(c); s.analysis(c); c.execute('CREATE TABLE _figures(id TEXT PRIMARY KEY, kind TEXT, data BLOB)')
+        s.forecasts(c); s.analysis(c); s.plan_year(c); c.execute('CREATE TABLE _figures(id TEXT PRIMARY KEY, kind TEXT, data BLOB)')
         for k, v in s.v.items(): c.execute('INSERT INTO _figures VALUES(?,?,?)', (k, 'closing' if k in s.balance else 'opening' if k in s.opening else 'sum', array.array('d', v).tobytes()))
         c.execute('CREATE TABLE _about(k TEXT PRIMARY KEY, v TEXT)'); say = lambda k, v: c.execute('INSERT INTO _about VALUES(?,?)', (k, json.dumps(v)))
         say('data_until', s.asof.isoformat()); say('first_day', M.FIRST.isoformat()); say('closed', [d.isoformat() for d in s.closed]); say('days', s.n); say('made_at', f'{s.now():%Y-%m-%d %H:%M}'); say('people', 'hidden' if hide else 'shown'); say('byte_order', sys.byteorder)
-        say('reports', [(n, p) for n, p in REPORTS if (s.home / p).exists()]); say('forecast_until', s.forecast_until); say('analysis_until', s.analysis_until); c.execute('COMMIT'); c.execute('ANALYZE main')
+        say('reports', [(n, str(q.relative_to(s.home))) for n, p in REPORTS for q in (sorted(s.home.glob(p))[-1:] if '*' in p else [s.home / p]) if q.exists()]); say('forecast_until', s.forecast_until); say('analysis_until', s.analysis_until); c.execute('COMMIT'); c.execute('ANALYZE main')
         if hide: s.no_people(c)
         c.execute('DETACH m'); hour == 'h' and c.execute('DETACH h'); c.close(); s.db.close()
     def forecasts(s, c):
@@ -63,6 +63,11 @@ class Copy(R.Review):
         put('forecast_unknown', ['forecast', 'item', 'reason'], [(x['plain'], x['item'], f"{x['input'].replace('_', ' ')}: {x['reason']}") for x in j.get('unsure', [])])
         p = s.home / '6_analysis' / 'results.json'; test = {x['plain']: x for x in (json.loads(p.read_text(encoding='utf-8')).get('scores', []) if p.exists() else [])}
         put('forecast_reliability', ['forecast', 'may_be_used', 'test_gain_pct', 'quarters_won', 'last_60_days_gain_pct', 'times_checked', 'state'], [(x['plain'], 'yes' if x['verdict'] == 'USE' else 'no', r(test.get(x['plain'], {}).get('gain')), test.get(x['plain'], {}).get('quarters_won'), r(x.get('gain_60d')), x.get('checked'), x.get('state')) for x in j.get('monitor', [])])
+    def plan_year(s, c):
+        """The newest Annual Operating Plan: the year at a glance and every month. Without one the tables are there and empty."""
+        p = sorted((s.home / '7_mis').glob('aop_2*.json')); j = json.loads(p[-1].read_text(encoding='utf-8')) if p else {}; r = lambda v: None if v is None else round(v, 4)
+        s.put(c, 'annual_plan', ['financial_year', 'status', 'approved_by', 'base_until', 'figure', 'two_years_back', 'this_year_outlook', 'plan', 'q1', 'q2', 'q3', 'q4'], [(j['year'], j['status'], j['approved_by'], j['base_until'], k, *(r(x[q]) for q in ('actual_before', 'outlook', 'plan', 'q1', 'q2', 'q3', 'q4'))) for k, x in j.get('figures', {}).items()])
+        s.put(c, 'annual_plan_months', ['month', 'figure', 'plan'], [(m, k, r(v)) for m, x in j.get('months', {}).items() for k, v in x['lines'].items()])
     def put(s, c, t, cols, rows): c.execute(f'CREATE TABLE {t}({", ".join(cols)})'); c.executemany(f'INSERT INTO {t} VALUES({",".join("?" * len(cols))})', rows)
     def analysis(s, c):
         """What the weekly analysis found: causes, rejected batches, what to change, room to the lab limits. Without it the tables are there and empty."""

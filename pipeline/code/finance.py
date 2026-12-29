@@ -5,7 +5,7 @@
   python3 code/finance.py status     when it was made, and did its checks pass
 
 Every figure is a formula over the sheet Master, which holds the daily figures of 5_master/master.db. Choose a month in the yellow box
-on the Dashboard and every sheet follows. The P&L ends at EBIT: interest, tax and customer receipts are not in the plant data.
+on the Dashboard and every sheet follows. The P&L ends at EBIT: interest and tax are not in the plant data.
 Year-to-date figures cover months whose month-end cost file is in, so revenue and cost always belong to the same months.
 """
 import argparse, datetime as dt, json, math, os, re, shutil, sys, time, zipfile
@@ -31,7 +31,8 @@ NEW = [
  ('Uqt', 'Tablets Packed', 'Lakh Tab', '={packed}', 1, 2, 'b'), *[(f'U{k}', HEADS[k], 'INR', '={%s}/{packed}*1000' % (f'L{k}' if k in FIXED else k), 1, 1, '') for k in ORDER], ('Utt', 'Total Cost per 1000 Tablets', 'INR', '=' + '+'.join('{U%s}' % k for k in ORDER), 1, 1, 'b'),
  ('pst', 'Purchases at Standard Price', 'INR Lakh', '={std}', 1, 2, ''), ('pac', 'Purchases at Actual Price', 'INR Lakh', '={grv}', 1, 2, ''), ('ppl', 'Price Variance', 'INR Lakh', '={grv}-{std}', 1, 2, 'bo'), ('ppp', 'Price Variance %', '%', '=({grv}/{std}-1)*100', 1, 1, 'po'),
  ('Wfg', 'Finished Goods', 'INR Lakh', '={sfg}', 1, 2, ''), ('Win', 'Total Inventory', 'INR Lakh', '={srm}+{wvl}+{sfg}', 1, 2, 'b'), ('Wpy', 'Trade Payables', 'INR Lakh', '={due}', 1, 2, 'b'), ('Wop', 'Overdue %', '%', '={ovd}/{due}*100', 1, 1, 'p'), ('Wnt', 'Inventory less Payables', 'INR Lakh', '={Win}-{due}', 1, 2, 'k'),
- ('Wid', 'Inventory Days', 'Days', '={Win}/{Lmt}*{days}', 1, 0, ''), ('Wpd', 'Payable Days', 'Days', '={due}/({pur}-{prt})*{days}', 1, 0, ''), ('Wbk', 'Invoices Booked', 'INR Lakh', '={inv}', 1, 2, ''), ('Wpm', 'Payments to Vendors', 'INR Lakh', '={paid}', 1, 2, '')]
+ ('Wid', 'Inventory Days', 'Days', '={Win}/{Lmt}*{days}', 1, 0, ''), ('Wpd', 'Payable Days', 'Days', '={due}/({pur}-{prt})*{days}', 1, 0, ''), ('Wbk', 'Invoices Booked', 'INR Lakh', '={inv}', 1, 2, ''), ('Wpm', 'Payments to Vendors', 'INR Lakh', '={paid}', 1, 2, ''),
+ ('Wrc', 'Owed by Customers', 'INR Lakh', '={jar}', 1, 2, 'b'), ('Wrl', 'Of which Late', 'INR Lakh', '={jod}', 1, 2, ''), ('Wrp', 'Late %', '%', '={jod}/{jar}*100', 1, 1, 'p'), ('Wrd', 'Days to Collect', 'Days', '={jar}/{jgr}*{days}', 1, 0, ''), ('Wnw', 'Net Working Capital', 'INR Lakh', '={Win}+{jar}-{due}', 1, 2, 'k'), ('Wcc', 'Cash Cycle', 'Days', '={Wid}+{Wrd}-{Wpd}', 1, 0, 'b')]
 LINES = {x[0]: x for x in NEW}
 NEW += [('yf', 'Cost Budget In', '', 'raw:', 1, 0, ''), ('sf', 'Sales Budget In', '', 'raw:', 1, 0, ''), *[('y' + k, HEADS[k], 'INR Lakh', 'raw:', 1, 2, '') for k in ORDER], *[('Y' + k, HEADS[k], 'INR Lakh', f'={{y{k}}}/({{yf}}>0)', 1, 2, '') for k in ORDER],
  *[('bq' + p, n, 'Lakh Tab', 'raw:', 1, 2, '') for p, n in PRODUCT], *[('br' + p, n, 'INR Lakh', 'raw:', 1, 2, '') for p, n in PRODUCT], *[('Br' + p, n, 'INR Lakh', f'={{br{p}}}/({{sf}}>0)', 1, 2, '') for p, n in PRODUCT],
@@ -42,7 +43,7 @@ LINES = {x[0]: x for x in NEW}
 ACROSS = [
  ('P&L', 'PROFIT & LOSS STATEMENT', [('Revenue', ['dom', 'exp', 'Lrv']), ('Material Cost', ['rm', 'pm', 'Lch', 'Lmt']), ('Margin', ['Lgm', 'Lgp']), ('Operating Expenses', ['Llab', 'Lpf', 'Lrp', 'Lqlb', 'Lovh', 'Lox']), ('Operating Profit', ['Leb', 'Lep', 'Ldep', 'Lei', 'Liq'])]),
  ('Cost Sheet', 'COST SHEET', [('Material Consumption', ['smo', 'pur', 'prt', 'smc', 'con']), ('Changes in Inventories, (Increase) / Decrease', ['chw', 'chf']), ('Cost per 1000 Tablets', ['Uqt'] + [f'U{k}' for k in ORDER] + ['Utt']), ('Purchase Price Variance', ['pst', 'pac', 'ppl', 'ppp'])]),
- ('Working Capital', 'WORKING CAPITAL', [('Inventory', [f's{k}' for k, _ in KIND] + ['wvl', 'Wfg', 'Win']), ('Payables', ['Wpy', 'ovd', 'Wop', 'Wbk', 'Wpm']), ('Position', ['Wnt', 'Wid', 'Wpd'])]),
+ ('Working Capital', 'WORKING CAPITAL', [('Inventory', [f's{k}' for k, _ in KIND] + ['wvl', 'Wfg', 'Win']), ('Owed by Customers', ['Wrc', 'Wrl', 'Wrp']), ('Payables', ['Wpy', 'ovd', 'Wop', 'Wbk', 'Wpm']), ('Position', ['Wnt', 'Wnw']), ('Cash Cycle', ['Wid', 'Wrd', 'Wpd', 'Wcc'])]),
  ('Reconciliation', 'LEDGER RECONCILIATION', [('Finance Ledger', ['J' + k for k in PLANT + ['T']]), ('Plant Records', ['H' + k for k in PLANT + ['T']]), ('Difference', ['Q' + k for k in PLANT + ['T']])])]
 WEEKS = [('1 - 7', 1, 7), ('8 - 14', 8, 14), ('15 - 21', 15, 21), ('22 - End', 22, 31)]
 
@@ -117,7 +118,7 @@ class Finance(M.Mis):
     def build(s, path):
         s.wb = wb = xlsxwriter.Workbook(str(path)); wb.set_properties(dict(title='Monthly Finance MIS', subject='Synthetic data, plant PH01')); s.f = {}; s.formulas = 0; s.used = set(); s.rows = {}
         names = ['Dashboard', 'P&L', 'Budget vs Actual', 'Cost Sheet', 'Product Margin', 'Working Capital', 'Reconciliation', 'Master']; s.w = {n: wb.add_worksheet(n) for n in names}
-        ids = [k for _, _, sec in ACROSS for _, l in sec for k in l] + [f'{x}{p}' for p, _ in PRODUCT for x in 'trx'] + [f'c{k}' for k, _ in CUSTOMER] + ORDER + [x + k for k in ORDER for x in 'kz'] + [x + p for p, _ in PRODUCT for x in ('Br', 'Cb', 'Cr', 'Cv')] + ['Y' + k for k in ORDER] + ['me', 'days', 'due', 'krv', 'kpk']; s.need = s.needs(ids); s.dc = {k: i + 2 for i, k in enumerate(s.need)}
+        ids = [k for _, _, sec in ACROSS for _, l in sec for k in l] + [f'{x}{p}' for p, _ in PRODUCT for x in 'trx'] + [f'c{k}' for k, _ in CUSTOMER] + ORDER + [x + k for k in ORDER for x in 'kz'] + [x + p for p, _ in PRODUCT for x in ('Br', 'Cb', 'Cr', 'Cv')] + ['Y' + k for k in ORDER] + ['me', 'days', 'due', 'jar', 'jod', 'krv', 'kpk']; s.need = s.needs(ids); s.dc = {k: i + 2 for i, k in enumerate(s.need)}
         s.S = s.spans(s.pick); s.dashboard(s.w['Dashboard'])
         for n, title, sec in ACROSS: s.across(s.w[n], n, title, sec)
         s.budget(s.w['Budget vs Actual']); s.products(s.w['Product Margin']); s.chart(s.w['Dashboard']); s.master(s.w['Master']); s.w['Dashboard'].activate(); wb.close()
@@ -184,8 +185,8 @@ class Finance(M.Mis):
                 A, B = f'{L(13 + i)}{r + 1}', f'{L(13 + j)}{r + 1}'; ok = v[i] != '' and v[j] not in ('', 0); s.calc(w, r, c, f'{A}-{B}' if pct else f'({A}-{B})/ABS({B})', '' if not ok else v[i] - v[j] if pct else (v[i] - v[j]) / abs(v[j]), s.F(**{**g, 'num_format': '+0.0" pts";-0.0" pts";0.0" pts"' if pct else '+0.0%;-0.0%;0.0%'}))
             s.signs(w, r, 13, 16, 'n'); r += 1
         r += 1; s.bar(w, r, 12, 18, 'WORKING CAPITAL'); r += 1; s.th(w, r, 12, 'Particulars'); [s.th(w, r, 13 + i, t) for i, t in enumerate(['Closing', 'Opening', 'Change', 'Last Year', 'Year Start', 'Change in Year'])]; r += 1; y0 = fy_start(m); op = ('Dashboard!$B$3-1', m - dt.timedelta(1)); ys = ('DATE(YEAR(Dashboard!$B$3)-(MONTH(Dashboard!$B$3)<4),4,1)-1', y0 - dt.timedelta(1))
-        for k, n in (('srm', 'Raw & Packing Material'), ('wvl', 'Work in Progress'), ('sfg', 'Finished Goods'), ('Win', 'Total Inventory'), ('due', 'Trade Payables'), ('ovd', 'Payables Overdue'), ('Wnt', 'Inventory less Payables')):
-            g = s.look('b' if k in ('Win', 'due') else 'k' if k == 'Wnt' else '', 2); f = s.F(**g); w.write(r, 12, n, s.F(**{**g, 'align': 'left', 'indent': 1})); a = s.value(k, m, e); l = s.value(k, *ly); s.put(w, r, 13, k, '', *s.at['m'], m, e, f); s.put(w, r, 16, k, '', *s.at['ly'], *ly, f)
+        for k, n in (('srm', 'Raw & Packing Material'), ('wvl', 'Work in Progress'), ('sfg', 'Finished Goods'), ('Win', 'Total Inventory'), ('jar', 'Owed by Customers'), ('jod', 'Late from Customers'), ('due', 'Trade Payables'), ('ovd', 'Payables Overdue'), ('Wnw', 'Net Working Capital')):
+            g = s.look('b' if k in ('Win', 'due', 'jar') else 'k' if k == 'Wnw' else '', 2); f = s.F(**g); w.write(r, 12, n, s.F(**{**g, 'align': 'left', 'indent': 1})); a = s.value(k, m, e); l = s.value(k, *ly); s.put(w, r, 13, k, '', *s.at['m'], m, e, f); s.put(w, r, 16, k, '', *s.at['ly'], *ly, f)
             for c, (q, d) in ((14, op), (17, ys)):
                 v = s.value(k, d, d) if d >= FIRST else ''; s.formulas += 1; w.write_formula(r, c, f'=IF({q}<DATE({FIRST.year},{FIRST.month},{FIRST.day}),"",IFERROR({s.total(k, q, "(" + q + ")")},""))', f, v); s.calc(w, r, c + 1, f'IF({L(c)}{r + 1}="","",N{r + 1}-{L(c)}{r + 1})', '' if v == '' else a - v, f)
             r += 1
