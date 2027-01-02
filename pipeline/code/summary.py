@@ -64,7 +64,12 @@ class Summary:
         q = [x for x in t.get('lab', []) if x['fail_pct'] >= 50]
         if q: x = q[0]; out.append(dict(id='batch', area='Forecast', text=f"Batch {x['batch']} ({NAME.get(x['product'], x['product'])}) has a {f0(x['fail_pct'])}% chance of failing dissolution; {f1(x['dissolution'])}% is expected.", bad=2, do=f"Test batch {x['batch']} first in the laboratory"))
         q = sorted((x for x in t.get('stock', []) if x['risk_pct'] >= 25), key=lambda x: x['days_left'])
-        if q: x = q[0]; out.append(dict(id='stock', area='Stock', text=f"{x['name']} covers {f1(x['days_left'])} days at normal use, with {f0(x['on_order'])} {x['unit']} on order.", bad=2 if x['days_left'] < 7 else 1, do=f"Chase the open order for {x['name']} with {x['supplier']}" if x['on_order'] else f"Order {x['name']}"))
+        if q:
+            x = q[0]; todo = str(x['action']); name = x['name']
+            if todo.startswith('TEST'): also, do = f"{f0(x['in_test'])} {x['unit']} waiting in the laboratory", f'Test the waiting lots of {name} first'
+            elif todo.startswith('CHASE'): also, do = f"{f0(x['on_order'])} {x['unit']} on order", f"Chase the open order for {name} with {x['supplier']}"
+            else: also, do = f"{f0(x['on_order'])} {x['unit']} on order", f'Order {name}'
+            out.append(dict(id='stock', area='Stock', text=f"{name} covers {f1(x['days_left'])} days at normal use, with {also}.", bad=2 if x['days_left'] < 7 else 1, do=do))
         return out
     def data(s, d):
         import sqlite3

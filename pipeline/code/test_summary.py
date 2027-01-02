@@ -21,6 +21,16 @@ class Facts(Base):
     def test_old_forecasts_are_not_used(s):
         (s.h / '6_analysis').mkdir(); p = s.h / '6_analysis' / 'today.json'; s.s.facts(); t = lambda n: dict(data_until=(s.s.day + dt.timedelta(n)).isoformat() + ' 00:00', machines=[dict(machine='TCP-02', name='Press', risk_7d=66.0, usual_7d=40.0)], lab=[], stock=[])
         p.write_text(json.dumps(t(1))); s.assertIn('machine', [x['id'] for x in s.s.facts()]); p.write_text(json.dumps(t(0))); s.assertNotIn('machine', [x['id'] for x in s.s.facts()])
+    def test_slide_and_action_list_agree(s):
+        """The same morning, the same material: both files must give the same advice."""
+        import plan_data as D
+        s.s.facts(); (s.h / '6_analysis').mkdir(); n = D.Numbers(s.h, s.s.now()); n.lock(); n.set['actions_on_the_page'] = 99
+        base = dict(material='RM-1001', name='Metformin Hydrochloride', unit='kg', usable=900.0, use_per_day=300.0, days_left=3.0, risk_pct=90.0, lead_days=24.0, supplier='SUP-01')
+        for action, in_test, on_order, same in (('TEST THE WAITING LOTS, THEN ORDER', 4000.0, 0.0, 'Test the waiting lots of Metformin Hydrochloride first'), ('CHASE THE OPEN ORDER', 0.0, 5000.0, 'Chase the open order for Metformin Hydrochloride'), ('ORDER TODAY, FAST DELIVERY', 0.0, 0.0, 'Order Metformin Hydrochloride'), ('ORDER TODAY', 0.0, 5000.0, 'Order Metformin Hydrochloride')):
+            t = dict(data_until=(n.asof + dt.timedelta(1)).isoformat() + ' 00:00', machines=[], lab=[], stock=[dict(base, action=action, in_test=in_test, on_order=on_order)])
+            (s.h / '6_analysis' / 'today.json').write_text(json.dumps(t))
+            slide = next(x['do'] for x in s.s.facts() if x['id'] == 'stock'); rows = [r['what'] for r in n.actions() if 'Metformin' in r['what']]
+            s.assertTrue(slide.startswith(same), slide); s.assertEqual(rows[0], same)
     def test_no_person_is_sent(s): r = None; f = s.s.facts(); r = json.dumps(s.s.request(f)); s.assertIsNone(re.search(r'EMP-?\d|employee|operator', r, re.I)); s.assertLess(len(r), 15000)
 class Words(Base):
     def test_good_answer(s): s.answer(mailed=True); t = s.s.run(); s.assertIn('words by AI, 1,100 tokens, emailed', t); p = s.words(); s.assertEqual(p[0][0], 'Output is on plan')

@@ -173,7 +173,7 @@ Why EBITDA of November 2026 differs from budget
 |---|---|
 | Do the reports agree? | 304 dashboard figures compared with the MIS and finance engine, 0 different |
 | Does the assistant answer right? | Its tools give 60 of 60. A small Claude model that had never seen the plant gave 58, 56, 59 and 60 of 60 in four rounds. I used the misses to improve the tools and I wrote the questions, so expect a little less on your own |
-| Does the code hold? | 490 tests of the pipeline and 73 checks of the forecasts and trials pass |
+| Does the code hold? | 491 tests of the pipeline and 74 checks of the forecasts and trials pass |
 | Do the forecasts work? | 18 of 25 clearly beat a simple rule on data they had not seen. 3 are weak, and 4 are no better than the simple rule. I left all 25 in |
 | Can the ranges be trusted? | A 90% range should be right 90% of the time. Cost, late deliveries and demand managed 81% to 84%. Now they hold 90% to 92%. Raw material use is still at 86% |
 | Does the money add up? | What customers owe is the same in the MIS, the ledger and a plain list of invoices. Money received matches the ledger too |

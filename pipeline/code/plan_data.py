@@ -308,9 +308,13 @@ class Numbers:
             for r in t.get('stock', []):
                 left = r.get('days_left'); use = r.get('use_per_day') or 0
                 if left is None or not use: continue
-                if left < 5 and r['in_test'] / use >= 5: add('Stock', f"Test the waiting lots of {r['name']} first", f"{left:.1f} days of stock, {r['in_test']:,.0f} {r['unit']} in the lab", '', None, 'Quality', 1, 0)
-                elif str(r['action']).startswith('ORDER') and left < r['lead_days']: add('Stock', f"Order {r['name']}", f"{left:.0f} days of stock left", f"{r['lead_days']:.0f} days to deliver", None, 'Purchasing', 1, 0)
-                elif str(r['action']).startswith('ORDER'): rest.append((r['name'], left))
+                todo = str(r['action'])                 # decided once, in ml/prescribe.py, so the slide and this list say the same
+                if todo.startswith('TEST'):
+                    add('Stock', f"Test the waiting lots of {r['name']} first", f"{left:.1f} days of stock, {r['in_test']:,.0f} {r['unit']} in the lab", '', None, 'Quality', 1, 0)
+                    if 'ORDER' in todo: rest.append((r['name'], left + r['in_test'] / use))
+                elif todo.startswith('CHASE') and r['risk_pct'] >= 25: add('Stock', f"Chase the open order for {r['name']}", f"{left:.0f} days of stock left", f"{r['lead_days']:.0f} days to deliver", None, 'Purchasing', 1, 0)
+                elif todo.startswith('ORDER') and left < r['lead_days']: add('Stock', f"Order {r['name']}", f"{left:.0f} days of stock left", f"{r['lead_days']:.0f} days to deliver", None, 'Purchasing', 1, 0)
+                elif todo.startswith('ORDER'): rest.append((r['name'], left))
             if rest: x = [n for n, _ in rest]; d = [l for _, l in rest]; add('Stock', 'Order ' + (', '.join(x[:-1]) + ' and ' if len(x) > 1 else '') + x[-1], f'{min(d):.0f} to {max(d):.0f} days of stock left' if len(d) > 1 else f'{d[0]:.0f} days of stock left', '', None, 'Purchasing', 2)
         return sorted(out, key=lambda r: (r['due'], r['first'], -(r['lakh'] or 0)))[:s.set['actions_on_the_page']]
 
