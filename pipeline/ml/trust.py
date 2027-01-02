@@ -67,13 +67,17 @@ def early(P, items, days_since):
 def batch_levels(C): return C['check'] / C['packed'], C['check'] / (C['packed'] + C['pack_hours'] * C['hour'])
 def machine_levels(C, items, life):
     m = pd.DataFrame(C['machine']).T.reindex(items).astype(float); m = m.fillna(m.median()); L = np.asarray(life, float); return L * m.service.values / (C['avoids'] * m.breakdown.values), L * (m.service.values + m.service_h.values * C['hour']) / (C['avoids'] * (m.breakdown.values + m.breakdown_h.values * C['hour']))
-def alarms(P, live, C, days_since):
+def in_packing(P):
+    """Batches that are packed or being packed. A test can no longer save their packing cost."""
+    s = P('batch_steps')
+    return set(s[(s.process_stage == 'PACKAGING') & s.started_at.notna()].batch_id)
+def alarms(P, live, C, days_since, packed=()):
     """Today's alarms. Each one says what it costs to act, what is at stake and whether acting pays."""
     out = []; a, b = batch_levels(C)
     for r in live:
         if r['verdict'] != 'USE': continue
         p = r['prediction']
-        if r['task'] == 'batch_reject' and p >= min(a, b):
+        if r['task'] == 'batch_reject' and r['item'] not in packed and p >= min(a, b):
             loss = C['packed'] + (0 if p >= a else C['pack_hours'] * C['hour']); out.append(dict(kind='BATCH', item=r['item'], risk_pct=100 * p, act_from_pct=100 * (a if p >= a else b), action='Test before packing' if p >= a else 'Test first if the packing line is full', cost_inr=C['check'], at_stake_inr=loss, worth_inr=p * loss - C['check'], usual_pct=100 * r['simple']))
     q = [r for r in live if r['task'] == 'wear_breakdown' and r['verdict'] == 'USE' and r['item'] in C['machine']]
     if q:

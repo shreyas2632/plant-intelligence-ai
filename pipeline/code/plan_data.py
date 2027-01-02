@@ -33,7 +33,8 @@ class Numbers:
     def by_month(s, sql, *a):
         """SQL that gives a date and an amount, added up by month."""
         out = defaultdict(float)
-        for d, x in s.q(sql, *a): out[day(d).replace(day=1)] += float(x or 0)
+        for d, x in s.q(sql, *a):
+            if d: out[day(d).replace(day=1)] += float(x or 0)      # a repair that is still open has no final cost yet
         return out
 
     # ------------------------------------------------------------ closed months stay as they were closed
@@ -299,6 +300,10 @@ class Numbers:
         if str(t.get('data_until', ''))[:10] in (s.asof.isoformat(), (s.asof + dt.timedelta(1)).isoformat()):
             names = dict(s.q('SELECT equipment_id, equipment_name FROM equipment'))
             for a in t.get('alarms', []): b = a['kind'] == 'BATCH'; add('Quality' if b else 'Engineering', f"Test batch {a['item']} before packing" if b else f"Service {names.get(a['item'], a['item'])}", ('over 98' if a['risk_pct'] > 98 else f"{a['risk_pct']:.0f}") + ' % risk of ' + ('failing' if b else 'a breakdown'), f"{a['usual_pct']:.0f} %", (a.get('worth_inr') or 0) / LAKH, 'Quality' if b else 'Engineering', 1)
+            for x in t.get('lab', []):              # too late to save the packing cost, but the result is still needed soon
+                if x.get('packed') and x['fail_pct'] >= 50:
+                    risk = 'over 98' if x['fail_pct'] > 98 else f"{x['fail_pct']:.0f}"
+                    add('Quality', f"Test batch {x['batch']} first in the laboratory", f'{risk} % risk of failing, already packed', f"{x['usual_pct']:.0f} %", None, 'Quality', 1)
             rest = []
             for r in t.get('stock', []):
                 left = r.get('days_left'); use = r.get('use_per_day') or 0

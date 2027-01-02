@@ -99,9 +99,24 @@ class Locked(Base):
     def test_closed_months_do_not_move(s):
         h = home(copy=True); W.Plan(h).run(); c = sqlite3.connect(h / '5_master' / 'master.db'); c.execute("UPDATE dispatches SET revenue_inr=revenue_inr+500000 WHERE dispatch_line_id=(SELECT MIN(dispatch_line_id) FROM dispatches WHERE dispatch_date LIKE '2026-10%')"); c.commit(); c.close(); W.Plan(h).run()
         w = openpyxl.load_workbook(h / '7_mis' / 'Profit_Analysis.xlsx', data_only=True); r = [[c.value for c in x] for x in w['Late Entries'].iter_rows(min_row=5)]; e = next(x for x in r if x[1] == 'Revenue'); s.assertEqual(e[0].date(), dt.date(2026, 10, 1)); s.near(e[4], 5, .001); s.near(w['Year End']['H6'].value, s.v['Profit_Analysis']['Year End']['H6'].value, .001)
+class OpenRepair(Base):
+    def test_a_repair_still_open_at_midnight(s):
+        """An open repair has no finish date and no final cost. The files must still be made."""
+        h = home(copy=True); c = sqlite3.connect(h / '5_master' / 'master.db')
+        c.execute("UPDATE maintenance_orders SET finished_at=NULL, status='OPEN' WHERE rowid=(SELECT MAX(rowid) FROM maintenance_orders WHERE order_type='BREAKDOWN')"); c.commit(); c.close()
+        s.assertNotIn('FAILED', W.Plan(h).run())
 class Actions(Base):
     def test_short_and_dated(s): w = s.v['Action_List']['Action List']; r = [[c.value for c in x] for x in w.iter_rows(min_row=5)]; s.assertLessEqual(len(r), 10); s.assertTrue(all(x[7].date() > s.n.asof and x[7].weekday() != 6 for x in r)); s.assertTrue(all(x[2] and x[6] for x in r))
     def test_quiet_unless_something_moves(s): f = s.n.flags_past(); print(f'  flags in the last 52 weeks: {sum(f)}, {sum(f) / 52:.1f} a week from {len(s.n.WATCH)} figures'); s.assertLess(sum(f) / 52, 2)
+    def test_advice_fits_where_the_batch_is(s):
+        """Before packing a test can save the packing cost. After packing the list must not say so any more."""
+        h = home(); n = D.Numbers(h); n.lock()
+        alarm = dict(kind='BATCH', item='B-BEFORE', risk_pct=70.0, usual_pct=1.0, worth_inr=40000.0)
+        lab = [dict(batch='B-AFTER', packed=True, fail_pct=70.0, usual_pct=1.0), dict(batch='B-FINE', packed=True, fail_pct=2.0, usual_pct=1.0), dict(batch='B-BEFORE', packed=False, fail_pct=70.0, usual_pct=1.0)]
+        (h / '6_analysis' / 'today.json').write_text(json.dumps(dict(data_until=f'{n.asof} 23:59', alarms=[alarm], lab=lab, stock=[])))
+        n.set['actions_on_the_page'] = 99
+        found = [r['what'] for r in n.actions() if 'B-' in r['what']]
+        s.assertEqual(sorted(found), ['Test batch B-AFTER first in the laboratory', 'Test batch B-BEFORE before packing'])
     def test_a_real_jump_is_seen(s): lo, hi = s.n.limits([10, 11, 9, 10, 12, 10, 9, 11] * 3); s.assertTrue(lo < 9 and 12 < hi < 17)
 class Plain(Base):
     def test_a_plant_without_the_sales_files(s):

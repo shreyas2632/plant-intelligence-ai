@@ -112,7 +112,7 @@ class Safety(Base):
     def test_a_new_copy_is_used_at_once(s):
         p = s.changed(('SELECT 1',)); q = A.Plant(s.h, db=p, now=NOW, log=False); a = q.call('get_figures', dict(figures=['tablets sold'], period=s.m))[1]['figures'][0]['value']; n = p.with_name('n.db'); shutil.copyfile(p, n); c = sqlite3.connect(n); [c.execute("UPDATE _figures SET data=? WHERE id=?", (A.array.array('d', [0.0] * q.n).tobytes(), f't{i}')) for i, _ in M.PRODUCT]; c.commit(); c.close(); n.replace(p); s.assertGreater(a, 0); s.assertEqual(q.call('get_figures', dict(figures=['tablets sold'], period=s.m))[1]['figures'][0]['value'], 0)
     def test_the_log_keeps_questions_not_answers(s):
-        q = A.Plant(s.h, now=NOW, log=True); t, _, _ = q.call('get_figures', dict(figures=['Net Sales'], period=s.m)); f = list((s.h / '11_ask' / 'log').glob('*.jsonl'))[0].read_text(); s.assertIn('Net Sales', f); s.assertNotIn(re.search(r'INR ([\d,.]+) lakh', t)[1], f)
+        q = A.Plant(s.h, now=NOW, log=True); t, _, _ = q.call('get_figures', dict(figures=['Net Sales'], period=s.m)); f = (s.h / '11_ask' / 'log' / f'{NOW:%Y-%m}.jsonl').read_text(); s.assertIn('Net Sales', f); s.assertNotIn(re.search(r'INR ([\d,.]+) lakh', t)[1], f)
     def test_nothing_is_said_about_rules_of_the_trade(s):
         for tool, k in (('plant_facts', {}), ('trace', dict(id=sqlite3.connect(s.db).execute("SELECT MAX(batch_id) FROM batches WHERE batch_status='RELEASED'").fetchone()[0])), ('get_figures', dict(figures=['Batches Released'], period=s.m)), *([('forecasts', dict(about='machines')), ('findings', dict(about='causes'))] if LEARNED else [])): t, _ = s.ok(tool, **k); s.assertIsNone(re.search(r'(is|are|fully) (GMP|FDA|WHO)?\s?(compliant|certified)', t)); s.assertIn('ynthetic', t)
 
